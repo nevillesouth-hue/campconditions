@@ -66,7 +66,7 @@ def main():
         moment,
     )
 
-    expect([state["slug"] for state in states.enabled()] == ["vic", "nsw", "qld", "sa", "tas"], "enabled states")
+    expect([state["slug"] for state in states.enabled()] == ["vic", "nsw", "nt", "qld", "sa", "tas"], "enabled states")
     for slug in ("vic", "nsw", "qld"):
         state = states.by_slug(slug)
         expect(state.get("enabled") is True, slug + " enabled")
@@ -78,9 +78,9 @@ def main():
     saved = os.environ.get("CAMPCONDITIONS_ENABLE")
     try:
         os.environ["CAMPCONDITIONS_ENABLE"] = "act,sa"
-        expect([state["slug"] for state in states.enabled()] == ["vic", "nsw", "qld", "sa", "tas"], "env cannot enable act")
+        expect([state["slug"] for state in states.enabled()] == ["vic", "nsw", "nt", "qld", "sa", "tas"], "env cannot enable act")
         os.environ["CAMPCONDITIONS_ENABLE"] = "nsw"
-        expect([state["slug"] for state in states.enabled()] == ["vic", "nsw", "qld", "sa", "tas"], "existing preview env")
+        expect([state["slug"] for state in states.enabled()] == ["vic", "nsw", "nt", "qld", "sa", "tas"], "existing preview env")
     finally:
         if saved is None:
             os.environ.pop("CAMPCONDITIONS_ENABLE", None)
@@ -419,7 +419,7 @@ def main():
     token_js = open(os.path.join(ROOT, "functions", "_lib", "token.js"), encoding="utf-8").read()
     confirm_js = open(os.path.join(ROOT, "functions", "api", "confirm.js"), encoding="utf-8").read()
     unsub_js = open(os.path.join(ROOT, "functions", "api", "unsubscribe.js"), encoding="utf-8").read()
-    expect('export const HELD_SIGNUP_STATES = ["act", "sa", "tas"];' in token_js, "signup hold")
+    expect('export const HELD_SIGNUP_STATES = ["act", "sa", "tas", "nt"];' in token_js, "signup hold")
     expect("env.RESEND_SEGMENT_ACT_ID" not in confirm_js and "env.RESEND_SEGMENT_SA_ID" not in confirm_js, "confirm does not read the segment id itself")
     expect("env.RESEND_SEGMENT_ACT_ID" not in unsub_js and "env.RESEND_SEGMENT_SA_ID" not in unsub_js, "unsubscribe ignores held env")
 
@@ -742,7 +742,7 @@ def main():
     try:
         os.environ.pop("CAMPCONDITIONS_PREVIEW", None)
         os.environ.pop("CAMPCONDITIONS_OUT", None)
-        expect([state["slug"] for state in states.page_states()] == ["vic", "nsw", "qld", "sa", "tas"], "public pages include sa")
+        expect([state["slug"] for state in states.page_states()] == ["vic", "nsw", "nt", "qld", "sa", "tas"], "public pages include sa")
         os.environ["CAMPCONDITIONS_PREVIEW"] = "sa"
         os.environ["CAMPCONDITIONS_OUT"] = os.path.join(ROOT, "dist")
         try:
@@ -752,8 +752,8 @@ def main():
             expect(True, "preview refuses dist")
         preview_out = tempfile.mkdtemp(prefix="sa-inventory-preview-")
         os.environ["CAMPCONDITIONS_OUT"] = preview_out
-        expect([state["slug"] for state in states.page_states()] == ["vic", "nsw", "qld", "sa", "tas"], "preview does not duplicate sa")
-        expect([state["slug"] for state in states.enabled()] == ["vic", "nsw", "qld", "sa", "tas"], "sa stays enabled")
+        expect([state["slug"] for state in states.page_states()] == ["vic", "nsw", "nt", "qld", "sa", "tas"], "preview does not duplicate sa")
+        expect([state["slug"] for state in states.enabled()] == ["vic", "nsw", "nt", "qld", "sa", "tas"], "sa stays enabled")
         expect("act" not in [state["slug"] for state in states.enabled()], "preview does not enable act")
     finally:
         if saved_preview is None:

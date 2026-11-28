@@ -726,6 +726,12 @@ for state in _page_states:
         # Hidden preview only. Council-checked OpenStreetMap camps first, then
         # Main Roads 24-hour rest areas as their own region.
         import wa_inventory
+        # "{built}" in the WA copy is the build time, for Lex's "as at" wording.
+        for _key, _text in list((state.get("copy") or {}).items()):
+            if isinstance(_text, str) and "{built}" in _text:
+                state["copy"][_key] = _text.replace("{built}", STAMP)
+        if "{built}" in (state.get("safety_html") or ""):
+            state["safety_html"] = state["safety_html"].replace("{built}", STAMP)
         official = wa_inventory.load_camps(seen) + wa_inventory.load_rest_areas(seen)
         loaded.append((state, official, [], []))
         continue
@@ -1827,6 +1833,23 @@ def visitor_report_box(c):
 <p class="muted">Or <a href="{report_href(c)}">use the report page</a>.</p>
 <p class="muted" id="visitor-report-sent" hidden>If your email app did not open, <a id="visitor-report-fallback" href="{report_href(c)}">open the report page</a> with this report filled in. Send the email yourself. It is not shown here until we have checked it.</p>
 {VISITOR_REPORT_JS}</div>"""
+_visitor_report_box = visitor_report_box
+def visitor_report_box(c):
+    """WA rest areas get Lex's wording (29 Nov 2026). Every other page is unchanged."""
+    html_out = _visitor_report_box(c)
+    if c.get("wa_kind") != "rest_area":
+        return html_out
+    for old, new in (
+        (">Been here recently?</h2>", ">Been to this rest area recently?</h2>"),
+        ("Leave a short report for the next camper: how full, the road in, water and phone coverage.",
+         "Leave a short report for the next visitor: how busy it was, the road in, water and phone coverage."),
+        ("Official sources still decide whether the camp is open or closed.",
+         "Official signs and sources still decide how the rest area may be used."),
+        ('placeholder="For example, 3 of 12 sites taken"', 'placeholder="For example, busy, or plenty of space"'),
+    ):
+        assert old in html_out, old
+        html_out = html_out.replace(old, new)
+    return html_out
 def region_label(c):
     slug = c.get("state_slug") or SLUG
     names = region_label.cache.get(slug)
@@ -3400,6 +3423,11 @@ def nearby_camps_html(c, index):
             f'<li><a href="{camp_url(other)}">{e(label)}</a> {badge(other)} '
             f'<span class="muted">{e(town_pages.km_text(dist))}</span>{note_html}</li>'
         )
+    if c.get("wa_kind") == "rest_area":
+        return (f'<h2>Nearby camps and rest areas</h2><p class="muted">Other camps and rest areas listed in {e(STATE["name"])} within '
+                f'{town_pages.RADIUS_KM:g} kilometres in a straight line, closest first. Distances are not by road. '
+                'A nearby camp is not a suggestion that this rest area is for camping.</p>'
+                f'<ul class="near-camps">{"".join(items)}</ul>')
     return (f'<h2>Nearby camps</h2><p class="muted">Other camps in {e(STATE["name"])} within '
             f'{town_pages.RADIUS_KM:g} kilometres in a straight line, closest first. Distances are not by road.</p>'
             f'<ul class="near-camps">{"".join(items)}</ul>')
@@ -3689,8 +3717,8 @@ def emit_state(state, camps, include_home):
         elif state.get("slug") == "wa":
             import wa_inventory
             _wa_events = WA_ROADS["events"] if WA_ROADS else []
-            sa_note = wa_inventory.road_events_html(_wa_events, WA_ROADS)
-        state_body = f"<div class=\"page-head\"><h1>{COPY['state_h1']}</h1><p class=\"head-counts\"><span class=\"badge closed\" id=\"count-closed\">{n_closed} closed</span> <span class=\"badge check\" id=\"count-check\">{n_check} to check</span></p></div><p>{COPY['state_intro'].format(count=len(camps))}</p>{sa_note}{weekend_line(SLUG)}{map_block(camps, COPY['home_map'], external=SLUG)}{SAFETY}<div class='grid'>{reg_cards}</div>{static_camp_section(camps)}{town_section(chosen)}{notice_phase.windows_tag(camps)}"
+            sa_note = wa_inventory.road_events_html(_wa_events, WA_ROADS, built=STAMP)
+        state_body = f"<div class=\"page-head\"><h1>{COPY['state_h1']}</h1><p class=\"head-counts\"><span class=\"badge closed\" id=\"count-closed\">{n_closed} closed</span> <span class=\"badge check\" id=\"count-check\">{n_check} to check</span></p></div><p>{COPY['state_intro'].format(count=len(camps))}</p>{sa_note}{weekend_line(SLUG)}{map_block(camps, COPY['home_map'], external=SLUG)}{"" if SLUG == "wa" else SAFETY}<div class='grid'>{reg_cards}</div>{static_camp_section(camps)}{town_section(chosen)}{notice_phase.windows_tag(camps)}"
         if not sa_note and multi:
             state_body += news_section()
         state_ld = hub_jsonld(f"/{SLUG}/", COPY["website_description"].format(count=len(camps)), COPY.get("faq"))
@@ -4152,10 +4180,17 @@ def about_body():
             roads += "<p>" + (tas_copy.get("directions_note") or "Check the Tasmania Fire Service, TasALERT and Tasmanian roadworks before you travel.") + "</p>"
             sources += ('<h3 id="tas-sources">Tasmania</h3><ul>' + (tas_copy.get("about_sources") or "") + "</ul>"
                         + "<p>" + (tas_copy.get("about_tail") or "") + "</p>")
+        if any(state["slug"] == "wa" for state in statecfg.page_states()):
+            # Only when WA is enabled, or in a local preview written outside dist.
+            wa_copy = statecfg.by_slug("wa").get("copy") or {}
+            wa_sources = '<h3 id="wa-sources">Western Australia</h3><ul>' + (wa_copy.get("about_sources") or "") + "</ul>"
+        else:
+            wa_sources = ""
         if any(state["slug"] == "nt" for state in statecfg.enabled()):
             nt_copy = statecfg.by_slug("nt").get("copy") or {}
             sources += ('<h3 id="nt-sources">Northern Territory</h3><p>' + e(statecfg.by_slug("nt").get("credit") or "") + "</p><ul>" + (nt_copy.get("about_sources") or "") + "</ul>"
                         + "<p>" + (nt_copy.get("about_tail") or "") + "</p>")
+        sources += wa_sources
     lead += " CampConditions.au is run by Camp Conditions, a registered Australian business name."
     about_body.plain = plain_fragment(lead)
     lead = link_plain_state_names(lead)

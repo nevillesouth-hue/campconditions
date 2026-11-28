@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Western Australia stays hidden. The preview layers keep to their sources."""
+import html
 import json
 import os
 import re
@@ -66,7 +67,7 @@ def main():
     expect(all(c.get("ld_type") == "Place" for c in rest), "rest areas are not Campground in JSON-LD")
     for c in rest:
         block = wa.html_block(c) + wa.description(c) + wa.page_title(c) + wa.list_note(c)
-        expect(wa.REST_LINE in wa.html_block(c), "rest line on %s" % c["slug"])
+        expect(wa.REST_LINE in html.unescape(wa.html_block(c)), "rest line on %s" % c["slug"])
         expect(not re.search(r"camping (is )?(allowed|permitted|ok)|free camp|overnight camping", block, re.I), "no camping claim on %s" % c["slug"])
         expect("camping" not in wa.page_title(c).lower(), "no camping in rest title %s" % c["slug"])
     expect(wa.tidy_name("KOORARAWALYEE (BOORABBIN) 24 HR REST AREA") == "Koorarawalyee (Boorabbin) 24 Hr Rest Area", "tidy caps")
@@ -86,8 +87,8 @@ def main():
     wa.apply_road_events(sample, [near_event])
     expect(sample[0]["status"] == "check" and len(sample[0]["wa_road_events"]) == 1, "road event never changes status")
     expect("<b>X</b>" not in wa.html_block(sample[0]), "road text escaped")
-    hub = wa.road_events_html([], {"ok": True, "fixture": ""})
-    expect("no road closures or restrictions right now" in hub and "CC BY 4.0" in hub, "empty hub box credits Main Roads")
+    hub = wa.road_events_html([], {"ok": True, "fixture": ""}, built="x")
+    expect("listed no road closures or restrictions" in hub and "CC BY 4.0" in hub, "empty hub box credits Main Roads")
     expect("could not be read" in wa.road_events_html([], {"ok": False}), "failed read says so")
 
     env = dict(os.environ, CAMPCONDITIONS_WA_ROAD_FIXTURE="x.json")
@@ -96,14 +97,84 @@ def main():
                            cwd=ROOT, env=env, capture_output=True, text=True)
     expect(probe.returncode != 0 and "local previews only" in (probe.stderr + probe.stdout), "road fixture refused outside a preview")
 
+    # Lex's wording, 29 Nov 2026. Exact text, em dash and "Licenced" included.
+    lex_rest = ("Main Roads lists this as a 24-hour rest area. Main Roads' public guidance is that 24-hour rest areas are not intended for camping, "
+                "and stopping should not exceed 24 consecutive hours. Check the signs on arrival — the signs are what apply.")
+    lex_blurb = ("Rest areas Main Roads WA lists as 24-hour stops. Main Roads says these are not intended for camping, "
+                 "and stopping should not exceed 24 consecutive hours. Check signs on arrival.")
+    lex_intro = ("We have no live camp status for Western Australia. If no road closure is listed here, that does not mean a camp or rest area is open. "
+                 "A listed road closure is road-level information as at {built}; it does not by itself mean a camp or rest area is closed. "
+                 "Check the Main Roads Travel Map, Explore Parks WA park alerts and EmergencyWA before you travel.")
+    lex_footer = ("Western Australia: camp locations © OpenStreetMap contributors (ODbL). Rest areas: Road Stopping Places, and road closures: "
+                  "WebEOC Road Closures and Road Incidents, Main Roads Western Australia, CC BY 4.0, with the Commissioner notice and change notes on About.")
+    lex_about = [
+        "Camp locations © OpenStreetMap contributors, available under the Open Database Licence (ODbL). https://www.openstreetmap.org/copyright",
+        "Rest areas are from Road Stopping Places, Main Roads Western Australia, licensed under CC BY 4.0. CampConditions shows only the stops Main Roads flags as 24-hour stays, leaves roadhouses out, and tidies capital letters in names. Source: https://catalogue.data.wa.gov.au/dataset/mrwa-road-stopping-places Licence: https://creativecommons.org/licenses/by/4.0/",
+        "Road closures are from WebEOC Road Closures and WebEOC Road Incidents, Main Roads Western Australia, licensed under CC BY 4.0. Only incidents whose traffic wording says a road is closed are shown. Closures: https://catalogue.data.wa.gov.au/dataset/mrwa-webeoc-road-closures Incidents: https://catalogue.data.wa.gov.au/dataset/mrwa-webeoc-road-incidents",
+        "The Commissioner of Main Roads is the creator and owner of the data and Licenced Material, which is accessed pursuant to a Creative Commons (Attribution) Licence, which has a disclaimer of warranties and limitation of liability. The data is subject to change. The Main Roads Travel Map is the official and current source for road closures and incidents.",
+    ]
+    lex_report = ("Leave a short report for the next visitor: how busy it was, the road in, water and phone coverage. This prepares an email to campconditions@outlook.com. "
+                  "You send that email yourself. After we check it, the report is shown on this page. Official signs and sources still decide how the rest area may be used.")
+    lex_near = ("Other camps and rest areas listed in Western Australia within {radius} kilometres in a straight line, closest first. Distances are not by road. "
+                "A nearby camp is not a suggestion that this rest area is for camping.")
+    old_phrase = "Main Roads does not say camping is allowed"
+    travel = "https://www.mainroads.wa.gov.au/travelmap/"
+
+    def plain(fragment):
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
+
+    expect(wa.REST_LINE == lex_rest and wa.REST_BLURB == lex_blurb, "rest wording is Lex's")
+    expect(cfg["regions"][wa.REST_REGION]["blurb"] == lex_blurb, "rest region blurb is Lex's")
+    expect(cfg["copy"]["faq"][0]["a"] == lex_rest, "FAQ gives the same rest answer")
+    expect(all(wa.description(c) == lex_rest for c in rest), "rest meta description is Lex's")
+    expect(lex_intro in plain(cfg["safety_html"]) and lex_intro in plain(cfg["copy"]["state_intro"]), "WA intro is Lex's")
+    expect(plain(cfg["copy"]["footer_short"]) == lex_footer, "WA footer is Lex's")
+    about_items = [plain(item) for item in re.findall(r"<li>(.*?)</li>", cfg["copy"]["about_sources"], re.S)]
+    expect(about_items == lex_about, "About credit block is Lex's")
+    expect(old_phrase not in json.dumps(cfg, ensure_ascii=False) and old_phrase not in open(os.path.join(ROOT, "scripts", "wa_inventory.py"), encoding="utf-8").read(), "old rest phrase gone")
+    expect(wa.TRAVEL_MAP_URL == travel and "travelmap.mainroads.wa.gov.au" not in json.dumps(cfg), "official Travel Map URL")
+    for key, text in [("safety_html", cfg["safety_html"])] + list(cfg["copy"].items()):
+        if isinstance(text, str) and "Main Roads Travel Map" in text and "<" in text:
+            expect(f'href="{travel}">Main Roads Travel Map</a>' in text, "Travel Map linked in %s" % key)
+    empty = plain(wa.road_events_html([], {"ok": True, "fixture": ""}, built="29 November 2026, 10:10 AM AEDT"))
+    expect("Main Roads WA listed no road closures or restrictions in the feeds used for this update (as at 29 November 2026, 10:10 AM AEDT). "
+           "Conditions can change. Check the Main Roads Travel Map before you travel." in empty, "no-closures hub text is Lex's")
+    build_src = open(os.path.join(ROOT, "scripts", "build.py"), encoding="utf-8").read()
+    for bit in ("Been to this rest area recently?", "Leave a short report for the next visitor: how busy it was, the road in, water and phone coverage.",
+                "Official signs and sources still decide how the rest area may be used.", "For example, busy, or plenty of space",
+                "Nearby camps and rest areas", "A nearby camp is not a suggestion that this rest area is for camping."):
+        expect(bit in build_src, "build has rest-area text: %s" % bit)
+
+    preview = (os.environ.get("WA_PREVIEW_DIR") or "").strip()
+    if preview:
+        about = plain(open(os.path.join(preview, "about", "index.html"), encoding="utf-8").read())
+        expect(all(item in about for item in lex_about), "preview About has Lex's block")
+        hub = plain(open(os.path.join(preview, "wa", "index.html"), encoding="utf-8").read())
+        expect(re.search(re.escape(lex_intro).replace(re.escape("{built}"), r"\d{1,2} \w+ 2026, \d{1,2}:\d\d [AP]M AEDT"), hub), "preview hub intro with build time")
+        expect(lex_footer in hub, "preview hub footer")
+        for camp in rest:
+            body = open(os.path.join(preview, "wa", "camp", camp["slug"], "index.html"), encoding="utf-8").read()
+            text = plain(body)
+            meta = re.search(r'<meta name="description" content="([^"]*)"', body)
+            expect(lex_rest in text, "rest line rendered %s" % camp["slug"])
+            expect(bool(meta) and html.unescape(meta.group(1)) == lex_rest, "rest meta %s" % camp["slug"])
+            expect("Been here recently?" not in text and old_phrase not in text, "old wording absent %s" % camp["slug"])
+            expect("Been to this rest area recently?" in text and lex_report in text, "rest report box %s" % camp["slug"])
+            expect('placeholder="For example, busy, or plenty of space"' in body and "3 of 12 sites taken" not in body, "rest placeholder %s" % camp["slug"])
+            if "near-camps" in body:
+                expect("Nearby camps and rest areas" in text and lex_near.replace("{radius}", "30") in text, "rest nearby %s" % camp["slug"])
+            expect("Road Stopping Places" in text and "snapshot" in text, "source line and snapshot %s" % camp["slug"])
+        council = plain(open(os.path.join(preview, "wa", "camp", camps[0]["slug"], "index.html"), encoding="utf-8").read())
+        expect("Been here recently?" in council and "Nearby camps and rest areas" not in council, "council camp pages unchanged")
+
     dist = os.path.join(ROOT, "dist")
     if os.path.isdir(dist):
         expect(not os.path.isdir(os.path.join(dist, "wa")), "dist has no /wa/")
-        for name in ("sitemap.xml", "index.html", "llms.txt"):
+        for name in ("sitemap.xml", "index.html", "llms.txt", "about/index.html"):
             path = os.path.join(dist, name)
             if os.path.isfile(path):
                 body = open(path, encoding="utf-8").read()
-                expect("/wa/" not in body and "Western Australia camps" not in body, "no WA in %s" % name)
+                expect("/wa/" not in body and "Western Australia camps" not in body and "Commissioner of Main Roads" not in body and "wa-sources" not in body, "no WA in %s" % name)
 
     if FAILURES:
         print("WA checks failed: %d of %d" % (len(FAILURES), CHECKS))

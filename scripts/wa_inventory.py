@@ -42,7 +42,7 @@ CLOSURES_SOURCE_URL = "https://catalogue.data.wa.gov.au/dataset/mrwa-webeoc-road
 INCIDENTS_SOURCE_URL = "https://catalogue.data.wa.gov.au/dataset/mrwa-webeoc-road-incidents"
 CLOSURES_LAYER = "https://services2.arcgis.com/cHGEnmsJ165IBJRM/arcgis/rest/services/WebEoc_RoadClosures/FeatureServer/4"
 INCIDENTS_LAYER = "https://services2.arcgis.com/cHGEnmsJ165IBJRM/arcgis/rest/services/WebEoc_RoadIncidents/FeatureServer/1"
-TRAVEL_MAP_URL = "https://travelmap.mainroads.wa.gov.au/"
+TRAVEL_MAP_URL = "https://www.mainroads.wa.gov.au/travelmap/"
 QUERY = "/query?where=1%3D1&outFields=*&outSR=4326&f=json"
 
 REST_CREDIT = ("Rest areas: Road Stopping Places, Main Roads Western Australia, licensed under CC BY 4.0. "
@@ -50,7 +50,11 @@ REST_CREDIT = ("Rest areas: Road Stopping Places, Main Roads Western Australia, 
 ROAD_CREDIT = "Road closures: WebEOC Road Closures and Road Incidents, Main Roads Western Australia, licensed under CC BY 4.0."
 CAMP_CREDIT = "Camp locations: © OpenStreetMap contributors (ODbL)."
 
-REST_LINE = "Main Roads lists this as a 24-hour rest area. Check signs on arrival."
+REST_LINE = ("Main Roads lists this as a 24-hour rest area. Main Roads' public guidance is that 24-hour rest areas are not intended for camping, "
+             "and stopping should not exceed 24 consecutive hours. Check the signs on arrival — the signs are what apply.")
+# Lex, 29 Nov 2026. Nev still has to approve the legal wording before WA is published.
+REST_BLURB = ("Rest areas Main Roads WA lists as 24-hour stops. Main Roads says these are not intended for camping, "
+              "and stopping should not exceed 24 consecutive hours. Check signs on arrival.")
 REST_STATUS = "Check signs on arrival"
 CAMP_STATUS = "Check before you go"
 ROAD_RADIUS_KM = 20
@@ -424,7 +428,7 @@ def _event_li(event, with_distance=False):
     return "<li>" + " · ".join(bits) + "</li>"
 
 
-def road_events_html(events, status, heading="Main Roads WA road closures and restrictions"):
+def road_events_html(events, status, heading="Main Roads WA road closures and restrictions", built=""):
     """Hub block. Road-level only. Empty list says so plainly."""
     credit = (f'<p class="muted">{e(ROAD_CREDIT)} <a href="{MRWA_LICENCE_URL}">Licence</a> · '
               f'<a href="{CLOSURES_SOURCE_URL}">Closures data</a> · <a href="{INCIDENTS_SOURCE_URL}">Incidents data</a></p>')
@@ -436,7 +440,8 @@ def road_events_html(events, status, heading="Main Roads WA road closures and re
     if (status or {}).get("fixture"):
         note = f'<p class="warn">Preview only: sample Main Roads closures from an earlier read ({e(status["fixture"])}), not current.</p>'
     if not events:
-        body = f"<p><strong>{e(heading)}.</strong> Main Roads WA lists no road closures or restrictions right now. Check the {travel} before you travel.</p>"
+        body = (f"<p>Main Roads WA listed no road closures or restrictions in the feeds used for this update (as at {e(built)}). "
+                f"Conditions can change. Check the {travel} before you travel.</p>")
     else:
         items = "".join(_event_li(ev) for ev in events[:10])
         body = (f"<p><strong>{e(heading)}.</strong> {len(events)} listed by Main Roads WA. Road-level information only: "
@@ -531,7 +536,7 @@ def page_title(camp, abbrev="WA"):
 
 def description(camp):
     if camp.get("wa_kind") == "rest_area":
-        return f"{camp['name']}: Main Roads lists this as a 24-hour rest area in Western Australia. Check signs on arrival."
+        return REST_LINE
     return f"{camp['name']}: council-checked camp in Western Australia. No live status here, so check before you go."
 
 

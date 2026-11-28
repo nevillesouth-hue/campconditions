@@ -1,106 +1,256 @@
 {
   "days": {
-    "2026-10-28": {
+    "2026-11-29": {
       "districts": {
         "central": {
           "ban": "No - restrictions may apply",
           "district": "Central",
-          "rating": "No rating"
+          "rating": "No Rating"
         },
         "eastgippsland": {
           "ban": "No - restrictions may apply",
           "district": "East Gippsland",
-          "rating": "No rating"
+          "rating": "No Rating"
         },
         "mallee": {
           "ban": "No - restrictions may apply",
           "district": "Mallee",
-          "rating": "Moderate"
+          "rating": "High"
         },
         "northcentral": {
           "ban": "No - restrictions may apply",
           "district": "North Central",
-          "rating": "No rating"
+          "rating": "No Rating"
         },
         "northeast": {
           "ban": "No - restrictions may apply",
           "district": "North East",
-          "rating": "No rating"
+          "rating": "Moderate"
         },
         "northerncountry": {
           "ban": "No - restrictions may apply",
           "district": "Northern Country",
-          "rating": "No rating"
+          "rating": "High"
         },
         "southwest": {
           "ban": "No - restrictions may apply",
           "district": "South West",
-          "rating": "No rating"
+          "rating": "No Rating"
         },
         "westandsouthgippsland": {
           "ban": "No - restrictions may apply",
           "district": "West and South Gippsland",
-          "rating": "No rating"
+          "rating": "No Rating"
         },
         "wimmera": {
           "ban": "No - restrictions may apply",
           "district": "Wimmera",
-          "rating": "No rating"
+          "rating": "High"
         }
       },
-      "issued": ""
+      "issued": "Sunday, 29 November 2026 05:30 AM"
     },
-    "2026-10-29": {
+    "2026-11-30": {
       "districts": {
         "central": {
-          "ban": "",
+          "ban": "No - restrictions may apply",
           "district": "Central",
-          "rating": "No rating"
+          "rating": "No Rating"
         },
         "eastgippsland": {
-          "ban": "",
+          "ban": "No - restrictions may apply",
           "district": "East Gippsland",
           "rating": "Moderate"
         },
         "mallee": {
-          "ban": "",
+          "ban": "No - restrictions may apply",
           "district": "Mallee",
-          "rating": "No rating"
+          "rating": "Moderate"
         },
         "northcentral": {
-          "ban": "",
+          "ban": "No - restrictions may apply",
           "district": "North Central",
-          "rating": "No rating"
+          "rating": "No Rating"
         },
         "northeast": {
-          "ban": "",
+          "ban": "No - restrictions may apply",
           "district": "North East",
-          "rating": "No rating"
+          "rating": "Moderate"
         },
         "northerncountry": {
-          "ban": "",
+          "ban": "No - restrictions may apply",
           "district": "Northern Country",
-          "rating": "No rating"
+          "rating": "Moderate"
         },
         "southwest": {
-          "ban": "",
+          "ban": "No - restrictions may apply",
           "district": "South West",
-          "rating": "No rating"
+          "rating": "No Rating"
         },
         "westandsouthgippsland": {
-          "ban": "",
+          "ban": "No - restrictions may apply",
           "district": "West and South Gippsland",
-          "rating": "No rating"
+          "rating": "Moderate"
         },
         "wimmera": {
-          "ban": "",
+          "ban": "No - restrictions may apply",
           "district": "Wimmera",
-          "rating": "No rating"
+          "rating": "Moderate"
+        }
+      },
+      "issued": "Sunday, 29 November 2026 05:30 AM"
+    },
+    "2026-12-01": {
+      "districts": {
+        "central": {
+          "ban": "No - restrictions may apply",
+          "district": "Central",
+          "rating": "No Rating"
+        },
+        "eastgippsland": {
+          "ban": "No - restrictions may apply",
+          "district": "East Gippsland",
+          "rating": "Moderate"
+        },
+        "mallee": {
+          "ban": "No - restrictions may apply",
+          "district": "Mallee",
+          "rating": "Moderate"
+        },
+        "northcentral": {
+          "ban": "No - restrictions may apply",
+          "district": "North Central",
+          "rating": "No Rating"
+        },
+        "northeast": {
+          "ban": "No - restrictions may apply",
+          "district": "North East",
+          "rating": "No Rating"
+        },
+        "northerncountry": {
+          "ban": "No - restrictions may apply",
+          "district": "Northern Country",
+          "rating": "Moderate"
+        },
+        "southwest": {
+          "ban": "No - restrictions may apply",
+          "district": "South West",
+          "rating": "No Rating"
+        },
+        "westandsouthgippsland": {
+          "ban": "No - restrictions may apply",
+          "district": "West and South Gippsland",
+          "rating": "No Rating"
+        },
+        "wimmera": {
+          "ban": "No - restrictions may apply",
+          "district": "Wimmera",
+          "rating": "Moderate"
+        }
+      },
+      "issued": "Sunday, 29 November 2026 05:30 AM"
+    },
+    "2026-12-02": {
+      "districts": {
+        "central": {
+          "ban": "No - restrictions may apply",
+          "district": "Central",
+          "rating": "Moderate"
+        },
+        "eastgippsland": {
+          "ban": "No - restrictions may apply",
+          "district": "East Gippsland",
+          "rating": "Moderate"
+        },
+        "mallee": {
+          "ban": "No - restrictions may apply",
+          "district": "Mallee",
+          "rating": "High"
+        },
+        "northcentral": {
+          "ban": "No - restrictions may apply",
+          "district": "North Central",
+          "rating": "Moderate"
+        },
+        "northeast": {
+          "ban": "No - restrictions may apply",
+          "district": "North East",
+          "rating": "Moderate"
+        },
+        "northerncountry": {
+          "ban": "No - restrictions may apply",
+          "district": "Northern Country",
+          "rating": "High"
+        },
+        "southwest": {
+          "ban": "No - restrictions may apply",
+          "district": "South West",
+          "rating": "Moderate"
+        },
+        "westandsouthgippsland": {
+          "ban": "No - restrictions may apply",
+          "district": "West and South Gippsland",
+          "rating": "Moderate"
+        },
+        "wimmera": {
+          "ban": "No - restrictions may apply",
+          "district": "Wimmera",
+          "rating": "High"
+        }
+      },
+      "issued": "Sunday, 29 November 2026 05:30 AM"
+    },
+    "2026-12-03": {
+      "districts": {
+        "central": {
+          "ban": "No - restrictions may apply",
+          "district": "Central",
+          "rating": "No Rating"
+        },
+        "eastgippsland": {
+          "ban": "No - restrictions may apply",
+          "district": "East Gippsland",
+          "rating": "No Rating"
+        },
+        "mallee": {
+          "ban": "No - restrictions may apply",
+          "district": "Mallee",
+          "rating": "No Rating"
+        },
+        "northcentral": {
+          "ban": "No - restrictions may apply",
+          "district": "North Central",
+          "rating": "No Rating"
+        },
+        "northeast": {
+          "ban": "No - restrictions may apply",
+          "district": "North East",
+          "rating": "No Rating"
+        },
+        "northerncountry": {
+          "ban": "No - restrictions may apply",
+          "district": "Northern Country",
+          "rating": "No Rating"
+        },
+        "southwest": {
+          "ban": "No - restrictions may apply",
+          "district": "South West",
+          "rating": "No Rating"
+        },
+        "westandsouthgippsland": {
+          "ban": "No - restrictions may apply",
+          "district": "West and South Gippsland",
+          "rating": "No Rating"
+        },
+        "wimmera": {
+          "ban": "No - restrictions may apply",
+          "district": "Wimmera",
+          "rating": "No Rating"
         }
       },
       "issued": ""
     }
   },
-  "fetched": "2026-10-28T08:39:00+11:00",
+  "fetched": "2026-11-29T10:51:04.078400+11:00",
   "source_url": "https://www.cfa.vic.gov.au/cfa/rssfeed/tfbfdrforecast_rss.xml"
 }

@@ -107,6 +107,10 @@ def bind(state):
     clo = (state.get("sources") or {}).get("closures") or {}
     WFS = rec.get("url") or ""
     MS = clo.get("url_template") or ""
+    if SLUG == "wa":
+        # "{built}" in the WA copy is the build time, for Lex's "as at" wording.
+        COPY = {key: (text.replace("{built}", STAMP) if isinstance(text, str) else text) for key, text in COPY.items()}
+        SAFETY = SAFETY.replace("{built}", STAMP)
 
 bind(statecfg.enabled()[0])
 OSM_CATEGORIES = ["Free", "Camping area", "Donation", "Showground", "Council park", "Council park (leased)", "Rest area", "Pub stay", PV_LABEL]
@@ -726,12 +730,6 @@ for state in _page_states:
         # Hidden preview only. Council-checked OpenStreetMap camps first, then
         # Main Roads 24-hour rest areas as their own region.
         import wa_inventory
-        # "{built}" in the WA copy is the build time, for Lex's "as at" wording.
-        for _key, _text in list((state.get("copy") or {}).items()):
-            if isinstance(_text, str) and "{built}" in _text:
-                state["copy"][_key] = _text.replace("{built}", STAMP)
-        if "{built}" in (state.get("safety_html") or ""):
-            state["safety_html"] = state["safety_html"].replace("{built}", STAMP)
         official = wa_inventory.load_camps(seen) + wa_inventory.load_rest_areas(seen)
         loaded.append((state, official, [], []))
         continue

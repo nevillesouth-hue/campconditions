@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Pass/fail checks for a Northern Territory launch. They do not enable the state.
 
-attribution_confirmed stays false until NT Parks confirms the credit, so this
-gate fails. The script does not send mail or create a segment or a topic.
+NT Parks confirmed the credit and CC BY 4.0 licence on 26 November 2026. The gate
+still fails while the amended coordinate names are unresolved. The script does not
+send mail or create a segment or a topic.
 """
 import argparse
 import json
@@ -49,16 +50,17 @@ def _inventory():
     types = counted["by_type"]
     ok = (
         counted["booking"] == 106
-        and         counted["published"] == 122
+        and counted["published"] == 97
         and counted["excluded"] == 5
-        and counted["held"] == 208
+        and counted["held"] == 233
         and types["NT Parks campground"] == 97
-        and types["Rest area"] == 25
+        and types["Rest area"] == 0
         and types["Free"] == 0
         and types["Donation"] == 0
         and types["Council showground"] == 0
         and types["Council or community caravan park"] == 0
         and types["Community"] == 0
+        and counted["held_by_reason"].get("licence_pending") == 25
         and counted["held_by_reason"].get("no_camping_statement") == 199
         and counted["held_by_reason"].get("unmatched") == 1
         and counted["held_by_reason"].get("duplicate_park") == 1
@@ -80,9 +82,7 @@ def _inventory():
     reason = (
         "106 booking campgrounds. 97 published NT Parks campgrounds "
         "(85 in season, 12 out of season). 5 permit-only Aboriginal land campgrounds left out. "
-        "25 rest areas with 24 hour overnight camping are published. "
-        "Devils Marbles is held because it does not match a rest-area point. "
-        "Sullivan Campground is not added again because it is the NT Parks camp. "
+        "The 25 National Formal Rest Areas are held out until the National Freight Data Hub confirms the licence. "
         "Katherine Showgrounds stays out because the page has no coordinates. "
         "Free 0, donation 0, council showground published 0, community 0. "
         "No OpenStreetMap-only records."
@@ -139,7 +139,9 @@ def _attribution():
     confirmed = licence.get("attribution_confirmed") is True
     text = licence.get("attribution_form") or ""
     ok = confirmed and text == nt_inventory.ATTRIBUTION and "TODO" not in text
-    reason = "attribution_confirmed is false. The credit is a placeholder until NT Parks confirms the wording."
+    if ok:
+        return _check("attribution_confirmed", True, "NT Parks confirmed the credit and CC BY 4.0 by email on 26 November 2026.")
+    reason = "attribution_confirmed is false."
     if confirmed and text != nt_inventory.ATTRIBUTION:
         reason = "attribution_confirmed is true but the credit text changed"
     return _check("attribution_confirmed", ok, reason)
@@ -270,7 +272,7 @@ def _pages(preview):
             if camp_page or state_page:
                 if nt_inventory.CAUTION not in text:
                     missing_caution.append(rel)
-            if camp_page and nt_inventory.ATTRIBUTION not in text and nt_inventory.REST_STATUS_ATTRIBUTION not in text:
+            if (camp_page or state_page) and (nt_inventory.ATTRIBUTION not in text or nt_inventory.LICENCE_NAME not in text):
                 missing_credit.append(rel)
             if 'href="/nt/">Northern Territory</a> › <a href="/nt/northern-territory/">Northern Territory</a>' in text:
                 crumbs.append(rel)

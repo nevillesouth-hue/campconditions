@@ -4112,6 +4112,10 @@ def about_body():
             roads += "<p>" + (tas_copy.get("directions_note") or "Check the Tasmania Fire Service, TasALERT and Tasmanian roadworks before you travel.") + "</p>"
             sources += ('<h3 id="tas-sources">Tasmania</h3><ul>' + (tas_copy.get("about_sources") or "") + "</ul>"
                         + "<p>" + (tas_copy.get("about_tail") or "") + "</p>")
+        if any(state["slug"] == "nt" for state in statecfg.enabled()):
+            nt_copy = statecfg.by_slug("nt").get("copy") or {}
+            sources += ('<h3 id="nt-sources">Northern Territory</h3><p>' + e(statecfg.by_slug("nt").get("credit") or "") + "</p><ul>" + (nt_copy.get("about_sources") or "") + "</ul>"
+                        + "<p>" + (nt_copy.get("about_tail") or "") + "</p>")
     lead += " CampConditions.au is run by Camp Conditions, a registered Australian business name."
     about_body.plain = plain_fragment(lead)
     lead = link_plain_state_names(lead)

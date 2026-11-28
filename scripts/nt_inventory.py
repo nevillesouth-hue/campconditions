@@ -17,11 +17,15 @@ import states
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGION = "northern-territory"
 CATEGORY = "NT Parks campground"
-ATTRIBUTION = "Campground information: NT Parks (Northern Territory Government)"
-CAUTION = (
-    "Campground locations and details come from the NT Parks booking system and may not be exact. "
-    "Check with NT Parks and on the ground before you travel."
-)
+ATTRIBUTION = "Parks and Wildlife Commission of the Northern Territory \u00a9 Northern Territory Government"
+LICENCE_NAME = "CC BY 4.0"
+LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/legalcode"
+LICENCE_IMAGE = "/assets/brand/cc-by-nt-parks.png"
+CAUTION = "Locations to be used with caution; some are not yet verified in the field."
+# The 25 National Formal Rest Areas stay out until the National Freight Data Hub
+# confirms the licence. They are held, not published.
+REST_AREAS_PUBLISHED = False
+REST_AREAS_HOLD_REASON = "Held until the National Freight Data Hub confirms the licence for the National Formal Rest Areas."
 BOOKING_URL = "https://parkbookings.nt.gov.au/Web/"
 RADAR_ATTRIBUTION = (
     "Rest areas: National Formal Rest Area dataset, Department of Infrastructure. "
@@ -31,6 +35,7 @@ REST_STATUS_ATTRIBUTION = "Rest stop camping status: NT Government, nt.gov.au (R
 COUNCIL_ATTRIBUTION = "Council camps: the council page named on each camp."
 REST_STATUS_PAGE = "https://nt.gov.au/driving/safety/road-rest-stops-in-nt"
 FETCHED = "2026-11-23"
+FETCHED_TEXT = "23 November 2026"
 STATUS_NIGHT = "25 November 2026"
 PERMIT_PLACES = {
     "Garig Gunak Barlu National Park",
@@ -150,13 +155,13 @@ def load_amended():
 
 def _status(row):
     if row.get("in_season") is True and row.get("available") is True:
-        return "In season", "The NT Parks booking system listed this campground as in season on %s." % FETCHED
+        return "In season", "The NT Parks booking system listed this campground as in season on %s." % FETCHED_TEXT
     if row.get("in_season") is True:
         return (
             "Not available to book",
             "The NT Parks booking system listed this campground as in season. It was not available to book for %s." % STATUS_NIGHT,
         )
-    return "Out of season", "The NT Parks booking system listed this campground as out of season on %s." % FETCHED
+    return "Out of season", "The NT Parks booking system listed this campground as out of season on %s." % FETCHED_TEXT
 
 
 def _number(value):
@@ -215,7 +220,24 @@ def extra_holds(parks):
     published by load_camps. Everything else on the page or in the dataset stays out.
     """
     import nt_rest_stops
-    _published, holds = nt_rest_stops.match_stops(parks)
+    published, holds = nt_rest_stops.match_stops(parks)
+    if not REST_AREAS_PUBLISHED:
+        for row in published:
+            holds.append({
+                "id": "NT-RADAR-%s" % row["radar_id"],
+                "name": row["name"],
+                "place": (row.get("road") or "").title(),
+                "decision": "hold",
+                "reason": REST_AREAS_HOLD_REASON,
+                "reason_code": "licence_pending",
+                "source": "radar",
+                "category": "Rest area",
+                "lat": row.get("lat"),
+                "lon": row.get("lon"),
+                "near_park": "",
+                "near_km": None,
+                "attribution": RADAR_ATTRIBUTION,
+            })
     for row in load_council_rows():
         choice = (row.get("decision") or "").strip()
         if choice == "publish":
@@ -313,9 +335,6 @@ def load_camps(seen=None):
         else:
             park_decision = ""
         label, note = _status(row)
-        import nt_rest_stops
-        if nt_rest_stops.fees_apply_to_park(name):
-            note += " Camping fees apply."
         amended = amended_by_id.get(ident)
         if amended:
             lat, lon = amended["lat"], amended["lon"]
@@ -339,7 +358,7 @@ def load_camps(seen=None):
             "status": "check",
             "status_label": label,
             "status_note": note,
-            "fee_type": "paid" if nt_rest_stops.fees_apply_to_park(name) else "",
+            "fee_type": "",
             "closure": None,
             "upcoming_closure": None,
             "access": "",
@@ -366,7 +385,7 @@ def load_camps(seen=None):
             "park_decision": park_decision,
         })
     import nt_rest_stops
-    for row in nt_rest_stops.match_stops(camps)[0]:
+    for row in (nt_rest_stops.match_stops(camps)[0] if REST_AREAS_PUBLISHED else []):
         camps.append({
             "slug": _unique_slug(row["name"], slug_seen, str(row["radar_id"])),
             "id": "NT-RADAR-%s" % row["radar_id"],
@@ -458,6 +477,14 @@ def summary(camps=None):
     }
 
 
+def credit_html(image=True):
+    import html
+    img = ""
+    if image:
+        img = ' <img src="%s" width="88" height="31" alt="%s" style="vertical-align:middle">' % (LICENCE_IMAGE, LICENCE_NAME)
+    return '%s. Licensed under <a href="%s">%s</a>.%s' % (html.escape(ATTRIBUTION), LICENCE_URL, LICENCE_NAME, img)
+
+
 def html_block(camp):
     import html
     if camp.get("category") == "Rest area":
@@ -483,5 +510,6 @@ def html_block(camp):
     if website.startswith("https://"):
         safe = html.escape(website)
         bits.append('<p>Park page: <a href="%s">%s</a></p>' % (safe, safe))
-    bits.append('<p class="muted">%s</p>' % html.escape(camp.get("attribution") or ATTRIBUTION))
+    bits.append("<p>%s</p>" % html.escape(CAUTION))
+    bits.append('<p class="muted">Campground name and location: %s</p>' % credit_html())
     return "".join(bits)

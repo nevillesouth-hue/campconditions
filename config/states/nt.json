@@ -9,15 +9,18 @@
     "coming": ""
   },
   "coverage_label": "NT Parks campgrounds from the NT Parks booking system. Commercial caravan, holiday and tourist parks are not part of this list.",
-  "credit": "Campground information: NT Parks (Northern Territory Government)",
-  "safety_html": "<div class=\"warn\">Campground locations and details come from the NT Parks booking system and may not be exact. Check with NT Parks and on the ground before you travel.</div>",
+  "credit": "Parks and Wildlife Commission of the Northern Territory © Northern Territory Government",
+  "safety_html": "<div class=\"warn\">Check with NT Parks and on the ground before you travel.</div>",
   "licence": {
-    "attribution_form": "Campground information: NT Parks (Northern Territory Government)",
-    "attribution_confirmed": false,
-    "attribution_note": "TODO: NT Parks has not confirmed this attribution wording. Do not treat the placeholder as the approved credit.",
-    "permission": "Conditional permission from NT Parks (Lisa Lemcke, NT Government DLPE) on 23 November 2026 to use booking-system names, locations and status, to show the caution, and to use the amended coordinates.",
+    "attribution_form": "Parks and Wildlife Commission of the Northern Territory © Northern Territory Government",
+    "attribution_confirmed": true,
+    "attribution_note": "Confirmed by NT Parks (Lisa Lemcke, Parks and Wildlife Commission) by email on 26 November 2026. Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/legalcode.",
+    "permission": "Permission from NT Parks (Lisa Lemcke, Parks and Wildlife Commission, Department of Tourism and Hospitality) on 23 November 2026 to use NT Parks booking-system campground names and locations, with a use-with-caution note and her amended coordinates. On 26 November 2026 she confirmed CC BY 4.0 and the credit line.",
     "photos": false,
-    "booking_prose": false
+    "booking_prose": false,
+    "licence_name": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "caution": "Locations to be used with caution; some are not yet verified in the field."
   },
   "fire": {
     "mode": "link_out",
@@ -45,11 +48,13 @@
   "regions": {
     "northern-territory": {
       "name": "Northern Territory",
-      "blurb": "NT Parks campgrounds. Locations come from the NT Parks booking system and may not be exact."
+      "blurb": "NT Parks campgrounds. Locations to be used with caution; some are not yet verified in the field."
     }
   },
   "region_rules": [
-    {"id": "northern-territory"}
+    {
+      "id": "northern-territory"
+    }
   ],
   "labels": {
     "paid_book": "",
@@ -71,7 +76,8 @@
     "nt_parks_booking": {
       "url": "https://parkbookings.nt.gov.au/Web/",
       "live_fetch": false,
-      "note": "The public build does not fetch the booking system. Camp names, coordinates and status are the saved 23 November 2026 search."
+      "note": "The public build does not fetch the booking system. Camp names, coordinates and status are the saved 23 November 2026 search.",
+      "licence": "CC BY 4.0 (permission email from NT Parks, 26 November 2026)"
     },
     "nt_fire": {
       "url": "https://www.pfes.nt.gov.au/fire-and-rescue-service",
@@ -87,7 +93,7 @@
       "licence": "not specified",
       "attribution": "Rest areas: National Formal Rest Area dataset, Department of Infrastructure. Copyright: State and Territories of the Commonwealth of Australia.",
       "status_attribution": "Rest stop camping status: NT Government, nt.gov.au (Road rest stops in NT)",
-      "note": "Layer 0 returned 404. Layer 1 is the rest area list. data.gov.au lists this dataset with licence not specified. Camping status is the saved NT Government road rest stops page from 23 Nov 2026."
+      "note": "HELD OUT of the build: the 25 National Formal Rest Areas stay hidden until the National Freight Data Hub confirms the licence. Layer 0 returned 404. Layer 1 is the rest area list. data.gov.au lists this dataset with licence not specified. Camping status is the saved NT Government road rest stops page from 23 Nov 2026."
     },
     "council_camps": {
       "live_fetch": false,
@@ -105,33 +111,33 @@
     "digest_subject": "Northern Territory camps this week: {closed} closed",
     "digest_intro": "G'day! Here's what's changed for Northern Territory camps and campgrounds, {date}.",
     "digest_warnings": "Warnings change quickly, so we don't list them here. <a href=\"https://www.pfes.nt.gov.au/fire-and-rescue-service\" style=\"color:#2f5d3a;\">Check NT Fire and Rescue</a> before you go.",
-    "digest_footer": "Not an official warning service. Campground information: NT Parks (Northern Territory Government). In an emergency call 000.<br>",
+    "digest_footer": "Not an official warning service. Parks and Wildlife Commission of the Northern Territory © Northern Territory Government. In an emergency call 000.<br>",
     "newsletter_h2": "Get the free weekly Northern Territory digest",
     "home_title": "Northern Territory camp conditions — {count} sites | CampConditions.au",
-    "home_description": "{count} NT Parks campgrounds. Locations come from the NT Parks booking system and may not be exact. Check with NT Parks before you travel.",
+    "home_description": "{count} NT Parks campgrounds. Locations to be used with caution; some are not yet verified in the field. Check with NT Parks before you travel.",
     "home_h1": "Northern Territory camp conditions",
-    "home_intro": "<strong>{count}</strong> NT Parks campgrounds. Locations come from the NT Parks booking system and may not be exact. Check with NT Parks and on the ground before you travel.",
+    "home_intro": "<strong>{count}</strong> NT Parks campgrounds. Locations to be used with caution; some are not yet verified in the field. Check with NT Parks and on the ground before you travel.",
     "home_map": "Map of Northern Territory campgrounds",
     "home_weather": "Check <a href=\"https://www.pfes.nt.gov.au/fire-and-rescue-service\">NT Fire and Rescue</a> before you travel.",
-    "website_description": "{count} NT Parks campgrounds. Locations come from the NT Parks booking system and may not be exact.",
+    "website_description": "{count} NT Parks campgrounds. Locations to be used with caution; some are not yet verified in the field.",
     "state_title": "Northern Territory campground conditions — {count} sites | CampConditions.au",
-    "state_description": "{count} NT Parks campgrounds. Locations come from the NT Parks booking system and may not be exact. Check with NT Parks before you travel.",
+    "state_description": "{count} NT Parks campgrounds. Locations to be used with caution; some are not yet verified in the field. Check with NT Parks before you travel.",
     "state_h1": "Northern Territory",
-    "state_intro": "<strong>{count}</strong> NT Parks campgrounds. Locations come from the NT Parks booking system and may not be exact. Check with NT Parks and on the ground before you travel.",
+    "state_intro": "<strong>{count}</strong> NT Parks campgrounds. Locations to be used with caution; some are not yet verified in the field. Check with NT Parks and on the ground before you travel.",
     "region_title": "{name} camps and campgrounds — {count} sites | CampConditions.au",
     "region_description": "{count} camps in {name}. {blurb}",
     "region_list_name": "Campgrounds in {name}",
     "osm_place": "{name} in the Northern Territory. Check with NT Parks before you travel.",
     "official_place": "{name} in the Northern Territory. NT Parks campground. Check with NT Parks before you travel.",
-    "osm_source_line": "Campground information: NT Parks (Northern Territory Government).",
+    "osm_source_line": "Parks and Wildlife Commission of the Northern Territory © Northern Territory Government.",
     "place_admin": "Northern Territory",
     "feed_region": "Northern Territory, Australia",
-    "feed_disclaimer": "Not an official warning service. Campground locations and details come from the NT Parks booking system and may not be exact. Check with NT Parks and on the ground before you travel. Fire danger is a link to NT Fire and Rescue.",
-    "footer_short": "Northern Territory: Campground information: NT Parks (Northern Territory Government).",
-    "about_sources": "<li>Campgrounds: Campground information: NT Parks (Northern Territory Government).</li><li>Fire: <a href=\"https://www.pfes.nt.gov.au/fire-and-rescue-service\">NT Fire and Rescue</a>.</li>",
-    "about_tail": "Campground locations and details come from the NT Parks booking system and may not be exact. Check with NT Parks and on the ground before you travel.",
-    "llms_intro": "Conditions for {count} NT Parks campgrounds. Locations come from the NT Parks booking system and may not be exact. Fire danger is a link to NT Fire and Rescue. Not an official warning service.",
-    "llms_closures": "A booking status is not a promise the camp is open. Check with NT Parks and on the ground before you travel. Fire danger is a link to NT Fire and Rescue.",
+    "feed_disclaimer": "Not an official warning service. Locations to be used with caution; some are not yet verified in the field. Check with NT Parks and on the ground before you travel. Fire danger is a link to NT Fire and Rescue.",
+    "footer_short": "Northern Territory: Parks and Wildlife Commission of the Northern Territory © Northern Territory Government. Licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/legalcode\">CC BY 4.0</a>.",
+    "about_sources": "<li>Campgrounds: names and locations from the <a href=\"https://parkbookings.nt.gov.au/Web/\">NT Parks booking system</a>. Licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/legalcode\">CC BY 4.0</a>. <img src=\"/assets/brand/cc-by-nt-parks.png\" width=\"88\" height=\"31\" alt=\"CC BY 4.0\" style=\"vertical-align:middle\"></li><li>Fire: <a href=\"https://www.pfes.nt.gov.au/fire-and-rescue-service\">NT Fire and Rescue</a>.</li>",
+    "about_tail": "Locations to be used with caution; some are not yet verified in the field. Check with NT Parks and on the ground before you travel.",
+    "llms_intro": "Conditions for {count} NT Parks campgrounds. Locations to be used with caution; some are not yet verified in the field. Fire danger is a link to NT Fire and Rescue. Not an official warning service.",
+    "llms_closures": "A booking status is not a promise the camp is open. Locations to be used with caution; some are not yet verified in the field. Check with NT Parks and on the ground before you travel. Fire danger is a link to NT Fire and Rescue.",
     "directions_note": "Check NT Fire and Rescue before you travel."
   },
   "release": {
@@ -151,17 +157,23 @@
       {
         "id": "inventory_audit",
         "ok": true,
-        "detail": "The saved booking search lists NT Parks campgrounds. Permit-only Aboriginal land is left out. Camps with no booking coordinates are left out. Commercial caravan parks were not in the booking list."
+        "detail": "The saved booking search lists NT Parks campgrounds under CC BY 4.0 (NT Parks permission, 26 Nov 2026). Permit-only Aboriginal land is left out. Camps with no booking coordinates are left out. Commercial caravan parks were not in the booking list. The 25 National Formal Rest Areas are held out."
       },
       {
         "id": "attribution_confirmed",
-        "ok": false,
-        "detail": "TODO: attribution wording is a placeholder until NT Parks confirms it. attribution_confirmed is false."
+        "ok": true,
+        "detail": "NT Parks confirmed the credit line and CC BY 4.0 licence by email on 26 November 2026. The credit is shown on NT Parks camp pages, the NT hub and About the data."
+      },
+      {
+        "id": "rest_areas_held",
+        "ok": true,
+        "blocks_public": false,
+        "detail": "The 25 National Formal Rest Areas are not in the build. They stay held until the National Freight Data Hub confirms the licence."
       },
       {
         "id": "amended_coordinates",
         "ok": false,
-        "detail": "NT Parks amended coordinates are applied only when the name matches a booking-system campground. Unmatched names are not applied."
+        "detail": "6 of the 14 amended coordinates match a booking-system campground and are applied. 8 names have no booking-system campground of the same name and are not applied. Ask NT Parks whether those names are different campgrounds or renamed ones."
       },
       {
         "id": "caravan_park_keep",

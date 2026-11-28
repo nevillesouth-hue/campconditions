@@ -1,0 +1,239 @@
+{
+  "slug": "wa",
+  "name": "Western Australia",
+  "adjective": "Western Australian",
+  "abbrev": "WA",
+  "enabled": false,
+  "banner": {
+    "covering": "",
+    "coming": ""
+  },
+  "coverage_label": "Council-checked camps from OpenStreetMap and Main Roads 24-hour rest areas. Not every WA camp is listed. National parks, commercial caravan parks and other OpenStreetMap camps are not on this list.",
+  "credit": "Camp locations © OpenStreetMap contributors (ODbL). Rest areas: Road Stopping Places, Main Roads Western Australia (CC BY 4.0). Road closures: Main Roads Western Australia (CC BY 4.0).",
+  "safety_html": "<div class=\"warn\">We have no live camp status for Western Australia. No closure listed here does not mean a camp is open, so check before you travel. Check <a href=\"https://alerts.dbca.wa.gov.au/\">Explore Parks WA park alerts</a> and <a href=\"https://www.emergency.wa.gov.au/\">EmergencyWA</a>.</div>",
+  "licence": {
+    "camps": "ODbL",
+    "camps_url": "https://www.openstreetmap.org/copyright",
+    "attribution_form": "© OpenStreetMap contributors",
+    "rest_areas": "CC BY 4.0",
+    "rest_areas_url": "https://creativecommons.org/licenses/by/4.0/",
+    "rest_areas_source": "https://catalogue.data.wa.gov.au/dataset/mrwa-road-stopping-places",
+    "rest_areas_attribution": "Road Stopping Places, Main Roads Western Australia",
+    "roads": "CC BY 4.0",
+    "roads_url": "https://creativecommons.org/licenses/by/4.0/",
+    "roads_sources": [
+      "https://catalogue.data.wa.gov.au/dataset/mrwa-webeoc-road-closures",
+      "https://catalogue.data.wa.gov.au/dataset/mrwa-webeoc-road-incidents"
+    ],
+    "roads_attribution": "WebEOC Road Closures and Road Incidents, Main Roads Western Australia",
+    "not_used": [
+      "DBCA datasets (including any ArcGIS copy)",
+      "ATDW",
+      "Landgate",
+      "CMCA",
+      "iOverlander",
+      "shire or council text"
+    ],
+    "note": "Council pages are used only to confirm an OpenStreetMap camp is a council camp, and are linked, not copied. Park Stay WA, Explore Parks WA alerts and EmergencyWA are links only."
+  },
+  "fire": {
+    "mode": "link_out",
+    "authority": "EmergencyWA",
+    "url": "https://www.emergency.wa.gov.au/",
+    "warnings": "https://www.emergency.wa.gov.au/",
+    "borrow_bom": false,
+    "machine_values": "none",
+    "unmapped_label": "Fire danger is not shown here. Check EmergencyWA for fire danger ratings and total fire bans."
+  },
+  "roads": {
+    "mode": "ingest",
+    "url": "https://travelmap.mainroads.wa.gov.au/",
+    "ingest": true,
+    "radius_km": 20
+  },
+  "files": {
+    "inventory": "data/wa/wa-inventory.v1.csv",
+    "rest_areas": "data/wa/mrwa-road-stopping-places-24h.json"
+  },
+  "regions": {
+    "western-australia": {
+      "name": "Western Australia",
+      "blurb": "Council-checked camps from OpenStreetMap. We have no live status for these camps.",
+      "unit": "camps",
+      "h1": "Western Australia council camps"
+    },
+    "main-roads-rest-areas": {
+      "name": "Main Roads 24-hour rest areas",
+      "blurb": "Rest areas Main Roads WA lists as 24-hour stops. Main Roads does not say camping is allowed, so check signs on arrival.",
+      "unit": "rest areas",
+      "h1": "Main Roads 24-hour rest areas",
+      "col": "Rest area"
+    }
+  },
+  "region_rules": [
+    {
+      "id": "western-australia"
+    }
+  ],
+  "labels": {
+    "paid_book": "",
+    "book_ahead_note": "",
+    "book_ahead_with": "",
+    "type_filter": "",
+    "agency": "Main Roads Western Australia",
+    "phone": "",
+    "official_short": "Main Roads WA",
+    "park_category": "",
+    "closure_status": "Closed"
+  },
+  "map": {
+    "fallback_lat": -27.5,
+    "fallback_lon": 121.5,
+    "fallback_zoom": 5
+  },
+  "sources": {
+    "osm_inventory": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "live_fetch": false,
+      "note": "OpenStreetMap camp_site and caravan_site features reviewed on 10 Nov 2026. Only eligible rows are published. Held and excluded rows stay out."
+    },
+    "mrwa_rest_areas": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/mrwa-road-stopping-places",
+      "layer": "https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/19",
+      "live_fetch": false,
+      "note": "Committed snapshot of rows whose STAY_24_HOUR field is Yes. The build leaves roadhouses out. Refresh with scripts/wa_inventory.py --refresh-rest-areas."
+    },
+    "mrwa_road_closures": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/mrwa-webeoc-road-closures",
+      "layer": "https://services2.arcgis.com/cHGEnmsJ165IBJRM/arcgis/rest/services/WebEoc_RoadClosures/FeatureServer/4",
+      "live_fetch": true,
+      "one_request_per_build": true
+    },
+    "mrwa_road_incidents": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/mrwa-webeoc-road-incidents",
+      "layer": "https://services2.arcgis.com/cHGEnmsJ165IBJRM/arcgis/rest/services/WebEoc_RoadIncidents/FeatureServer/1",
+      "live_fetch": true,
+      "one_request_per_build": true,
+      "note": "Only incidents whose traffic wording says a road is closed are shown."
+    },
+    "parkstay": {
+      "url": "https://parkstay.dbca.wa.gov.au/",
+      "live_fetch": false
+    },
+    "dbca_alerts": {
+      "url": "https://alerts.dbca.wa.gov.au/",
+      "live_fetch": false
+    },
+    "emergencywa": {
+      "url": "https://www.emergency.wa.gov.au/",
+      "live_fetch": false
+    }
+  },
+  "links": {
+    "conditions": "https://alerts.dbca.wa.gov.au/",
+    "conditions_name": "Explore Parks WA park alerts",
+    "emergency": "https://www.emergency.wa.gov.au/",
+    "emergency_name": "EmergencyWA",
+    "warnings": "https://www.emergency.wa.gov.au/",
+    "warnings_name": "EmergencyWA",
+    "roads": "https://travelmap.mainroads.wa.gov.au/",
+    "roads_name": "Main Roads Travel Map",
+    "booking": "https://parkstay.dbca.wa.gov.au/",
+    "booking_name": "Park Stay WA"
+  },
+  "copy": {
+    "digest_subject": "PREVIEW ONLY WA camps — do not send",
+    "digest_intro": "Preview of Western Australia. This draft is not a digest and must not be sent.",
+    "digest_warnings": "",
+    "digest_footer": "",
+    "newsletter_h2": "",
+    "home_title": "Western Australia camp conditions — {count} places | CampConditions.au",
+    "home_description": "{count} places in Western Australia: council-checked camps and Main Roads 24-hour rest areas. No closure listed here does not mean a camp is open, so check before you travel.",
+    "home_h1": "Western Australia camp conditions",
+    "home_intro": "<strong>{count}</strong> places in Western Australia: council-checked camps from OpenStreetMap and Main Roads 24-hour rest areas. No closure listed here does not mean a camp is open, so check before you travel.",
+    "home_map": "Map of Western Australian camps and rest areas",
+    "home_weather": "Check <a href=\"https://www.emergency.wa.gov.au/\">EmergencyWA</a> and the <a href=\"https://travelmap.mainroads.wa.gov.au/\">Main Roads Travel Map</a> before you travel.",
+    "website_description": "{count} places in Western Australia. No closure listed here does not mean a camp is open, so check before you travel.",
+    "state_title": "Western Australia camps and rest areas — {count} places | CampConditions.au",
+    "state_description": "{count} places in Western Australia: council-checked camps and Main Roads 24-hour rest areas, with Main Roads road closures. No closure listed here does not mean a camp is open, so check before you travel.",
+    "state_h1": "Western Australia",
+    "state_intro": "<strong>{count}</strong> places in Western Australia: council-checked camps from OpenStreetMap and Main Roads 24-hour rest areas. Not every WA camp is listed. No closure listed here does not mean a camp is open, so check before you travel. Book national park camps with <a href=\"https://parkstay.dbca.wa.gov.au/\">Park Stay WA</a> and check <a href=\"https://alerts.dbca.wa.gov.au/\">Explore Parks WA park alerts</a>.",
+    "region_title": "{name} — {count} places | CampConditions.au",
+    "region_description": "{count} places: {name}. {blurb}",
+    "region_list_name": "{name}",
+    "osm_place": "{name} in Western Australia. We have no live status for this camp, so check before you go.",
+    "official_place": "{name} in Western Australia. Check before you go.",
+    "osm_source_line": "Camp location © OpenStreetMap contributors (ODbL).",
+    "place_admin": "Western Australia",
+    "feed_region": "Western Australia, Australia",
+    "feed_disclaimer": "Not an official warning service. We have no live camp status for Western Australia. Road closures are Main Roads WA road-level information. Fire danger is a link to EmergencyWA.",
+    "footer_short": "Western Australia: camp locations <a href=\"https://www.openstreetmap.org/copyright\">© OpenStreetMap contributors</a> (ODbL). Rest areas and road closures: Main Roads Western Australia, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
+    "about_sources": "<li>Camps: <a href=\"https://www.openstreetmap.org/copyright\">© OpenStreetMap contributors</a> (ODbL). Only camps a council page confirms are listed.</li><li>Rest areas: <a href=\"https://catalogue.data.wa.gov.au/dataset/mrwa-road-stopping-places\">Road Stopping Places</a>, Main Roads Western Australia, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Filtered to 24-hour rest areas, roadhouses left out, capital letters in names tidied.</li><li>Road closures: <a href=\"https://catalogue.data.wa.gov.au/dataset/mrwa-webeoc-road-closures\">WebEOC Road Closures</a> and <a href=\"https://catalogue.data.wa.gov.au/dataset/mrwa-webeoc-road-incidents\">Road Incidents</a>, Main Roads Western Australia, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.</li><li>Links only: <a href=\"https://parkstay.dbca.wa.gov.au/\">Park Stay WA</a>, <a href=\"https://alerts.dbca.wa.gov.au/\">Explore Parks WA park alerts</a>, <a href=\"https://www.emergency.wa.gov.au/\">EmergencyWA</a>.</li>",
+    "about_tail": "No closure listed here does not mean a camp is open, so check before you travel.",
+    "llms_intro": "{count} places in Western Australia: council-checked camps from OpenStreetMap and Main Roads 24-hour rest areas. No live camp status. Not an official warning service.",
+    "llms_closures": "Road closures come from Main Roads WA and are road-level only. A road closure does not close a camp. Rest areas are listed by Main Roads as 24-hour stops; that is not a statement that camping is allowed.",
+    "directions_note": "Check EmergencyWA and the Main Roads Travel Map before you travel.",
+    "outdated_html": "",
+    "faq": [
+      {
+        "q": "Does a Main Roads 24-hour rest area allow camping?",
+        "a": "Main Roads lists these as 24-hour rest areas. It does not say camping is allowed. Check signs on arrival."
+      },
+      {
+        "q": "Where do Western Australia road closures come from?",
+        "a": "Main Roads Western Australia. They are road-level information. A road closure does not mean a camp or rest area is closed. Check EmergencyWA for fire and emergency warnings."
+      }
+    ]
+  },
+  "release": {
+    "public": false,
+    "signup": false,
+    "digest": false,
+    "live_html_parser": false,
+    "live_fetch": false,
+    "targets_are_not_permission_to_ship": true,
+    "decided": "Nev chose this route on 29 Nov 2026 at 9:27am AEDT: OpenStreetMap camps plus Main Roads rest areas and closures, with links out. Hidden until he approves a preview.",
+    "code_holds": [
+      "functions/_lib/token.js HELD_SIGNUP_STATES",
+      "scripts/states.py public_build_allowed"
+    ],
+    "gates": [
+      {
+        "id": "preview_approved",
+        "ok": false,
+        "detail": "Nev has not approved the hidden preview."
+      },
+      {
+        "id": "licence_review",
+        "ok": false,
+        "detail": "Lex has not checked the OpenStreetMap and Main Roads credit wording, the rest-area wording or liability text."
+      },
+      {
+        "id": "inventory_audit",
+        "ok": true,
+        "blocks_public": true,
+        "detail": "14 eligible OpenStreetMap rows, Cosy Corner East collapsed to one camp: 13 camps. 975 held and 304 excluded rows stay out."
+      },
+      {
+        "id": "rest_area_wording",
+        "ok": false,
+        "detail": "Rest areas say Main Roads lists a 24-hour rest area and to check signs on arrival. They never say camping is allowed. Needs Lex."
+      },
+      {
+        "id": "fire_linkout",
+        "ok": true,
+        "detail": "Pages link to EmergencyWA. No fire rating is fetched."
+      },
+      {
+        "id": "signup_digest",
+        "ok": false,
+        "detail": "WA is not in token.js, the signup form, the digest or the privacy page. Add it only with a separate go-ahead."
+      },
+      {
+        "id": "regression_activation",
+        "ok": false,
+        "detail": "Tests that expect WA hidden (seo home browse, titles disabled state built) must change at activation, and a fresh full build and test run is needed."
+      }
+    ]
+  }
+}

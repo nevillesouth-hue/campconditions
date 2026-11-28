@@ -771,6 +771,8 @@ parks_sa_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "
 if parks_sa_check.returncode != 0: bad.append(("parks sa closures", "test_parks_sa.py failed"))
 nt_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_nt.py")], cwd=root)
 if nt_check.returncode != 0: bad.append(("nt foundations", "test_nt.py failed"))
+wa_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_wa.py")], cwd=root)
+if wa_check.returncode != 0: bad.append(("wa hidden", "test_wa.py failed"))
 one_list = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_one_list.py")], cwd=root)
 if one_list.returncode != 0: bad.append(("one-list", "test_one_list.py failed"))
 consent_ret = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_consent_retention.py")], cwd=root)

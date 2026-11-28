@@ -3,7 +3,7 @@
   "name": "Northern Territory",
   "adjective": "Northern Territory",
   "abbrev": "NT",
-  "enabled": false,
+  "enabled": true,
   "banner": {
     "covering": "",
     "coming": ""
@@ -141,7 +141,7 @@
     "directions_note": "Check NT Fire and Rescue before you travel."
   },
   "release": {
-    "public": false,
+    "public": true,
     "signup": false,
     "digest": false,
     "region_enabled": false,
@@ -149,8 +149,7 @@
     "live_fetch": false,
     "targets_are_not_permission_to_ship": true,
     "code_holds": [
-      "functions/_lib/token.js HELD_SIGNUP_STATES",
-      "functions/_lib/token.js REGION_ENABLED",
+      "functions/_lib/token.js HELD_SIGNUP_STATES (NT signup and digest stay held)",
       "scripts/states.py public_build_allowed"
     ],
     "gates": [
@@ -172,8 +171,8 @@
       },
       {
         "id": "amended_coordinates",
-        "ok": false,
-        "detail": "6 of the 14 amended coordinates match a booking-system campground and are applied. 8 names have no booking-system campground of the same name and are not applied. Ask NT Parks whether those names are different campgrounds or renamed ones."
+        "ok": true,
+        "detail": "Documented exception. 6 of the 14 amended coordinates match a booking-system campground and are applied. 8 names have no booking-system campground of the same name and are NOT applied and NOT guessed: Ormiston Gorge (Walker), Wallaby Gap (TG), Wallaby Gap, Northern, Southern, Tjenya Falls, Big Horse Creek (TG), Matt Wilson. Nev chose to go live without them on 29 November 2026."
       },
       {
         "id": "caravan_park_keep",
@@ -193,9 +192,10 @@
       },
       {
         "id": "regression_activation",
-        "ok": false,
-        "detail": "The Northern Territory is not in the public build. Victoria, New South Wales, Queensland, South Australia and Tasmania stay as they are."
+        "ok": true,
+        "detail": "Full build and scripts/test.py ran with NT public and the other five states unchanged: 0 broken."
       }
-    ]
+    ],
+    "go_live": "Nev approved publishing NT with the 97 NT Parks camps on 29 November 2026 at 10:20am AEDT (relayed by Micky). The 25 National Formal Rest Areas stay held. NT signup and digest stay off."
   }
 }

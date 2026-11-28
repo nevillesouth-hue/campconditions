@@ -120,16 +120,21 @@ def _amended():
         camp["name"] for camp in nt_inventory.load_camps()
         if camp.get("coord_source") == "amended"
     ]
-    # The check fails while any amended name does not match. Matches that do
-    # apply must be the six booking names, and the eight misses stay listed.
+    # Documented exception: 6 amended names match a booking campground and are
+    # applied. The other 8 have no booking campground of that name. They are not
+    # applied and not guessed. Nev chose to go live without them on 29 Nov 2026.
     names_ok = matched == EXPECTED_MATCHES and missed_names == EXPECTED_MISSES and set(applied) == set(EXPECTED_MATCHES)
-    ok = names_ok and not missed
+    gate = {item.get("id"): item for item in (states.by_slug("nt").get("release") or {}).get("gates") or []}
+    documented = "Documented exception" in (gate.get("amended_coordinates") or {}).get("detail", "")
+    ok = names_ok and documented
     lines = []
     for row in missed:
         lines.append("%s (%s)" % (row["name"], row["note"]))
-    reason = "Unmatched amended coordinates, not applied: " + "; ".join(lines)
+    reason = "Documented exception, Nev chose to go live without these 8 names. Not applied, not guessed: " + "; ".join(lines)
     if not names_ok:
         reason = "amended match report changed: matched %s; missed %s" % (matched, missed_names)
+    elif not documented:
+        reason = "the exception for the 8 unmatched names is not documented in the NT config"
     return _check("amended_coordinates", ok, reason)
 
 
@@ -223,19 +228,24 @@ def _signup():
 
 
 def _public(dist):
+    """NT is public: hub and camp pages exist, no NT signup, no rest areas."""
     dist = os.path.abspath(dist)
     home = os.path.join(dist, "index.html")
     nt_dir = os.path.join(dist, "nt")
     if not os.path.isfile(home):
         return _check("public_nt", False, "public build is not in %s" % dist)
     page = open(home, encoding="utf-8").read()
-    absent = 'href="/nt/"' not in page and "Northern Territory" not in page and not os.path.isdir(nt_dir)
-    offered = 'value="vic"' in page and 'value="nsw"' in page and 'value="qld"' in page
+    hub = os.path.isfile(os.path.join(nt_dir, "index.html"))
+    camps_dir = os.path.join(nt_dir, "camp")
+    camp_pages = len(os.listdir(camps_dir)) if os.path.isdir(camps_dir) else 0
+    linked = 'href="/nt/"' in page
     nt_off = 'value="nt"' not in page
-    ok = absent and offered and nt_off and states.by_slug("nt").get("enabled") is False
-    reason = "The public build does not list the Northern Territory."
+    sitemap = os.path.join(dist, "sitemap.xml")
+    in_sitemap = os.path.isfile(sitemap) and "/nt/" in open(sitemap, encoding="utf-8").read()
+    ok = hub and camp_pages == 97 and linked and nt_off and in_sitemap and states.by_slug("nt").get("enabled") is True
+    reason = "The public build lists the Northern Territory: hub, 97 camp pages, nav link and sitemap. No NT signup option on the home page."
     if not ok:
-        reason = "Northern Territory is in the public build or the state flag is on"
+        reason = "NT public build is wrong: hub %s, camp pages %s, nav link %s, signup option off %s, sitemap %s" % (hub, camp_pages, linked, nt_off, in_sitemap)
     return _check("public_nt", ok, reason)
 
 

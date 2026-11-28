@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Northern Territory stays out of the public build."""
+"""Northern Territory checks. NT is public (Nev, 29 Nov 2026); signup, digest and rest areas stay off."""
 import json
 import os
 import subprocess
@@ -28,22 +28,13 @@ def expect(cond, label):
 
 def test_flags():
     nt = states.by_slug("nt")
-    expect(nt.get("enabled") is False, "nt enabled is false")
-    expect(states.public_build_allowed(nt) is False, "public build stays off")
+    expect(nt.get("enabled") is True, "nt enabled is true")
+    expect(states.public_build_allowed(nt) is True, "public build is on")
     expect(states.signup_allowed(nt) is False, "signup stays off")
     expect(states.digest_allowed(nt) is False, "digest stays off")
     expect((nt.get("release") or {}).get("region_enabled") is False, "region flag is off")
-    expect("nt" not in [state["slug"] for state in states.enabled()], "enabled list omits nt")
+    expect("nt" in [state["slug"] for state in states.enabled()], "enabled list has nt")
     expect("nt" not in [state["slug"] for state in states.signup_states()], "signup list omits nt")
-    saved = os.environ.get("CAMPCONDITIONS_ENABLE")
-    os.environ["CAMPCONDITIONS_ENABLE"] = "nt"
-    try:
-        expect("nt" not in [state["slug"] for state in states.enabled()], "enable flag cannot add nt")
-    finally:
-        if saved is None:
-            os.environ.pop("CAMPCONDITIONS_ENABLE", None)
-        else:
-            os.environ["CAMPCONDITIONS_ENABLE"] = saved
 
 
 def test_inventory():
@@ -104,18 +95,20 @@ def test_gate():
             handle.write('<form><input name="states" value="vic"><input name="states" value="nsw"><input name="states" value="qld"></form>')
         gate = nt_launch_gate.evaluate(folder)
     by_name = {item["check"]: item for item in gate["checks"]}
-    expect(gate["pass"] is False, "gate fails")
+    expect(gate["pass"] is False, "gate fails against a dist with no NT pages")
     expect(by_name["attribution_confirmed"]["pass"] is True, "attribution check passes")
-    expect(by_name["amended_coordinates"]["pass"] is False, "amended name check fails")
+    expect(by_name["amended_coordinates"]["pass"] is True, "amended names are a documented exception")
+    expect(by_name["public_nt"]["pass"] is False, "public check fails when the folder has no NT pages")
     expect(by_name["inventory"]["pass"] and by_name["caravan_park_keep"]["pass"], "inventory and caravan checks pass")
     expect(by_name["extra_source_attribution"]["pass"], "new source attribution is recorded")
     expect(by_name["fire_source_resolved"]["pass"], "fire source check passes")
-    expect(by_name["nt_signup"]["pass"] and by_name["public_nt"]["pass"], "signup and public checks pass")
+    expect(by_name["nt_signup"]["pass"], "signup check passes")
     home = os.path.join(ROOT, "dist", "index.html")
     if os.path.isfile(home):
         page = open(home, encoding="utf-8").read()
-        expect('href="/nt/"' not in page and 'value="nt"' not in page, "built home omits nt")
-        expect(not os.path.isdir(os.path.join(ROOT, "dist", "nt")), "built site has no nt directory")
+        expect('href="/nt/"' in page and 'value="nt"' not in page, "built home links nt and offers no nt signup")
+        real = nt_launch_gate.evaluate(os.path.join(ROOT, "dist"), os.path.join(ROOT, "dist"))
+        expect(real["pass"] is True, "gate passes on the built site: " + json.dumps([c for c in real["checks"] if not c["pass"]])[:300])
 
 
 def test_token():

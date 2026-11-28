@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "note": "Fingerprints of the official source pages used by published camps. One entry per URL. Empty until the 1 Dec 2026 monthly recheck writes the first baseline (the 1 Nov 2026 run lost its progress, so no earlier baseline exists). Never hold page bodies here, only the hash and a few fields.",
+ "entry_shape": {
+  "<url>": {
+   "state": "vic|nsw|qld|sa|tas",
+   "camp_ids": [],
+   "sha256": "",
+   "http_status": 0,
+   "last_fetched": "ISO 8601 +11:00",
+   "last_changed": "ISO 8601 +11:00",
+   "blocked": false
+  }
+ },
+ "updated": null,
+ "urls": {}
+}

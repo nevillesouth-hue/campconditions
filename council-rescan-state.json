@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "note": "Quarterly council rescan: new or removed camping spots, plus the slow reference data. Not started. First run is Fri 1 Jan 2027 and then each weekday in Jan, Apr, Jul and Oct, about 8 councils a run.",
+ "quarter": null,
+ "status": "not_started",
+ "first_run": "2027-01-01",
+ "updated": null,
+ "states": {
+  "vic": {
+   "councils_total": null,
+   "councils_done": [],
+   "findings": []
+  },
+  "nsw": {
+   "councils_total": null,
+   "councils_done": [],
+   "findings": []
+  },
+  "qld": {
+   "councils_total": null,
+   "councils_done": [],
+   "findings": []
+  },
+  "sa": {
+   "councils_total": null,
+   "councils_done": [],
+   "findings": []
+  },
+  "tas": {
+   "councils_total": null,
+   "councils_done": [],
+   "findings": []
+  }
+ },
+ "reference_data": {
+  "qld": {
+   "lgas": null,
+   "fire_districts": null,
+   "qpws_estates": null,
+   "tourism_regions": null,
+   "permit_areas": null
+  },
+  "nsw": {
+   "tourism_regions": null
+  },
+  "all": {
+   "official_park_website_links": null
+  },
+  "vic": {
+   "state_boundary_and_regions": null
+  }
+ },
+ "note_reference": "Each reference value is the ISO date it was last checked in a rescan. null means never checked by a rescan."
+}

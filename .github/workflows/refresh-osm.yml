@@ -1,7 +1,7 @@
 name: Refresh OpenStreetMap camps
 on:
   schedule:
-    - cron: "20 18 * * 1"   # Mondays 18:20 UTC. Does not deploy; a data commit on main triggers the existing 3-hourly workflow.
+    - cron: "20 18 * * 1"   # Mondays 18:20 UTC (Tuesdays 5:20am AEDT). Does not deploy; the next scheduled 3-hourly build picks up a data commit.
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,6 +11,8 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    # Three state extracts in one run. Stop a hung one rather than let it sit.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,15 +22,41 @@ jobs:
         run: python3 -m pip install osmium
       - name: Rebuild Victorian camps and towns
         run: python3 scripts/build_osm.py
+      # New South Wales and Queensland run after Victoria. Each step is allowed to
+      # fail on its own and keeps the committed files when it does, so one state
+      # being down never stops Victoria or the other state from being saved.
+      - name: Refresh New South Wales camps
+        continue-on-error: true
+        run: python3 scripts/refresh_osm_states.py camps nsw
+      - name: Refresh New South Wales town lists
+        continue-on-error: true
+        run: python3 scripts/refresh_osm_states.py towns nsw
+      - name: Refresh Queensland camps
+        continue-on-error: true
+        run: python3 scripts/refresh_osm_states.py camps qld
+      - name: Refresh Queensland town lists
+        continue-on-error: true
+        run: python3 scripts/refresh_osm_states.py towns qld
       - name: Commit OSM data if it changed
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           git add data/osm-camps-vic.json data/osm-camps-vic.csv data/vic-towns.json data/pending-osm.json
+          git add data/osm-camps-nsw.json data/pending-osm-nsw.json data/nsw-towns.json data/nsw-place-points.json
+          git add data/osm-camps-qld.json data/pending-osm-qld.json data/qld-towns.json data/qld-place-points.json
           if git diff --cached --quiet; then
             echo "No OSM data changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh Victorian OpenStreetMap camps and towns"
-          git push
+          git commit -m "Refresh OpenStreetMap camps and towns (VIC, NSW, QLD)"
+          # The run can take a while. Rebase onto anything merged meanwhile before pushing.
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+          done
+          echo "Push failed after 3 attempts"
+          exit 1

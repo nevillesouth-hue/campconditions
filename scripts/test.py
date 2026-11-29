@@ -1792,6 +1792,55 @@ kept, missing = build_osm.vet_camps(
 if not any(c.get("osm_id") == "n9" for c in kept) or any(c.get("osm_id") == "n8" for c in kept): bad.append(("vet", "missing kept"))
 if not any(row.get("id") == "n9" and row.get("note") == "missing id, needs remap" for row in missing): bad.append(("vet", "missing note"))
 if any(row.get("id") == "n8" for row in missing): bad.append(("vet", "exclusion logged missing"))
+# NSW and QLD weekly OSM refresh: same care rule as Victoria, overlay left for the site build.
+import refresh_osm_states, io, states as _states_mod
+nsw_pub, nsw_pend = build_osm.vet_camps(
+  [_sample("n1", "Old Camp", -33.1, 150.2), _sample("n2", "Red Bank Camp", -33.2, 150.3)],
+  [],
+  {"n1": {"needs_review": False, "name": "Old Camp Renamed", "checked_date": "2026-10-20"}},
+  [{"osm_id": "n1", "name": "Old Camp", "lat": -33.1, "lon": 150.2, "category": "free"}],
+  apply=False,
+)
+if [c.get("osm_id") for c in nsw_pub] != ["n1"] or nsw_pub[0].get("name") != "Old Camp" or "tags" in nsw_pub[0]: bad.append(("vet nsw", "overlay applied or tags kept"))
+if [row.get("id") for row in nsw_pend] != ["n2"] or nsw_pend[0].get("tags", {}).get("name") != "Red Bank Camp": bad.append(("vet nsw", "new id not held back"))
+for _slug_name, _pend in (("nsw", "pending-osm-nsw.json"), ("qld", "pending-osm-qld.json")):
+  _st = _states_mod.by_slug(_slug_name)
+  if not _states_mod.path(_st, "pending").endswith(os.path.join("data", _pend)): bad.append(("config", _slug_name + " pending path"))
+  if not _states_mod.path(_st, "osm_camps") or not _states_mod.path(_st, "corrections"): bad.append(("config", _slug_name + " osm files"))
+with tempfile.TemporaryDirectory() as _tmp_dir:
+  _towns_path = os.path.join(_tmp_dir, "towns.json")
+  _old_rows = json.dumps([{"name": "Town %d" % i} for i in range(10)])
+  open(_towns_path, "w").write(_old_rows)
+  def _shrinks():
+    open(_towns_path, "w").write(json.dumps([{"name": "Only"}]))
+  def _crashes():
+    open(_towns_path, "w").write("not json")
+    raise SystemExit("service error")
+  def _grows():
+    open(_towns_path, "w").write(json.dumps([{"name": "Town %d" % i} for i in range(11)]))
+  for _fn, _label in ((_shrinks, "shrink"), (_crashes, "crash")):
+    try:
+      refresh_osm_states.guarded([_towns_path], _fn)
+      bad.append(("refresh guard", _label + " not raised"))
+    except RuntimeError:
+      pass
+    if open(_towns_path).read() != _old_rows: bad.append(("refresh guard", _label + " file not restored"))
+  refresh_osm_states.guarded([_towns_path], _grows)
+  if len(json.load(open(_towns_path))) != 11: bad.append(("refresh guard", "good refresh not kept"))
+_saved_refresh = refresh_osm_states.refresh_camps
+def _boom(*_args): raise RuntimeError("extract unavailable")
+refresh_osm_states.refresh_camps = _boom
+_quiet, sys.stderr = sys.stderr, io.StringIO()
+try: _soft_exit = refresh_osm_states.main(["x", "camps", "nsw"])
+finally: sys.stderr = _quiet; refresh_osm_states.refresh_camps = _saved_refresh
+if _soft_exit != 0: bad.append(("refresh_osm_states", "a failure must not fail the step"))
+_wf = open(os.path.join(root, ".github", "workflows", "refresh-osm.yml"), encoding="utf-8").read()
+_order = [_wf.find(x) for x in ("scripts/build_osm.py", "refresh_osm_states.py camps nsw", "refresh_osm_states.py towns nsw", "refresh_osm_states.py camps qld", "refresh_osm_states.py towns qld", "git add")]
+if -1 in _order or _order != sorted(_order): bad.append(("refresh-osm.yml", "Victoria first, then NSW and QLD steps, then commit"))
+if _wf.count("continue-on-error: true") < 4: bad.append(("refresh-osm.yml", "each NSW and QLD step must be allowed to fail"))
+_add_block = _wf.split("git add", 1)[1].split("git commit", 1)[0]
+for _needed in ("osm-camps-nsw.json", "pending-osm-nsw.json", "nsw-towns.json", "nsw-place-points.json", "osm-camps-qld.json", "pending-osm-qld.json", "qld-towns.json", "qld-place-points.json"):
+  if _needed not in _add_block: bad.append(("refresh-osm.yml", "git add " + _needed))
 import check_parksvic
 sample_html = """
 <p>Please note: Princess Margaret Rose Cave Campground remains closed for assessments and upgrade works.</p>

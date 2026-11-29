@@ -34,6 +34,9 @@ BOUNDARY = os.environ.get("NSW_ADMIN_GEOJSON") or "/tmp/nsw/ne_admin1.geojson"
 KEEP_ISO = "AU-NSW"
 DROP_ISO = "AU-ACT"
 # A showground road or a parking bay matches the camping rules on its name alone.
+BOUNDARY_NOTE = "Natural Earth 1:10m admin-1, New South Wales (AU-NSW), excluding the Australian Capital Territory. Points inside the Geoscape Victoria boundary are left out."
+FEE_NOTE = "fee_type is set only from an OpenStreetMap fee or donation tag. A missing fee is category Camp, not Free."
+ATTRIBUTION = "© OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright)"
 NOT_A_CAMP = re.compile(r"\b(parking|office|locked)\b|\broad$", re.I)
 
 
@@ -109,6 +112,9 @@ def _public(info, tags):
 
 
 class Extractor:
+    # The weekly refresh keeps the raw tags so a held-back camp can be reviewed.
+    keep_tags = False
+
     def __init__(self, keep, drop):
         import osmium
         self.osmium = osmium
@@ -139,6 +145,8 @@ class Extractor:
         row["lat"] = round(lat, 6)
         row["lon"] = round(lon, 6)
         row["osm_id"] = f"{kind}{ident}"
+        if self.keep_tags:
+            row["tags"] = tags
         self.camps.append(row)
 
     def node(self, node):
@@ -168,9 +176,9 @@ def main():
     camps = build_osm.dedupe_internal(camps)
     camps = sorted(camps, key=lambda camp: (camp.get("name") or "").lower())
     doc = {
-        "attribution": "© OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright)",
-        "boundary": "Natural Earth 1:10m admin-1, New South Wales (AU-NSW), excluding the Australian Capital Territory. Points inside the Geoscape Victoria boundary are left out.",
-        "fee_note": "fee_type is set only from an OpenStreetMap fee or donation tag. A missing fee is category Camp, not Free.",
+        "attribution": ATTRIBUTION,
+        "boundary": BOUNDARY_NOTE,
+        "fee_note": FEE_NOTE,
         "count": len(camps),
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "sites": camps,

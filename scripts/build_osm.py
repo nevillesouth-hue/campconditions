@@ -384,7 +384,7 @@ def _nearest_duplicate(camp, existing):
     return f"likely duplicate of {other.get('osm_id')} {other.get('name')}, {round(distance)} m"
 
 
-def vet_camps(inside, outside, corrections, previous):
+def vet_camps(inside, outside, corrections, previous, apply=True):
     """Choose published camps and the pending list. Does not write files.
 
     Published: a non-exclude correction, or a camp already in the published file
@@ -392,6 +392,10 @@ def vet_camps(inside, outside, corrections, previous):
     is outside the state boundary is not added unless it was already published or
     already has a keep record. A filled-in correction missing from the extract is
     kept when the previous file still has its coordinates, and always logged.
+
+    apply=False leaves the corrections overlay for the site build to apply, as the
+    New South Wales and Queensland files do. The choice of what is published or
+    pending is the same either way.
     """
     corrections = corrections or {}
     previous_by_id = {camp.get("osm_id"): camp for camp in previous or [] if camp.get("osm_id")}
@@ -417,7 +421,8 @@ def vet_camps(inside, outside, corrections, previous):
 
     take(inside or [], False)
     take(outside or [], True)
-    publish = apply_corrections(publish, corrections)
+    if apply:
+        publish = apply_corrections(publish, corrections)
     published_ids = {camp.get("osm_id") for camp in publish}
     for key, fields in corrections.items():
         if not isinstance(fields, dict) or str(key).startswith("new:") or fields.get("new") or not filled_in(fields):
@@ -455,10 +460,10 @@ def load_published(path=PUBLISHED):
     return list(doc) if isinstance(doc, list) else []
 
 
-def write_pending(entries, path=PENDING):
+def write_pending(entries, path=PENDING, corrections_name="manual-corrections.json"):
     entries = sorted(entries, key=lambda row: (row.get("note") or "", str(row.get("id") or "")))
     doc = {
-        "note": "OpenStreetMap camps left off the map. A new id is published only after it has a record in manual-corrections.json.",
+        "note": "OpenStreetMap camps left off the map. A new id is published only after it has a record in %s." % corrections_name,
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "count": len(entries),
         "sites": entries,

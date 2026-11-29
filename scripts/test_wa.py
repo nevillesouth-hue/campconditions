@@ -161,7 +161,7 @@ def main():
             expect("Been here recently?" not in text and old_phrase not in text, "old wording absent %s" % camp["slug"])
             expect("Been to this rest area recently?" in text and lex_report in text, "rest report box %s" % camp["slug"])
             expect('placeholder="For example, busy, or plenty of space"' in body and "3 of 12 sites taken" not in body, "rest placeholder %s" % camp["slug"])
-            if "near-camps" in body:
+            if '<ul class="near-camps">' in body:
                 expect("Nearby camps and rest areas" in text and lex_near.replace("{radius}", "30") in text, "rest nearby %s" % camp["slug"])
             expect("Road Stopping Places" in text and "snapshot" in text, "source line and snapshot %s" % camp["slug"])
         council = plain(open(os.path.join(preview, "wa", "camp", camps[0]["slug"], "index.html"), encoding="utf-8").read())

@@ -46,7 +46,7 @@ TRAVEL_MAP_URL = "https://www.mainroads.wa.gov.au/travelmap/"
 QUERY = "/query?where=1%3D1&outFields=*&outSR=4326&f=json"
 
 REST_CREDIT = ("Rest areas: Road Stopping Places, Main Roads Western Australia, licensed under CC BY 4.0. "
-               "CampConditions.au shows only the stops Main Roads flags as 24-hour stays, without roadhouses, and tidies capital letters in names.")
+               "CampConditions shows only the stops Main Roads flags as 24-hour stays, leaves roadhouses out, and tidies capital letters in names.")
 ROAD_CREDIT = "Road closures: WebEOC Road Closures and Road Incidents, Main Roads Western Australia, licensed under CC BY 4.0."
 CAMP_CREDIT = "Camp locations: © OpenStreetMap contributors (ODbL)."
 

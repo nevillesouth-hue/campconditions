@@ -118,6 +118,7 @@ def main():
     lex_near = ("Other camps and rest areas listed in Western Australia within {radius} kilometres in a straight line, closest first. Distances are not by road. "
                 "A nearby camp is not a suggestion that this rest area is for camping.")
     old_phrase = "Main Roads does not say camping is allowed"
+    lex_source = "CampConditions shows only the stops Main Roads flags as 24-hour stays, leaves roadhouses out, and tidies capital letters in names."
     travel = "https://www.mainroads.wa.gov.au/travelmap/"
 
     def plain(fragment):
@@ -139,10 +140,13 @@ def main():
     empty = plain(wa.road_events_html([], {"ok": True, "fixture": ""}, built="29 November 2026, 10:10 AM AEDT"))
     expect("Main Roads WA listed no road closures or restrictions in the feeds used for this update (as at 29 November 2026, 10:10 AM AEDT). "
            "Conditions can change. Check the Main Roads Travel Map before you travel." in empty, "no-closures hub text is Lex's")
+    expect(lex_source in wa.REST_CREDIT and "without roadhouses" not in wa.REST_CREDIT, "rest source line uses About wording")
+    expect(all(lex_source in html.unescape(wa.source_line(c)) and wa.REST_SOURCE_URL in wa.source_line(c) for c in rest), "source line helper")
     build_src = open(os.path.join(ROOT, "scripts", "build.py"), encoding="utf-8").read()
     for bit in ("Been to this rest area recently?", "Leave a short report for the next visitor: how busy it was, the road in, water and phone coverage.",
                 "Official signs and sources still decide how the rest area may be used.", "For example, busy, or plenty of space",
-                "Nearby camps and rest areas", "A nearby camp is not a suggestion that this rest area is for camping."):
+                "Nearby camps and rest areas", "A nearby camp is not a suggestion that this rest area is for camping.",
+                '<label for="vr-full">How busy</label>'):
         expect(bit in build_src, "build has rest-area text: %s" % bit)
 
     preview = (os.environ.get("WA_PREVIEW_DIR") or "").strip()
@@ -163,9 +167,14 @@ def main():
             expect('placeholder="For example, busy, or plenty of space"' in body and "3 of 12 sites taken" not in body, "rest placeholder %s" % camp["slug"])
             if '<ul class="near-camps">' in body:
                 expect("Nearby camps and rest areas" in text and lex_near.replace("{radius}", "30") in text, "rest nearby %s" % camp["slug"])
-            expect("Road Stopping Places" in text and "snapshot" in text, "source line and snapshot %s" % camp["slug"])
+            expect('<label for="vr-full">How busy</label>' in body and ">How full<" not in body, "rest label How busy %s" % camp["slug"])
+            expect(lex_source in text and re.search(r"snapshot \d{4}-\d\d-\d\d", text), "source line About wording and snapshot %s" % camp["slug"])
+            expect(f'href="{wa.MRWA_LICENCE_URL}"' in body and f'href="{wa.REST_SOURCE_URL}"' in body, "source links %s" % camp["slug"])
+            expect("without roadhouses" not in text, "old source wording gone %s" % camp["slug"])
         council = plain(open(os.path.join(preview, "wa", "camp", camps[0]["slug"], "index.html"), encoding="utf-8").read())
         expect("Been here recently?" in council and "Nearby camps and rest areas" not in council, "council camp pages unchanged")
+        council_body = open(os.path.join(preview, "wa", "camp", camps[0]["slug"], "index.html"), encoding="utf-8").read()
+        expect('<label for="vr-full">How full</label>' in council_body, "council camp keeps How full")
 
     dist = os.path.join(ROOT, "dist")
     if os.path.isdir(dist):

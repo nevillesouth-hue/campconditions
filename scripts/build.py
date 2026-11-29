@@ -1844,6 +1844,7 @@ def visitor_report_box(c):
         ("Official sources still decide whether the camp is open or closed.",
          "Official signs and sources still decide how the rest area may be used."),
         ('placeholder="For example, 3 of 12 sites taken"', 'placeholder="For example, busy, or plenty of space"'),
+        ('<label for="vr-full">How full</label>', '<label for="vr-full">How busy</label>'),
     ):
         assert old in html_out, old
         html_out = html_out.replace(old, new)

@@ -1028,8 +1028,16 @@ if "⛺" in page_js or 'src="/assets/brand/logo-160.png"' not in page_js: bad.ap
 for fn in ("functions/api/confirm.js", "functions/api/subscribe.js"):
   src = open(os.path.join(root, fn), encoding="utf-8").read()
   if "sitePage" not in src: bad.append((fn, "confirmation page logo"))
-for bit in ("Search by town or camp name", 'id="town-search"', 'role="combobox"', 'aria-haspopup="listbox"', 'aria-live="polite"', 'id="camp-filters"', "Known to be free/donation", 'name="cost" value="free"', "Known to be paid", 'name="cost" value="paid"', "Showground", 'value="Council"', 'value="Rest area"', 'value="Parks Victoria"', "Dogs OK", "Known to suit caravans", "Known to suit motorhomes", "These filters only show sites where the detail is confirmed.", "Hide closed", 'data-flag="hide-closed"', 'id="filter-count"', "Showing ", " of ", " camps", "No camps match these filters", 'id="filter-clear"', "Clear filters", 'class="page-head"', 'class="head-counts"', 'id="filters-all"', 'id="filter-btn-cost"', 'id="filter-panel-facilities"', 'aria-expanded="false"', "font-size:16px", 'id="filter-done"', 'id="filter-sheet-close"', 'id="filter-backdrop"', "Show "):
+for bit in ("Search by town or camp name", 'id="town-search"', 'role="combobox"', 'aria-haspopup="listbox"', 'aria-live="polite"', 'id="camp-filters"', "Known to be free", 'name="cost" value="free"', "Known to be paid", 'name="cost" value="paid"', "Showground", 'value="Council"', 'value="Rest area"', 'value="Parks Victoria"', "Dogs OK", "Known to suit caravans", "Known to suit motorhomes", "These filters only show sites where the detail is confirmed.", "Hide closed", 'data-flag="hide-closed"', 'id="filter-count"', "Showing ", " of ", " camps", "No camps match these filters", 'id="filter-clear"', "Clear filters", 'class="page-head"', 'class="head-counts"', 'id="filters-all"', 'id="filter-btn-cost"', 'id="filter-panel-facilities"', 'aria-expanded="false"', "font-size:16px", 'id="filter-done"', 'id="filter-sheet-close"', 'id="filter-backdrop"', "Show "):
   if bit not in overview: bad.append(("/", "missing " + bit))
+if "Known to be free/donation" in overview: bad.append(("/", "old cost filter label"))
+for _slug in ("nsw", "qld", "sa", "tas", "nt"):
+  _hub = os.path.join(D, _slug, "index.html")
+  if not os.path.isfile(_hub):
+    continue
+  _html = open(_hub, encoding="utf-8").read()
+  if "Known to be free" not in _html: bad.append((f"/{_slug}/", "missing Known to be free"))
+  if "Known to be free/donation" in _html: bad.append((f"/{_slug}/", "old cost filter label"))
 if "Right now" in overview: bad.append(("/", "counts still in the intro"))
 fac = overview.find('id="filter-panel-facilities"')
 note = overview.find("These filters only show sites where the detail is confirmed.")

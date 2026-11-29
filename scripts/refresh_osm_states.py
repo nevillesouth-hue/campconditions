@@ -9,7 +9,11 @@ build_osm_nsw.py and build_osm_qld.py, then applies the same care rule as
 Victoria (build_osm.vet_camps). A camp is published when it is already in the
 published file, or already has a record in the state's manual corrections file.
 Any other id is written to the state's pending file and left off the map until a
-person adds a record. The corrections overlay is not written into the published
+person adds a record. A published camp that the new pull no longer has (gone from
+OpenStreetMap, or newly filtered out by a tag change) is kept with its last-known
+record and listed in the state's pending-removals file with the date it was first
+missed and the reason. Only an exclude record in the corrections file removes it.
+The corrections overlay is not written into the published
 file: the site build still applies it, as before. manual-corrections-*.json is
 only read, never written.
 
@@ -37,7 +41,7 @@ NE_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/
 NE_PATH = os.environ.get("NSW_ADMIN_GEOJSON") or "/tmp/nsw/ne_admin1.geojson"
 # A refresh that would shrink a published list by more than this share is treated as a bad
 # download or a broken extract, and the committed file is kept.
-MIN_KEEP = 0.8
+MIN_KEEP = build_osm.MIN_KEEP
 SLUGS = ("nsw", "qld")
 
 
@@ -82,20 +86,30 @@ def refresh_camps(slug, pbf_path=None):
     state = states.by_slug(slug)
     published_path = states.path(state, "osm_camps")
     pending_path = states.path(state, "pending")
+    removals_path = states.path(state, "pending_removals")
     corrections_path = states.path(state, "corrections")
-    if not (published_path and pending_path and corrections_path):
-        raise RuntimeError(f"{slug} config is missing osm_camps, pending or corrections")
+    if not (published_path and pending_path and removals_path and corrections_path):
+        raise RuntimeError(f"{slug} config is missing osm_camps, pending, pending_removals or corrections")
     osm = state.get("osm") or {}
     pbf = _download(osm["pbf_url"], pbf_path or os.environ.get(slug.upper() + "_OSM_PBF") or osm["default_pbf"], 1_000_000)
     extractor, note = _extractor(slug, pbf)
-    camps = extractor.run(pbf)
-    print(f"Classified {slug.upper()} camps {len(camps)}")
-    camps = build_osm.dedupe_internal(camps)
-    camps = sorted(camps, key=lambda camp: (camp.get("name") or "").lower())
     previous = build_osm.load_published(published_path)
-    publish, pending = build_osm.vet_camps(camps, [], build_osm.load_corrections(corrections_path), previous, apply=False)
-    if previous and len(publish) < MIN_KEEP * len(previous):
-        raise RuntimeError(f"{slug.upper()} would publish {len(publish)} camps against {len(previous)} already published; keeping the committed file")
+    extractor.set_watch(camp.get("osm_id") for camp in previous)
+    camps = extractor.run(pbf)
+    extracted_ids = {camp.get("osm_id") for camp in camps}
+    print(f"Classified {slug.upper()} camps {len(camps)}")
+    camps = build_osm.dedupe_internal(camps, {camp.get("osm_id") for camp in previous})
+    camps = sorted(camps, key=lambda camp: (camp.get("name") or "").lower())
+    corrections = build_osm.load_corrections(corrections_path)
+    publish, pending = build_osm.vet_camps(camps, [], corrections, previous, apply=False)
+    # A published camp that this pull no longer has is kept, with its last-known record, and
+    # listed for review. Only an exclude record in the corrections file removes a camp.
+    kept, removals = build_osm.track_removals(
+        previous, extracted_ids, publish, corrections, extractor.watched,
+        build_osm.load_removals(removals_path), datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+    publish = publish + kept
+    print(f"{slug.upper()} published camps missing from this pull and kept for review: {len(kept)}")
+    build_osm.check_shrink(previous, publish, corrections, slug.upper())
     publish = sorted(publish, key=lambda camp: (camp.get("name") or "").lower())
     doc = {
         "attribution": build_osm_nsw.ATTRIBUTION,
@@ -110,6 +124,7 @@ def refresh_camps(slug, pbf_path=None):
         json.dump(doc, handle, ensure_ascii=False, indent=1)
         handle.write("\n")
     build_osm.write_pending(pending, pending_path, os.path.basename(corrections_path))
+    build_osm.write_removals(removals, removals_path, os.path.basename(corrections_path))
     print(f"{slug.upper()} published {len(publish)} (was {len(previous)}), pending {len(pending)}")
 
 

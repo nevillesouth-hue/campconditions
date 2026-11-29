@@ -114,6 +114,7 @@ def _public(info, tags):
 class Extractor:
     # The weekly refresh keeps the raw tags so a held-back camp can be reviewed.
     keep_tags = False
+    state_slug = "nsw"
 
     def __init__(self, keep, drop):
         import osmium
@@ -122,6 +123,24 @@ class Extractor:
         self.drop = drop
         self.camps = []
         self.seen = 0
+        # Already published ids (by kind). Their tags are kept even when the camp is
+        # filtered out, so a miss can be explained. See build_osm.track_removals().
+        self.watch = {"n": set(), "w": set()}
+        self.watched = {}
+
+    def set_watch(self, osm_ids):
+        self.watch = {"n": set(), "w": set()}
+        for osm_id in osm_ids:
+            text = str(osm_id or "")
+            if text[:1] in self.watch and text[1:].isdigit():
+                self.watch[text[0]].add(int(text[1:]))
+
+    def _watch(self, kind, ident, tags, lat, lon):
+        self.watched[f"{kind}{ident}"] = {
+            "reason": build_osm.explain_miss(tags, lat, lon, self._place(lat, lon), self.state_slug,
+                                             keep_name(tags.get("name"))),
+            "tags": tags, "lat": round(lat, 6), "lon": round(lon, 6),
+        }
 
     def _place(self, lat, lon):
         if build_osm.in_state(lat, lon):
@@ -152,7 +171,10 @@ class Extractor:
     def node(self, node):
         if not node.location.valid():
             return
-        self._camp("n", node.id, {tag.k: tag.v for tag in node.tags}, node.location.lat, node.location.lon)
+        tags = {tag.k: tag.v for tag in node.tags}
+        if node.id in self.watch["n"]:
+            self._watch("n", node.id, tags, node.location.lat, node.location.lon)
+        self._camp("n", node.id, tags, node.location.lat, node.location.lon)
 
     def way(self, way):
         pts = [(node.location.lat, node.location.lon) for node in way.nodes if node.location.valid()]
@@ -160,7 +182,10 @@ class Extractor:
             return
         lat = sum(p[0] for p in pts) / len(pts)
         lon = sum(p[1] for p in pts) / len(pts)
-        self._camp("w", way.id, {tag.k: tag.v for tag in way.tags}, lat, lon)
+        tags = {tag.k: tag.v for tag in way.tags}
+        if way.id in self.watch["w"]:
+            self._watch("w", way.id, tags, lat, lon)
+        self._camp("w", way.id, tags, lat, lon)
 
     def run(self, path):
         handler = self.osmium.SimpleHandler()

@@ -41,9 +41,9 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
-          git add data/osm-camps-vic.json data/osm-camps-vic.csv data/vic-towns.json data/pending-osm.json
-          git add data/osm-camps-nsw.json data/pending-osm-nsw.json data/nsw-towns.json data/nsw-place-points.json
-          git add data/osm-camps-qld.json data/pending-osm-qld.json data/qld-towns.json data/qld-place-points.json
+          git add data/osm-camps-vic.json data/osm-camps-vic.csv data/vic-towns.json data/pending-osm.json data/pending-osm-removals-vic.json
+          git add data/osm-camps-nsw.json data/pending-osm-nsw.json data/pending-osm-removals-nsw.json data/nsw-towns.json data/nsw-place-points.json
+          git add data/osm-camps-qld.json data/pending-osm-qld.json data/pending-osm-removals-qld.json data/qld-towns.json data/qld-place-points.json
           if git diff --cached --quiet; then
             echo "No OSM data changes."
             exit 0

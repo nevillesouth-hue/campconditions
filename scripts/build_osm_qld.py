@@ -61,6 +61,8 @@ def inside(indexed, lon, lat):
 
 
 class Extractor(build_osm_nsw.Extractor):
+    state_slug = "qld"
+
     def __init__(self, outline):
         super().__init__([], [])
         self.outline = outline

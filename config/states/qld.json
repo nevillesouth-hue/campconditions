@@ -32,7 +32,7 @@
     "enrichment": "",
     "corrections": "data/manual-corrections-qld.json",
     "park_links": "data/qpws-park-links.csv",
-    "pending": "",
+    "pending": "data/pending-osm-qld.json",
     "flags": "",
     "tourism_regions": "data/qld-tourism-regions.json",
     "lgas": "data/qld-lgas.json",

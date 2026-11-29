@@ -28,6 +28,7 @@
   "enrichment": "data/datavic-enrichment.json",
   "corrections": "data/manual-corrections.json",
   "pending": "data/pending-osm.json",
+  "pending_removals": "data/pending-osm-removals-vic.json",
   "flags": "parksvic-flags.json"
  },
  "osm": {

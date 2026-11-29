@@ -1,0 +1,6 @@
+{
+ "note": "Published OpenStreetMap camps that the latest pull no longer has. They stay on the map until someone has checked them. Remove one only by adding an exclude record in manual-corrections-nsw.json.",
+ "generated": "2026-11-29T01:12:38Z",
+ "count": 0,
+ "sites": []
+}

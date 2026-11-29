@@ -1849,6 +1849,98 @@ if _wf.count("continue-on-error: true") < 4: bad.append(("refresh-osm.yml", "eac
 _add_block = _wf.split("git add", 1)[1].split("git commit", 1)[0]
 for _needed in ("osm-camps-nsw.json", "pending-osm-nsw.json", "nsw-towns.json", "nsw-place-points.json", "osm-camps-qld.json", "pending-osm-qld.json", "qld-towns.json", "qld-place-points.json"):
   if _needed not in _add_block: bad.append(("refresh-osm.yml", "git add " + _needed))
+# Removals are treated like additions: a published camp missing from the new pull stays published and is logged.
+import build_osm_nsw, classify
+_prev = [
+  {"osm_id": "n1", "name": "Still There", "lat": -33.1, "lon": 150.2, "category": "free"},
+  {"osm_id": "n2", "name": "Vanished Camp", "lat": -33.2, "lon": 150.3, "category": "free"},
+  {"osm_id": "n3", "name": "Gone Private", "lat": -33.3, "lon": 150.4, "category": "free"},
+  {"osm_id": "n4", "name": "Already Excluded", "lat": -33.4, "lon": 150.5, "category": "free"},
+  {"osm_id": "n5", "name": "Merged Away", "lat": -33.5, "lon": 150.6, "category": "free"},
+  {"osm_id": "new:added", "name": "Hand Added", "lat": -33.6, "lon": 150.7, "category": "free"},
+]
+_now = [_sample("n1", "Still There", -33.1, 150.2)]
+_corr = {"n4": {"exclude": "closed"}}
+_pub, _pend = build_osm.vet_camps(_now, [], _corr, _prev, apply=False)
+_watched = {"n3": {"reason": classify.why_dropped({"tourism": "camp_site", "name": "Gone Private", "access": "private"}), "tags": {"access": "private"}}}
+_kept, _removals = build_osm.track_removals(_prev, {"n1", "n5"}, _pub, _corr, _watched, [], "2026-12-01")
+_kept_ids = sorted(c["osm_id"] for c in _kept)
+if _kept_ids != ["n2", "n3"]: bad.append(("removals", "kept " + repr(_kept_ids)))
+if [r["id"] for r in _removals if r["id"] == "n2"] != ["n2"] or not _removals[0]["first_missed"] == "2026-12-01": bad.append(("removals", "vanished camp not logged"))
+_by_id = {r["id"]: r for r in _removals}
+if "gone from OpenStreetMap" not in _by_id["n2"]["reason"]: bad.append(("removals", "gone reason"))
+if "private" not in _by_id["n3"]["reason"] or _by_id["n3"].get("tags_now") != {"access": "private"}: bad.append(("removals", "private reason"))
+if any(r["id"] in ("n1", "n4", "n5", "new:added") for r in _removals): bad.append(("removals", "excluded, deduped, present or hand-added camp logged"))
+if len(_pub) + len(_kept) < len([c for c in _prev if c["osm_id"] not in ("n4", "new:added")]) - 1: bad.append(("removals", "count dropped"))
+# A second run keeps the date first missed and counts the run; a camp that comes back leaves the list.
+_again = build_osm.track_removals(_prev, {"n1", "n5"}, _pub, _corr, {}, _removals, "2026-12-08")[1]
+_again_by_id = {r["id"]: r for r in _again}
+if _again_by_id["n2"]["first_missed"] != "2026-12-01" or _again_by_id["n2"]["runs_missed"] != 2: bad.append(("removals", "first_missed not kept"))
+_back = build_osm.track_removals(_prev, {"n1", "n2", "n5"}, _pub, _corr, {}, _again, "2026-12-15")[1]
+if any(r["id"] == "n2" for r in _back): bad.append(("removals", "returned camp still listed"))
+# An exclude record added after review removes the camp for good and takes it off the list.
+_after_review = build_osm.track_removals(_prev, {"n1", "n5"}, _pub, {"n4": {"exclude": "closed"}, "n2": {"exclude": "confirmed gone"}}, {}, _again, "2026-12-15")
+if "n2" in [c["osm_id"] for c in _after_review[0]] or any(r["id"] == "n2" for r in _after_review[1]): bad.append(("removals", "reviewed removal not honoured"))
+# With the overlay left to the site build, a camp that is excluded and still in OSM stays in the file as before.
+_pub_ex, _ = build_osm.vet_camps([_sample("n4", "Already Excluded", -33.4, 150.5)], [], _corr, _prev, apply=False)
+if [c["osm_id"] for c in _pub_ex] != ["n4"]: bad.append(("vet nsw", "excluded camp dropped from raw file"))
+# A new twin never pushes a published camp out through the same-name duplicate rule.
+_twins = [_sample("n7", "Twin Camp", -33.1, 150.2), _sample("n6", "Twin Camp", -33.1001, 150.2001)]
+if [c["osm_id"] for c in build_osm.dedupe_internal(list(_twins), {"n6"})] != ["n6"]: bad.append(("dedupe", "published twin must win"))
+if [c["osm_id"] for c in build_osm.dedupe_internal(list(_twins))] != ["n7"]: bad.append(("dedupe", "default order changed"))
+# Shrink backstop counts live camps only.
+try:
+  build_osm.check_shrink([{"osm_id": "a%d" % i} for i in range(10)], [{"osm_id": "a1"}], {}, "T")
+  bad.append(("shrink guard", "not raised"))
+except RuntimeError:
+  pass
+build_osm.check_shrink([{"osm_id": "a%d" % i} for i in range(10)], [{"osm_id": "a%d" % i} for i in range(5)], {"a%d" % i: {"exclude": "x"} for i in range(5, 10)}, "T")
+# Reasons name the tag change.
+for _tags, _word in (({"tourism": "camp_site", "name": "X", "access": "private"}, "private"), ({"tourism": "camp_site", "name": "X", "disused": "yes"}, "disused"),
+                     ({"tourism": "hotel", "name": "X"}, "no longer tagged"), ({"tourism": "camp_site", "name": "X Holiday Haven"}, "commercial"), ({"tourism": "camp_site", "name": "X", "fee": "no"}, None)):
+  _why = classify.why_dropped(_tags)
+  if (_word is None and _why) or (_word is not None and _word not in _why): bad.append(("why_dropped", repr(_tags) + " -> " + repr(_why)))
+# NSW and QLD extractors keep the tags of a watched camp that no longer qualifies.
+_ext = object.__new__(build_osm_nsw.Extractor)
+_ext.state_slug = "nsw"
+_ext.watched = {}
+_ext._place = lambda lat, lon: True
+build_osm_nsw.Extractor._watch(_ext, "n", 3, {"tourism": "camp_site", "name": "Gone Private", "access": "private"}, -33.3, 150.4)
+if "private" not in _ext.watched["n3"]["reason"]: bad.append(("extractor watch", "reason"))
+_ext.set_watch = build_osm_nsw.Extractor.set_watch.__get__(_ext)
+_ext.set_watch(["n12", "w34", "new:x", None])
+if _ext.watch != {"n": {12}, "w": {34}}: bad.append(("extractor watch", "set_watch " + repr(_ext.watch)))
+# End to end through refresh_camps with a fake extract in a temp folder.
+with tempfile.TemporaryDirectory() as _rd:
+  _paths = {"osm_camps": os.path.join(_rd, "osm-camps-nsw.json"), "pending": os.path.join(_rd, "pending.json"),
+            "pending_removals": os.path.join(_rd, "removals.json"), "corrections": os.path.join(_rd, "corr.json")}
+  json.dump({"sites": _prev[:5]}, open(_paths["osm_camps"], "w"))
+  json.dump(_corr, open(_paths["corrections"], "w"))
+  class _FakeExtractor:
+    watched = {"n3": {"reason": "tag changed to private (access=private)", "tags": {"access": "private"}}}
+    def set_watch(self, ids): self.ids = set(ids)
+    def run(self, path): return [_sample("n1", "Still There", -33.1, 150.2), _sample("n5", "Merged Away", -33.5, 150.6), _sample("n9", "Brand New", -33.9, 150.9)]
+  _real = (refresh_osm_states._download, refresh_osm_states._extractor, _states_mod.path)
+  refresh_osm_states._download = lambda url, path, min_bytes: path
+  refresh_osm_states._extractor = lambda slug, pbf: (_FakeExtractor(), "note")
+  _states_mod.path = lambda state, key: _paths.get(key) if key in _paths else _real[2](state, key)
+  _quiet, sys.stdout = sys.stdout, io.StringIO()
+  try: refresh_osm_states.refresh_camps("nsw", "x")
+  finally: sys.stdout = _quiet; refresh_osm_states._download, refresh_osm_states._extractor, _states_mod.path = _real
+  _out = json.load(open(_paths["osm_camps"]))
+  _out_ids = sorted(c["osm_id"] for c in _out["sites"])
+  if _out_ids != ["n1", "n2", "n3", "n5"]: bad.append(("refresh_camps removals", "published " + repr(_out_ids)))
+  if [r["id"] for r in json.load(open(_paths["pending"]))["sites"]] != ["n9"]: bad.append(("refresh_camps removals", "addition not pending"))
+  _rm = json.load(open(_paths["pending_removals"]))
+  if sorted(r["id"] for r in _rm["sites"]) != ["n2", "n3"] or _rm["count"] != 2: bad.append(("refresh_camps removals", "removal list"))
+for _slug_name in ("vic", "nsw", "qld"):
+  if not _states_mod.path(_states_mod.by_slug(_slug_name), "pending_removals").endswith("pending-osm-removals-%s.json" % _slug_name): bad.append(("config", _slug_name + " pending_removals path"))
+for _slug_name in ("vic", "nsw", "qld"):
+  _seed = os.path.join(root, "data", "pending-osm-removals-%s.json" % _slug_name)
+  if not os.path.isfile(_seed): bad.append(("refresh-osm.yml", "seed file missing, git add would fail: " + _seed))
+_vic_add = refresh.split("git add", 1)[1].split("git commit", 1)[0]
+for _slug_name in ("vic", "nsw", "qld"):
+  if "pending-osm-removals-%s.json" % _slug_name not in _vic_add: bad.append(("refresh-osm.yml", "git add removals " + _slug_name))
 import check_parksvic
 sample_html = """
 <p>Please note: Princess Margaret Rose Cave Campground remains closed for assessments and upgrade works.</p>

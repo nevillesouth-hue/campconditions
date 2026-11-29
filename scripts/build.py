@@ -1935,7 +1935,7 @@ def flag_attr(c, field):
     if value is False: return "0"
     return ""
 def filters_html(items, types=None):
-    costs = (("free", "Known to be free/donation"), ("paid", "Known to be paid"))
+    costs = (("free", "Known to be free"), ("paid", "Known to be paid"))
     if types is None:
         types = ("Showground", "Council", "Rest area", LABELS.get("type_filter") or "")
     toggles = (("dogs", "Dogs OK"), ("caravans", "Known to suit caravans"), ("motorhomes", "Known to suit motorhomes"))
@@ -4902,7 +4902,7 @@ for name, count in Counter(c.get("category") or "?" for c in camps).most_common(
     print(f"  {count:4d}  {name}")
 print("Filters")
 for label, pred in (
-    ("Cost Known to be free/donation", lambda c: c.get("cost") == "free"),
+    ("Cost Known to be free", lambda c: c.get("cost") == "free"),
     ("Cost Known to be paid", lambda c: c.get("cost") == "paid"),
     ("Cost unknown", lambda c: not c.get("cost")),
     ("Type Showground", lambda c: c.get("type_filter") == "Showground"),

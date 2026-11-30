@@ -12,7 +12,7 @@
    "blocked": false
   }
  },
- "updated": "2026-12-01T01:49:08+11:00",
+ "updated": "2026-12-01T01:49:39+11:00",
  "urls": {
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/firth-park": {
    "state": "vic",
@@ -9284,6 +9284,1167 @@
    "http_status": 403,
    "last_fetched": "2026-12-01T01:49:05+11:00",
    "blocked": true
+  },
+  "https://parks.qld.gov.au/parks/family-islands/camping/coombe-island": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001189"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:06+11:00",
+   "blocked": true
+  },
+  "https://www.singleton.nsw.gov.au/Experience/Visit/Adventure-and-Camping/Lake-St-Clair": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811181854"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:04+11:00",
+   "blocked": false,
+   "final_url": "https://www.singleton.nsw.gov.au/Experience/Facilities-and-Recreation/Lake-St-Clair",
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:49:04+11:00"
+  },
+  "https://www.southburnett.qld.gov.au/Places-and-spaces/Recreation/Dams/Boondooma-Dam": {
+   "state": "qld",
+   "camp_ids": [
+    "w47193719"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:05+11:00",
+   "blocked": false,
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:49:05+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dentons-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0157X-OTHVA-CGDEN"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:06+11:00",
+   "blocked": false,
+   "sha256": "68a961db748b88ac16442cbef9f2b116c56ab08642b777d8504694ccf8ec31d7",
+   "last_changed": "2026-12-01T01:49:06+11:00"
+  },
+  "https://www.swanhill.vic.gov.au/Explore-our-region/Parks-reserves-and-recreation/Nyah-Recreation-Reserve": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808392036"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:05+11:00",
+   "blocked": false,
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:49:05+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/wyperfeld-national-park/where-to-stay/other-camping-areas-in-wyperfeld-national-park": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808392732",
+    "new:snow-drift-camping-area-wyperfeld-national-park"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:06+11:00",
+   "blocked": false,
+   "sha256": "2d3aa1ae863f1bd3adc024a4468d625585335fa4ff74653dc627683501381e6b",
+   "last_changed": "2026-12-01T01:49:06+11:00"
+  },
+  "https://www.sthgrampians.vic.gov.au/Caravan-Parks/Penshurst-Caravan-Park": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808392048"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:07+11:00",
+   "blocked": false,
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:49:07+11:00"
+  },
+  "https://www.tamworthregion.com.au/visit/stay/manilla-freedom-camping": {
+   "state": "nsw",
+   "camp_ids": [
+    "w1029925192"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:06+11:00",
+   "blocked": false,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "last_changed": "2026-12-01T01:49:06+11:00"
+  },
+  "https://www.stgeorgeregion.com.au/listing/wallam-creek-campsite/": {
+   "state": "qld",
+   "camp_ids": [
+    "w1207894823"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:05+11:00",
+   "blocked": false,
+   "sha256": "b229fbf0537cff09c03d869b5eb18e00bef74a5670ee8182b05d5edefbf81638",
+   "last_changed": "2026-12-01T01:49:05+11:00"
+  },
+  "https://parks.qld.gov.au/parks/family-islands/camping/dunk-island-camping-area": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001187"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:14+11:00",
+   "blocked": true
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/yurluk-campground": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:205363"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:14+11:00",
+   "blocked": true
+  },
+  "https://www.towong.vic.gov.au/residents/recreation-and-facilities/parks-playgrounds-and-open-spaces": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808394557"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:14+11:00",
+   "blocked": false,
+   "sha256": "aec4f6079eebca60d552b3462059716676cfc187bfbaa0fa57fced1764f5cfeb",
+   "last_changed": "2026-12-01T01:49:14+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/depot-beach-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0025X-V0756-CGDEP"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:14+11:00",
+   "blocked": false,
+   "sha256": "5bf92ce23ab504224f58feba8071665fba6e3bc11a4427f3a21a7ba9bac11684",
+   "last_changed": "2026-12-01T01:49:14+11:00"
+  },
+  "https://parks.qld.gov.au/parks/family-islands/camping/wheeler-island": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001188"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:15+11:00",
+   "blocked": true
+  },
+  "https://www.swanhill.vic.gov.au/Explore-our-region/Camping-and-caravans": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:14+11:00",
+   "blocked": false,
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:49:14+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/paddling/gunbower-island-canoe-trail": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:4527"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:15+11:00",
+   "blocked": false,
+   "sha256": "657116211e28300fb71d64be5ee4e6459d25bab738ff0976383ee6ac2837caef",
+   "last_changed": "2026-12-01T01:49:15+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/yarrawonga-regional-park/things-to-do/camping": {
+   "state": "vic",
+   "camp_ids": [
+    "n9731618446",
+    "new:brownings-bend-camping-area-yarrawonga-regional-park",
+    "new:little-bruces-camping-area-yarrawonga-regional-park",
+    "new:yarrawonga-common-camping-area-yarrawonga-regional-park"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:14+11:00",
+   "blocked": false,
+   "sha256": "3753991f2a228d6a6ca8f1169e1abe4968181e39f1086335ec5e005373ee2ade",
+   "last_changed": "2026-12-01T01:49:14+11:00"
+  },
+  "https://www.tamworthregion.com.au/visit/stay/split-rock-dam": {
+   "state": "nsw",
+   "camp_ids": [
+    "n8444982326"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:14+11:00",
+   "blocked": false,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "last_changed": "2026-12-01T01:49:14+11:00"
+  },
+  "https://www.visitbrewarrina.com.au/see-and-do/four-mile-reserve": {
+   "state": "nsw",
+   "camp_ids": [
+    "w1050443545"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:14+11:00",
+   "blocked": false,
+   "sha256": "ca9282214687c37d267ac4a9d0c8e64ccdc99646efa30d5d097eb5ff4653d479",
+   "last_changed": "2026-12-01T01:49:14+11:00"
+  },
+  "https://www.toowoombashow.com.au/": {
+   "state": "qld",
+   "camp_ids": [
+    "w42345580"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:14+11:00",
+   "blocked": false,
+   "sha256": "c2737a551f41d458a03ae8c6459566b4075b041deaa04d67d9dc7049727c348a",
+   "last_changed": "2026-12-01T01:49:14+11:00"
+  },
+  "https://www.stgeorgeregion.com.au/wp-content/uploads/2025/03/1.-FINAL-Free-Camp-Map.pdf": {
+   "state": "qld",
+   "camp_ids": [
+    "n1811160173",
+    "n1811190694",
+    "n1811197622",
+    "n1811203451",
+    "n8774090580"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:14+11:00",
+   "blocked": false,
+   "sha256": "54668eb95867600f0a3fa40e00ae7bd954a1c5902fa28cd801523759115e25c8",
+   "last_changed": "2026-12-01T01:49:14+11:00"
+  },
+  "https://parks.qld.gov.au/parks/gheebulum-kunungai-moreton-island/camping/ben-ewa-camping-area": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001504"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:16+11:00",
+   "blocked": true
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/paddling/lake-burrumbeet": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:201427",
+    "dv:201428",
+    "dv:201505",
+    "dv:201506",
+    "dv:201508"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:16+11:00",
+   "blocked": false,
+   "sha256": "f6668293f521df39b50c11e7c8d6752fb3be13852084269281669b6050a58299",
+   "last_changed": "2026-12-01T01:49:16+11:00"
+  },
+  "https://www.towong.vic.gov.au/visitors/public-dumping-points": {
+   "state": "vic",
+   "camp_ids": [
+    "w299167293"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:16+11:00",
+   "blocked": false,
+   "sha256": "4d91a11d654179ede3ed50c5e0b3365aab1170b2e7a6dd2932a06592c3093117",
+   "last_changed": "2026-12-01T01:49:16+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/deua-river-campgrounds": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0047X-V0225-CGDUR"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:16+11:00",
+   "blocked": false,
+   "sha256": "e73c8bd2a981c82f14d264205e4250f0121366b5e9bd4884b774a3d0e67f4380",
+   "last_changed": "2026-12-01T01:49:16+11:00"
+  },
+  "https://www.visitgreaterhume.com.au/Featured-Content/Stay/Camping-Grounds": {
+   "state": "nsw",
+   "camp_ids": [
+    "n11693628772",
+    "n12339137495",
+    "n1811163624",
+    "w211221251",
+    "w310005338"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:16+11:00",
+   "blocked": false,
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:49:16+11:00"
+  },
+  "https://parks.qld.gov.au/parks/gheebulum-kunungai-moreton-island/camping/blue-lagoon-camping-area": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001501"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:18+11:00",
+   "blocked": false,
+   "sha256": "e8d4026c1c5a1c80aae34399d96d20f7d350f7e8259b3c1891153eff633a0b11",
+   "last_changed": "2026-12-01T01:49:18+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/2nd-camping-area-down-stream-from-wasers-beach": {
+   "state": "vic",
+   "camp_ids": [
+    "n7650933911"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:16+11:00",
+   "blocked": false,
+   "sha256": "89bfc20e593b1a04e19c6b5a3754c98e1e33907ba701d4b4e5dc986d388ec705",
+   "last_changed": "2026-12-01T01:49:16+11:00"
+  },
+  "https://www.toowoombashow.com.au/caravans/": {
+   "state": "qld",
+   "camp_ids": [
+    "w1132291841"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:17+11:00",
+   "blocked": false,
+   "final_url": "https://www.toowoombashow.com.au/campgrounds/",
+   "sha256": "3272f3062def49ccb063303ad669673d202bcf1ad2fd2484c35dc0f30cbc35f8",
+   "last_changed": "2026-12-01T01:49:17+11:00"
+  },
+  "https://www.wandiligongcampingground.com.au/": {
+   "state": "vic",
+   "camp_ids": [
+    "n3306987341"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:18+11:00",
+   "blocked": false,
+   "sha256": "c0115921958e88de1190e736af91a5a98de7034aa7b08ac00c2feef7c396d9ee",
+   "last_changed": "2026-12-01T01:49:18+11:00"
+  },
+  "https://www.visitbrewarrina.com.au/see-and-do/historic-barwon-bridge": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811163376"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:17+11:00",
+   "blocked": false,
+   "sha256": "ecbb4f9b609ab7d058f809c57aa42be7348b4201cae768a8437d7e23d5a824ef",
+   "last_changed": "2026-12-01T01:49:17+11:00"
+  },
+  "https://www.walgett.nsw.gov.au/community/facilities/collarenebri-camping-ground-": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811166623"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:18+11:00",
+   "blocked": false,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "last_changed": "2026-12-01T01:49:18+11:00"
+  },
+  "https://parks.qld.gov.au/parks/gheebulum-kunungai-moreton-island/camping/comboyuro-point-camping-area": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001500"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:19+11:00",
+   "blocked": true
+  },
+  "https://www.visitsoutherngrampians.com.au/sites-settings-the-ultimate-caravan-camping-guidefor-the-southern-grampians/": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808392048",
+    "n316599253"
+   ],
+   "http_status": 404,
+   "last_fetched": "2026-12-01T01:49:18+11:00",
+   "blocked": false
+  },
+  "https://www.wandiligongcampingground.com.au/book-now": {
+   "state": "vic",
+   "camp_ids": [
+    "n3306987341"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:20+11:00",
+   "blocked": false,
+   "sha256": "5e707dabac4fdc3f9f562e4b9d00a988c8d6f68d8a098d5bd9f7d96ec7e77421",
+   "last_changed": "2026-12-01T01:49:20+11:00"
+  },
+  "http://www.CMCA.net.au": {
+   "state": "qld",
+   "camp_ids": [
+    "n8034802485"
+   ],
+   "http_status": 500,
+   "last_fetched": "2026-12-01T01:49:20+11:00",
+   "blocked": false,
+   "final_url": "http://www.cmca.net.au/"
+  },
+  "https://www.visitoberon.com/accommodation/camping-caravan-filter/": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811162847",
+    "n1811175188",
+    "n1811186836"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:17+11:00",
+   "blocked": false,
+   "sha256": "c087caa439ceff9d599c8c72ddc3a696953ed8d83da10166f076e8e25bab4ae3",
+   "last_changed": "2026-12-01T01:49:17+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/deua-river-campgrounds/visitor-info": {
+   "state": "nsw",
+   "camp_ids": [
+    "n4618120656"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:19+11:00",
+   "blocked": false,
+   "sha256": "26664a53323090e577dd9b39f0b97505378dd3f002f9cf080066cfe5264023c4",
+   "last_changed": "2026-12-01T01:49:19+11:00"
+  },
+  "https://www.visitgreaterhume.com.au/Featured-Content/Stay/Caravan-Parks": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811170063"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:19+11:00",
+   "blocked": false,
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:49:19+11:00"
+  },
+  "https://parks.qld.gov.au/parks/gheebulum-kunungai-moreton-island/camping/north-east-camping-zone": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001502"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:20+11:00",
+   "blocked": true
+  },
+  "https://www.walgett.nsw.gov.au/community/facilities/walgett-camping-ground-": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811159413"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:20+11:00",
+   "blocked": false,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "last_changed": "2026-12-01T01:49:20+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/3rd-camping-area-downstream-of-wasers": {
+   "state": "vic",
+   "camp_ids": [
+    "n7650933912"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:19+11:00",
+   "blocked": false,
+   "sha256": "e482b6a7fcb7d36eb8212825c12c2b256732fa233da284014eb8dc6fb30e15b8",
+   "last_changed": "2026-12-01T01:49:19+11:00"
+  },
+  "http://www.coolamon.nsw.gov.au/s/DAS-FOR-2025-g5h2.pdf": {
+   "state": "nsw",
+   "camp_ids": [
+    "n8428297774"
+   ],
+   "http_status": 500,
+   "last_fetched": "2026-12-01T01:49:21+11:00",
+   "blocked": false
+  },
+  "http://www.karnkendi.pcsa.org.au/": {
+   "state": "vic",
+   "camp_ids": [
+    "n8042117285"
+   ],
+   "http_status": 500,
+   "last_fetched": "2026-12-01T01:49:21+11:00",
+   "blocked": false
+  },
+  "http://www.shorehamforeshorereserve.com.au/": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808394541"
+   ],
+   "http_status": 500,
+   "last_fetched": "2026-12-01T01:49:21+11:00",
+   "blocked": false
+  },
+  "https://yorke.sa.gov.au/discover/places-to-stay/caravan-parks/": {
+   "state": "sa",
+   "camp_ids": [
+    "node/316602381",
+    "way/1031115298",
+    "way/1061043189",
+    "way/230625504",
+    "way/265749467",
+    "way/265749558",
+    "way/265749559",
+    "way/266076573",
+    "way/266078806",
+    "way/266253613",
+    "way/634552809"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:19+11:00",
+   "blocked": false,
+   "sha256": "204e3b574c0daa409b277ea774ac4a18c18fcaf49435fdd814ecc98f94135a85",
+   "last_changed": "2026-12-01T01:49:19+11:00"
+  },
+  "https://parks.qld.gov.au/parks/gheebulum-kunungai-moreton-island/camping/north-point-tent-site-camping-area": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001498"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:22+11:00",
+   "blocked": true
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/devils-hole-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0266X-V0286-CGDEV"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:21+11:00",
+   "blocked": false,
+   "sha256": "a97bc0af8c3a204d89aed928552aa9794c76aa9239f6c063c4c962e0c50d3ce7",
+   "last_changed": "2026-12-01T01:49:21+11:00"
+  },
+  "https://www.visitsoutherngrampians.com.au/wp-content/uploads/2026/07/Southern-Grampians-Caravan-Camping-Guide.pdf": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808392225",
+    "n316599253",
+    "n4425653690",
+    "n9160300599",
+    "new:coleraine-railway-reserve"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:21+11:00",
+   "blocked": false,
+   "sha256": "4978131c1e4da68b40bdc2f9589253dff76b6de87520dee00fe0bca3c8ed9b4e",
+   "last_changed": "2026-12-01T01:49:21+11:00"
+  },
+  "https://arr.news/2024/06/14/newstead-racecourse-recreation-reserve/": {
+   "state": "vic",
+   "camp_ids": [
+    "n4585081522"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:23+11:00",
+   "blocked": false,
+   "sha256": "7bb65aacb1ed0973bebc72b1eca8e39923f19a8eb28b32fa26c49606a11bc8af",
+   "last_changed": "2026-12-01T01:49:23+11:00"
+  },
+  "https://parks.qld.gov.au/parks/gheebulum-kunungai-moreton-island/camping/north-point-trailer-site-camping-area": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001497"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:23+11:00",
+   "blocked": true
+  },
+  "https://allora.show/camping/": {
+   "state": "qld",
+   "camp_ids": [
+    "n11932150843"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:22+11:00",
+   "blocked": false,
+   "sha256": "3a9b20dd899f775c83f16f1954600249089ce1897e25ff8334faca31ac4207b8",
+   "last_changed": "2026-12-01T01:49:22+11:00"
+  },
+  "https://assets.northofthemurray.com.au/1f8e0221b4fe8/PDF-documents/NoTM-Free-Camp-Guide.pdf": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811181582",
+    "n8083222061",
+    "n8379231900"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:24+11:00",
+   "blocked": false,
+   "sha256": "1c99eec7a8a2828fb92aa9e318d59272757ab8ab4e60e4ff12ae4d0253f1aa87",
+   "last_changed": "2026-12-01T01:49:24+11:00"
+  },
+  "https://parks.qld.gov.au/parks/gheebulum-kunungai-moreton-island/camping/north-west-camping-zone": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001503"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:24+11:00",
+   "blocked": false,
+   "sha256": "a0b5cd45d95f813079b1504d6f0dcbcef96e4320d52fb17e4464e852f2e6b2c2",
+   "last_changed": "2026-12-01T01:49:24+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/diamond-head-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0009X-V0991-CGDIA"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:23+11:00",
+   "blocked": false,
+   "sha256": "86e070d689f9402f89f62abd5c2fb8c355d8adb3df1eb13629b62880613cca50",
+   "last_changed": "2026-12-01T01:49:23+11:00"
+  },
+  "https://yorke.sa.gov.au/discover/things-to-do/bush-camping/": {
+   "state": "sa",
+   "camp_ids": [
+    "node/11710389820",
+    "node/12363801950",
+    "node/12364103690",
+    "node/12364194829",
+    "node/12364250324",
+    "node/1811160338",
+    "node/1811163602",
+    "node/1811175355",
+    "node/1811177091",
+    "node/1811187434",
+    "node/1811194646",
+    "node/1811196910",
+    "node/1811197119",
+    "node/1811197626",
+    "node/1811197659",
+    "node/1811197821",
+    "node/1811203844",
+    "way/1528990593"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:23+11:00",
+   "blocked": false,
+   "sha256": "75a194b44e47636193e8800d6792ca9ccbe4f86e7d689e688a95ad1a4ac02dec",
+   "last_changed": "2026-12-01T01:49:23+11:00"
+  },
+  "https://ardrossancaravanpark.com.au": {
+   "state": "sa",
+   "camp_ids": [
+    "way/265749559"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:22+11:00",
+   "blocked": false,
+   "final_url": "https://www.ardrossancaravanpark.com.au/",
+   "sha256": "05fafebe25f63918d823dfcf64bbc6321a715d51d8080e4b2f2ccd2865405b1f",
+   "last_changed": "2026-12-01T01:49:22+11:00"
+  },
+  "https://balranald.nsw.gov.au/businesses/homebush-hotel-caravan-backpacker-accommodation/": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811178965"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:25+11:00",
+   "blocked": true
+  },
+  "https://parks.qld.gov.au/parks/gheebulum-kunungai-moreton-island/camping/south-west-camping-zone": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001507"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:26+11:00",
+   "blocked": true
+  },
+  "https://balnarring.net/camping/": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808391681"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:24+11:00",
+   "blocked": false,
+   "sha256": "19debfa973d63ada51fde130fbc8717382c7c40c41b0f6b3c5409b6ad7163c6b",
+   "last_changed": "2026-12-01T01:49:24+11:00"
+  },
+  "https://betterboating.vic.gov.au/ramp-upgrades/rocklands-reservoir-hynes-road/": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808391885"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:25+11:00",
+   "blocked": false,
+   "sha256": "7a6ec7f01cf2b9a7be9fcdf2c06121850dbee3bc01bb9c07395439488f2ae87b",
+   "last_changed": "2026-12-01T01:49:25+11:00"
+  },
+  "https://www.visitoberon.com/accommodation/camping-caravanning/oberon-showground-camping/": {
+   "state": "nsw",
+   "camp_ids": [
+    "w345800574"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:21+11:00",
+   "blocked": false,
+   "sha256": "0a914cd839baa60207fd3862495da069ad49974cb241381401e6bd5ecd899ce4",
+   "last_changed": "2026-12-01T01:49:21+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dingo-dell-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0016X-V0031-CGDID"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:26+11:00",
+   "blocked": false,
+   "sha256": "adce77c8e704ecb3ef06018fb18116620a66012ab5a5548687db843b4e1059e1",
+   "last_changed": "2026-12-01T01:49:26+11:00"
+  },
+  "https://parks.qld.gov.au/parks/gheebulum-kunungai-moreton-island/camping/the-wrecks-camping-area": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001505"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:27+11:00",
+   "blocked": false,
+   "sha256": "ce198802b73743cb4f4e59d7e6f4b59e50a82cb121cdebfc5de5e72a0f700de3",
+   "last_changed": "2026-12-01T01:49:27+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/4th-camping-area-down-stream-from-wasers-beach": {
+   "state": "vic",
+   "camp_ids": [
+    "n7650933913"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:22+11:00",
+   "blocked": false,
+   "sha256": "01dd3d6f6b0323484ffc9e5403b4ace1276b6d89e43e389afe0480a9c73303aa",
+   "last_changed": "2026-12-01T01:49:22+11:00"
+  },
+  "https://blayneytouristpark.com.au/rooms-2/": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811162893"
+   ],
+   "http_status": 202,
+   "last_fetched": "2026-12-01T01:49:26+11:00",
+   "blocked": false
+  },
+  "https://book.roommanager.com.au/eight-mile-creek-campground/accommodation/147432": {
+   "state": "sa",
+   "camp_ids": [
+    "node/7134867649"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:27+11:00",
+   "blocked": false,
+   "sha256": "42e192d84e95b664d054edb4c68686f1e8bc08acf64099d0fb285c7822e5b452",
+   "last_changed": "2026-12-01T01:49:27+11:00"
+  },
+  "https://akoonahpark.com.au/": {
+   "state": "vic",
+   "camp_ids": [
+    "w52305483"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:22+11:00",
+   "blocked": false,
+   "sha256": "7e5b0125d132f015edfa53c434fbae5515bb09a6f13f02264a3e5902b935a596",
+   "last_changed": "2026-12-01T01:49:22+11:00"
+  },
+  "https://boonahshowsociety.org.au/caravan-park/": {
+   "state": "qld",
+   "camp_ids": [
+    "n1811163059"
+   ],
+   "http_status": 0,
+   "last_fetched": "2026-12-01T01:49:27+11:00",
+   "blocked": false,
+   "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed c"
+  },
+  "https://parks.qld.gov.au/parks/gheebulum-kunungai-moreton-island/camping/yellow-patch-camping-zone": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001499"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:28+11:00",
+   "blocked": true
+  },
+  "https://bmcc.nsw.gov.au/": {
+   "state": "nsw",
+   "camp_ids": [
+    "n3796302022"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:26+11:00",
+   "blocked": false,
+   "final_url": "https://www.bmcc.nsw.gov.au/",
+   "sha256": "f5cdef8cc6038214d3a71c2ddcb88290cd442ac69aee9ec6ae8035d74638b468",
+   "last_changed": "2026-12-01T01:49:26+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dingo-tops-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0122X-V0406-CGDIN"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:28+11:00",
+   "blocked": false,
+   "sha256": "574a48b1f3bf6fd5cb10a18c8b8ae2d3101c561f0cc281ba779d969eac2a7ddf",
+   "last_changed": "2026-12-01T01:49:28+11:00"
+  },
+  "https://parks.qld.gov.au/parks/girraween/camping/castle-rock-trailer": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001593"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:29+11:00",
+   "blocked": true
+  },
+  "https://blackpointcp.com.au/": {
+   "state": "sa",
+   "camp_ids": [
+    "way/1168442034"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:26+11:00",
+   "blocked": false,
+   "sha256": "74c9d74be5b80db58c144ecb7db209abdec67c597e1f3076553ba9e81d790b6c",
+   "last_changed": "2026-12-01T01:49:26+11:00"
+  },
+  "https://carrathool.nsw.gov.au/services/caravan-parks/": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811193476",
+    "w1570333369"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:29+11:00",
+   "blocked": false,
+   "sha256": "12b996d9c73c760746b2f5edd9489cfe0ab2a75b16e2ee0dd27ffe73fe5afaa1",
+   "last_changed": "2026-12-01T01:49:29+11:00"
+  },
+  "https://bungendoreshowground.com.au/camping-and-caravanning/": {
+   "state": "nsw",
+   "camp_ids": [
+    "w374539053"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:29+11:00",
+   "blocked": false,
+   "sha256": "1718287fc936554a3842eba78358597e422d7fcdf6bfe5bbae2d5d65410b921a",
+   "last_changed": "2026-12-01T01:49:29+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/5th-camping-area-downstream-of-wasers-beach": {
+   "state": "vic",
+   "camp_ids": [
+    "n7650933914"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:28+11:00",
+   "blocked": false,
+   "sha256": "ff811737617d8b9bd55bade42d9845251276fc60eb087ce0e51037592fd916e1",
+   "last_changed": "2026-12-01T01:49:28+11:00"
+  },
+  "https://parks.qld.gov.au/parks/girraween/camping/dingo-swamp-remote": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001591"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:31+11:00",
+   "blocked": true
+  },
+  "https://cabooltureshowgrounds.com.au/camping/": {
+   "state": "qld",
+   "camp_ids": [
+    "w886532524"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:29+11:00",
+   "blocked": false,
+   "sha256": "abb4602df24a1ef87913543a55acf45ea3daf55372096f5429faf98b93fd36a8",
+   "last_changed": "2026-12-01T01:49:29+11:00"
+  },
+  "https://brewarrina.nsw.gov.au/community/goodooga-artesian-bore-baths/": {
+   "state": "nsw",
+   "camp_ids": [
+    "n14246927146"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:28+11:00",
+   "blocked": false,
+   "sha256": "bcae73c65f17266633b9c13be17b0daf05a2cec48075841179020b7a9bd48c3a",
+   "last_changed": "2026-12-01T01:49:28+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/doon-goonge-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0104X-V0553-CGDOO"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:31+11:00",
+   "blocked": false,
+   "sha256": "47dac6621fc6ec04e719787d3c9b76e676876e9436e20e65fbb7c7c8a40a283c",
+   "last_changed": "2026-12-01T01:49:31+11:00"
+  },
+  "https://parks.qld.gov.au/parks/girraween/camping/haydens-flat-remote": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001592"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:32+11:00",
+   "blocked": true
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/6th-camping-area-downstream-of-wasers-beach": {
+   "state": "vic",
+   "camp_ids": [
+    "n7650933915"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:32+11:00",
+   "blocked": false,
+   "sha256": "5bcc3944da0e5fe96ec5082feab6383debb0e7561908ef5456f8925957cf3a84",
+   "last_changed": "2026-12-01T01:49:32+11:00"
+  },
+  "https://charltoncaravanpark.com.au/": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808393381"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:31+11:00",
+   "blocked": false,
+   "sha256": "c47b99c5d0956c32de3cd509fa72dc3673f06cea6a65f4377fec671770cce1e1",
+   "last_changed": "2026-12-01T01:49:31+11:00"
+  },
+  "https://clunesshow.com.au/clunes-showgrounds/facilities": {
+   "state": "vic",
+   "camp_ids": [
+    "n7137607421"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:31+11:00",
+   "blocked": false,
+   "sha256": "a40ab4fcfde9e0f050c521c3319ebde7e9432c3e92e4237ee7978bcddda1859b",
+   "last_changed": "2026-12-01T01:49:31+11:00"
+  },
+  "https://coobowiecaravanpark.com": {
+   "state": "sa",
+   "camp_ids": [
+    "way/634552809"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:31+11:00",
+   "blocked": false,
+   "sha256": "76f4bae430427ebae84fa1973e29ca87b057a420687f0c4efdb7ec032ed5dd66",
+   "last_changed": "2026-12-01T01:49:31+11:00"
+  },
+  "https://dargoriverinn.com.au/accommodation/": {
+   "state": "vic",
+   "camp_ids": [
+    "w390789307"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:33+11:00",
+   "blocked": false,
+   "sha256": "e34778da2db4770b83df0a53f7db25721cb6628cbbe709c2bc80b040f3936372",
+   "last_changed": "2026-12-01T01:49:33+11:00"
+  },
+  "https://parks.qld.gov.au/parks/girraween/camping/haydens-ridge-remote": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001590"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:33+11:00",
+   "blocked": true
+  },
+  "https://cobden.org.au/accommodation/": {
+   "state": "vic",
+   "camp_ids": [
+    "new:cobden-free-camp"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:31+11:00",
+   "blocked": false,
+   "sha256": "3676511cb24d2e76d0d369bce16bdc6667fa1373da74cf775467f4b7e00d03ef",
+   "last_changed": "2026-12-01T01:49:31+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dows-camp": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0035X-V0591-CG004"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:33+11:00",
+   "blocked": false,
+   "sha256": "db386c38d8ac85bda7963cdb7bc6adfa55fafbe37242194a357bbfb35459de69",
+   "last_changed": "2026-12-01T01:49:33+11:00"
+  },
+  "https://centralqueenslandhighlands.com.au/wp-content/uploads/2025/10/202526-Central-Queensland-Highlands-Visitor-Guide-SP.pdf": {
+   "state": "qld",
+   "camp_ids": [
+    "n14158694301",
+    "n1811196499",
+    "n1811201104",
+    "n4431729189",
+    "w1292002291"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:29+11:00",
+   "blocked": false,
+   "sha256": "e27af72e175d93ece67e2b3ea630442406f176e37c7e17b7e76fb72aa1fddf55",
+   "last_changed": "2026-12-01T01:49:29+11:00"
+  },
+  "https://douglas.qld.gov.au/camping-grounds-caravan-parks/": {
+   "state": "qld",
+   "camp_ids": [
+    "n1811205110"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:49:35+11:00",
+   "blocked": true
+  },
+  "https://edithburghcaravanpark.com": {
+   "state": "sa",
+   "camp_ids": [
+    "way/1061043189"
+   ],
+   "http_status": 0,
+   "last_fetched": "2026-12-01T01:49:35+11:00",
+   "blocked": false,
+   "error": "SSLError: HTTPSConnectionPool(host='edithburghcaravanpark.com', port=443): Max r"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/7-mile-flat-camping-area": {
+   "state": "vic",
+   "camp_ids": [
+    "n13399055098"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:34+11:00",
+   "blocked": false,
+   "sha256": "c3c46d82c9f1e6a482f37d78a99d23680ce60a761e4750972a8369975315a73d",
+   "last_changed": "2026-12-01T01:49:34+11:00"
+  },
+  "https://docs.buloke.vic.gov.au/Open/2015/09/ORD_09092015_AGN_AT.htm": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808391811"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:35+11:00",
+   "blocked": false,
+   "sha256": "6048feaae191bf4405863f9136f36d4ca0709def96a73e2dedac433980412f34",
+   "last_changed": "2026-12-01T01:49:35+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dry-creek-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0047X-V0226-CGDRY"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:35+11:00",
+   "blocked": false,
+   "sha256": "80d1d4999d913fbc04f4465d2adedf3fd22bebaec10ec462dc1df3844c8cc3c3",
+   "last_changed": "2026-12-01T01:49:35+11:00"
+  },
+  "https://en.wikipedia.org/wiki/Taylors_Arm,_New_South_Wales": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811197302"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:36+11:00",
+   "blocked": false,
+   "sha256": "2a1f9cbaac5ffd5da78014449af2aa2d9a12a1484cd71f652043181ca52aea4c",
+   "last_changed": "2026-12-01T01:49:36+11:00"
+  },
+  "https://crystalbrookcaravanparksa.au/": {
+   "state": "sa",
+   "camp_ids": [
+    "way/257581740"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:33+11:00",
+   "blocked": false,
+   "sha256": "53a2e0913cfa9073ad0139f3bcdd3f58ee5e9b01679be477ee02e3e318ab860f",
+   "last_changed": "2026-12-01T01:49:33+11:00"
+  },
+  "https://data.thelist.tas.gov.au/datagn/srv/eng/metadata.show?uuid=a17beb43-99c8-43b3-b389-822882c92522": {
+   "state": "tas",
+   "camp_ids": [
+    "TAS-LIST-CA-10621",
+    "TAS-LIST-CA-10701",
+    "TAS-LIST-CA-10702",
+    "TAS-LIST-CA-10703",
+    "TAS-LIST-CA-10704",
+    "TAS-LIST-CA-10705",
+    "TAS-LIST-CA-10708",
+    "TAS-LIST-CA-10711",
+    "TAS-LIST-CA-10811",
+    "TAS-LIST-CA-11110",
+    "TAS-LIST-CA-13166",
+    "TAS-LIST-CA-14761",
+    "TAS-LIST-CA-14849",
+    "TAS-LIST-CA-16568",
+    "TAS-LIST-CA-16623",
+    "TAS-LIST-CA-18005",
+    "TAS-LIST-CA-18624",
+    "TAS-LIST-CA-18765",
+    "TAS-LIST-CA-18766",
+    "TAS-LIST-CA-18767",
+    "TAS-LIST-CA-18773",
+    "TAS-LIST-CA-18774",
+    "TAS-LIST-CA-18775",
+    "TAS-LIST-CA-18776",
+    "TAS-LIST-CA-18777",
+    "TAS-LIST-CA-18779",
+    "TAS-LIST-CA-18790",
+    "TAS-LIST-CA-18791",
+    "TAS-LIST-CA-18793",
+    "TAS-LIST-CA-18797",
+    "TAS-LIST-CA-18798",
+    "TAS-LIST-CA-18803",
+    "TAS-LIST-CA-18806",
+    "TAS-LIST-CA-18807",
+    "TAS-LIST-CA-18810",
+    "TAS-LIST-CA-18812",
+    "TAS-LIST-CA-18814",
+    "TAS-LIST-CA-18816",
+    "TAS-LIST-CA-18817",
+    "TAS-LIST-CA-18818",
+    "TAS-LIST-CA-18820",
+    "TAS-LIST-CA-18821",
+    "TAS-LIST-CA-18822",
+    "TAS-LIST-CA-18824",
+    "TAS-LIST-CA-18826",
+    "TAS-LIST-CA-18830",
+    "TAS-LIST-CA-18854",
+    "TAS-LIST-CA-18855",
+    "TAS-LIST-CA-18857",
+    "TAS-LIST-CA-18858"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:34+11:00",
+   "blocked": false,
+   "sha256": "606638dd79c4bb02e2baf1349bbc68a1dd074303e9516f39a051b6cad730e974",
+   "last_changed": "2026-12-01T01:49:34+11:00"
+  },
+  "https://discoverylagooncampsite.com.au/": {
+   "state": "sa",
+   "camp_ids": [
+    "node/12134993049"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:49:34+11:00",
+   "blocked": false,
+   "sha256": "7c005ff042765f592165091c3fa869247ccb065b937b7cd4cb9bca1ce8356a97",
+   "last_changed": "2026-12-01T01:49:34+11:00"
   }
  }
 }

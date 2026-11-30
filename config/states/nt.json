@@ -15,7 +15,7 @@
     "attribution_form": "Parks and Wildlife Commission of the Northern Territory © Northern Territory Government",
     "attribution_confirmed": true,
     "attribution_note": "Confirmed by NT Parks (Lisa Lemcke, Parks and Wildlife Commission) by email on 26 November 2026. Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/legalcode.",
-    "permission": "Permission from NT Parks (Lisa Lemcke, Parks and Wildlife Commission, Department of Tourism and Hospitality) on 23 November 2026 to use NT Parks booking-system campground names and locations, with a use-with-caution note and her amended coordinates. On 26 November 2026 she confirmed CC BY 4.0 and the credit line.",
+    "permission": "Permission from NT Parks (Lisa Lemcke, Parks and Wildlife Commission, Department of Tourism and Hospitality) on 23 November 2026 to use NT Parks booking-system campground names and locations, with a use-with-caution note and her amended coordinates. On 26 November 2026 she confirmed CC BY 4.0 and the credit line. On 30 November 2026 NT Parks confirmed Matt Wilson was renamed Gumil Campground and that seven amended names are walker-only or tour-group-only camps to leave out.",
     "photos": false,
     "booking_prose": false,
     "licence_name": "CC BY 4.0",
@@ -172,7 +172,7 @@
       {
         "id": "amended_coordinates",
         "ok": true,
-        "detail": "Documented exception. 6 of the 14 amended coordinates match a booking-system campground and are applied. 8 names have no booking-system campground of the same name and are NOT applied and NOT guessed: Ormiston Gorge (Walker), Wallaby Gap (TG), Wallaby Gap, Northern, Southern, Tjenya Falls, Big Horse Creek (TG), Matt Wilson. Nev chose to go live without them on 29 November 2026."
+        "detail": "Closed. All 14 amended names are settled by NT Parks (30 Nov 2026): 7 applied, with Matt Wilson now Gumil Campground, and 7 deliberately excluded as walker-only (Ormiston Gorge (Walker), Wallaby Gap, Northern, Southern, Tjenya Falls) or tour-groups-only (Wallaby Gap (TG), Big Horse Creek (TG)). Coordinates: NT Parks amended locations spreadsheet, 23 Nov 2026."
       },
       {
         "id": "caravan_park_keep",

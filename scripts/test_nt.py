@@ -54,11 +54,17 @@ def test_inventory():
     expect(counted["by_type"]["Free"] == 0 and counted["by_type"]["Donation"] == 0, "no free or donation camps in this list")
     expect(counted["osm_only"] == 0, "no openstreetmap records")
     expect(counted["amended_matched"] == nt_launch_gate.EXPECTED_MATCHES, "amended matches")
-    expect(counted["amended_missed"] == nt_launch_gate.EXPECTED_MISSES, "amended misses")
+    expect(counted["amended_missed"] == nt_launch_gate.EXPECTED_MISSES == [], "no unmatched amended names")
+    expect(counted["amended_excluded"] == nt_launch_gate.EXPECTED_EXCLUDED, "seven amended names are deliberately excluded")
     by_name = {camp["name"]: camp for camp in camps}
     surprise = by_name["Surprise Creek Campground"]
     expect(surprise["lat"] == -13.402855 and surprise["lon"] == 130.784153, "amended surprise creek coordinates")
     expect(surprise["coord_source"] == "amended", "surprise creek marked amended")
+    gumil = by_name["Gumil Campground"]
+    expect(gumil["lat"] == -15.473288018 and gumil["lon"] == 131.299241 and gumil["coord_source"] == "amended", "gumil takes the matt wilson amended coordinates")
+    expect("Matt Wilson" in gumil["coord_note"] and "30 Nov 2026" in gumil["coord_note"] and "23 Nov 2026" in gumil["coord_note"], "gumil coordinate source noted")
+    expect(not any(camp["coord_source"] == "amended" and camp["name"] in nt_launch_gate.EXPECTED_EXCLUDED for camp in camps), "excluded names are never applied")
+    expect(len(camps) == 97, "still 97 camps")
     expect(by_name["Ormiston Gorge campground"]["coord_source"] == "booking", "ormiston keeps the booking coordinate")
     expect("Bridge Creek" not in by_name and not any(camp.get("category") == "Rest area" for camp in camps), "national rest areas are not published")
     expect(all(camp.get("source") == "nt" and camp["id"].startswith("NT-BOOK-") for camp in camps), "only NT Parks booking camps")
@@ -97,7 +103,7 @@ def test_gate():
     by_name = {item["check"]: item for item in gate["checks"]}
     expect(gate["pass"] is False, "gate fails against a dist with no NT pages")
     expect(by_name["attribution_confirmed"]["pass"] is True, "attribution check passes")
-    expect(by_name["amended_coordinates"]["pass"] is True, "amended names are a documented exception")
+    expect(by_name["amended_coordinates"]["pass"] is True, "amended coordinates check passes outright")
     expect(by_name["public_nt"]["pass"] is False, "public check fails when the folder has no NT pages")
     expect(by_name["inventory"]["pass"] and by_name["caravan_park_keep"]["pass"], "inventory and caravan checks pass")
     expect(by_name["extra_source_attribution"]["pass"], "new source attribution is recorded")

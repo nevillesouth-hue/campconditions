@@ -2,7 +2,7 @@
 """Pass/fail checks for a Northern Territory launch. They do not enable the state.
 
 NT Parks confirmed the credit and CC BY 4.0 licence on 26 November 2026. The gate
-still fails while the amended coordinate names are unresolved. The script does not
+passes now that every amended name is applied or deliberately excluded. The script does not
 send mail or create a segment or a topic.
 """
 import argparse
@@ -20,7 +20,10 @@ import states
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORBIDDEN_WORDS = ("held", "disabled", "preview", "rows")
-EXPECTED_MISSES = [
+EXPECTED_MISSES = []
+# NT Parks (Lisa Lemcke) said on 30 Nov 2026 that these seven are walker-only
+# multi-day campgrounds or tour-group-only camps and suggested leaving them out.
+EXPECTED_EXCLUDED = [
     "Ormiston Gorge (Walker) Campground",
     "Wallaby Gap (TG) Campground",
     "Wallaby Gap Campground",
@@ -28,13 +31,23 @@ EXPECTED_MISSES = [
     "Southern Campground",
     "Tjenya Falls Campground",
     "Big Horse Creek (TG) Campground",
-    "Matt Wilson Campground",
 ]
+# Matt Wilson Campground was renamed Gumil Campground (rename confirmed by NT Parks, 30 Nov 2026).
 EXPECTED_MATCHES = [
     "Surprise Creek Campground",
     "Oolloo Crossing Bush Campground",
     "Big Horse Creek Campground",
     "Lupayi Campground",
+    "Matt Wilson Campground",
+    "Butterfly Falls Campground",
+    "Munbililla Campground",
+]
+EXPECTED_APPLIED = [
+    "Surprise Creek Campground",
+    "Oolloo Crossing Bush Campground",
+    "Big Horse Creek Campground",
+    "Lupayi Campground",
+    "Gumil Campground",
     "Butterfly Falls Campground",
     "Munbililla Campground",
 ]
@@ -114,27 +127,28 @@ def _caravan():
 def _amended():
     report = nt_inventory.amended_report()
     matched = [row["name"] for row in report["matched"]]
-    missed = report["missed"]
-    missed_names = [row["name"] for row in missed]
+    missed_names = [row["name"] for row in report["missed"]]
+    excluded = [row["name"] for row in report["excluded"]]
     applied = [
         camp["name"] for camp in nt_inventory.load_camps()
         if camp.get("coord_source") == "amended"
     ]
-    # Documented exception: 6 amended names match a booking campground and are
-    # applied. The other 8 have no booking campground of that name. They are not
-    # applied and not guessed. Nev chose to go live without them on 29 Nov 2026.
-    names_ok = matched == EXPECTED_MATCHES and missed_names == EXPECTED_MISSES and set(applied) == set(EXPECTED_MATCHES)
-    gate = {item.get("id"): item for item in (states.by_slug("nt").get("release") or {}).get("gates") or []}
-    documented = "Documented exception" in (gate.get("amended_coordinates") or {}).get("detail", "")
-    ok = names_ok and documented
-    lines = []
-    for row in missed:
-        lines.append("%s (%s)" % (row["name"], row["note"]))
-    reason = "Documented exception, Nev chose to go live without these 8 names. Not applied, not guessed: " + "; ".join(lines)
-    if not names_ok:
-        reason = "amended match report changed: matched %s; missed %s" % (matched, missed_names)
-    elif not documented:
-        reason = "the exception for the 8 unmatched names is not documented in the NT config"
+    published = {camp["name"] for camp in nt_inventory.load_camps()}
+    # All 14 amended rows are settled: 7 applied (Matt Wilson is Gumil Campground),
+    # 7 deliberately excluded. Nothing is unmatched, so there is no exception.
+    ok = (
+        matched == EXPECTED_MATCHES
+        and missed_names == EXPECTED_MISSES
+        and excluded == EXPECTED_EXCLUDED
+        and sorted(applied) == sorted(EXPECTED_APPLIED)
+        and not (set(EXPECTED_EXCLUDED) & published)
+    )
+    reason = (
+        "All 14 amended names are settled. 7 are applied (Matt Wilson is Gumil Campground, rename confirmed by NT Parks on 30 Nov 2026). "
+        "7 are deliberately excluded as walker-only or tour-groups-only (NT Parks, 30 Nov 2026). None are unmatched."
+    )
+    if not ok:
+        reason = "amended report changed: matched %s; missed %s; excluded %s; applied %s" % (matched, missed_names, excluded, applied)
     return _check("amended_coordinates", ok, reason)
 
 

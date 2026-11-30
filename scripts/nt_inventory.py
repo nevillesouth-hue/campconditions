@@ -46,13 +46,6 @@ CABIN_RE = re.compile(r"\bcabin park\b")
 CHAIN_RE = re.compile(r"\bbig\s*4\b")
 HOTEL_RE = re.compile(r"\b(?:hotel|pub|motel)\b")
 CAMP_RE = re.compile(r"\bcamp|\bcaravan")
-AMENDED_NOTES = {
-    "Ormiston Gorge (Walker) Campground": "The booking list has Ormiston Gorge campground, which is a different name.",
-    "Matt Wilson Campground": "The booking list has Gumil Campground, which is a different name.",
-    "Southern Campground": "The booking list has Southern Lost City Campground, which is a different name.",
-}
-
-
 def _paths():
     files = states.by_slug("nt").get("files") or {}
 
@@ -149,7 +142,21 @@ def load_amended():
         if not name or _norm(name) in seen:
             raise SystemExit("amended coordinate needs one name: %s" % name)
         seen.add(_norm(name))
-        rows.append({"name": name, "lat": float(row["lat"]), "lon": float(row["lon"])})
+        disposition = (row.get("disposition") or "").strip()
+        if disposition not in {"", "rename", "excluded"}:
+            raise SystemExit("unexpected amended disposition for %s" % name)
+        if disposition and not (row.get("note") or "").strip():
+            raise SystemExit("amended %s needs a note: %s" % (disposition, name))
+        if disposition == "rename" and not (row.get("booking_name") or "").strip():
+            raise SystemExit("amended rename needs a booking name: %s" % name)
+        rows.append({
+            "name": name,
+            "lat": float(row["lat"]),
+            "lon": float(row["lon"]),
+            "booking_name": (row.get("booking_name") or "").strip(),
+            "disposition": disposition,
+            "note": (row.get("note") or "").strip(),
+        })
     return rows
 
 
@@ -262,15 +269,29 @@ def extra_holds(parks):
 
 
 def amended_report(records=None):
-    """Match amended coordinates to booking names. A miss is not applied."""
+    """Match amended coordinates to booking names.
+
+    A row matches by its own name, or by booking_name when NT Parks confirmed a
+    rename. A row marked excluded is a deliberate omission (walker-only or
+    tour-groups-only) and is never applied or published. Anything else that
+    does not match is a miss and is not applied.
+    """
     if records is None:
         records = load_booking()
     by_name = {}
     for row in records:
         by_name.setdefault(_norm(row.get("name")), []).append(row)
-    matched, missed = [], []
+    matched, missed, excluded = [], [], []
     for item in load_amended():
-        hits = by_name.get(_norm(item["name"])) or []
+        if item["disposition"] == "excluded":
+            excluded.append({
+                "name": item["name"],
+                "lat": item["lat"],
+                "lon": item["lon"],
+                "note": item["note"],
+            })
+            continue
+        hits = by_name.get(_norm(item["booking_name"] or item["name"])) or []
         if len(hits) == 1:
             matched.append({
                 "name": item["name"],
@@ -278,15 +299,17 @@ def amended_report(records=None):
                 "booking_name": hits[0].get("name"),
                 "lat": item["lat"],
                 "lon": item["lon"],
+                "renamed": item["disposition"] == "rename",
+                "note": item["note"],
             })
         else:
             missed.append({
                 "name": item["name"],
                 "lat": item["lat"],
                 "lon": item["lon"],
-                "note": AMENDED_NOTES.get(item["name"]) or "No booking-system campground uses this name.",
+                "note": "No booking-system campground uses this name.",
             })
-    return {"matched": matched, "missed": missed}
+    return {"matched": matched, "missed": missed, "excluded": excluded}
 
 
 def load_camps(seen=None):
@@ -339,8 +362,10 @@ def load_camps(seen=None):
         if amended:
             lat, lon = amended["lat"], amended["lon"]
             coord_source = "amended"
+            coord_note = amended.get("note") or "NT Parks amended locations spreadsheet, 23 Nov 2026"
         else:
             coord_source = "booking"
+            coord_note = ""
         website = (row.get("place_url") or "").strip()
         if not website.startswith("https://"):
             website = ""
@@ -354,6 +379,7 @@ def load_camps(seen=None):
             "booking_lat": _number(row.get("lat")),
             "booking_lon": _number(row.get("lon")),
             "coord_source": coord_source,
+            "coord_note": coord_note,
             "region": REGION,
             "status": "check",
             "status_label": label,
@@ -430,7 +456,7 @@ def load_camps(seen=None):
 
 load_camps.excluded = []
 load_camps.held = []
-load_camps.amended = {"matched": [], "missed": []}
+load_camps.amended = {"matched": [], "missed": [], "excluded": []}
 
 
 def summary(camps=None):
@@ -472,6 +498,7 @@ def summary(camps=None):
         "out_of_season": sum(1 for camp in camps if camp.get("category") == CATEGORY and not camp.get("in_season")),
         "amended_matched": [row["name"] for row in report.get("matched") or []],
         "amended_missed": [row["name"] for row in report.get("missed") or []],
+        "amended_excluded": [row["name"] for row in report.get("excluded") or []],
         "osm_only": sum(1 for row in load_camps.held if row.get("reason_code") == "osm_only"),
         "commercial_published": parks_without_keep(camps),
     }

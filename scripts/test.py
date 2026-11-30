@@ -3781,7 +3781,7 @@ _about_head = about.split("</head>", 1)[0]
 _about_og = html.unescape(re.search(r'property="og:title" content="([^"]*)"', _about_head).group(1)) if re.search(r'property="og:title"', _about_head) else ""
 _about_tw = html.unescape(re.search(r'name="twitter:title" content="([^"]*)"', _about_head).group(1)) if re.search(r'name="twitter:title"', _about_head) else ""
 _about_og_desc = html.unescape(re.search(r'property="og:description" content="([^"]*)"', _about_head).group(1)) if re.search(r'property="og:description"', _about_head) else ""
-_about_want = "CampConditions.au is a free digest of campground conditions in Victoria, New South Wales, Queensland, South Australia and Tasmania"
+_about_want = "CampConditions.au is a free digest of campground conditions in Victoria, New South Wales, Queensland, South Australia, Tasmania and the Northern Territory"
 if not _about_plain.startswith(_about_want):
   bad.append(("seo", "about h1", _about_plain[:180]))
 if _about_desc != _about_plain or _about_og_desc != _about_plain:

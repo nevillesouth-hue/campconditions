@@ -12,7 +12,7 @@
    "blocked": false
   }
  },
- "updated": "2026-12-01T01:48:09+11:00",
+ "updated": "2026-12-01T01:48:38+11:00",
  "urls": {
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/firth-park": {
    "state": "vic",
@@ -6908,6 +6908,1204 @@
    "blocked": false,
    "sha256": "2b438c27f6abb150409bb4fadce38ff2bdc6efc0118ed95d1a04b972f9fb9409",
    "last_changed": "2026-12-01T01:48:05+11:00"
+  },
+  "https://pointleo.com": {
+   "state": "vic",
+   "camp_ids": [
+    "w189992763"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:04+11:00",
+   "blocked": false,
+   "sha256": "08e19de06edf25c85cfd07b734d063aae9912d1b481a1a21c14e67825d0008f7",
+   "last_changed": "2026-12-01T01:48:04+11:00"
+  },
+  "https://visitparkes.com.au/attractions/bogan-weir/": {
+   "state": "nsw",
+   "camp_ids": [
+    "n9534235257"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:06+11:00",
+   "blocked": false,
+   "sha256": "503baa9d3b49f34be1a851c969e8426f46fed43a54bb9ea1aff393c1ead1a6e8",
+   "last_changed": "2026-12-01T01:48:06+11:00"
+  },
+  "https://parks.qld.gov.au/parks/culgoa-floodplain/camping/redbank-hut": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001325"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:07+11:00",
+   "blocked": true
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/cooleman-mountain-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0018B-V0897-CGCMT",
+    "w893877135"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:06+11:00",
+   "blocked": false,
+   "sha256": "7fcc17bfdcd47986f0703379a4a61b9cf093d5ab833d5009d4318cfa0b9a0bc8",
+   "last_changed": "2026-12-01T01:48:06+11:00"
+  },
+  "https://thepainteddesert.com.au/accommodation/": {
+   "state": "sa",
+   "camp_ids": [
+    "node/1811159653"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:07+11:00",
+   "blocked": false,
+   "sha256": "5b2ceba9a20c486815af7bc2a1a2d436b8eb8768235ec0697dd7a75133857af1",
+   "last_changed": "2026-12-01T01:48:07+11:00"
+  },
+  "https://visitgriffith.com.au/listing/lake-wyangan-free-camp/": {
+   "state": "nsw",
+   "camp_ids": [
+    "w1197831264"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:06+11:00",
+   "blocked": false,
+   "sha256": "24d217f7a212a68d5a28fd03ccc76eeca42a06079761f6bb32ea7151a19cb0a2",
+   "last_changed": "2026-12-01T01:48:06+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/running-creek": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:4689"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:08+11:00",
+   "blocked": true
+  },
+  "https://www.parks.sa.gov.au/parks/ngarkat-conservation-park/booking/73207": {
+   "state": "sa",
+   "camp_ids": [
+    "73207"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:08+11:00",
+   "blocked": false,
+   "sha256": "3a1e6ca3a4e386715ec288f034272199e3c04e16b58ebd815aa3fb9eeadd9e6f",
+   "last_changed": "2026-12-01T01:48:08+11:00"
+  },
+  "https://farinastation.com.au/": {
+   "state": "sa",
+   "camp_ids": [
+    "way/268967250"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:59+11:00",
+   "blocked": false,
+   "sha256": "9c28dbff79c2f2b8a441477d98609ee4da03242cb2af064e004515d74bb66701",
+   "last_changed": "2026-12-01T01:47:59+11:00"
+  },
+  "https://parks.qld.gov.au/parks/currawinya/camping/myninya": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001319"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:15+11:00",
+   "blocked": true
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/sawpit": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:1656"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:15+11:00",
+   "blocked": true
+  },
+  "https://visitparkes.com.au/stay/caravans-camping/": {
+   "state": "nsw",
+   "camp_ids": [
+    "n10046466628",
+    "n1811200081",
+    "n1811200272",
+    "w588017736"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:15+11:00",
+   "blocked": false,
+   "sha256": "aeaf221fdecf4332ba7d21b18b47a258f0efc261da5aad211c29f4f1256f39c8",
+   "last_changed": "2026-12-01T01:48:15+11:00"
+  },
+  "https://www.parks.sa.gov.au/parks/ngarkat-conservation-park/booking/73211": {
+   "state": "sa",
+   "camp_ids": [
+    "73211"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:15+11:00",
+   "blocked": false,
+   "sha256": "40882e6dbae5188dcd24699daf8dee9812646b5d11e9c01e701ebc85bdde8bc6",
+   "last_changed": "2026-12-01T01:48:15+11:00"
+  },
+  "https://visitwagga.com/discover/seendo/product?productId=5aa211c20995eedc735cbd04": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811191154"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:15+11:00",
+   "blocked": true
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/coombadjha-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0061X-V0663-CG002"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:15+11:00",
+   "blocked": false,
+   "sha256": "87faf276a9182c161fda26eeb2a6d8d27e122f93548183c4225f2137d23da46e",
+   "last_changed": "2026-12-01T01:48:15+11:00"
+  },
+  "https://parks.qld.gov.au/parks/currawinya/camping/ourimperee-waterhole": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001323"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:16+11:00",
+   "blocked": true
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/sec-campground": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:9967"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:16+11:00",
+   "blocked": true
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/mount-buangor-national-park/where-to-stay/bailes-camping-area": {
+   "state": "vic",
+   "camp_ids": [
+    "new:bailes-camping-area-mount-buangor-national-park"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:15+11:00",
+   "blocked": false,
+   "sha256": "cc2d9b1d92f244631d668566ba5fe34d14f2edb0bda851fd6ca42b6dcc9f9262",
+   "last_changed": "2026-12-01T01:48:15+11:00"
+  },
+  "https://visitgriffith.com.au/listing/the-willows-free-camp/": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811204989"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:15+11:00",
+   "blocked": false,
+   "sha256": "0525ce2cd626f64626ba21ae6253c95eeb2d15295231a70536500c48c47b3651",
+   "last_changed": "2026-12-01T01:48:15+11:00"
+  },
+  "https://pointleo.com/faqs/": {
+   "state": "vic",
+   "camp_ids": [
+    "w189992763"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:15+11:00",
+   "blocked": false,
+   "sha256": "6c56390c7d9c585dc232f3cddab86b5f38f547d26f7aa4e9cb0719dce488d643",
+   "last_changed": "2026-12-01T01:48:15+11:00"
+  },
+  "https://farinastation.com.au/camping/": {
+   "state": "sa",
+   "camp_ids": [
+    "way/268967250"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:15+11:00",
+   "blocked": false,
+   "sha256": "7ebb083f7fee65324122c315e3b01ae382f82d931e14e143c012d447ff41ea21",
+   "last_changed": "2026-12-01T01:48:15+11:00"
+  },
+  "https://parks.qld.gov.au/parks/currawinya/camping/pump-hole": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001321"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:18+11:00",
+   "blocked": true
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/shippens-flat": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:120027"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:18+11:00",
+   "blocked": true
+  },
+  "https://www.parks.sa.gov.au/parks/ngarkat-conservation-park/booking/73215": {
+   "state": "sa",
+   "camp_ids": [
+    "73215"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:17+11:00",
+   "blocked": false,
+   "sha256": "9b9c27e062586dd387bbd64215399006079f91142464612dd4c84f498e8b9b22",
+   "last_changed": "2026-12-01T01:48:17+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/coorongooba-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0051C-V0049-CGGOO",
+    "n4333315878"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:17+11:00",
+   "blocked": false,
+   "sha256": "60c9ea199bf174416fa1dae0c1944223f82342856c05abec20f298b026151d4b",
+   "last_changed": "2026-12-01T01:48:17+11:00"
+  },
+  "https://woodfordshow.com/show/": {
+   "state": "qld",
+   "camp_ids": [
+    "w433804748"
+   ],
+   "http_status": 202,
+   "last_fetched": "2026-12-01T01:48:18+11:00",
+   "blocked": false
+  },
+  "https://parks.qld.gov.au/parks/curtis-island/camping/joey-lees": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001370"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:19+11:00",
+   "blocked": false,
+   "sha256": "55d7ef3ed1c134d08768718210fec845f0092a7f65d7c9d308cc0ab9806972ef",
+   "last_changed": "2026-12-01T01:48:19+11:00"
+  },
+  "https://visitwagga.com/plan-your-trip/wagga-wagga-visitor-information-centre/faqs/recreational-vehicle-rv-useful-information": {
+   "state": "nsw",
+   "camp_ids": [
+    "w183095961"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:17+11:00",
+   "blocked": false,
+   "sha256": "2ba994afc073ed77758639d64dfd48b30ee1051e35a76c581391205f1dc6a0f2",
+   "last_changed": "2026-12-01T01:48:17+11:00"
+  },
+  "https://wintonwetlands.org.au/camping/": {
+   "state": "vic",
+   "camp_ids": [
+    "n11090763889",
+    "w1196246879",
+    "w1196258392"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:17+11:00",
+   "blocked": false,
+   "sha256": "1524d5b770e44df1b68bd92a19af5385a5099dbb8ef921fe16536c5aede97257",
+   "last_changed": "2026-12-01T01:48:17+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/mount-buangor-national-park/where-to-stay/ferntree-camping-area": {
+   "state": "vic",
+   "camp_ids": [
+    "w158623225"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:18+11:00",
+   "blocked": false,
+   "sha256": "a313f9c9550e6d1378af27905666403ed3267a5f87af0efcf72a573c0f6e20cc",
+   "last_changed": "2026-12-01T01:48:18+11:00"
+  },
+  "https://www.barcoo.qld.gov.au/component/mtree/accommodation/windorah": {
+   "state": "qld",
+   "camp_ids": [
+    "w909457198"
+   ],
+   "http_status": 404,
+   "last_fetched": "2026-12-01T01:48:18+11:00",
+   "blocked": false
+  },
+  "https://www.parks.sa.gov.au/parks/ngarkat-conservation-park/booking/73216": {
+   "state": "sa",
+   "camp_ids": [
+    "73216"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:19+11:00",
+   "blocked": false,
+   "sha256": "b5fcebca625ebcbaaa2ad5843567fe85825892699d186dd63b01c4af4857302e",
+   "last_changed": "2026-12-01T01:48:19+11:00"
+  },
+  "https://www.armidaleshowground.org.au/": {
+   "state": "nsw",
+   "camp_ids": [
+    "w22177431"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:18+11:00",
+   "blocked": false,
+   "sha256": "6a9404223a106bec1f75e17e8ba8751680158a23f38488c6913cd13b706806cf",
+   "last_changed": "2026-12-01T01:48:18+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/coree-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0098X-V0912-CGCOR"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:20+11:00",
+   "blocked": false,
+   "sha256": "7f7ef29b44ad0a15b12b81150d6ba4e85244f4cd7c92e891e716c7605d558dd8",
+   "last_changed": "2026-12-01T01:48:20+11:00"
+  },
+  "https://woodfordshow.com/show/camping/": {
+   "state": "qld",
+   "camp_ids": [
+    "w433804748"
+   ],
+   "http_status": 202,
+   "last_fetched": "2026-12-01T01:48:20+11:00",
+   "blocked": false
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/ski-hut": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:120365"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:19+11:00",
+   "blocked": false,
+   "sha256": "095a050fd6db86747b2b5bc6def78230cbdcdad4b3f8abe920300791661a35fd",
+   "last_changed": "2026-12-01T01:48:19+11:00"
+  },
+  "https://www.parks.sa.gov.au/parks/ngarkat-conservation-park/booking/73217": {
+   "state": "sa",
+   "camp_ids": [
+    "73217"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:21+11:00",
+   "blocked": false,
+   "sha256": "88334be1b928bf0a8a126adc967923ed90fa78a9984175dac2fee394eb62f00a",
+   "last_changed": "2026-12-01T01:48:21+11:00"
+  },
+  "https://www.barcoo.qld.gov.au/component/mtree/all/page1": {
+   "state": "qld",
+   "camp_ids": [
+    "n1811196658"
+   ],
+   "http_status": 404,
+   "last_fetched": "2026-12-01T01:48:21+11:00",
+   "blocked": false
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/mount-buffalo-national-park/where-to-stay/lake-catani-campground": {
+   "state": "vic",
+   "camp_ids": [
+    "n316597266"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:21+11:00",
+   "blocked": false,
+   "sha256": "5cd9b52949496572aace7cb1a7f7f63c5d909fa370822ccf78e247d73a87af7d",
+   "last_changed": "2026-12-01T01:48:21+11:00"
+  },
+  "https://wintonwetlands.org.au/wp-content/uploads/2023/07/WW-Map_2023_WEB.pdf": {
+   "state": "vic",
+   "camp_ids": [
+    "n11090763889",
+    "w1196246879",
+    "w1196258392"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:21+11:00",
+   "blocked": false,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "last_changed": "2026-12-01T01:48:21+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/skipworth-reserve": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:30104"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:23+11:00",
+   "blocked": true
+  },
+  "https://www.bellarinebayside.com.au/bb_park/anderson-reserve/": {
+   "state": "vic",
+   "camp_ids": [
+    "w225052007"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:20+11:00",
+   "blocked": false,
+   "sha256": "a85d123549f503853f651755db57ead704ddc0f44e796695e902942f43057644",
+   "last_changed": "2026-12-01T01:48:20+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/coxs-creek-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0088X-V0037-CG001"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:22+11:00",
+   "blocked": false,
+   "sha256": "302a8765ab3c6a290c901d0afa839dc87341128827412c2680c566ac3b243fc7",
+   "last_changed": "2026-12-01T01:48:22+11:00"
+  },
+  "https://parks.qld.gov.au/parks/curtis-island/camping/turtle-street": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001371"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:20+11:00",
+   "blocked": false,
+   "sha256": "61a65cdba07743cd45272e642876317ed4b10103ddd2c74c1c2669e7660de18f",
+   "last_changed": "2026-12-01T01:48:20+11:00"
+  },
+  "https://www.blandshire.nsw.gov.au/files/sharedassets/public/v/1/tourism/2025-update/barmedman-guide.pdf": {
+   "state": "nsw",
+   "camp_ids": [
+    "n13535832485",
+    "n13535832488"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:23+11:00",
+   "blocked": false,
+   "sha256": "c6682420e6f59295ed4a88cc7b6a637f23f74e596e7d4686141f358075d1d3c3",
+   "last_changed": "2026-12-01T01:48:23+11:00"
+  },
+  "https://www.armidaleshowground.org.au/pages/camping-and-caravanning": {
+   "state": "nsw",
+   "camp_ids": [
+    "n12709333087"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:22+11:00",
+   "blocked": false,
+   "sha256": "78e5d73bbdd49eece164b1b80be59fc63b81b235d5ff6ee9dee28f9f594df3a3",
+   "last_changed": "2026-12-01T01:48:22+11:00"
+  },
+  "https://www.parks.sa.gov.au/parks/ngarkat-conservation-park/booking/73218": {
+   "state": "sa",
+   "camp_ids": [
+    "73218"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:23+11:00",
+   "blocked": false,
+   "sha256": "c0a165db636538c5fbece4f75bdd6a1376bfaeaeaa971b16a5d4c44927674298",
+   "last_changed": "2026-12-01T01:48:23+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/smiths-bridge": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:9963"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:24+11:00",
+   "blocked": true
+  },
+  "https://parks.qld.gov.au/parks/daguilar/camping/archer": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001520"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:25+11:00",
+   "blocked": true
+  },
+  "https://www.bendigoregion.com.au/visit-loddon-valley/loddons-rv-friendly-towns": {
+   "state": "vic",
+   "camp_ids": [
+    "n11464763747",
+    "n1808392075",
+    "new:hard-hill-tourist-reserve-wedderburn"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:23+11:00",
+   "blocked": false,
+   "sha256": "23089abe0fd0d164aaa8a25afe37194f46d592b9aa909a1def2b437bc6a44b0c",
+   "last_changed": "2026-12-01T01:48:23+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/mount-samaria-state-park/things-to-do/camping": {
+   "state": "vic",
+   "camp_ids": [
+    "n2553790377",
+    "new:spring-creek-sawmill-camping-area-mount-samaria-state-park"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:24+11:00",
+   "blocked": false,
+   "sha256": "8949bc39c150c89a93e0e9060397a16357d60b7d9ea73f58a6cd2b258afdaae7",
+   "last_changed": "2026-12-01T01:48:24+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/crowdy-gap-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0009X-V0391-CGGAP"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:25+11:00",
+   "blocked": false,
+   "sha256": "ef545b9c9ce2322c3859b918c265cd6c50b0b85ceb9c269f29a573b9e1797228",
+   "last_changed": "2026-12-01T01:48:25+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/south-maintongoon": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:120573"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:26+11:00",
+   "blocked": true
+  },
+  "https://www.cairns.qld.gov.au/experience-cairns/parks-beaches-community-venues/camping-and-caravan": {
+   "state": "qld",
+   "camp_ids": [
+    "w499187866"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:25+11:00",
+   "blocked": true
+  },
+  "https://www.cabonne.nsw.gov.au/Services/Council-Facilities/Caravan-Parks/Canowindra-Caravan-Park": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811163879"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:24+11:00",
+   "blocked": false,
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:48:24+11:00"
+  },
+  "https://www.bellarinebayside.com.au/holiday-parks-3/camping/": {
+   "state": "vic",
+   "camp_ids": [
+    "w225051932",
+    "w225051933"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:24+11:00",
+   "blocked": false,
+   "sha256": "4459e4713bf00b2f10c9361ef1791decbdcf9d8fe5ee722be719a2829dc086a7",
+   "last_changed": "2026-12-01T01:48:24+11:00"
+  },
+  "https://www.parks.sa.gov.au/parks/ngarkat-conservation-park/booking/86453": {
+   "state": "sa",
+   "camp_ids": [
+    "86453"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:25+11:00",
+   "blocked": false,
+   "sha256": "be2445d5feb2edd6d47fb35e9e791bbac4c74be6ea3ae0f646b53e40e9136218",
+   "last_changed": "2026-12-01T01:48:25+11:00"
+  },
+  "https://parks.qld.gov.au/parks/daguilar/camping/dundas-road-remote": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001513"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:26+11:00",
+   "blocked": true
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/starlings-gap": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:4221"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:27+11:00",
+   "blocked": true
+  },
+  "https://parks.qld.gov.au/parks/daguilar/camping/light-line-remote": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001512"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:27+11:00",
+   "blocked": true
+  },
+  "https://www.parks.sa.gov.au/parks/onkaparinga-river-national-park/booking/92322": {
+   "state": "sa",
+   "camp_ids": [
+    "92322"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:27+11:00",
+   "blocked": false,
+   "sha256": "4953f17adb37f5fb6f7fd0f60f6f067fc4d90428686d413bfbb2e47fa2dde04d",
+   "last_changed": "2026-12-01T01:48:27+11:00"
+  },
+  "https://www.cairns.qld.gov.au/experience-cairns/parks-beaches-community-venues/camping-and-caravan/conditions-of-use-for-council-campgrounds": {
+   "state": "qld",
+   "camp_ids": [
+    "n1811160119",
+    "n316605067"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:27+11:00",
+   "blocked": false,
+   "sha256": "bc23b7d3d9e434917f30ae363a77e903be3d2cee4d2d872dc241cfda189c9bb1",
+   "last_changed": "2026-12-01T01:48:27+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/culgoa-river-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0099X-V0248-CG001"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:27+11:00",
+   "blocked": false,
+   "sha256": "4f9d2f13dfba29a3339e5f1f7fc5455d01cf7fdd08a1f82b47617a56584b5ea4",
+   "last_changed": "2026-12-01T01:48:27+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/stevensons-falls": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:20025"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:28+11:00",
+   "blocked": false,
+   "sha256": "3f1cee9c0408f52357d62cda113cf3aeacf78d181d92d9136e87fa683ea5033f",
+   "last_changed": "2026-12-01T01:48:28+11:00"
+  },
+  "https://www.blandshire.nsw.gov.au/files/sharedassets/public/v/1/tourism/accommodation-guide-march-2025.pdf": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811192501",
+    "n1811204233",
+    "n8295129690",
+    "n8417101499"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:25+11:00",
+   "blocked": false,
+   "sha256": "d1b6efba92cfcc4e8a282ce3737e5dfcc76477038228ad3f480f3658e0f4f144",
+   "last_changed": "2026-12-01T01:48:25+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/murray---sunset-national-park/where-to-stay/camping-in-murray-sunset-national-park": {
+   "state": "vic",
+   "camp_ids": [
+    "n1676319858",
+    "n1676323193",
+    "n1808392185",
+    "n1808393802",
+    "n3762344098",
+    "n7738705057",
+    "n9429838469",
+    "n980292673",
+    "new:army-bridge-camping-area-1-murray-sunset-national-park",
+    "new:army-bridge-camping-area-2-murray-sunset-national-park",
+    "new:barge-bar-camping-area-murray-sunset-national-park",
+    "new:berribee-camping-area-murray-sunset-national-park",
+    "new:black-box-track-camping-area-1-murray-sunset-national-park",
+    "new:black-box-track-camping-area-2-murray-sunset-national-park",
+    "new:carrs-creek-sandbar-camping-area-murray-sunset-national-park",
+    "new:circuit-track-camping-area-murray-sunset-national-park",
+    "new:crankhandle-bend-camping-area-murray-sunset-national-park",
+    "new:goose-neck-rocks-camping-area-murray-sunset-national-park",
+    "new:hide-hole-camping-area-murray-sunset-national-park",
+    "new:higgins-cutting-camping-area-murray-sunset-national-park",
+    "new:high-bank-camping-area-murray-sunset-national-park",
+    "new:kulnine-graves-gate-camping-area-murray-sunset-national-park",
+    "new:lake-victoria-station-sandbar-camping-area-murray-sunset-national-park",
+    "new:lake-walla-walla-camping-area-murray-sunset-national-park",
+    "new:lindsay-point-camping-area-murray-sunset-national-park",
+    "new:lindsay-river-camping-area-murray-sunset-national-park",
+    "new:lindsay-river-mouth-camping-area-murray-sunset-national-park",
+    "new:lindsay-river-pump-shed-camping-area-murray-sunset-national-park",
+    "new:lindsay-river-upstream-camping-area-murray-sunset-national-park",
+    "new:little-mullaroo-creek-junction-camping-area-murray-sunset-national-park",
+    "new:lock-7-boat-ramp-camping-area-murray-sunset-national-park",
+    "new:lock-7-camping-area-murray-sunset-national-park",
+    "new:lock-7-sandbar-camping-area-murray-sunset-national-park",
+    "new:mullaroo-creek-access-1-2-3-4-camping-area-murray-sunset-national-park",
+    "new:mullaroo-creek-access-5-camping-area-murray-sunset-national-park",
+    "new:mullaroo-creek-boat-ramp-camping-area-murray-sunset-national-park",
+    "new:murray-river-746km-camping-area-murray-sunset-national-park",
+    "new:murray-river-747km-camping-area-murray-sunset-national-park",
+    "new:old-mullaroo-bridge-camping-area-murray-sunset-national-park",
+    "new:pelican-point-camping-area-murray-sunset-national-park",
+    "new:pheenys-track-camping-area-murray-sunset-national-park",
+    "new:red-bank-camping-area-murray-sunset-national-park",
+    "new:river-access-1-2-camping-area-murray-sunset-national-park",
+    "new:river-access-3-camping-area-murray-sunset-national-park",
+    "new:river-access-4-5-6-7-8-camping-area-murray-sunset-national-park",
+    "new:river-access-9-10-11-camping-area-murray-sunset-national-park",
+    "new:snake-island-neds-corner-camping-area-murray-sunset-national-park",
+    "new:swifts-creek-track-camping-area-murray-sunset-national-park",
+    "new:upper-potta-camping-area-murray-sunset-national-park",
+    "w1361004609"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:27+11:00",
+   "blocked": false,
+   "sha256": "ce0cf9b80bda1ded2c1c7abf24f9e0ec0c67732f185e288480be76403ec1c2de",
+   "last_changed": "2026-12-01T01:48:27+11:00"
+  },
+  "https://parks.qld.gov.au/parks/daguilar/camping/neurum-creek": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001521"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:29+11:00",
+   "blocked": true
+  },
+  "https://www.cassowarycoast.qld.gov.au/": {
+   "state": "qld",
+   "camp_ids": [
+    "n1811179193"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:27+11:00",
+   "blocked": false,
+   "final_url": "https://www.cassowarycoast.qld.gov.au/Home",
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:48:27+11:00"
+  },
+  "https://www.cabonne.nsw.gov.au/Services/Council-Facilities/Caravan-Parks/Cudal-Caravan-Park": {
+   "state": "nsw",
+   "camp_ids": [
+    "n4053832914"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:27+11:00",
+   "blocked": false,
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:48:27+11:00"
+  },
+  "https://www.bendigoregion.com.au/visit-loddon-valley/skinners-flat-reservoir": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808392109"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:27+11:00",
+   "blocked": false,
+   "sha256": "423022e8589e6c9a13b693c7b835bbaa6619b984c7d140eaa03f3e79adea537d",
+   "last_changed": "2026-12-01T01:48:27+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/stockmans-campground": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:203590"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:30+11:00",
+   "blocked": true
+  },
+  "https://www.parks.sa.gov.au/parks/para-wirra-conservation-park/booking/90928": {
+   "state": "sa",
+   "camp_ids": [
+    "90928"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:29+11:00",
+   "blocked": false,
+   "sha256": "6d2b723d9b6c0cead1317b38c76960a2f2a2894eb82c23f339fc239b6e42be27",
+   "last_changed": "2026-12-01T01:48:29+11:00"
+  },
+  "https://parks.qld.gov.au/parks/daguilar/camping/scrub-road-remote": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001511"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:30+11:00",
+   "blocked": true
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/cutters-camp-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0144X-V0644-CGCUT"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:29+11:00",
+   "blocked": false,
+   "sha256": "2c873c125d1d6904ccd3d4a3b8aa69de38544b2a97e15159761835bd8f0b7b52",
+   "last_changed": "2026-12-01T01:48:29+11:00"
+  },
+  "https://www.christiesbeachtouristpark.com.au/": {
+   "state": "sa",
+   "camp_ids": [
+    "way/189966970"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:29+11:00",
+   "blocked": false,
+   "final_url": "https://www.christiesbeachtouristpark.com.au/Home",
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:48:29+11:00"
+  },
+  "https://www.corinellaforeshore.com.au/": {
+   "state": "vic",
+   "camp_ids": [
+    "w1117308921"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:31+11:00",
+   "blocked": false,
+   "sha256": "6ec7752526eab4cb37df9b8e1e8e505f8619b9861139f8f3525a242ebfa94d30",
+   "last_changed": "2026-12-01T01:48:31+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/store-point-hut": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:6022"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:31+11:00",
+   "blocked": true
+  },
+  "https://www.colacotway.vic.gov.au/News-media/Forrest-Holiday-Park-re-opens-ahead-of-June-long-weekend": {
+   "state": "vic",
+   "camp_ids": [
+    "w280672060"
+   ],
+   "http_status": 404,
+   "last_fetched": "2026-12-01T01:48:30+11:00",
+   "blocked": false
+  },
+  "https://parks.qld.gov.au/parks/daintree/camping/noah-beach": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001154"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:31+11:00",
+   "blocked": true
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/murray-river/attractions/echuca-east-to-barnawartha": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808391671",
+    "n1808392024",
+    "n1808392064",
+    "n1808392098",
+    "n1808393403",
+    "n3645411209",
+    "n3922961128",
+    "n7396529835",
+    "n7396529847",
+    "n7396529869",
+    "n7396581125",
+    "n7396581127",
+    "n7472654655",
+    "n7472732148",
+    "n7472732156",
+    "n7472732157",
+    "n7540061972",
+    "n7540061976",
+    "n7540061982",
+    "n7540061984",
+    "n7540063585",
+    "n7540063626",
+    "n7540063633",
+    "n7540063634",
+    "new:barmah-island-central-camping-area-murray-river",
+    "new:barmah-island-north-camping-area-murray-river",
+    "new:barmah-island-south-camping-area-murray-river",
+    "new:bourkes-beach-camping-area-no-1-murray-river",
+    "new:bourkes-bend-beach-no-2-camping-area-murray-river",
+    "new:bourkes-bend-no-3-beach-camping-area-murray-river",
+    "new:breens-beach-camping-area-murray-river",
+    "new:bruces-beach-no-1-camping-area-murray-river",
+    "new:bruces-beach-no-2-camping-area-murray-river",
+    "new:chinamans-bend-camping-area-yarrawonga-regional-park",
+    "new:cobrawonga-beach-camping-area-no-1-murray-river",
+    "new:forest-beach-camping-area-murray-river",
+    "new:langi-oonah-camping-area-murray-river",
+    "new:long-beach-camping-area-murray-river",
+    "new:point-beach-camping-area-murray-river",
+    "new:pump-beach-camping-area-murray-river",
+    "new:pumphouse-beach-camping-area-murray-river",
+    "new:sharpes-beach-camping-area-murray-river",
+    "new:st-leonards-bend-camping-area-murray-river",
+    "new:twin-knobs-beach-camping-area-river-murray-reserve",
+    "new:weiss-beach-camping-area-murray-river",
+    "new:wide-beach-camping-area-murray-river",
+    "w484342677"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:30+11:00",
+   "blocked": false,
+   "sha256": "be984e42b1bf021f14f46db7662bf0e3753be9622d0bbd71d61ae1bdaf4616ab",
+   "last_changed": "2026-12-01T01:48:30+11:00"
+  },
+  "https://www.parks.sa.gov.au/parks/vulkathunha-gammon-ranges-national-park/booking/73157": {
+   "state": "sa",
+   "camp_ids": [
+    "73157"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:31+11:00",
+   "blocked": false,
+   "sha256": "d6464f33aedcd2ac889130f69607fb97a7ae9ffcbd7f3aab271ee1040a4f4b68",
+   "last_changed": "2026-12-01T01:48:31+11:00"
+  },
+  "https://www.doonreserve.com.au/": {
+   "state": "vic",
+   "camp_ids": [
+    "w406164190"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:31+11:00",
+   "blocked": false,
+   "sha256": "062200bc2f97acf90c0ba05738c0213d32aa8efdd6599c6eaaf439aa54df0b8d",
+   "last_changed": "2026-12-01T01:48:31+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/stringybark-campground": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:4671"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:32+11:00",
+   "blocked": true
+  },
+  "https://www.corinellaforeshore.com.au/caravanpark.html": {
+   "state": "vic",
+   "camp_ids": [
+    "w1117308921"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:32+11:00",
+   "blocked": false,
+   "sha256": "7f867defe7d8ca53a8e2d837dc843cb6a011d618b34c75bd5453f5f7731202a8",
+   "last_changed": "2026-12-01T01:48:32+11:00"
+  },
+  "https://www.cassowarycoast.qld.gov.au/Living-Here/Places-and-Spaces/Camping-facilities": {
+   "state": "qld",
+   "camp_ids": [
+    "n1811179193",
+    "n1811181576"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:31+11:00",
+   "blocked": false,
+   "final_url": "https://www.cassowarycoast.qld.gov.au/Living-Here/Places-and-Spaces/Caravanning-and-Camping",
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:48:31+11:00"
+  },
+  "https://parks.qld.gov.au/parks/dalrymple/camping/burdekin-river": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001227"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:33+11:00",
+   "blocked": true
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/cypress-pine-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0056X-V0667-CG001"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:32+11:00",
+   "blocked": false,
+   "sha256": "46390814bc40e5d04a8ff9499d234c4488178ea8c4cd714ed77467401d8ed1b0",
+   "last_changed": "2026-12-01T01:48:32+11:00"
+  },
+  "https://www.colacotway.vic.gov.au/Recreation-tourism/Tourism/Camping-in-the-Colac-Otway-Shire": {
+   "state": "vic",
+   "camp_ids": [
+    "n10181780598",
+    "n316598860"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:33+11:00",
+   "blocked": false,
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:48:33+11:00"
+  },
+  "https://www.christiesbeachtouristpark.com.au/Accommodation": {
+   "state": "sa",
+   "camp_ids": [
+    "way/189966970"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:32+11:00",
+   "blocked": false,
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:48:32+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/murray-river/attractions/piangil-to-echuca-east": {
+   "state": "vic",
+   "camp_ids": [
+    "n316597990",
+    "n5182531638",
+    "n7540061973",
+    "n7540061974",
+    "n7540061975",
+    "n7540061978",
+    "n7540061981",
+    "n7540061983",
+    "n7540063627",
+    "n7540063628",
+    "n7540063629",
+    "n7540063632",
+    "n9157551420",
+    "new:caelli-lane-loddon-floodway-camping-area-murray-river",
+    "new:junction-park-track-camping-area-murray-river",
+    "new:loddon-floodway-middle-bend-camping-area-murray-river",
+    "new:tolhurst-bend-camping-area-1-baillieu-lagoon-wildlife-reserve-hunting-river-murray-reserve",
+    "new:tolhurst-bend-camping-area-2-river-murray-reserve-baillieu-lagoon-wildlife-reserve-hunting",
+    "new:turner-bend-camping-area-1-river-murray-reserve",
+    "new:turner-bend-camping-area-2-river-murray-reserve",
+    "new:turner-bend-camping-area-3-river-murray-reserve",
+    "new:turner-bend-camping-area-4-river-murray-reserve",
+    "new:turner-bend-camping-area-5-river-murray-reserve",
+    "new:turner-bend-camping-area-6-river-murray-reserve",
+    "new:wills-2-camp-site-river-murray-reserve",
+    "new:wills-bend-camping-area-1-river-murray-reserve",
+    "new:wills-bend-camping-area-river-murray-reserve",
+    "new:windomal-loop-camping-area-murray-river",
+    "new:young-bend-camping-area-1-river-murray-reserve",
+    "new:young-bend-camping-area-2-river-murray-reserve"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:33+11:00",
+   "blocked": false,
+   "sha256": "8528c9c99218720093776941112c26be1253a9b81eb90d8ce7c1b4e6f63fba0d",
+   "last_changed": "2026-12-01T01:48:33+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/tanners-road-campground": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:20697"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:34+11:00",
+   "blocked": true
+  },
+  "https://parks.qld.gov.au/parks/danbulla/camping/curri-curri": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001160"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:34+11:00",
+   "blocked": true
+  },
+  "https://www.parks.sa.gov.au/parks/vulkathunha-gammon-ranges-national-park/booking/73184": {
+   "state": "sa",
+   "camp_ids": [
+    "73184"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:33+11:00",
+   "blocked": false,
+   "sha256": "efe1b30e842495d303de7c9a5c06222f35c2944abb420c78fa4789e8d8417e5b",
+   "last_changed": "2026-12-01T01:48:33+11:00"
+  },
+  "https://www.doonreserve.com.au/camping": {
+   "state": "vic",
+   "camp_ids": [
+    "w406164190"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:34+11:00",
+   "blocked": false,
+   "sha256": "742f5ff9049f8eb272c83a3821d60f8751305ddc5380dc24a1cdf65726fd4908",
+   "last_changed": "2026-12-01T01:48:34+11:00"
+  },
+  "https://www.gwmwater.org.au/water-and-sewerage/our-reservoirs/lake-lonsdale/": {
+   "state": "vic",
+   "camp_ids": [
+    "w1245520603",
+    "w1245520604",
+    "w1245520606",
+    "w1245520607",
+    "w1245520608",
+    "w1246029314",
+    "w1246031007",
+    "w1246031008",
+    "w1246032226"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:34+11:00",
+   "blocked": false,
+   "sha256": "1658d4567b4c65ef537b87afdfd1827aea357d9998e49c9e57333db4b6e8199a",
+   "last_changed": "2026-12-01T01:48:34+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dalmorton-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0669X-V0557-CG001"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:34+11:00",
+   "blocked": false,
+   "sha256": "ce615b944e7d861e989e1824f7e4be600b0c881ecaf323a0f03d91ace85164f7",
+   "last_changed": "2026-12-01T01:48:34+11:00"
+  },
+  "https://parks.qld.gov.au/parks/danbulla/camping/downfall-creek": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000000880"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:35+11:00",
+   "blocked": true
+  },
+  "https://www.gwydir.nsw.gov.au/Venues/Caravan-Parks-and-Campgrounds/Campgrounds": {
+   "state": "nsw",
+   "camp_ids": [
+    "n10160915502",
+    "n10160915506",
+    "n1811193689",
+    "n8828793873",
+    "w953869260",
+    "w953872154",
+    "w953872156",
+    "w953872163"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:34+11:00",
+   "blocked": false,
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:48:34+11:00"
+  },
+  "https://www.euroashow.org.au": {
+   "state": "vic",
+   "camp_ids": [
+    "w222752716"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:34+11:00",
+   "blocked": false,
+   "sha256": "0007c63b0d12b6e9aea4a3e1dcedee020495d23f8c5d605e9e5031bd328ab8e7",
+   "last_changed": "2026-12-01T01:48:34+11:00"
+  },
+  "https://www.parks.sa.gov.au/parks/wild-south-coast-way/booking/140592": {
+   "state": "sa",
+   "camp_ids": [
+    "140592"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:35+11:00",
+   "blocked": false,
+   "sha256": "5e3780d0d27b6779e11d2de0cba0c59b33cc4ee00db80cff714be8d06e210dec",
+   "last_changed": "2026-12-01T01:48:35+11:00"
   }
  }
 }

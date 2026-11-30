@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "note": "State for the monthly camp details recheck (VIC, NSW, QLD, SA, TAS). Fires on the 1st, 2nd and 3rd of each month at 1:30am AEDT. The 2nd and 3rd only finish leftovers, or end quietly once the month is complete. Work in chunks of about 100 URLs and push this branch after each chunk so a stopped run can resume. Seeded 29 Nov 2026 before the first widened run on 1 Dec 2026.",
- "updated": "2026-12-01T02:30:39+11:00",
+ "updated": "2026-12-01T02:31:58+11:00",
  "month": "2026-12",
  "status": "in_progress",
  "chunk_size": 100,
@@ -10,7 +10,7 @@
  "states": {
   "vic": {
    "urls_total": 1045,
-   "urls_done": 1025,
+   "urls_done": 1045,
    "status": "in_progress",
    "changed": [],
    "blocked": [
@@ -107,29 +107,8 @@
     "https://www.exploreoutdoors.vic.gov.au/activities/camping/yurluk-campground",
     "https://www.surfsidepark.com.au/"
    ],
-   "urls_remaining": [
-    "https://www.parks.vic.gov.au/places-to-see/sites/williams-camping-area",
-    "https://www.parks.vic.gov.au/places-to-see/sites/williamsons-beach-camping-area",
-    "https://www.parks.vic.gov.au/places-to-see/sites/wills-2-camp-site-",
-    "https://www.parks.vic.gov.au/places-to-see/sites/wills-bend-camping-area",
-    "https://www.parks.vic.gov.au/places-to-see/sites/wills-bend-camping-area-1",
-    "https://www.parks.vic.gov.au/places-to-see/sites/wilsons-bend-camping-area-",
-    "https://www.parks.vic.gov.au/places-to-see/sites/windmill-point-camping-area",
-    "https://www.parks.vic.gov.au/places-to-see/sites/windomal-loop-camping-area-(piambie)",
-    "https://www.parks.vic.gov.au/places-to-see/sites/wombat-diggings-camping-area",
-    "https://www.parks.vic.gov.au/places-to-see/sites/woolshed-bend-camping-area",
-    "https://www.parks.vic.gov.au/places-to-see/sites/wyuna-track-camping-area-1",
-    "https://www.parks.vic.gov.au/places-to-see/sites/wyuna-track-camping-area-2",
-    "https://www.parks.vic.gov.au/places-to-see/sites/wyuna-track-camping-area-3",
-    "https://www.parks.vic.gov.au/places-to-see/sites/yambuna-track-camping-area",
-    "https://www.parks.vic.gov.au/places-to-see/sites/yarrawonga-common-camping-area",
-    "https://www.parks.vic.gov.au/places-to-see/sites/young-bend-camping-area-1-",
-    "https://www.parks.vic.gov.au/places-to-see/sites/young-bend-camping-area-2",
-    "https://www.parks.vic.gov.au/places-to-see/sites/yungera-creek-camping-area",
-    "https://www.parks.vic.gov.au/places-to-see/sites/zanettis-no,-d-,-1-camping-area",
-    "https://www.parks.vic.gov.au/where-to-stay"
-   ],
-   "fetch_status": "in_progress",
+   "urls_remaining": [],
+   "fetch_status": "fetched",
    "broken": [
     "http://www.karnkendi.pcsa.org.au/",
     "http://www.shorehamforeshorereserve.com.au/",

@@ -12,7 +12,7 @@
    "blocked": false
   }
  },
- "updated": "2026-12-01T02:30:39+11:00",
+ "updated": "2026-12-01T02:31:58+11:00",
  "urls": {
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/firth-park": {
    "state": "vic",
@@ -24758,6 +24758,262 @@
    "blocked": false,
    "sha256": "0f83758de5cfeb75fa613e89496b0b3ec834715bde21ec4a44c346ded5c86434",
    "last_changed": "2026-12-01T02:30:35+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/williams-camping-area": {
+   "state": "vic",
+   "camp_ids": [
+    "n7357268576"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:30:44+11:00",
+   "blocked": false,
+   "sha256": "adcc1d4cd4a763acb96e40445ab09b2edbbdb40d1424b323d1bb8c32e3fbdf48",
+   "last_changed": "2026-12-01T02:30:44+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/williamsons-beach-camping-area": {
+   "state": "vic",
+   "camp_ids": [
+    "new:williamsons-beach-camping-area-lake-hindmarsh-lake-reserve-wimmera-river-heritage-river"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:30:47+11:00",
+   "blocked": false,
+   "sha256": "d94cc755887c0953bee2a6f6edc977208a715d1cce0e83846fccc7491f224289",
+   "last_changed": "2026-12-01T02:30:47+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/wills-2-camp-site-": {
+   "state": "vic",
+   "camp_ids": [
+    "new:wills-2-camp-site-river-murray-reserve"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:30:50+11:00",
+   "blocked": false,
+   "sha256": "e75d1b058098f9c53f5953654d64fb226a30d1ef36d47043e20721d8f909e085",
+   "last_changed": "2026-12-01T02:30:50+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/wills-bend-camping-area": {
+   "state": "vic",
+   "camp_ids": [
+    "new:wills-bend-camping-area-river-murray-reserve"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:30:52+11:00",
+   "blocked": false,
+   "sha256": "af317f73beec3c0ed871c0635c1bb590cbd501b49c6e60ada03f89426a4368e6",
+   "last_changed": "2026-12-01T02:30:52+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/wills-bend-camping-area-1": {
+   "state": "vic",
+   "camp_ids": [
+    "new:wills-bend-camping-area-1-river-murray-reserve"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:30:59+11:00",
+   "blocked": false,
+   "sha256": "f914661c5f73f9d901fca43cdd5eeea133a54188e99a8985fe8d2dd9358e623c",
+   "last_changed": "2026-12-01T02:30:59+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/wilsons-bend-camping-area-": {
+   "state": "vic",
+   "camp_ids": [
+    "new:wilsons-bend-camping-area-warby-ovens-national-park"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:31:01+11:00",
+   "blocked": false,
+   "sha256": "bde12ab252ed4dbb7dd18212c5ee0c3fb572f320c21952868a5f3b52c05a8019",
+   "last_changed": "2026-12-01T02:31:01+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/windmill-point-camping-area": {
+   "state": "vic",
+   "camp_ids": [
+    "new:windmill-point-camping-area-murray-sunset-national-park"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:31:08+11:00",
+   "blocked": false,
+   "sha256": "d74afcba7fdbe089a6d068fe65389bcd1f072b20ce8a28c92af1bfdfda58fede",
+   "last_changed": "2026-12-01T02:31:08+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/windomal-loop-camping-area-(piambie)": {
+   "state": "vic",
+   "camp_ids": [
+    "new:windomal-loop-camping-area-murray-river"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:31:11+11:00",
+   "blocked": false,
+   "sha256": "d8e1f92dae3c3a053fefffd1040e68c923d92247b7a11c2263175c316062f6ca",
+   "last_changed": "2026-12-01T02:31:11+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/wombat-diggings-camping-area": {
+   "state": "vic",
+   "camp_ids": [
+    "new:wombat-diggings-camping-area-chiltern-mt-pilot-national-park"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:31:18+11:00",
+   "blocked": false,
+   "sha256": "c9a72ea44cdd1bb59b52c2a977061f8ad0e9b3824f83b7ec93666e25894747f4",
+   "last_changed": "2026-12-01T02:31:18+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/woolshed-bend-camping-area": {
+   "state": "vic",
+   "camp_ids": [
+    "new:woolshed-bend-camping-area-lower-goulburn-national-park-lower-goulburn-national-park-goulburn-river-heritage-river"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:31:21+11:00",
+   "blocked": false,
+   "sha256": "47dcb954b9090ec0ec78da65bd072d5dea327c409708d172643994c78f6099fd",
+   "last_changed": "2026-12-01T02:31:21+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/wyuna-track-camping-area-1": {
+   "state": "vic",
+   "camp_ids": [
+    "new:wyuna-track-camping-area-1-lower-goulburn-national-park-goulburn-river-heritage-river"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:31:27+11:00",
+   "blocked": false,
+   "sha256": "0505311891d3d8f659bf5d7b9f7a93999d884e314a62eddbf1e3a6bad6e2f54b",
+   "last_changed": "2026-12-01T02:31:27+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/wyuna-track-camping-area-2": {
+   "state": "vic",
+   "camp_ids": [
+    "new:wyuna-track-camping-area-2-goulburn-river-heritage-river-lower-goulburn-national-park"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:31:30+11:00",
+   "blocked": false,
+   "sha256": "db768f3bec243e0f50934314a2293cd6fa0a91b3bb1a4d1fa753fcf56fe774d4",
+   "last_changed": "2026-12-01T02:31:30+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/wyuna-track-camping-area-3": {
+   "state": "vic",
+   "camp_ids": [
+    "new:wyuna-track-camping-area-3-goulburn-river-heritage-river-lower-goulburn-national-park"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:31:33+11:00",
+   "blocked": false,
+   "sha256": "f41b47b621b385baadeeb76cc34b3eee055aaed33b32c3ad52459fbafbef5f85",
+   "last_changed": "2026-12-01T02:31:33+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/yambuna-track-camping-area": {
+   "state": "vic",
+   "camp_ids": [
+    "new:yambuna-track-camping-area-goulburn-river-heritage-river-lower-goulburn-national-park"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:31:35+11:00",
+   "blocked": false,
+   "sha256": "6050c54fe6e2af23faf5d5b1480def7efcd19db5d7eb0da16998968b9d83757f",
+   "last_changed": "2026-12-01T02:31:35+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/yarrawonga-common-camping-area": {
+   "state": "vic",
+   "camp_ids": [
+    "new:yarrawonga-common-camping-area-yarrawonga-regional-park"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:31:38+11:00",
+   "blocked": false,
+   "sha256": "8f56bab4055379c94515be5bae5b2ab0516cb66450cfc6def5ced5023fb389d4",
+   "last_changed": "2026-12-01T02:31:38+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/young-bend-camping-area-1-": {
+   "state": "vic",
+   "camp_ids": [
+    "new:young-bend-camping-area-1-river-murray-reserve"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:31:41+11:00",
+   "blocked": false,
+   "sha256": "3ef097436b70aaf1720da7ff2475c113de47008687d6f737b0e3e6624c3325f0",
+   "last_changed": "2026-12-01T02:31:41+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/young-bend-camping-area-2": {
+   "state": "vic",
+   "camp_ids": [
+    "new:young-bend-camping-area-2-river-murray-reserve"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:31:45+11:00",
+   "blocked": false,
+   "sha256": "70ce1228d7f895cb7172c2773bc72e72d3bf156ba43b606ade30377d8629de08",
+   "last_changed": "2026-12-01T02:31:45+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/yungera-creek-camping-area": {
+   "state": "vic",
+   "camp_ids": [
+    "new:yungera-creek-camping-area-river-murray-reserve"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:31:48+11:00",
+   "blocked": false,
+   "sha256": "74ae07e5594d0a74ce39a09800114194e327c1922f5f2460bedbea408225f84c",
+   "last_changed": "2026-12-01T02:31:48+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/zanettis-no,-d-,-1-camping-area": {
+   "state": "vic",
+   "camp_ids": [
+    "n3645411209"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:31:51+11:00",
+   "blocked": false,
+   "sha256": "345dddbf9f42c1028e570ae8adce3cc324ae388ffd82ce3af5f166e73c4a0d3f",
+   "last_changed": "2026-12-01T02:31:51+11:00"
+  },
+  "https://www.parks.vic.gov.au/where-to-stay": {
+   "state": "vic",
+   "camp_ids": [
+    "n1382891277",
+    "n1382894524",
+    "n1382904277",
+    "n1808391759",
+    "n1808391826",
+    "n1808391956",
+    "n1808391995",
+    "n1808392044",
+    "n1808392047",
+    "n1808392134",
+    "n1808392654",
+    "n1808393497",
+    "n1808394728",
+    "n3105067751",
+    "n316596629",
+    "n316596637",
+    "n316596877",
+    "n316598091",
+    "n316598097",
+    "n316599373",
+    "n316599502",
+    "n3507702732",
+    "n8444624045",
+    "w116094685",
+    "w116434764",
+    "w130361873",
+    "w132188749",
+    "w1343925855",
+    "w341098663",
+    "w341098664",
+    "w341098666",
+    "w36336385",
+    "w46868840",
+    "w46949845",
+    "w47033920",
+    "w562979579",
+    "w562981262"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T02:31:54+11:00",
+   "blocked": false,
+   "sha256": "35ba72f7b5ad674a5e6d03401a8ae2d375db54f42f5e250699135135826fd196",
+   "last_changed": "2026-12-01T02:31:54+11:00"
   }
  }
 }

@@ -12,7 +12,7 @@
    "blocked": false
   }
  },
- "updated": "2026-12-01T01:47:40+11:00",
+ "updated": "2026-12-01T01:48:09+11:00",
  "urls": {
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/firth-park": {
    "state": "vic",
@@ -5734,6 +5734,1180 @@
    "blocked": false,
    "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
    "last_changed": "2026-12-01T01:47:36+11:00"
+  },
+  "https://www.parks.sa.gov.au/parks/lincoln-national-park/booking/73120": {
+   "state": "sa",
+   "camp_ids": [
+    "73120"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:37+11:00",
+   "blocked": false,
+   "sha256": "c2b7050c067d06e3049d6539cf82be6817498eeddc26188777b485dc131cbdfc",
+   "last_changed": "2026-12-01T01:47:37+11:00"
+  },
+  "https://www.tr.qld.gov.au/facilities-recreation/sport-recreation/lakes-dams/14109-camping-in-the-toowoomba-region": {
+   "state": "qld",
+   "camp_ids": [
+    "w139825005"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:37+11:00",
+   "blocked": false,
+   "final_url": "https://www.tr.qld.gov.au/Places-and-activities/Sport-and-recreation",
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:47:37+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/lake-hindmarsh-lake-reserve": {
+   "state": "vic",
+   "camp_ids": [
+    "new:williamsons-beach-camping-area-lake-hindmarsh-lake-reserve-wimmera-river-heritage-river"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:33+11:00",
+   "blocked": false,
+   "sha256": "f230fa3513799caa98635f0b0b52d102eb5450c8f58e696d1d8244449db69918",
+   "last_changed": "2026-12-01T01:47:33+11:00"
+  },
+  "https://www.visitcowra.com.au/cowra-van-park/": {
+   "state": "nsw",
+   "camp_ids": [
+    "w395089866"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:36+11:00",
+   "blocked": false,
+   "sha256": "59b0b910cc0bd5e037b26f2961f6d5d15eda35c4bc287e87524da1563ee36096",
+   "last_changed": "2026-12-01T01:47:36+11:00"
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/neebs-waterhole": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001622"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:38+11:00",
+   "blocked": false,
+   "sha256": "0b1206d491c5180625ac80273b72c9ff4c6cd6b35fc0ae730177af7d680fafa8",
+   "last_changed": "2026-12-01T01:47:38+11:00"
+  },
+  "https://www.visitwestwimmera.com.au/See-and-do/Adventure/Camping": {
+   "state": "vic",
+   "camp_ids": [
+    "new:moore-mooree-reserve"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:37+11:00",
+   "blocked": false,
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:47:37+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/otooles-campground": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:5699"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:38+11:00",
+   "blocked": false,
+   "sha256": "0578e34085db036fe6634d3bddd082ea7e47373ff4fffaf4663f1c18ba4015aa",
+   "last_changed": "2026-12-01T01:47:38+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/caryapundy-lookout-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N1205X-V0933-CGPAR"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:38+11:00",
+   "blocked": false,
+   "sha256": "ca557a4e533da01320d3fa9ad257d6dc47451255aaaf4523c7874eb93fe752cb",
+   "last_changed": "2026-12-01T01:47:38+11:00"
+  },
+  "http://www.derm.qld.gov.au/parks/benarkin/camping.html#clancys_camping_area": {
+   "state": "qld",
+   "camp_ids": [
+    "w46604473"
+   ],
+   "http_status": 500,
+   "last_fetched": "2026-12-01T01:47:45+11:00",
+   "blocked": false
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/poverty-point-cooloola": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001448"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:47:45+11:00",
+   "blocked": true
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/owens-hill": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:8371"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:47:45+11:00",
+   "blocked": true
+  },
+  "https://www.visitwestwimmera.com.au/Stay/Edenhope/Edenhope-Lakeside-Tourist-Park": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808391819"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:45+11:00",
+   "blocked": false,
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:47:45+11:00"
+  },
+  "https://www.parks.sa.gov.au/parks/lincoln-national-park/booking/73125": {
+   "state": "sa",
+   "camp_ids": [
+    "73125"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:45+11:00",
+   "blocked": false,
+   "sha256": "b91fcab99c121506c3f10ee331ea923a8050d3031007e492c3e4fa8d918e38b3",
+   "last_changed": "2026-12-01T01:47:45+11:00"
+  },
+  "https://www.visitgoondiwindiregion.com/Plan/RV-caravan-tips": {
+   "state": "qld",
+   "camp_ids": [
+    "n1811197142"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:45+11:00",
+   "blocked": false,
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:47:45+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/cascades-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0048B-V0159-PACSD-CGCSD",
+    "N0266X-V0301-CGCAS",
+    "n316586521"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:45+11:00",
+   "blocked": false,
+   "sha256": "c021162b95b3cf4ced4ef9769bcdb8f105a653b15e1775f68d13948dfb7881f9",
+   "last_changed": "2026-12-01T01:47:45+11:00"
+  },
+  "http://www.derm.qld.gov.au/parks/girraween/camping.html": {
+   "state": "qld",
+   "camp_ids": [
+    "n1104735539",
+    "w566678126"
+   ],
+   "http_status": 500,
+   "last_fetched": "2026-12-01T01:47:46+11:00",
+   "blocked": false
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/teewah-beach-1": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001452"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:47:46+11:00",
+   "blocked": true
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/parkers-flat": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:8375"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:47:46+11:00",
+   "blocked": true
+  },
+  "https://www.visithay.com.au/stay/venue/maude-hotel-and-caravan-park/": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811186375"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:38+11:00",
+   "blocked": false,
+   "sha256": "8e9a19d78f1c118ca313cc01d70863b1a6fcf2a18b8f7d05337f3aa961abaf61",
+   "last_changed": "2026-12-01T01:47:38+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/lake-tyers-state-park/things-to-do/camping": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808392151",
+    "n2852358827",
+    "n2852358828",
+    "n2852358829",
+    "n3790897840"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:45+11:00",
+   "blocked": false,
+   "sha256": "7318d11b5046383aca2dcf8d81ed94d8a37daa485014127051562e35807b89d3",
+   "last_changed": "2026-12-01T01:47:45+11:00"
+  },
+  "https://www.visitcowra.com.au/gooloogong/": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811177368"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:45+11:00",
+   "blocked": false,
+   "sha256": "0ee75e696d731b951210338927772d8e0eac119e0cd723a267adc64a598f1c8d",
+   "last_changed": "2026-12-01T01:47:45+11:00"
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/teewah-beach-2": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001453"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:47:48+11:00",
+   "blocked": true
+  },
+  "https://www.parks.sa.gov.au/parks/lincoln-national-park/booking/73128": {
+   "state": "sa",
+   "camp_ids": [
+    "73128"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:47+11:00",
+   "blocked": false,
+   "sha256": "b485282007f2aee82307c9ec685e9582bc86cca873604f66bae71b590fd11248",
+   "last_changed": "2026-12-01T01:47:47+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/picnic-point-campground": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:8208"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:48+11:00",
+   "blocked": false,
+   "sha256": "ea8e19f28aaac921428dec946ac05f385b57643a15c3d47c81ed7e7893d0be8e",
+   "last_changed": "2026-12-01T01:47:48+11:00"
+  },
+  "https://www.visitwestwimmera.com.au/Stay/Minimay/Lake-Charlegrark-Caravan-Park": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808391934"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:47+11:00",
+   "blocked": false,
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "last_changed": "2026-12-01T01:47:47+11:00"
+  },
+  "https://www.visithay.com.au/stay/venue/sandy-point-camp-ground/": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811194309"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:48+11:00",
+   "blocked": false,
+   "sha256": "8d6fb16f88400fb868162a56f9c9898bb63eee0ea4d56a5f3544cde8ca0fd449",
+   "last_changed": "2026-12-01T01:47:48+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/cattai-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0079X-V1003-CGCAT"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:47+11:00",
+   "blocked": false,
+   "sha256": "f17468218c2cbf94e8f61350ac978b4abbc2ddc6132d06d8d9c5e8fe8d6f1935",
+   "last_changed": "2026-12-01T01:47:47+11:00"
+  },
+  "https://book.bookeasy.com/agent/eyre-peninsula/10733449/accom/farm-beach-campground/142882": {
+   "state": "sa",
+   "camp_ids": [
+    "node/1811174435"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:47+11:00",
+   "blocked": false,
+   "sha256": "26fe5239d0c28ad478ff6a0b06206faac042db2ddf40fa10579bbf9f29d1292d",
+   "last_changed": "2026-12-01T01:47:47+11:00"
+  },
+  "https://alpanastation.com/": {
+   "state": "sa",
+   "camp_ids": [
+    "node/1811158994"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:47+11:00",
+   "blocked": false,
+   "sha256": "8c31defcca31467118bafffebd96773b7b65c1e098825bd0a8328a4a3905c29a",
+   "last_changed": "2026-12-01T01:47:47+11:00"
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/teewah-beach-3": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001456"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:47:49+11:00",
+   "blocked": true
+  },
+  "https://captainsflat.org.au/camping": {
+   "state": "nsw",
+   "camp_ids": [
+    "n3780223749"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:50+11:00",
+   "blocked": false,
+   "sha256": "faf1d0dadca90e03b23a6e56d75858cfca204fe08bd6d31ba29ca0236656f4eb",
+   "last_changed": "2026-12-01T01:47:50+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/little-desert-national-park/where-to-stay/ackle-bend-camping-area": {
+   "state": "vic",
+   "camp_ids": [
+    "w36336389"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:48+11:00",
+   "blocked": false,
+   "sha256": "ad010c018ae545130d11f3c8bf240cc412bb3d75dd9b95bbb173c481d4938dd5",
+   "last_changed": "2026-12-01T01:47:48+11:00"
+  },
+  "https://www.parks.sa.gov.au/parks/lincoln-national-park/booking/73129": {
+   "state": "sa",
+   "camp_ids": [
+    "73129"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:49+11:00",
+   "blocked": false,
+   "sha256": "73c228d05ad1a00f4bcd5fd24708709c32029fffd6fb423ef302f3baeee939bd",
+   "last_changed": "2026-12-01T01:47:49+11:00"
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/teewah-beach-4": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001457"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:47:50+11:00",
+   "blocked": true
+  },
+  "https://camperdownshowgrounds.com.au": {
+   "state": "vic",
+   "camp_ids": [
+    "w137483219"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:50+11:00",
+   "blocked": false,
+   "sha256": "19d359243fce1897822ae259357fce82ef378d7ea4658ecee4f5faaa20fc87b4",
+   "last_changed": "2026-12-01T01:47:50+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/cawndilla-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0017X-V0267-CGAWN"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:50+11:00",
+   "blocked": false,
+   "sha256": "db056b18360b238f9807c85bde71b1e25fc8cd9ddcbdfc3311e8577a34c4f34f",
+   "last_changed": "2026-12-01T01:47:50+11:00"
+  },
+  "https://captainsflat.org.au/camping/": {
+   "state": "nsw",
+   "camp_ids": [
+    "n3780223749"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:51+11:00",
+   "blocked": false,
+   "sha256": "faf1d0dadca90e03b23a6e56d75858cfca204fe08bd6d31ba29ca0236656f4eb",
+   "last_changed": "2026-12-01T01:47:51+11:00"
+  },
+  "https://book.bookeasy.com/agent/eyre-peninsula/10733449/accom/point-drummond-campground/142878": {
+   "state": "sa",
+   "camp_ids": [
+    "node/1811192471"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:50+11:00",
+   "blocked": false,
+   "sha256": "991bba5fe4c854a603dd1653be7ce8e89f780dd00254270caa74d44a1349513c",
+   "last_changed": "2026-12-01T01:47:50+11:00"
+  },
+  "https://alpanastation.com/camp/": {
+   "state": "sa",
+   "camp_ids": [
+    "node/1811158994"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:50+11:00",
+   "blocked": false,
+   "sha256": "7f1a789ea92d8aceee1931196e3e571d84fbca797fffb3989cda66ab27c1942b",
+   "last_changed": "2026-12-01T01:47:50+11:00"
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/teewah-beach-5": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001458"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:47:51+11:00",
+   "blocked": true
+  },
+  "https://www.parks.sa.gov.au/parks/lincoln-national-park/booking/73130": {
+   "state": "sa",
+   "camp_ids": [
+    "73130"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:51+11:00",
+   "blocked": false,
+   "sha256": "1da911d0eb943cb138b8ad6a2afce4a7dc5856d7c4b186554faaffcf1cdff5bb",
+   "last_changed": "2026-12-01T01:47:51+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/pinnibar-gibsons-hut": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:120357"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:49+11:00",
+   "blocked": false,
+   "sha256": "6ca2a782cc42724aa32695a8a8f0972297f44d08cdd0afde0def451f345add5d",
+   "last_changed": "2026-12-01T01:47:49+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/little-desert-national-park/where-to-stay/camping-in-little-desert-national-park": {
+   "state": "vic",
+   "camp_ids": [
+    "n2909005261",
+    "new:broughtons-waterhole-camping-area-little-desert-national-park",
+    "new:red-gum-swamp-camping-area-little-desert-national-park",
+    "new:stans-camp-little-desert-national-park"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:51+11:00",
+   "blocked": false,
+   "sha256": "e417a4003c4ca99a04f386528b0ff14f9551573fc8c5a61ac8e7b3d796eaf13b",
+   "last_changed": "2026-12-01T01:47:51+11:00"
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/upper-noosa-river-13": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001462"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:47:53+11:00",
+   "blocked": true
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/clover-flat-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0018C-V0904-CGCLF"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:52+11:00",
+   "blocked": false,
+   "sha256": "1a373ee6c9bd786cbed1819891bc27228e2ae38c5ea61a6ab98482d6d1a2ebb3",
+   "last_changed": "2026-12-01T01:47:52+11:00"
+  },
+  "https://camperdownshowgrounds.com.au/wp-content/uploads/2025/02/Hire-agreement-inc.-nfp-2024-1.pdf": {
+   "state": "vic",
+   "camp_ids": [
+    "w137483219"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:52+11:00",
+   "blocked": false,
+   "sha256": "db3a9367c3d8f71e66e983d13bc0a100451e6ce7a17ca414b6d93c46c3e07ac8",
+   "last_changed": "2026-12-01T01:47:52+11:00"
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/upper-noosa-river-15": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001461"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:47:54+11:00",
+   "blocked": true
+  },
+  "https://www.parks.sa.gov.au/parks/lincoln-national-park/booking/73131": {
+   "state": "sa",
+   "camp_ids": [
+    "73131"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:53+11:00",
+   "blocked": false,
+   "sha256": "faa4200a95a9d4c4d25cdd8b1d5579420ad7d8d9db81d694770412cfe03aff14",
+   "last_changed": "2026-12-01T01:47:53+11:00"
+  },
+  "https://buchan.vic.au/": {
+   "state": "vic",
+   "camp_ids": [
+    "w659480663"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:48+11:00",
+   "blocked": false,
+   "sha256": "5a0b5c93ec4c9ccc155d57de2f232b82508c024b73492aff2c5c650e3952b405",
+   "last_changed": "2026-12-01T01:47:48+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/lower-glenelg-national-park/where-to-stay/forest-south-campground": {
+   "state": "vic",
+   "camp_ids": [
+    "n599198047"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:54+11:00",
+   "blocked": false,
+   "sha256": "6c7e6fcd4d9a8df24a7d93d0fe26ac491ef3c37c3417588f9e6fca49dfd04e01",
+   "last_changed": "2026-12-01T01:47:54+11:00"
+  },
+  "https://discover.data.vic.gov.au/dataset/recreation-assets": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:10109",
+    "dv:10142",
+    "dv:10172",
+    "dv:10265",
+    "dv:10368",
+    "dv:10512",
+    "dv:10516",
+    "dv:10549",
+    "dv:10906",
+    "dv:1174",
+    "dv:1178",
+    "dv:1197",
+    "dv:1199",
+    "dv:120022",
+    "dv:120024",
+    "dv:120025",
+    "dv:120026",
+    "dv:120203",
+    "dv:120234",
+    "dv:120257",
+    "dv:120350",
+    "dv:120351",
+    "dv:121024",
+    "dv:1311",
+    "dv:1457",
+    "dv:201493",
+    "dv:205164",
+    "dv:205382",
+    "dv:21016",
+    "dv:2501",
+    "dv:30043",
+    "dv:30123",
+    "dv:30147",
+    "dv:30155",
+    "dv:40012",
+    "dv:40025",
+    "dv:4539",
+    "dv:4590",
+    "dv:4597",
+    "dv:4599",
+    "dv:4784",
+    "dv:4786",
+    "dv:4976",
+    "dv:50011",
+    "dv:50303",
+    "dv:50322",
+    "dv:50452",
+    "dv:50462",
+    "dv:50688",
+    "dv:50735"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:52+11:00",
+   "blocked": false,
+   "sha256": "5acb71a7458845e2ccc5528b80acdbc78ce62eca2ae5becacfd8fc71a281b411",
+   "last_changed": "2026-12-01T01:47:52+11:00"
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/upper-noosa-river-2": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001470"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:47:55+11:00",
+   "blocked": true
+  },
+  "https://experiencesomerset.com.au/products/kilcoy-showground/": {
+   "state": "qld",
+   "camp_ids": [
+    "n1811180695"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:53+11:00",
+   "blocked": false,
+   "sha256": "00702b4a7ccb6f30ce9fe08c28e4d8dffb5cf69a64e20e299686aecc926d409f",
+   "last_changed": "2026-12-01T01:47:53+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/coach-and-horses-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0175X-V0275-CGCOA"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:54+11:00",
+   "blocked": false,
+   "sha256": "6525447766e4fdaf8a66da6d13e2008c0e110c7a3c007a09cdbbd070304b9f60",
+   "last_changed": "2026-12-01T01:47:54+11:00"
+  },
+  "https://experiencewentworth.com.au/Pages/StayRelax/HolidayParksCamping/Fort-Courage-Caravan-Park.aspx": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811175325"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:54+11:00",
+   "blocked": false,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "last_changed": "2026-12-01T01:47:54+11:00"
+  },
+  "https://www.parks.sa.gov.au/parks/lincoln-national-park/booking/85938": {
+   "state": "sa",
+   "camp_ids": [
+    "85938"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:55+11:00",
+   "blocked": false,
+   "sha256": "4e661d735ce725b38f84fe09cb30bf642db6cde42a43d62452db84a44eca148e",
+   "last_changed": "2026-12-01T01:47:55+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/pioneer-bridges": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:206597"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:53+11:00",
+   "blocked": false,
+   "sha256": "64bb618b4024ecf23b862d43f7979aa49ef10a39666472518af90de9f0cf79d4",
+   "last_changed": "2026-12-01T01:47:53+11:00"
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/upper-noosa-river-3": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001469"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:57+11:00",
+   "blocked": false,
+   "sha256": "d52c9ded087a8641d4e7c92a8354093ccfadbd20b409b47ce1ac6526fc82f1a4",
+   "last_changed": "2026-12-01T01:47:57+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/lower-glenelg-national-park/where-to-stay/great-south-west-walk": {
+   "state": "vic",
+   "camp_ids": [
+    "n316599378"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:56+11:00",
+   "blocked": false,
+   "sha256": "8866fc468e34b5dd36b6f3aad2d78cbc941b54bdb84b477aa2113d7e622532d1",
+   "last_changed": "2026-12-01T01:47:56+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/poplars-reserve": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:5555"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:58+11:00",
+   "blocked": false,
+   "sha256": "38341eef8ad696d5d0a9f7e1d03a0891627a7b881b4cf66b39af2703fdeb5a77",
+   "last_changed": "2026-12-01T01:47:58+11:00"
+  },
+  "https://cowardsprings.com.au/": {
+   "state": "sa",
+   "camp_ids": [
+    "node/430096355"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:52+11:00",
+   "blocked": false,
+   "sha256": "8e0ddf30e2f3cb29eb256d9a1de7bec6c6a30deef9c27550b10e1125d15b629a",
+   "last_changed": "2026-12-01T01:47:52+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/cod-hole-campground-and-picnic-area": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0109B-V0562-CGCOD"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:57+11:00",
+   "blocked": false,
+   "sha256": "a787434b1960451898a38443350e5ce196c6c63043b3f8be20e72b8f3024d84e",
+   "last_changed": "2026-12-01T01:47:57+11:00"
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/upper-noosa-river-4": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001468"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:47:58+11:00",
+   "blocked": true
+  },
+  "https://discover.data.vic.gov.au/dataset/recreation-sites": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:10109",
+    "dv:10126",
+    "dv:10142",
+    "dv:10172",
+    "dv:10265",
+    "dv:10368",
+    "dv:10412",
+    "dv:10415",
+    "dv:10419",
+    "dv:10422",
+    "dv:10425",
+    "dv:10512",
+    "dv:10516",
+    "dv:10527",
+    "dv:10546",
+    "dv:10549",
+    "dv:10906",
+    "dv:11039",
+    "dv:1142",
+    "dv:1143",
+    "dv:1146",
+    "dv:1157",
+    "dv:1170",
+    "dv:1174",
+    "dv:1175",
+    "dv:1178",
+    "dv:1179",
+    "dv:1183",
+    "dv:1195",
+    "dv:1196",
+    "dv:1197",
+    "dv:1199",
+    "dv:120022",
+    "dv:120024",
+    "dv:120025",
+    "dv:120026",
+    "dv:120031",
+    "dv:120040",
+    "dv:120200",
+    "dv:120203",
+    "dv:120215",
+    "dv:120221",
+    "dv:120228",
+    "dv:120229",
+    "dv:120234",
+    "dv:120241",
+    "dv:120257",
+    "dv:120350",
+    "dv:120351",
+    "dv:120368"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:56+11:00",
+   "blocked": false,
+   "sha256": "5c338535b54cd00528a3c122b18fc46fc54cba03f016ddc7f438c45abe875b79",
+   "last_changed": "2026-12-01T01:47:56+11:00"
+  },
+  "https://experiencewentworth.com.au/Pages/StayRelax/HolidayParksCamping/Pooncarie-Multi-Purpose-Park.aspx": {
+   "state": "nsw",
+   "camp_ids": [
+    "n1811191280"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:57+11:00",
+   "blocked": false,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "last_changed": "2026-12-01T01:47:57+11:00"
+  },
+  "https://www.parks.sa.gov.au/parks/little-dip-conservation-park/booking/71627": {
+   "state": "sa",
+   "camp_ids": [
+    "71627"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:58+11:00",
+   "blocked": false,
+   "sha256": "04f2230bdcdfdd85a2984055ff385946dbc42cd8369d7de0550ab89ad957d7d2",
+   "last_changed": "2026-12-01T01:47:58+11:00"
+  },
+  "https://experiencesomerset.com.au/stay/caravan-and-camping/": {
+   "state": "qld",
+   "camp_ids": [
+    "n1811187312",
+    "n1811192487",
+    "n1811194865",
+    "n1811195462",
+    "n2293365461",
+    "n2293511634",
+    "n583465818",
+    "n708682813",
+    "n730504974",
+    "w737439032"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:57+11:00",
+   "blocked": false,
+   "sha256": "324c1b826c8dec6ef8ee3f44e161eabaf1688866dd41c2f52f7332eb86ad89f8",
+   "last_changed": "2026-12-01T01:47:57+11:00"
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/upper-noosa-river-5": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001467"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:47:59+11:00",
+   "blocked": true
+  },
+  "https://forrestholidaypark.com.au/": {
+   "state": "vic",
+   "camp_ids": [
+    "w280672060"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:00+11:00",
+   "blocked": true
+  },
+  "https://www.parks.sa.gov.au/parks/little-dip-conservation-park/booking/71629": {
+   "state": "sa",
+   "camp_ids": [
+    "71629"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:59+11:00",
+   "blocked": false,
+   "sha256": "cbf1e5d109b3ddd2ab3e0f2903b5bd8a5e8302fcc9fca287136ff69c6fdae9ed",
+   "last_changed": "2026-12-01T01:47:59+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/colo-meroo-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0051A-V0012-CGCOL"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:59+11:00",
+   "blocked": false,
+   "sha256": "7c606c6db7a45dab5ef567c440384ce43f0baf9052667b246d6018c5d65d2d7c",
+   "last_changed": "2026-12-01T01:47:59+11:00"
+  },
+  "https://cowardsprings.com.au/info/": {
+   "state": "sa",
+   "camp_ids": [
+    "node/430096355"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:59+11:00",
+   "blocked": false,
+   "sha256": "2c13d22159c9bb7ce6eea07b4edde5ccac45f8f3c9e78c0ad37de18a57360989",
+   "last_changed": "2026-12-01T01:47:59+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/lower-glenelg-national-park/where-to-stay/princess-margaret-rose-cave-campground": {
+   "state": "vic",
+   "camp_ids": [
+    "n316599357"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:59+11:00",
+   "blocked": false,
+   "sha256": "3186145d2db5f49aef3dd831288c0272112e8a824843dcdf19d090c4dc7f461a",
+   "last_changed": "2026-12-01T01:47:59+11:00"
+  },
+  "https://flindersbushretreats.com.au/": {
+   "state": "sa",
+   "camp_ids": [
+    "node/1811204997"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:59+11:00",
+   "blocked": false,
+   "sha256": "8ec7a38a5480970b90a88a4163014460304bfd26a3182e7b128723e482bd44f0",
+   "last_changed": "2026-12-01T01:47:59+11:00"
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/upper-noosa-river-8": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001464"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:01+11:00",
+   "blocked": true
+  },
+  "https://buchan.vic.au/wp-content/uploads/2024/07/Buchan-Rec-Reserve-and-Hall-Casual-Hire-Agreement-and-Price-List-April-2024.pdf": {
+   "state": "vic",
+   "camp_ids": [
+    "w659480663"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:56+11:00",
+   "blocked": false,
+   "sha256": "678e7bc9fc2a447ac95bd1318c2aafb2e0fdd6c606c06a93e7985298217ca6f1",
+   "last_changed": "2026-12-01T01:47:56+11:00"
+  },
+  "https://forrestholidaypark.com.au/accommodation/caravanning-camping/": {
+   "state": "vic",
+   "camp_ids": [
+    "w280672060"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:01+11:00",
+   "blocked": true
+  },
+  "https://gluepot.org/": {
+   "state": "sa",
+   "camp_ids": [
+    "node/431468297",
+    "node/431468450",
+    "node/431485964"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:02+11:00",
+   "blocked": false,
+   "sha256": "910589b2d904cb8f1fbb2982dbe903ebbef7ae0bcdb38c32d9147a1119b0eb87",
+   "last_changed": "2026-12-01T01:48:02+11:00"
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/upper-noosa-river-9": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001463"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:02+11:00",
+   "blocked": true
+  },
+  "https://www.parks.sa.gov.au/parks/mount-remarkable-national-park/booking/67320": {
+   "state": "sa",
+   "camp_ids": [
+    "67320"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:01+11:00",
+   "blocked": false,
+   "sha256": "c9e5dded6a30788bfddd8cb63073d3ba16a6dc07f1dec143d680a1f5958a24b3",
+   "last_changed": "2026-12-01T01:48:01+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/congo-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0095X-V0234-CGCON"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:02+11:00",
+   "blocked": false,
+   "sha256": "d3f4bc70c7854c755270e27c7e97a4f14a4fa70ecf86366b50fe872038d4e839",
+   "last_changed": "2026-12-01T01:48:02+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/razorback-hut": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:4731"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:47:59+11:00",
+   "blocked": false,
+   "sha256": "f392c780f8ec6a22a1db0841d0b7899548a507f9b9bfa5181eec64dd7d97310a",
+   "last_changed": "2026-12-01T01:47:59+11:00"
+  },
+  "https://flindersbushretreats.com.au/bush-camping/": {
+   "state": "sa",
+   "camp_ids": [
+    "node/1811204997"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:02+11:00",
+   "blocked": false,
+   "sha256": "cac0f0eb4cadc4d78bc8e227d2c27cff12b68b5835bf6735b838e63bc95f98a6",
+   "last_changed": "2026-12-01T01:48:02+11:00"
+  },
+  "https://parks.qld.gov.au/parks/cooloola/camping/wandi-waterhole": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001465"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:03+11:00",
+   "blocked": true
+  },
+  "https://lockhart.nsw.gov.au/": {
+   "state": "nsw",
+   "camp_ids": [
+    "n4333617456"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:02+11:00",
+   "blocked": false,
+   "sha256": "2cc25844449888e3c09fb0200cc08b799cedbd4753d181ab75e8d23d46e2b308",
+   "last_changed": "2026-12-01T01:48:02+11:00"
+  },
+  "https://gluepot.org/visit-us/camping-information/": {
+   "state": "sa",
+   "camp_ids": [
+    "node/431468297",
+    "node/431468450",
+    "node/431485964"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:03+11:00",
+   "blocked": false,
+   "sha256": "ce5ab2ed8dea6cc601b3e19ca432bd1946ec789749da4344a2eac6420c7478f5",
+   "last_changed": "2026-12-01T01:48:03+11:00"
+  },
+  "https://parkweb.vic.gov.au/explore/parks/french-island-national-park/things-to-do/fairhaven": {
+   "state": "vic",
+   "camp_ids": [
+    "w242167583"
+   ],
+   "http_status": 0,
+   "last_fetched": "2026-12-01T01:48:03+11:00",
+   "blocked": false,
+   "error": "SSLError: HTTPSConnectionPool(host='parkweb.vic.gov.au', port=443): Max retries "
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/marlo-coastal-reserve/where-to-stay/corringle-foreshore-campground": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808391787"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:02+11:00",
+   "blocked": false,
+   "sha256": "0accf2f6e1ffb84366881e4d7e3019bebc75869cd68b2a9ec29b5b6d3f009461",
+   "last_changed": "2026-12-01T01:48:02+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/richards": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:2136"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:04+11:00",
+   "blocked": true
+  },
+  "https://parks.qld.gov.au/parks/crows-nest/camping/crows-nest-falls": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001614"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:04+11:00",
+   "blocked": true
+  },
+  "https://www.parks.sa.gov.au/parks/mount-remarkable-national-park/booking/69837": {
+   "state": "sa",
+   "camp_ids": [
+    "69837"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:03+11:00",
+   "blocked": false,
+   "sha256": "362d6d98601d1def8c7d70584c6d7d7c7a43a3a5e33b2b99346e5ae3041bb750",
+   "last_changed": "2026-12-01T01:48:03+11:00"
+  },
+  "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/cooinbil-hut-campground": {
+   "state": "nsw",
+   "camp_ids": [
+    "N0018B-V0897-CGCOO",
+    "w583649679"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:04+11:00",
+   "blocked": false,
+   "sha256": "07dbc4b12cefe6763ebe6da3afd1c7068931ebecb449524620ca4f499be293ee",
+   "last_changed": "2026-12-01T01:48:04+11:00"
+  },
+  "https://lockhart.nsw.gov.au/business-investment/lockhart-caravan-park/": {
+   "state": "nsw",
+   "camp_ids": [
+    "w346879608"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:04+11:00",
+   "blocked": false,
+   "sha256": "fbffb207a0c7b435105e480649056d5316d065d50a3ae252bb51439d47fd4dc1",
+   "last_changed": "2026-12-01T01:48:04+11:00"
+  },
+  "https://parkweb.vic.gov.au/explore/parks/mount-granya-state-park/things-to-do/cottontree-creek": {
+   "state": "vic",
+   "camp_ids": [
+    "n1808392755"
+   ],
+   "http_status": 0,
+   "last_fetched": "2026-12-01T01:48:05+11:00",
+   "blocked": false,
+   "error": "SSLError: HTTPSConnectionPool(host='parkweb.vic.gov.au', port=443): Max retries "
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/rocklands-reservoir-camping": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:9967"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:05+11:00",
+   "blocked": true
+  },
+  "https://parks.qld.gov.au/parks/culgoa-floodplain/camping/nebine-creek": {
+   "state": "qld",
+   "camp_ids": [
+    "111009000001324"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:06+11:00",
+   "blocked": true
+  },
+  "https://thepainteddesert.com.au/": {
+   "state": "sa",
+   "camp_ids": [
+    "node/1811159653"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:05+11:00",
+   "blocked": false,
+   "sha256": "de56cdc469354adf2115342fbb2cdb8c09dc6e5f4c4d1f62a0de53c272711929",
+   "last_changed": "2026-12-01T01:48:05+11:00"
+  },
+  "https://www.parks.sa.gov.au/parks/newland-head-conservation-park/booking/73191": {
+   "state": "sa",
+   "camp_ids": [
+    "73191"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:06+11:00",
+   "blocked": false,
+   "sha256": "f34873076da229e1499d8cce1eeac4dca55651b69997ad281cc1e7984d227487",
+   "last_changed": "2026-12-01T01:48:06+11:00"
+  },
+  "https://www.exploreoutdoors.vic.gov.au/activities/camping/rocky-ned-campground": {
+   "state": "vic",
+   "camp_ids": [
+    "dv:203813",
+    "dv:203814"
+   ],
+   "http_status": 403,
+   "last_fetched": "2026-12-01T01:48:07+11:00",
+   "blocked": true
+  },
+  "https://www.parks.vic.gov.au/places-to-see/parks/mitchell-river-national-park/things-to-do/camping": {
+   "state": "vic",
+   "camp_ids": [
+    "n4756284375",
+    "w1240332843",
+    "w466311096"
+   ],
+   "http_status": 200,
+   "last_fetched": "2026-12-01T01:48:05+11:00",
+   "blocked": false,
+   "sha256": "2b438c27f6abb150409bb4fadce38ff2bdc6efc0118ed95d1a04b972f9fb9409",
+   "last_changed": "2026-12-01T01:48:05+11:00"
   }
  }
 }

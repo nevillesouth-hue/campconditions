@@ -114,7 +114,7 @@ def bind(state):
 
 bind(statecfg.enabled()[0])
 OSM_CATEGORIES = ["Free", "Camping area", "Donation", "Showground", "Council park", "Council park (leased)", "Rest area", "Pub stay", PV_LABEL]
-CAT_LABEL = {"free": "Free", "donation": "Donation", "showground": "Showground", "council_park": "Council park", "council_park_leased": "Council park (leased)", "rest_area": "Rest area", "pub_stay": "Pub stay", "park_campground": PV_LABEL, "osm_camp": "Camp"}
+CAT_LABEL = {"free": "Free", "donation": "Donation", "showground": "Showground", "council_park": "Council park", "council_park_leased": "Council park (leased)", "rest_area": "Rest area", "pub_stay": "Pub stay", "park_campground": PV_LABEL, "osm_camp": "Camp", "camping_area": "Camping area"}
 
 def _read_response(url, headers=None, timeout=90):
     base = {"User-Agent": "CampConditions.au/0.1 (+https://campconditions.au)", "Accept-Encoding": "gzip"}
@@ -752,7 +752,8 @@ def assign_filters(camp):
         return camp
     fee = str(camp.get("fee_type") or "").strip().lower()
     cat = camp.get("category") or ""
-    if fee == "paid" or cat in (PV_LABEL, "Camping area"):
+    # "Camping area" is a place label, not a fee. Only fee_type paid (or a Parks Victoria paid camp) is known paid.
+    if fee == "paid" or cat == PV_LABEL:
         camp["cost"] = "paid"
     elif fee in ("free", "donation") or cat == "Donation":
         camp["cost"] = "free"

@@ -1250,9 +1250,9 @@ if townmod.place_rank({"place": "town", "name": "Bendigo"}) != 0 or townmod.plac
 if townmod.place_rank({"place": "isolated_dwelling", "name": "X"}) is not None: bad.append(("towns", "skip"))
 before = os.path.getmtime(corr_path)
 corrections = json.load(open(corr_path, encoding="utf-8"))
-if not isinstance(corrections, dict) or len(corrections) != 1340 or "drop" in corrections or "overrides" in corrections:
+if not isinstance(corrections, dict) or len(corrections) != 1362 or "drop" in corrections or "overrides" in corrections:
   bad.append(("corrections", "shape"))
-if sum(1 for v in corrections.values() if isinstance(v, dict) and v.get("exclude")) != 220: bad.append(("corrections", "exclusions"))
+if sum(1 for v in corrections.values() if isinstance(v, dict) and v.get("exclude")) != 235: bad.append(("corrections", "exclusions"))
 if corrections.get("w1474028458", {}).get("exclude") is not True or "no-private-caravan-parks" not in str(corrections.get("w1474028458", {}).get("exclude_reason")):
   bad.append(("corrections", "browns water holes"))
 if corrections.get("w204763505", {}).get("name") != "Wye River Beachfront Campground":
@@ -2974,8 +2974,9 @@ for _c in feed["camps"]:
     if _c.get("status") == "closed" and not _rec.get("reopen"):
         _href = urllib.parse.urlparse(_c.get("url") or "").path
         if _href and f'href="{_href}"' not in _wk: bad.append(("/closures-this-weekend/", "missing closed camp", _c.get("slug")))
-# Closures that finish before the weekend, or start after it, must not be listed. This follows each
-# camp's own closure dates from the feed (day level, so a clock time cannot tip it), not a camp name.
+# Closures that finish before the weekend, or start after it, must not be listed. This follows
+# weekend_rows() in scripts/build.py: a reopen at Saturday 00:00 has ended before the weekend
+# window and counts as Friday-ending; a closure that runs past Saturday 00:00 must stay listed.
 import datetime as _dtm
 try:
   _gen = _dtm.datetime.fromisoformat(feed["generated"])
@@ -2984,27 +2985,60 @@ except Exception:
 _today = _gen.date()
 _sat = _today - _dtm.timedelta(days=_today.weekday() - 5) if _today.weekday() >= 5 else _today + _dtm.timedelta(days=5 - _today.weekday())
 _mon = _sat + _dtm.timedelta(days=2)
+_win_start = max(_dtm.datetime.combine(_sat, _dtm.time(0, 0), tzinfo=_gen.tzinfo), _gen)
 def _day(value):
   try:
     return _dtm.date.fromisoformat(str(value or "")[:10])
   except ValueError:
     return None
+def _record_at(day, clock, instant=None):
+  if instant:
+    try:
+      when = _dtm.datetime.fromisoformat(str(instant))
+    except ValueError:
+      when = None
+    if when is not None:
+      if when.tzinfo is None:
+        when = when.replace(tzinfo=_gen.tzinfo)
+      return when
+  try:
+    when = _dtm.date.fromisoformat(str(day or "")[:10])
+  except ValueError:
+    return None
+  hour, minute = 0, 0
+  match = re.fullmatch(r"(\d{2}):(\d{2})", str(clock or ""))
+  if match:
+    hour, minute = int(match.group(1)), int(match.group(2))
+  return _dtm.datetime.combine(when, _dtm.time(hour, minute), tzinfo=_gen.tzinfo)
+# A reopen at Saturday 00:00 is Friday-ending; a Saturday 10:00 reopen runs past the window start.
+_sat_midnight = _dtm.datetime.combine(_sat, _dtm.time(0, 0), tzinfo=_gen.tzinfo)
+if not (_record_at(_sat.isoformat(), None) <= _sat_midnight):
+  bad.append(("/closures-this-weekend/", "saturday midnight reopen should be friday-ending"))
+if not (_record_at(_sat.isoformat(), "10:00") > _sat_midnight):
+  bad.append(("/closures-this-weekend/", "saturday late reopen should run into the weekend"))
 _listed = set(re.findall(r'href="/[a-z]{2,3}/camp/([^/"]+)/"', _wk))
+_listed_past_start = 0
 for _c in feed["camps"]:
   _slug = _c.get("slug")
   _closed = _c.get("status") == "closed"
   _rec = (_c.get("closure") if _closed else _c.get("upcoming_closure")) or {}
   _start, _end = _day(_rec.get("start")), _day(_rec.get("reopen"))
+  _ends = _record_at(_rec.get("reopen"), _rec.get("reopen_time"), _rec.get("reopen_instant"))
   _outdated = bool(_rec.get("outdated"))
   if _slug in _listed and not _closed and not _c.get("upcoming_closure"):
     bad.append(("/closures-this-weekend/", "listed with no closure", _slug))
-  if _slug in _listed and _end is not None and _end < _sat and not _outdated:
-    bad.append(("/closures-this-weekend/", "weekday or friday-ending still listed", _slug, str(_end)))
+  if _slug in _listed and _ends is not None and _ends <= _win_start and not _outdated:
+    bad.append(("/closures-this-weekend/", "weekday or friday-ending still listed", _slug, str(_ends)))
   if _slug in _listed and not _closed and _start is not None and _start >= _mon:
     bad.append(("/closures-this-weekend/", "starts after the weekend but listed", _slug, str(_start)))
-  if _slug not in _listed and _closed and (_end is None or _end >= _sat or _outdated):
-    # Closed with no end, or an end on or after Saturday: must be listed (checked above for no-reopen closures).
-    if _end is not None and not _outdated: bad.append(("/closures-this-weekend/", "closed into the weekend but missing", _slug, str(_end)))
+  if _slug in _listed and _ends is not None and _ends > _win_start:
+    _listed_past_start += 1
+  if _slug not in _listed and _closed and (_ends is None or _ends > _win_start or _outdated):
+    # Closed with no end, outdated, or ending after Saturday 00:00: must be listed
+    # (no-reopen closures are already checked above).
+    if _ends is not None and not _outdated: bad.append(("/closures-this-weekend/", "closed into the weekend but missing", _slug, str(_ends)))
+if _listed_past_start < 1:
+  bad.append(("/closures-this-weekend/", "no listed closure running past Saturday 00:00"))
 # NPWS clock times are kept beside the ISO dates and spoken on the camp page.
 if (_b1 or {}).get("start_time") != "14:00" or (_b1 or {}).get("reopen_time") != "10:00":
     bad.append(("alerts", "berlang clock", _b1))

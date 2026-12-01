@@ -880,7 +880,12 @@
   "description": "Free camping at Schulzes Beach on Lake Hindmarsh with toilets and a boat ramp.",
   "source_url": "https://wimmeramalleetourism.com.au/images/WMTFreeCamping.pdf",
   "needs_review": true,
-  "checked_date": "2026-10-16"
+  "checked_date": "2026-12-02",
+  "lat": -36.04563,
+  "lon": 141.857541,
+  "new": true,
+  "name": "Schulzes Beach Camping Area",
+  "source_note": "2026-12-02: OSM node retagged 9 Nov 2026 (bob3bob3, changeset 191714420) with operator=Parks Victoria and fee=yes, so the camp rules now filter it out. Our record says free from the regional free-camping guide; the OSM fee tag conflicts, so needs_review stays. Kept from this record (flagged new with its pin) so it no longer shows as a missing OSM id."
  },
  "n5484083521": {
   "fee_type": "free",
@@ -1244,8 +1249,8 @@
  },
  "new:four-mile-beach-campground-lake-hindmarsh": {
   "name": "Four Mile Beach Campground, Lake Hindmarsh",
-  "lat": -36.07,
-  "lon": 141.93,
+  "lat": -36.132311,
+  "lon": 141.927766,
   "category": "donation",
   "fee_type": "donation",
   "showers": "yes (20c coin)",
@@ -1254,11 +1259,12 @@
   "phone": "03 5391 4444",
   "email": "info@hindmarsh.vic.gov.au",
   "website": "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Explore-our-Great-Outdoors/Camping",
-  "description": "Lakeside camping on Lake Hindmarsh 5 minutes from Jeparit; no bookings, honesty payment, coin showers and a camp kitchen.",
+  "description": "Lakeside camping on Lake Hindmarsh, about 5 minutes from Jeparit. No bookings needed; showers take 20c coins.",
   "source_url": "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Explore-our-Great-Outdoors/Camping",
   "needs_review": true,
-  "checked_date": "2026-10-16",
-  "new": true
+  "checked_date": "2026-12-02",
+  "new": true,
+  "source_note": "Pin moved on 2026-12-01 from approximate -36.07,141.93 to the OpenStreetMap feature w36843934. 2026-12-02: council camping page re-read (plain request now works). It no longer mentions an honesty payment or a camp kitchen, so both were taken out of the description; fee status not stated by the council (OSM says fee=no), so needs_review stays."
  },
  "w1244906713": {
   "category": "council_park",
@@ -1342,14 +1348,9 @@
   "checked_date": "2026-10-16"
  },
  "n1808392100": {
-  "category": "council_park",
-  "fee_type": "paid",
-  "phone": "1300 520 520",
-  "email": "buloke@buloke.vic.gov.au",
-  "description": "Sea Lake caravan and camping park, listed by Buloke Shire.",
-  "source_url": "https://www.buloke.vic.gov.au/contract-no-c129-2024/25",
-  "needs_review": true,
-  "checked_date": "2026-10-16"
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w220415142 (node deleted 17 Nov 2026 by bob3bob3, changeset 192057438 (drive survey); area w220415142 is 110 m away). Camp details moved to w220415142.",
+  "checked_date": "2026-12-01"
  },
  "new:wycheproof-caravan-park": {
   "name": "Wycheproof Caravan Park",
@@ -1446,8 +1447,8 @@
  },
  "new:redda-s-park-brim": {
   "name": "Redda's Park, Brim",
-  "lat": -36.07,
-  "lon": 142.515,
+  "lat": -36.076594,
+  "lon": 142.405594,
   "category": "council_park",
   "fee_type": "paid",
   "toilets": "yes",
@@ -1458,7 +1459,8 @@
   "description": "Camping ground on the Brim weir pool foreshore with powered sites, toilets, showers, BBQs and shelters.",
   "needs_review": false,
   "checked_date": "2026-10-16",
-  "new": true
+  "new": true,
+  "source_note": "Pin moved on 2026-12-01 from approximate -36.07,142.515 to the OpenStreetMap feature w1580275255."
  },
  "new:rupanyup-memorial-park": {
   "name": "Rupanyup Memorial Park",
@@ -1769,13 +1771,9 @@
   "checked_date": "2026-10-16"
  },
  "n10855673205": {
-  "category": "council_park",
-  "fee_type": "paid",
-  "website": "https://www.bawbawshire.vic.gov.au/Local-Directory/Erica-Caravan-Park",
-  "description": "Small caravan park at Erica near Walhalla with powered and unpowered sites, listed in Baw Baw Shire's directory; management type to confirm.",
-  "source_url": "https://www.bawbawshire.vic.gov.au/Local-Directory/Erica-Caravan-Park",
-  "needs_review": true,
-  "checked_date": "2026-10-16"
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w167307383 (node deleted 3 Nov 2026 by wombatmaper, changeset 191420497 \"Fixed duplicate camp sites\"; area w167307383 \"Erica Caravan Park\" is 34 m away). Camp details moved to w167307383.",
+  "checked_date": "2026-12-02"
  },
  "n1808391945": {
   "category": "council_park",
@@ -2025,22 +2023,14 @@
   "checked_date": "2026-10-17"
  },
  "n1808392075": {
-  "category": "council_park",
-  "fee_type": "paid",
-  "dogs": "yes",
-  "dump_point": "yes (free public)",
-  "suits": "tent|caravan|motorhome",
-  "phone": "03 5494 1257",
-  "website": "https://www.loddon.vic.gov.au/For-residents/Business-Directory/RV-Friendly-Site-Pyramid-Hill",
-  "description": "Pet-friendly park in Victoria Street, Pyramid Hill, walking distance to town, with 18 powered and 12 unpowered sites and laundry. Free public dump point.",
-  "source_url": "https://www.bendigoregion.com.au/visit-loddon-valley/loddons-rv-friendly-towns",
-  "needs_review": true,
-  "checked_date": "2026-10-17"
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w1359084743 (node deleted 3 Nov 2026 by Alan Thomas, changeset 191412801; area w1359084743 is 50 m away). Camp details moved to w1359084743.",
+  "checked_date": "2026-12-01"
  },
  "new:hard-hill-tourist-reserve-wedderburn": {
   "name": "Hard Hill Tourist Reserve, Wedderburn",
-  "lat": -36.411,
-  "lon": 143.622,
+  "lat": -36.412085,
+  "lon": 143.604508,
   "category": "donation",
   "fee_type": "donation",
   "max_nights": "28",
@@ -2054,7 +2044,8 @@
   "source_url": "https://www.bendigoregion.com.au/visit-loddon-valley/loddons-rv-friendly-towns",
   "needs_review": false,
   "checked_date": "2026-10-17",
-  "new": true
+  "new": true,
+  "source_note": "Pin moved on 2026-12-01 from approximate -36.411,143.622 to the OpenStreetMap feature w1576573214."
  },
  "n316598431": {
   "fee_type": "free",
@@ -2358,14 +2349,18 @@
   "fee_type": "paid",
   "category": "park_campground",
   "source_url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/about-us/fees-and-charges-schedule-2025-26-to-2026-27pdf.pdf",
-  "checked_date": "2026-10-17",
+  "checked_date": "2026-12-02",
   "needs_review": false,
   "booking": "required (Parks Victoria)",
   "phone": "13 1963",
   "website": "https://www.parks.vic.gov.au/where-to-stay",
-  "toilets": "yes",
-  "description": "Parks Victoria campground listed as \"Candlebark Campground\" in the high fee category: a booked, paid site with better facilities (mostly flush toilets, showers at some sites) and marked pitches.",
-  "fee_note": "book_ahead"
+  "toilets": "yes (non-flushing)",
+  "description": "Parks Victoria campground at Lake Eildon National Park, listed as \"Candlebark Campground\" in the high fee category: booked, paid sites. After the 2026 facility upgrade it has a new non-flushing (dry-vault) toilet block; showers, water and flush toilets are no longer provided, so bring drinking water.",
+  "fee_note": "book_ahead",
+  "showers": "no",
+  "potable_water": "no (bring your own)",
+  "source_url2": "https://www.parks.vic.gov.au/places-to-see/sites/mountaineer-creek-camping-area",
+  "source_note": "2026-12-02 monthly recheck: Parks Victoria Lake Eildon notice says showers, water and flushing toilets are no longer available at Candlebark, Lakeside and Devil Cove; new non-flushing toilet blocks installed."
  },
  "n1808391826": {
   "name": "Emu Bight Campground",
@@ -2387,14 +2382,18 @@
   "fee_type": "paid",
   "category": "park_campground",
   "source_url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/about-us/fees-and-charges-schedule-2025-26-to-2026-27pdf.pdf",
-  "checked_date": "2026-10-17",
+  "checked_date": "2026-12-02",
   "needs_review": false,
   "booking": "required (Parks Victoria)",
   "phone": "13 1963",
   "website": "https://www.parks.vic.gov.au/where-to-stay",
-  "toilets": "yes",
-  "description": "Parks Victoria campground listed as \"Lakeside Campground\" in the high fee category: a booked, paid site with better facilities (mostly flush toilets, showers at some sites) and marked pitches.",
-  "fee_note": "book_ahead"
+  "toilets": "yes (non-flushing)",
+  "description": "Parks Victoria campground at Lake Eildon National Park, listed as \"Lakeside Campground\" in the high fee category: booked, paid sites. After the 2026 facility upgrade it has a new non-flushing (dry-vault) toilet block; showers, water and flush toilets are no longer provided, so bring drinking water.",
+  "fee_note": "book_ahead",
+  "showers": "no",
+  "potable_water": "no (bring your own)",
+  "source_url2": "https://www.parks.vic.gov.au/places-to-see/sites/mountaineer-creek-camping-area",
+  "source_note": "2026-12-02 monthly recheck: Parks Victoria Lake Eildon notice says showers, water and flushing toilets are no longer available at Candlebark, Lakeside and Devil Cove; new non-flushing toilet blocks installed."
  },
  "n1808391995": {
   "name": "Middle Creek Campground",
@@ -2412,19 +2411,9 @@
   "fee_note": "book_ahead"
  },
  "n1808392044": {
-  "name": "Paradise Beach Campground",
-  "fee_type": "paid",
-  "category": "park_campground",
-  "source_url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/about-us/fees-and-charges-schedule-2025-26-to-2026-27pdf.pdf",
-  "checked_date": "2026-10-17",
-  "needs_review": false,
-  "booking": "required (Parks Victoria)",
-  "phone": "13 1963",
-  "website": "https://www.parks.vic.gov.au/where-to-stay",
-  "toilets": "yes",
-  "showers": "no",
-  "description": "Parks Victoria campground listed as \"Paradise Beach Campground\" in the mid fee category: a booked, paid site with basic facilities (pit or composting toilets, no showers) and mostly unmarked pitches.",
-  "fee_note": "book_ahead"
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w1099468647 (node deleted 11 Nov 2026 by wombatmaper, changeset 191798032 \"Fixed duplicate camp sites\"; area w1099468647 is 14 m away). Camp details moved to w1099468647.",
+  "checked_date": "2026-12-01"
  },
  "n1808392047": {
   "name": "Peach Tree Creek Camping Area",
@@ -2487,19 +2476,9 @@
   "fee_note": "book_ahead"
  },
  "n1808394728": {
-  "name": "Upper Yarra Reservoir Park",
-  "fee_type": "paid",
-  "category": "park_campground",
-  "source_url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/about-us/fees-and-charges-schedule-2025-26-to-2026-27pdf.pdf",
-  "checked_date": "2026-10-17",
-  "needs_review": false,
-  "booking": "required (Parks Victoria)",
-  "phone": "13 1963",
-  "website": "https://www.parks.vic.gov.au/where-to-stay",
-  "toilets": "yes",
-  "showers": "no",
-  "description": "Parks Victoria campground listed as \"Upper Yarra Reservoir Park\" in the mid fee category: a booked, paid site with basic facilities (pit or composting toilets, no showers) and mostly unmarked pitches.",
-  "fee_note": "book_ahead"
+  "exclude": true,
+  "exclude_reason": "Duplicate: OSM node deleted 5 Nov 2026 by scrytch, changeset 191498663 \"Merge a camp site mapped twice\". The camp is already published as n803825222 Upper Yarra Reservoir Park, 37 m away, which has its own record.",
+  "checked_date": "2026-12-01"
  },
  "n2442832789": {
   "name": "Old Mill Camp Ground (hike-in)",
@@ -2534,14 +2513,18 @@
   "fee_type": "paid",
   "category": "park_campground",
   "source_url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/about-us/fees-and-charges-schedule-2025-26-to-2026-27pdf.pdf",
-  "checked_date": "2026-10-17",
+  "checked_date": "2026-12-02",
   "needs_review": false,
   "booking": "required (Parks Victoria)",
   "phone": "13 1963",
   "website": "https://www.parks.vic.gov.au/where-to-stay",
-  "toilets": "yes",
-  "description": "Parks Victoria campground listed as \"Devil Cove Campground\" in the high fee category: a booked, paid site with better facilities (mostly flush toilets, showers at some sites) and marked pitches.",
-  "fee_note": "book_ahead"
+  "toilets": "yes (non-flushing)",
+  "description": "Parks Victoria campground at Lake Eildon National Park, listed as \"Devil Cove Campground\" in the high fee category: booked, paid sites. After the 2026 facility upgrade it has a new non-flushing (dry-vault) toilet block; showers, water and flush toilets are no longer provided, so bring drinking water.",
+  "fee_note": "book_ahead",
+  "showers": "no",
+  "potable_water": "no (bring your own)",
+  "source_url2": "https://www.parks.vic.gov.au/places-to-see/sites/mountaineer-creek-camping-area",
+  "source_note": "2026-12-02 monthly recheck: Parks Victoria Lake Eildon notice says showers, water and flushing toilets are no longer available at Candlebark, Lakeside and Devil Cove; new non-flushing toilet blocks installed."
  },
  "n3958688847": {
   "name": "Devil's Kitchen Campsite",
@@ -2879,23 +2862,9 @@
   "checked_date": "2026-10-17"
  },
  "n863349374": {
-  "name": "Wye River Beachfront Campground",
-  "category": "council_park",
-  "fee_type": "paid",
-  "operator": "Great Ocean Road Coast and Parks Authority",
-  "phone": "(03) 5289 0412",
-  "email": "wyeriver@greatoceanroadauthority.vic.gov.au",
-  "website": "https://greatoceanroadparks.com.au/find-a-park/wye-river",
-  "toilets": "yes",
-  "dogs": "seasonal (designated sites, off-peak)",
-  "suits": "tent|caravan|motorhome",
-  "booking": "recommended",
-  "description": "Public-authority campground right on the beach at Wye River, mostly powered sites plus a few unpowered. Camp kitchen, laundry, accessible amenities and BBQs; store, cafe and pub across the road. Dogs allowed on set sites outside peak times.",
-  "source_url": "https://greatoceanroadparks.com.au/find-a-park/wye-river",
-  "needs_review": false,
-  "checked_date": "2026-10-17",
-  "fee_note": "book_ahead",
-  "superseded_by": "w204763505"
+  "exclude": true,
+  "exclude_reason": "OSM node deleted 17 Oct 2026 by wombatmaper, changeset 190642530 \"Fixed duplicate camp sites\"; the campground is published from area w204763505 (same record, superseded_by).",
+  "checked_date": "2026-12-02"
  },
  "n2005938578": {
   "name": "Apollo Bay Recreation Reserve",
@@ -4961,9 +4930,8 @@
  },
  "new:redesdale-hotel": {
   "name": "Redesdale Hotel",
-  "lat": -37.019,
-  "lon": 144.537,
-  "coords_approx": true,
+  "lat": -37.022479,
+  "lon": 144.531981,
   "category": "pub_stay",
   "fee_type": "free",
   "phone": "03 4405 0601",
@@ -4972,7 +4940,8 @@
   "source_url": "https://theredesdalehotel.com.au/",
   "needs_review": true,
   "checked_date": "2026-10-17",
-  "new": true
+  "new": true,
+  "source_note": "Pin moved on 2026-12-01 from approximate -37.019,144.537 to the OpenStreetMap feature n14410530487."
  },
  "n7650933916": {
   "name": "7th Camping Area downstream of Wasers Beach (Barmah National Park)",
@@ -13792,21 +13761,9 @@
   "ownership_source": "https://docs.buloke.vic.gov.au/Open/2015/09/ORD_09092015_AGN_AT.htm"
  },
  "n1808391958": {
-  "name": "Landsborough Caravan Park",
-  "phone": "0408 503 149",
-  "fee_type": "paid",
-  "dogs": "no",
-  "toilets": "yes",
-  "suits": "caravan",
-  "needs_review": false,
-  "source_url": "https://visitpyrenees.com.au/accommodation/landsborough-caravan-park-2/",
-  "also_source_url": "https://www.pyrenees.vic.gov.au/Residents/Completed-Projects/Better-Caravan-Parks",
-  "description": "Small caravan park on the main street of Landsborough, next to the summer pool, with powered and unpowered sites, a toilet block, laundry and playground. A paid caravan park; no pets.",
-  "checked_date": "2026-10-18",
-  "category": "council_park",
-  "operator": "Pyrenees Shire Council",
-  "ownership_note": "Council-owned: Pyrenees Shire Council budget lists caravan parks as a council service and its Better Caravan Parks project upgraded Landsborough Caravan Park; the council playground page calls the site part of the caravan park. Day-to-day operating model (direct or managed) not stated.",
-  "ownership_source": "https://www.pyrenees.vic.gov.au/Residents/Completed-Projects/Better-Caravan-Parks"
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w914522733 (node deleted 27 Nov 2026 by bob3bob3, changeset 192531815 (drive survey); area w914522733 \"Landsborough Caravan Park\" at 35 King Street is 135 m away). Camp details moved to w914522733.",
+  "checked_date": "2026-12-02"
  },
  "n1808393379": {
   "name": "Glenrowan Tourist Park",
@@ -15484,17 +15441,9 @@
   "checked_date": "2026-10-19"
  },
  "n13425548085": {
-  "fee_type": "free",
-  "booking": "no",
-  "potable_water": "no (bring your own)",
-  "dogs": "no",
-  "operator": "Parks Victoria",
-  "website": "https://www.parks.vic.gov.au/places-to-see/parks/alpine-national-park/where-to-stay/dispersed-camping-in-alpine-national-park",
-  "source_url2": "https://www.parks.vic.gov.au/places-to-see/parks/howqua-hills-historic-area/things-to-do/camping-in-howqua-hills",
-  "description": "Mitchells Flat Camping Area: bush camping area in the Alpine National Park. Free, no bookings. Facilities are basic or absent, so come fully self-sufficient, including drinking water. No dogs in the national park.",
-  "needs_review": false,
-  "source_note": "Location inside Alpine National Park per DataVic Public Land Management (PLM25) layer. Parks Victoria \"Dispersed camping in Alpine National Park\": bookings and fees apply only to the Falls to Hotham Alpine Crossing; campers must be fully self-sufficient with food and water. PV Howqua Hills camping page: dogs are not allowed in Alpine National Park.",
-  "checked_date": "2026-10-19"
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by n14405087464 (old node retagged as Mitchell Flat Picnic Area on 22 Nov 2026 by rennicm, changeset 192296372 \"amended camp site to picnic site in accordance with Vicnames. Added campsite ... at north east end of clearing\"; camp now n14405087464). Camp details moved to n14405087464.",
+  "checked_date": "2026-12-01"
  },
  "w191483448": {
   "fee_type": "free",
@@ -16245,9 +16194,13 @@
   "toilets": "yes",
   "source_url2": "https://www.visitbuloke.com.au/places-to-stay/charlton-caravan-park",
   "needs_review": true,
-  "source_note": "DataVic PLM25: point is inside \"Gordon Park (Charlton Caravan Park)\" reserve, council committee of management. Visit Buloke (council tourism): Charlton Caravan Park on the Avoca River; north side has grassed powered and non-powered sites, camp kitchen, laundry, toilets and showers; south side ensuites, cabins and an RV park; pet friendly. OSM tags shower=no conflict with the park listing - check.",
+  "source_note": "DataVic PLM25: point is inside \"Gordon Park (Charlton Caravan Park)\" reserve, council committee of management. Visit Buloke (council tourism): Charlton Caravan Park on the Avoca River; north side has grassed powered and non-powered sites, camp kitchen, laundry, toilets and showers; south side ensuites, cabins and an RV park; pet friendly. OSM tags shower=no conflict with the park listing - check. 2026-12-02: OSM node renamed \"Travelers Rest North Caravan Park\" with fee=yes on 29 Nov 2026 (bob3bob3, changeset 192605895), so the camp rules now filter it out; same place (north side of the Charlton Caravan Park in Gordon Park). Kept from this record (flagged new with its pin) so it no longer shows as a missing OSM id.",
   "description": "Gordon Park on the Avoca River in Charlton, home of the Charlton Caravan Park: grassed powered and unpowered sites, camp kitchen, laundry and toilets, an RV area, close to the main street. Pet friendly. Contact the park to book.",
-  "checked_date": "2026-10-20"
+  "checked_date": "2026-12-02",
+  "lat": -36.26639,
+  "lon": 143.35028,
+  "new": true,
+  "name": "Gordon Park Camping Ground"
  },
  "w1240332843": {
   "dogs": "no",
@@ -16918,5 +16871,330 @@
    "wording": "Stockyard Campground and Toilet Block are closed until further notice.",
    "checked_date": "2026-11-26"
   }
+ },
+ "w1099468647": {
+  "name": "Paradise Beach Campground",
+  "fee_type": "paid",
+  "category": "park_campground",
+  "source_url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/about-us/fees-and-charges-schedule-2025-26-to-2026-27pdf.pdf",
+  "checked_date": "2026-10-17",
+  "needs_review": false,
+  "booking": "required (Parks Victoria)",
+  "phone": "13 1963",
+  "website": "https://www.parks.vic.gov.au/where-to-stay",
+  "toilets": "yes",
+  "showers": "no",
+  "description": "Parks Victoria campground listed as \"Paradise Beach Campground\" in the mid fee category: a booked, paid site with basic facilities (pit or composting toilets, no showers) and mostly unmarked pitches.",
+  "fee_note": "book_ahead",
+  "source_note": "Moved from OSM n1808392044 on 2026-12-01: node deleted 11 Nov 2026 by wombatmaper, changeset 191798032 \"Fixed duplicate camp sites\"; area w1099468647 is 14 m away. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
+  "suits": "unknown",
+  "self_contained_only": "unknown",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "label": "check with operator",
+  "lat": -38.194148,
+  "lon": 147.422373,
+  "new": true
+ },
+ "w1359084743": {
+  "category": "council_park",
+  "fee_type": "paid",
+  "dogs": "yes",
+  "dump_point": "yes (free public)",
+  "suits": "tent|caravan|motorhome",
+  "phone": "03 5494 1257",
+  "website": "https://www.loddon.vic.gov.au/For-residents/Business-Directory/RV-Friendly-Site-Pyramid-Hill",
+  "description": "Pet-friendly park in Victoria Street, Pyramid Hill, walking distance to town, with 18 powered and 12 unpowered sites and laundry. Free public dump point.",
+  "source_url": "https://www.bendigoregion.com.au/visit-loddon-valley/loddons-rv-friendly-towns",
+  "needs_review": true,
+  "checked_date": "2026-10-17",
+  "source_note": "Moved from OSM n1808392075 on 2026-12-01: node deleted 3 Nov 2026 by Alan Thomas, changeset 191412801; area w1359084743 is 50 m away. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
+  "name": "Pyramid Hill Caravan Park",
+  "self_contained_only": "unknown",
+  "showers": "unknown",
+  "toilets": "unknown",
+  "label": "check with operator",
+  "lat": -36.055665,
+  "lon": 144.125292,
+  "new": true
+ },
+ "w220415142": {
+  "category": "council_park",
+  "fee_type": "paid",
+  "phone": "1300 520 520",
+  "email": "buloke@buloke.vic.gov.au",
+  "description": "Sea Lake caravan and camping park, listed by Buloke Shire.",
+  "source_url": "https://www.buloke.vic.gov.au/contract-no-c129-2024/25",
+  "needs_review": true,
+  "checked_date": "2026-10-16",
+  "source_note": "Moved from OSM n1808392100 on 2026-12-01: node deleted 17 Nov 2026 by bob3bob3, changeset 192057438 (drive survey); area w220415142 is 110 m away. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
+  "name": "Sea Lake Caravan & Camping Park",
+  "suits": "unknown",
+  "self_contained_only": "unknown",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "toilets": "unknown",
+  "label": "check with operator",
+  "lat": -35.503055,
+  "lon": 142.847315,
+  "new": true
+ },
+ "n14405087464": {
+  "fee_type": "free",
+  "booking": "no",
+  "potable_water": "no (bring your own)",
+  "dogs": "no",
+  "operator": "Parks Victoria",
+  "website": "https://www.parks.vic.gov.au/places-to-see/parks/alpine-national-park/where-to-stay/dispersed-camping-in-alpine-national-park",
+  "source_url2": "https://www.parks.vic.gov.au/places-to-see/parks/howqua-hills-historic-area/things-to-do/camping-in-howqua-hills",
+  "description": "Mitchells Flat Camping Area: bush camping area in the Alpine National Park. Free, no bookings. Facilities are basic or absent, so come fully self-sufficient, including drinking water. No dogs in the national park.",
+  "needs_review": false,
+  "source_note": "Location inside Alpine National Park per DataVic Public Land Management (PLM25) layer. Parks Victoria \"Dispersed camping in Alpine National Park\": bookings and fees apply only to the Falls to Hotham Alpine Crossing; campers must be fully self-sufficient with food and water. PV Howqua Hills camping page: dogs are not allowed in Alpine National Park. Moved from OSM n13425548085 on 2026-12-01: old node retagged as Mitchell Flat Picnic Area on 22 Nov 2026 by rennicm, changeset 192296372 \"amended camp site to picnic site in accordance with Vicnames. Added campsite ... at north east end of clearing\"; camp now n14405087464. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
+  "checked_date": "2026-10-19",
+  "name": "Mitchells Flat Camping Area",
+  "category": "free",
+  "suits": "unknown",
+  "self_contained_only": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "toilets": "unknown",
+  "label": "check with operator",
+  "lat": -37.300245,
+  "lon": 146.361702,
+  "new": true
+ },
+ "n14388517107": {
+  "exclude": true,
+  "exclude_reason": "Not a public camp: OSM names it \"Manangatang Racecourse - Event Only\" (camping during race events only). Manangatang Travellers Rest stays listed.",
+  "checked_date": "2026-12-01"
+ },
+ "n11569682042": {
+  "name": "Rainbow Lake",
+  "category": "council_park",
+  "operator": "Hindmarsh Shire Council",
+  "toilets": "yes",
+  "phone": "03 5391 4444",
+  "email": "info@hindmarsh.vic.gov.au",
+  "description": "Small man-made swimming lake about 2 km south of Rainbow off the Rainbow-Dimboola Road, opened in 2022. The council lists non-powered camping areas, toilets and a BBQ and picnic area around the lake.",
+  "source_url": "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Explore-our-Great-Outdoors/Lakes-and-Rivers",
+  "source_url2": "https://www.visitgrampians.com.au/products/rainbow-lake",
+  "source_note": "Fee and bookings not stated by the council. OSM says a donation box; not confirmed.",
+  "needs_review": true,
+  "checked_date": "2026-12-01",
+  "lat": -35.917077,
+  "lon": 141.99824,
+  "new": true
+ },
+ "w36843934": {
+  "exclude": true,
+  "exclude_reason": "Duplicate of new:four-mile-beach-campground-lake-hindmarsh (already published). Its coordinates were copied to that record on 2026-12-01.",
+  "checked_date": "2026-12-01"
+ },
+ "w1576573214": {
+  "exclude": true,
+  "exclude_reason": "Duplicate of new:hard-hill-tourist-reserve-wedderburn (already published). Its coordinates were copied to that record on 2026-12-01.",
+  "checked_date": "2026-12-01"
+ },
+ "w1580275255": {
+  "exclude": true,
+  "exclude_reason": "Duplicate of new:redda-s-park-brim (already published). Its coordinates were copied to that record on 2026-12-01.",
+  "checked_date": "2026-12-01"
+ },
+ "n14410530487": {
+  "exclude": true,
+  "exclude_reason": "Duplicate of new:redesdale-hotel (already published). Its coordinates were copied to that record on 2026-12-01.",
+  "checked_date": "2026-12-01"
+ },
+ "n6696950050": {
+  "name": "Howitt Hut Camping Area",
+  "lat": -37.2316,
+  "lon": 146.6986,
+  "new": true,
+  "category": "free",
+  "fee_type": "free",
+  "booking": "no",
+  "operator": "Parks Victoria",
+  "dogs": "no",
+  "toilets": "yes (pit toilet)",
+  "suits": "tent",
+  "self_contained_only": "unknown",
+  "website": "https://www.parks.vic.gov.au/places-to-see/sites/howitt-hut-and-camping-area",
+  "source_url": "https://www.parks.vic.gov.au/places-to-see/sites/howitt-hut-and-camping-area",
+  "source_url2": "https://www.parks.vic.gov.au/places-to-see/parks/alpine-national-park/where-to-stay/dispersed-camping-in-alpine-national-park",
+  "description": "Remote camping area beside historic Howitt Hut on the Wonnangatta drive in the Alpine National Park. Pit toilet and horse yards; no dogs or generators. The access road closes over winter, so check Parks Victoria before you go.",
+  "label": "check with operator",
+  "needs_review": false,
+  "checked_date": "2026-12-02",
+  "source_note": "Accepted from pending-osm (n6696950050) in the Dec 2026 recheck. Parks Victoria site page lists it as a camping area (vehicle access via Howitt Road, seasonally closed). Fee and bookings follow the Parks Victoria dispersed-camping page for the Alpine National Park (fees only on the Falls to Hotham crossing)."
+ },
+ "n14421863202": {
+  "exclude": true,
+  "exclude_reason": "Walk-in only: the Parks Victoria page for Moroka Hut and Camping Area lists \"No vehicles\" (checked 2 Dec 2026). Hike-in camps are not listed.",
+  "checked_date": "2026-12-02"
+ },
+ "n14415977279": {
+  "exclude": true,
+  "exclude_reason": "Duplicate: \"Lake Bolac Foreshore Reserve (All of)\" is a whole-foreshore point for the same volunteer-run foreshore camping already published as Lake Bolac Foreshore - East Beach (n11532511190) and South Beach (n11532511191).",
+  "checked_date": "2026-12-02"
+ },
+ "n1080408439": {
+  "name": "Talbot Recreation Reserve",
+  "lat": -37.168823,
+  "lon": 143.694149,
+  "new": true,
+  "category": "council_park",
+  "suits": "caravan",
+  "self_contained_only": "unknown",
+  "toilets": "yes",
+  "showers": "yes",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "description": "Small caravan and camping area at the Talbot recreation reserve (football ground). OpenStreetMap shows power, showers, toilets and a laundry. No official page found, so check with the reserve before you go.",
+  "label": "check with operator",
+  "needs_review": true,
+  "checked_date": "2026-12-02",
+  "source_note": "Accepted from pending-osm in the Dec 2026 recheck: OSM-only community reserve camping (tourism=caravan_site); no council or official page found. Phone numbers differ between OSM and other listings, so none is shown."
+ },
+ "n14404953574": {
+  "name": "Mia Mia Recreation Reserve",
+  "lat": -36.996681,
+  "lon": 144.572593,
+  "new": true,
+  "category": "camping_area",
+  "suits": "caravan",
+  "self_contained_only": "unknown",
+  "toilets": "unknown",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "label": "check with operator",
+  "needs_review": true,
+  "checked_date": "2026-12-02",
+  "source_note": "Accepted from pending-osm in the Dec 2026 recheck: OSM-only (access=yes, camp_site=standard, caravans=yes); recreation reserve camp, not commercial. No official page found."
+ },
+ "n14364475107": {
+  "name": "Wando Vale Memorial Hall",
+  "lat": -37.51177,
+  "lon": 141.4449,
+  "new": true,
+  "category": "camping_area",
+  "suits": "tent|caravan",
+  "self_contained_only": "unknown",
+  "toilets": "unknown",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "label": "check with operator",
+  "needs_review": true,
+  "checked_date": "2026-12-02",
+  "source_note": "Accepted from pending-osm in the Dec 2026 recheck: OSM-only community hall camping (access=yes, tents and caravans). No official page found."
+ },
+ "n2135501909": {
+  "name": "Moonambel Recreation Reserve",
+  "lat": -36.991652,
+  "lon": 143.336272,
+  "new": true,
+  "category": "council_park",
+  "fee_type": "paid",
+  "booking": "ring to book",
+  "dogs": "yes",
+  "toilets": "yes",
+  "fires": "yes (in the fire pit)",
+  "suits": "tent|caravan|motorhome",
+  "phone": "03 5467 2204",
+  "website": "https://visitpyrenees.com.au/seeanddo/moonambel-common/",
+  "source_url": "https://visitpyrenees.com.au/seeanddo/moonambel-common/",
+  "description": "Roomy recreation reserve campground just outside Moonambel, a handy base for the Pyrenees cellar doors. 16 powered sites, plenty of unpowered space and toilets. Dogs allowed; fires only in the fire pit. Ring to book.",
+  "label": "check with operator",
+  "needs_review": false,
+  "checked_date": "2026-12-02",
+  "source_note": "Accepted from pending-osm in the Dec 2026 recheck; facts from Visit Pyrenees (Pyrenees Shire tourism)."
+ },
+ "n14360110855": {
+  "name": "Patchewollock Pub",
+  "lat": -35.382833,
+  "lon": 142.188762,
+  "new": true,
+  "category": "pub_stay",
+  "phone": "03 5084 1280",
+  "suits": "tent|caravan",
+  "self_contained_only": "unknown",
+  "website": "https://visitwimmeramallee.com.au/business-listing/patchewollock-hotel/",
+  "source_url": "https://visitwimmeramallee.com.au/business-listing/patchewollock-hotel/",
+  "description": "Country pub in Patchewollock, a short walk from the silo art. OpenStreetMap (mapped from a sign) shows camping for customers; the pub's tourism listing does not mention camping, so ring first.",
+  "label": "check with operator",
+  "needs_review": true,
+  "checked_date": "2026-12-02",
+  "source_note": "Accepted from pending-osm in the Dec 2026 recheck (pubs allowed). OSM: access=customers, tents and caravans, source=sign."
+ },
+ "n14432338171": {
+  "name": "Lake Meran (Bush Camp)",
+  "lat": -35.873,
+  "lon": 143.7996,
+  "new": true,
+  "category": "camping_area",
+  "suits": "tent|caravan",
+  "self_contained_only": "unknown",
+  "toilets": "unknown",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "label": "check with operator",
+  "needs_review": true,
+  "checked_date": "2026-12-02",
+  "source_note": "Accepted from pending-osm in the Dec 2026 recheck: OSM-only lakeside camp at Lake Meran (north of Boort); no council or Parks Victoria page found for this exact spot. OSM: camp_site=basic, donation box and amenities at the picnic area to the north."
+ },
+ "w1586127188": {
+  "name": "Lake Meran (with amenities)",
+  "lat": -35.8685,
+  "lon": 143.8033,
+  "new": true,
+  "category": "camping_area",
+  "suits": "tent|caravan",
+  "self_contained_only": "unknown",
+  "toilets": "unknown",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "label": "check with operator",
+  "needs_review": true,
+  "checked_date": "2026-12-02",
+  "source_note": "Accepted from pending-osm in the Dec 2026 recheck: OSM-only lakeside camp at Lake Meran (north of Boort); no council or Parks Victoria page found for this exact spot. OSM: camp_site=standard, fee=yes; local tourism lists showers, toilets, playground and BBQs at Lake Meran."
+ },
+ "w167307383": {
+  "category": "council_park",
+  "fee_type": "paid",
+  "website": "https://www.bawbawshire.vic.gov.au/Local-Directory/Erica-Caravan-Park",
+  "description": "Small caravan park at Erica near Walhalla with powered and unpowered sites, listed in Baw Baw Shire's directory; management type to confirm.",
+  "source_url": "https://www.bawbawshire.vic.gov.au/Local-Directory/Erica-Caravan-Park",
+  "needs_review": true,
+  "checked_date": "2026-12-02",
+  "name": "Erica Caravan Park",
+  "lat": -37.978721,
+  "lon": 146.373634,
+  "new": true,
+  "source_note": "Replaces OSM n10855673205: node deleted 3 Nov 2026 by wombatmaper, changeset 191420497 \"Fixed duplicate camp sites\"; area w167307383 \"Erica Caravan Park\" is 34 m away. Flagged new so the build shows it from this record (OSM tags on the new id are filtered out by the camp rules, e.g. fee=yes without a council operator)."
+ },
+ "w914522733": {
+  "name": "Landsborough Caravan Park",
+  "phone": "0408 503 149",
+  "fee_type": "paid",
+  "dogs": "no",
+  "toilets": "yes",
+  "suits": "caravan",
+  "needs_review": false,
+  "source_url": "https://visitpyrenees.com.au/accommodation/landsborough-caravan-park-2/",
+  "also_source_url": "https://www.pyrenees.vic.gov.au/Residents/Completed-Projects/Better-Caravan-Parks",
+  "description": "Small caravan park on the main street of Landsborough, next to the summer pool, with powered and unpowered sites, a toilet block, laundry and playground. A paid caravan park; no pets.",
+  "checked_date": "2026-12-02",
+  "category": "council_park",
+  "operator": "Pyrenees Shire Council",
+  "ownership_note": "Council-owned: Pyrenees Shire Council budget lists caravan parks as a council service and its Better Caravan Parks project upgraded Landsborough Caravan Park; the council playground page calls the site part of the caravan park. Day-to-day operating model (direct or managed) not stated.",
+  "ownership_source": "https://www.pyrenees.vic.gov.au/Residents/Completed-Projects/Better-Caravan-Parks",
+  "lat": -37.008431,
+  "lon": 143.134842,
+  "new": true,
+  "source_note": "Replaces OSM n1808391958: node deleted 27 Nov 2026 by bob3bob3, changeset 192531815 (drive survey); area w914522733 \"Landsborough Caravan Park\" at 35 King Street is 135 m away. Flagged new so the build shows it from this record (OSM tags on the new id are filtered out by the camp rules, e.g. fee=yes without a council operator)."
  }
 }

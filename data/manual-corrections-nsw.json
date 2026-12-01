@@ -644,14 +644,15 @@
   "operator": "Central Coast Council",
   "fee_type": "paid",
   "phone": "02 4304 7621",
-  "website": "https://patongacamping.cchp.com.au/",
+  "website": "https://patongacamping.com.au/",
   "dump_point": "yes",
   "suits": "tent|caravan|motorhome",
   "description": "Council-run caravan and camping area at Bay Street, Patonga, about 25 km south of Gosford. 36 powered and 45 unpowered grassed sites; accessible amenities, laundry, electric barbecues, dump point, boat ramp, and the ferry to Palm Beach 500 m away. No cabins. Campfires permitted in winter months (rules apply).",
-  "source_url": "https://patongacamping.cchp.com.au/",
+  "source_url": "https://patongacamping.com.au/",
   "source_url2": "https://www.centralcoast.nsw.gov.au/illegal-camping",
   "needs_review": false,
-  "checked_date": "2026-10-29"
+  "checked_date": "2026-10-29",
+  "source_note": "1 Dec 2026: the old Central Coast Holiday Parks address patongacamping.cchp.com.au now redirects to patongacamping.com.au; link updated."
  },
  "n13375133384": {
   "exclude": true,
@@ -2534,13 +2535,14 @@
   "description": "Tourist park on the Barrier Hwy, Nyngan, with powered and unpowered sites.",
   "source_url": "https://bogan.nsw.gov.au/everyday-living/community-directory/accommodation/nyngan-riverside-tourist-park",
   "needs_review": false,
-  "checked_date": "2026-11-01"
+  "checked_date": "2026-11-01",
+  "source_note": "2026-12-02: the Bogan Shire directory page now redirects to the operator's own site (nynganriverside.com.au); facts not re-read."
  },
  "w367910110": {
   "category": "council_park",
   "operator": "CMCA",
   "source_url": "https://bogan.nsw.gov.au/everyday-living/community-directory/accommodation/cmc-nyngan-van-park",
-  "source_note": "Council lists 'CMC Nyngan Van Park' (CMCA) at 8-10 Old Warren Rd, 02 6832 2366: pet friendly, powered and unpowered sites. OSM name 'Nyngan Leisure and Van Park' differs.",
+  "source_note": "Council lists 'CMC Nyngan Van Park' (CMCA) at 8-10 Old Warren Rd, 02 6832 2366: pet friendly, powered and unpowered sites. OSM name 'Nyngan Leisure and Van Park' differs. 2026-12-02: the Bogan Shire directory page now redirects to the operator's own site (parks.cmca.au/park/nyngan); facts not re-read.",
   "needs_review": true,
   "checked_date": "2026-11-01"
  },
@@ -2994,7 +2996,11 @@
   "description": "Hotel caravan park at Maude with powered and unpowered sites and drinking water. Dog friendly.",
   "source_url": "https://www.visithay.com.au/stay/venue/maude-hotel-and-caravan-park/",
   "needs_review": false,
-  "checked_date": "2026-11-01"
+  "checked_date": "2026-12-02",
+  "lat": -34.47356,
+  "lon": 144.30167,
+  "new": true,
+  "source_note": "2026-12-02: OSM node retagged 5 Nov 2026 (bob3bob3, changeset 191526968) with operator \"Post Office Hotel / Maude Pub\" and fee=yes, so the camp rules now filter it out; same place. Kept from this record (flagged new with its pin) so it no longer shows as a missing OSM id."
  },
  "n1811179207": {
   "category": "rest_area",
@@ -3447,12 +3453,9 @@
   "checked_date": "2026-11-01"
  },
  "n1811163879": {
-  "category": "council_park",
-  "operator": "Cabonne Council",
-  "source_url": "https://www.cabonne.nsw.gov.au/Services/Council-Facilities/Caravan-Parks/Canowindra-Caravan-Park",
-  "source_note": "Council's Canowindra Caravan Park (Tilga St, 0428 634 410: powered and unpowered sites, showers, toilets, laundry, BBQ); council pin is about 1.2 km from this OSM node.",
-  "needs_review": true,
-  "checked_date": "2026-11-01"
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w1583588513 (tags removed 23 Nov 2026 by Warin61, changeset 192338306 \"Add details to campground - web site tags and as an area\"; area w1583588513 \"Canowindra Caravan Park\" (council website tag) is 91 m away). Camp details moved to w1583588513.",
+  "checked_date": "2026-12-02"
  },
  "n8356590909": {
   "category": "rest_area",
@@ -3536,9 +3539,10 @@
   "potable_water": "yes",
   "phone": "02 6332 1444",
   "description": "Free caravan-accessible camping at the Chifley Dam entrance (67 Chifley Dam Rd), no booking. Daytime toilet access, drinking water, undercover BBQs, boat ramp. Four-night limit; no fires, no pets, no power; designated area only.",
-  "source_url": "https://www.bathurstregion.com.au/members/chifley-dam-primitive-camping-area/",
+  "source_url": "https://www.bathurstregion.com.au/operators/chifley-dam-primitive-camping-area/",
   "needs_review": false,
-  "checked_date": "2026-11-01"
+  "checked_date": "2026-11-01",
+  "source_note": "2026-12-02: source page moved from /members/ to /operators/ (redirect); link updated."
  },
  "n4333617438": {
   "name": "Bathurst Showground",
@@ -5085,5 +5089,146 @@
   "phone": "0408 023 568",
   "source_note": "Owner correction 7 Nov 2026 via camp-page form (Andrew Osborne): phone updated to mobile.",
   "checked_date": "2026-11-08"
+ },
+ "w636532541": {
+  "name": "Greens Point",
+  "source_note": "Replaces OSM n1811177515: node deleted 10 Nov 2026 by wombatmaper, changeset 191766435 \"Fixed duplicate camp sites\"; area 4 m away. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
+  "needs_review": true,
+  "checked_date": "2026-12-01",
+  "category": "osm_camp",
+  "suits": "unknown",
+  "self_contained_only": "unknown",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "toilets": "unknown",
+  "label": "check with operator",
+  "lat": -33.095585,
+  "lon": 149.732432,
+  "new": true
+ },
+ "n1811177515": {
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w636532541 (node deleted 10 Nov 2026 by wombatmaper, changeset 191766435 \"Fixed duplicate camp sites\"; area 4 m away).",
+  "checked_date": "2026-12-01"
+ },
+ "w650415352": {
+  "name": "Lake Liddell Recreation Area",
+  "source_note": "Replaces OSM n1811181752: tags removed 11 Nov 2026 by scrytch, changeset 191774224 \"merge ... mapped as a point and an area, into the area\"; area 93 m away. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
+  "needs_review": true,
+  "checked_date": "2026-12-01",
+  "category": "osm_camp",
+  "suits": "unknown",
+  "self_contained_only": "unknown",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "toilets": "unknown",
+  "label": "check with operator",
+  "lat": -32.353445,
+  "lon": 150.995671,
+  "new": true
+ },
+ "n1811181752": {
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w650415352 (tags removed 11 Nov 2026 by scrytch, changeset 191774224 \"merge ... mapped as a point and an area, into the area\"; area 93 m away).",
+  "checked_date": "2026-12-01"
+ },
+ "w444245457": {
+  "name": "Mount Werong Campground",
+  "source_note": "Replaces OSM n4797405128: tags removed 5 Nov 2026 by scrytch, changeset 191497323 \"Merge a camp site mapped twice\"; area 167 m away. The NPWS record for this campground is what the site shows. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
+  "needs_review": false,
+  "checked_date": "2026-12-01",
+  "source_url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/mount-werong-campground",
+  "category": "free",
+  "suits": "tent",
+  "self_contained_only": "no",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "toilets": "yes",
+  "website": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/mount-werong-campground",
+  "label": "check with operator",
+  "fee_type": "free",
+  "lat": -34.078291,
+  "lon": 149.926605,
+  "new": true
+ },
+ "n4797405128": {
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w444245457 (tags removed 5 Nov 2026 by scrytch, changeset 191497323 \"Merge a camp site mapped twice\"; area 167 m away. The NPWS record for this campground is what the site shows).",
+  "checked_date": "2026-12-01"
+ },
+ "w699154001": {
+  "name": "Woolomin Reserve",
+  "source_note": "Replaces OSM n8320322785: tags removed 11 Nov 2026 by scrytch, changeset 191776067 \"merge ... mapped as a point and an area, into the area\"; area 21 m away. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
+  "needs_review": false,
+  "checked_date": "2026-12-01",
+  "category": "free",
+  "suits": "tent|caravan",
+  "self_contained_only": "no",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "no",
+  "toilets": "yes",
+  "operator": "Tamworth Regiional Council",
+  "label": "check with operator",
+  "fee_type": "free",
+  "lat": -31.30383,
+  "lon": 151.1475,
+  "new": true
+ },
+ "n8320322785": {
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w699154001 (tags removed 11 Nov 2026 by scrytch, changeset 191776067 \"merge ... mapped as a point and an area, into the area\"; area 21 m away).",
+  "checked_date": "2026-12-01"
+ },
+ "n1811197702": {
+  "exclude": true,
+  "exclude_reason": "Duplicate: OSM node deleted 5 Nov 2026 by scrytch, changeset 191498040 \"Merge a camp site mapped twice\". Already published as n316588171 Shanty Reserve (alt name The Shanty Reserve), 68 m away.",
+  "checked_date": "2026-12-01"
+ },
+ "n1811181833": {
+  "exclude": true,
+  "exclude_reason": "Duplicate: OSM tags removed 5 Nov 2026 by scrytch, changeset 191498004 \"Merge a camp site mapped twice\". Already published as w1083769201 Lake Mannus Campground (alt name Lake Mannus), 55 m away.",
+  "checked_date": "2026-12-01"
+ },
+ "w893877136": {
+  "exclude": true,
+  "exclude_reason": "OSM copy of an NPWS campground. The site already shows the official NPWS record Long Plain Hut campground (N0018B-V0897-CGLNG); this OSM area was hidden behind it and was newly tagged backcountry=yes on 5 Nov 2026 (scrytch, changeset 191497897). No visible change.",
+  "checked_date": "2026-12-01",
+  "source_url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/long-plain-hut-campground"
+ },
+ "n14363496501": {
+  "exclude": true,
+  "exclude_reason": "Not a public camp: OSM point named \"Stealth site\" (informal stealth camping spot, no other tags), Tweed coast.",
+  "checked_date": "2026-12-02"
+ },
+ "n14363499201": {
+  "exclude": true,
+  "exclude_reason": "Not a public camp: OSM point named \"Great stealth spot\" (informal stealth camping spot, duplicate of n14363496501).",
+  "checked_date": "2026-12-02"
+ },
+ "w1573916285": {
+  "exclude": true,
+  "exclude_reason": "Private commercial accommodation (Alstonville Country Cottages: serviced sites, pool, wifi), not a public camp.",
+  "checked_date": "2026-12-02"
+ },
+ "w972973778": {
+  "exclude": true,
+  "exclude_reason": "Walk-in camp: Browns Creek Campsite is reached by a short walk on the Hume and Hovell Track from Foreshore Road (official Hume and Hovell Track page, checked 2 Dec 2026). OSM backcountry=yes, added 5 Nov 2026 by scrytch (changeset 191497881), is correct, so it is no longer listed.",
+  "checked_date": "2026-12-02"
+ },
+ "w1583588513": {
+  "category": "council_park",
+  "operator": "Cabonne Council",
+  "source_url": "https://www.cabonne.nsw.gov.au/Services/Council-Facilities/Caravan-Parks/Canowindra-Caravan-Park",
+  "source_note": "Council's Canowindra Caravan Park (Tilga St, 0428 634 410: powered and unpowered sites, showers, toilets, laundry, BBQ); council pin is about 1.2 km from this OSM node. Replaces OSM n1811163879: tags removed 23 Nov 2026 by Warin61, changeset 192338306 \"Add details to campground - web site tags and as an area\"; area w1583588513 \"Canowindra Caravan Park\" (council website tag) is 91 m away. Flagged new so the build shows it from this record (OSM tags on the new id are filtered out by the camp rules, e.g. fee=yes without a council operator).",
+  "needs_review": true,
+  "checked_date": "2026-12-02",
+  "name": "Canowindra Caravan Park",
+  "lat": -33.569271,
+  "lon": 148.664882,
+  "new": true
  }
 }

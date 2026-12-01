@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "note": "State for the monthly camp details recheck (VIC, NSW, QLD, SA, TAS). Fires on the 1st, 2nd and 3rd of each month at 1:30am AEDT. The 2nd and 3rd only finish leftovers, or end quietly once the month is complete. Work in chunks of about 100 URLs and push this branch after each chunk so a stopped run can resume. Seeded 29 Nov 2026 before the first widened run on 1 Dec 2026.",
- "updated": "2026-12-02T01:50:21+11:00",
+ "updated": "2026-12-02T06:05:46+11:00",
  "month": "2026-12",
  "status": "in_progress",
  "chunk_size": 100,
@@ -495,7 +495,8 @@
    "refs": [
     "pending-site-changes row 33 (3)",
     "row 66 part 3"
-   ]
+   ],
+   "outcome_2026_12": "Not decided. Still a question for Nev (via Micky). Parks Victoria pages for Areas 2 and 4 still return 200 (1 Dec). Nothing renamed."
   },
   {
    "id": "firth-park",
@@ -510,7 +511,8 @@
    ],
    "refs": [
     "row 67"
-   ]
+   ],
+   "outcome_2026_12": "2 Dec plain request returned 200. Explore Outdoors still says dogs allowed but also says Parks Victoria manages the area from 5 Oct 2026. The record follows the newer Parks Victoria wording (dogs on lead in daytime only), so it was left unchanged. Removed from blocked-sources.md."
   },
   {
    "id": "pinnibar-gibsons-hut",
@@ -525,7 +527,8 @@
    ],
    "refs": [
     "row 67"
-   ]
+   ],
+   "outcome_2026_12": "1 Dec plain request returned 200. Record updated in the data branch: seasonal winter closure, dry-weather 2WD, stream water to boil, toilet, fire pits and horse yards."
   },
   {
    "id": "cheynes-bridge-horse-shoe-lagoon",
@@ -541,7 +544,8 @@
    ],
    "refs": [
     "row 67"
-   ]
+   ],
+   "outcome_2026_12": "Both still 403 (challenge) on 1 and 2 Dec. Not spot-checked, no change. Kept in blocked-sources.md."
   },
   {
    "id": "smiths-bridge",
@@ -556,7 +560,8 @@
    ],
    "refs": [
     "row 67"
-   ]
+   ],
+   "outcome_2026_12": "Explore Outdoors page still 403 on 1 and 2 Dec. Kept the newer Parks Victoria wording (no dogs camping)."
   },
   {
    "id": "explore-outdoors-other-403",
@@ -568,7 +573,8 @@
    "needs_human": false,
    "refs": [
     "row 33 (c)"
-   ]
+   ],
+   "outcome_2026_12": "77 VIC pages still blocked after the 2 Dec retry; 15 Explore Outdoors pages now return 200 (incl. Dermodys) and agree with our records. Bull Creek got its online-permit booking added."
   },
   {
    "id": "tatura-shepparton",
@@ -584,7 +590,8 @@
    ],
    "refs": [
     "row 33 (b)"
-   ]
+   ],
+   "outcome_2026_12": "Both Greater Shepparton hosts still fail with TLS errors on 1 and 2 Dec. No data change; keep waiting."
   },
   {
    "id": "four-mile-beach-hindmarsh",
@@ -600,7 +607,8 @@
    "refs": [
     "row 33",
     "row 66 (4)"
-   ]
+   ],
+   "outcome_2026_12": "The council camping page returned 200 on 1 Dec. It no longer mentions an honesty payment or a camp kitchen, so the description was updated in the data branch. needs_review stays because the fee is not stated."
   },
   {
    "id": "lang-lang-showgrounds",
@@ -615,7 +623,8 @@
    ],
    "refs": [
     "row 33"
-   ]
+   ],
+   "outcome_2026_12": "langlang.org.au (200) still lists events only and does not describe public camping. needs_review kept."
   },
   {
    "id": "slaty-creek-no1",
@@ -630,7 +639,8 @@
    ],
    "refs": [
     "row 33"
-   ]
+   ],
+   "outcome_2026_12": "No Parks Victoria site page yet (404 on 2 Dec). The park-page fallback stays."
   },
   {
    "id": "orange-council-nsw",
@@ -642,8 +652,116 @@
    "needs_human": false,
    "refs": [
     "pending-site-changes row 37"
-   ]
+   ],
+   "outcome_2026_12": "Orange City Council pages still return 520 on 1 and 2 Dec. Left unverified."
   }
  ],
- "work_dir_note": "Box working files: /workspace/cc/recheck-work-2026-12 (results.jsonl, pages/). Main-branch worktree: /workspace/cc/recheck-2026-12 on branch chuck/monthly-recheck-2026-12."
+ "work_dir_note": "Box working files: /workspace/cc/recheck-work-2026-12 (results.jsonl, pages/). Main-branch worktree: /workspace/cc/recheck-2026-12 on branch chuck/monthly-recheck-2026-12.",
+ "pending_osm_vetting_2026_12": {
+  "pr": "held: chuck/monthly-recheck-2026-12 at 2e185bf; no PR opened because tests failed",
+  "accepted": {
+   "vic": [
+    "n11569682042 Rainbow Lake",
+    "n6696950050 Howitt Hut Camping Area",
+    "n2135501909 Moonambel Recreation Reserve",
+    "n1080408439 Talbot Recreation Reserve",
+    "n14404953574 Mia Mia Recreation Reserve",
+    "n14364475107 Wando Vale Memorial Hall",
+    "n14360110855 Patchewollock Pub",
+    "n14432338171 Lake Meran (Bush Camp)",
+    "w1586127188 Lake Meran (with amenities)"
+   ],
+   "qld": [
+    "n14369543095 Birdsville Free Bush Camp"
+   ]
+  },
+  "merged_area_approved_old_excluded": {
+   "vic": [
+    "w1099468647/n1808392044 Paradise Beach",
+    "w1359084743/n1808392075 Pyramid Hill",
+    "w220415142/n1808392100 Sea Lake",
+    "n14405087464/n13425548085 Mitchells Flat"
+   ],
+   "nsw": [
+    "w636532541/n1811177515 Greens Point",
+    "w650415352/n1811181752 Lake Liddell",
+    "w444245457/n4797405128 Mount Werong",
+    "w699154001/n8320322785 Woolomin"
+   ],
+   "qld": [
+    "w865789357/n2204204450 Captain Billy Landing",
+    "w1496349762/n1811183588 Charles Lloyd Jones Weir",
+    "n14353764552/n1811193487 Ravensbourne"
+   ]
+  },
+  "rejected": {
+   "vic": [
+    "n14421863202 Moroka Hut (no vehicles)",
+    "n14415977279 Lake Bolac All of (duplicate)",
+    "n14388517107 Manangatang Racecourse (event only)",
+    "w36843934, w1576573214, w1580275255, n14410530487 (duplicates of published new: records)"
+   ],
+   "nsw": [
+    "n14363496501, n14363499201 stealth spots",
+    "w1573916285 Alstonville Country Cottages (commercial)"
+   ],
+   "qld": [
+    "n1751926315 Mount French (QPWS duplicate)"
+   ]
+  },
+  "held_in_pending": {
+   "vic": [
+    "n12513958280 and n12513958281 Pioneer Racecourse 3 and 2 (impromptu, no official source)",
+    "n14422453613 Station Track (no details)",
+    "n14432020631 Riggals Hut (283 m from Nyimba Camp, possible duplicate)",
+    "n9587512132 Mount Taylor (official DataVic removed it in Nov; OSM still has it, so this needs a decision)"
+   ]
+  },
+  "missing_id_remaps": {
+   "vic": [
+    "n10855673205 -> w167307383 Erica",
+    "n1808391958 -> w914522733 Landsborough",
+    "n863349374 excluded (published as w204763505)",
+    "n1808393381 Gordon Park and n14050367327 Schulzes Beach made self-contained (still in OSM, filtered)"
+   ],
+   "nsw": [
+    "n1811163879 -> w1583588513 Canowindra",
+    "n1811186375 Maude self-contained"
+   ],
+   "qld": [
+    "n1811195462 -> w669259327 Somerset Park",
+    "n14321602902 Dingo beach self-contained (TMR rest-area record)"
+   ]
+  },
+  "removals_decided": {
+   "nsw": [
+    "6 merges and duplicates excluded (Greens Point, Shanty Reserve, Lake Liddell, Lake Mannus, Mount Werong, Woolomin)",
+    "w893877136 Long Plain Hut excluded (OSM copy of the NPWS record)",
+    "w972973778 Browns Creek excluded (walk-in on the Hume and Hovell Track)"
+   ],
+   "qld": [
+    "n14321623901 Dingo beach onight excluded (deleted)",
+    "n2204204450 Captain Billy merge",
+    "w969326729 Isisford East kept (accidental backcountry tag; record made self-contained)"
+   ]
+  }
+ },
+ "frozen_lists_2026_12": {
+  "sa_parks_campgrounds": "Parks SA booking sitemap: 210 routes against 209 known. The one new route (cape-willoughby-conservation-park/booking/150356) is a \"Book attractions - Cape Willoughby\" page, not a campground. No camps added, removed or renamed.",
+  "sa_council_community": "All council and community inventory source pages were fetched on 1 Dec. No removals or renames found. Nutbush Retreat (node/7768632385) says it is closed until April 2027, which needs a site decision. Edithburgh, Gulf Haven and Stansbury caravan park sites fail with TLS errors, and Rapid Bay returns 403.",
+  "tas_inventory": "theLIST layers 79 (115), 46 (99) and 81 (83) are unchanged: nothing added, removed or renamed. 7 Parks and Wildlife pages moved from old .aspx addresses to new pages (redirects work)."
+ },
+ "follow_ups_2026_12": [
+  "WRAP-UP HELD 2 Dec: data branch chuck/monthly-recheck-2026-12 (2e185bf) is on GitHub but no PR was opened. Full build passed; tests failed with 37 broken, 22 warnings (baseline 0 broken, 22 warnings). Do not merge until Micky approves the test/data fixes.",
+  "Test failures: (1) 34 NSW Kinchega / Cawndilla / Emu Lake camps closed 6am Wed 2 Dec to 8pm Fri 4 Dec (reopen date Saturday 5 Dec) are correctly left off the weekend page, but scripts/test.py treats reopen >= Saturday as \"closed into the weekend\". Pre-existing mid-week date-boundary bug, not caused by the recheck records. (2) Four new VIC OSM camps (Mia Mia Recreation Reserve, Wando Vale Memorial Hall, Lake Meran Bush Camp, Lake Meran with amenities) used category osm_camp, which publishes as \"Camp\", a label not in the VIC OSM allow-list. (3) VIC corrections count 1362 vs test pin 1340, exclusions 235 vs test pin 220; those pins need updating for the added records.",
+  "Broken source links to re-source (no redirect): VIC 4, NSW 9, QLD 14, SA 2 (expired Parks SA notices). Full list in council-fingerprints.json and blocked-sources.md. Not yet logged in pending-site-changes (last row there is 75).",
+  "QUESTION FOR NEV: Gulf Areas 1 to 4 numbering (see leftovers).",
+  "Decision: Mount Taylor (VIC). DataVic dropped it in Nov; OSM n9587512132 (operator DELWP Bairnsdale, fee=no) still maps it. Re-add from OSM or leave out?",
+  "Decision: Nutbush Retreat (SA) is closed until April 2027 per its own site. There is no manual closure field for SA council camps.",
+  "Data check: Ravenswood (QLD) has 4 OSM points within about 120 m (w297831254, n11885334564, n11885334565, n11885334566). Likely duplicates; check before excluding.",
+  "Data check: Birdsville Windmill n1811162741 may be the same Town Common camp as the newly accepted Birdsville Free Bush Camp.",
+  "Data check: Quaama rest area n1811172562 uses an aggregator (caravancaravan, now campingaustralia) as its OSM website. It is not our source."
+ ],
+ "pr_2026_12": "held: no PR; branch chuck/monthly-recheck-2026-12 @ 2e185bf; tests 37 broken",
+ "wrap_up_note": "Review and data application finished 2 Dec; tests failed so the site PR was not opened and status stays in_progress for the 3 Dec catch-up (or a manual finish after approval)."
 }

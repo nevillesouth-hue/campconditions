@@ -29,7 +29,8 @@
   "enrichment": "",
   "corrections": "data/manual-corrections-nsw.json",
   "park_links": "data/npws-park-links.csv",
-  "pending": "",
+  "pending": "data/pending-osm-nsw.json",
+  "pending_removals": "data/pending-osm-removals-nsw.json",
   "flags": "",
   "tourism_regions": "data/nsw-tourism-regions.json"
  },

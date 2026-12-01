@@ -1,0 +1,135 @@
+{
+ "note": "OpenStreetMap camps left off the map. A new id is published only after it has a record in manual-corrections-qld.json.",
+ "generated": "2026-12-01T09:15:55Z",
+ "count": 9,
+ "sites": [
+  {
+   "id": "n14353764552",
+   "name": "Ravensbourne Rest Area",
+   "lat": -27.36084,
+   "lon": 152.176541,
+   "tags": {
+    "access": "yes",
+    "addr:housenumber": "3217",
+    "addr:street": "Esk Hampton Road",
+    "cabins": "no",
+    "camp_site": "standard",
+    "caravans": "yes",
+    "dog": "leashed",
+    "fee": "no",
+    "group_only": "no",
+    "internet_access": "no",
+    "maxstay": "24 hours",
+    "name": "Ravensbourne Rest Area",
+    "nudism": "no",
+    "openfire": "no",
+    "opening_hours": "24/7",
+    "operator": "Toowoomba City Council",
+    "picnic_table": "yes",
+    "power_supply": "no",
+    "sanitary_dump_station": "no",
+    "shower": "no",
+    "static_caravans": "no",
+    "tents": "no",
+    "toilets": "yes",
+    "tourism": "camp_site",
+    "website": "https://www.tr.qld.gov.au/Places-and-activities/Sport-and-recreation/Lakes-dams-and-camping/Camping",
+    "wheelchair": "limited"
+   },
+   "duplicate": "likely duplicate of n1811193487 Ravensbourne Rest Area, 341 m"
+  },
+  {
+   "id": "n14369543095",
+   "name": "Birdsville Free Bush Camp",
+   "lat": -25.900988,
+   "lon": 139.363391,
+   "tags": {
+    "access": "yes",
+    "caravans": "yes",
+    "description": "Free camp anywhere between the Diamantina River and Birdsville town grid.",
+    "dog": "yes",
+    "fee": "no",
+    "name": "Birdsville Free Bush Camp",
+    "static_caravans": "no",
+    "tents": "yes",
+    "tourism": "camp_site",
+    "website": "https://www.visitbirdsville.com/freecamping"
+   }
+  },
+  {
+   "id": "n1751926315",
+   "name": "Mount French Camping Area",
+   "lat": -27.985143,
+   "lon": 152.620877,
+   "tags": {
+    "cabins": "no",
+    "caravans": "no",
+    "name": "Mount French Camping Area",
+    "tents": "yes",
+    "tourism": "camp_site"
+   }
+  },
+  {
+   "id": "w1496349762",
+   "name": "Lloyd Jones Weir Campground",
+   "lat": -23.65008,
+   "lon": 145.215971,
+   "tags": {
+    "access": "yes",
+    "camp_site": "standard",
+    "capacity:caravans": "10",
+    "capacity:tents": "20",
+    "caravans": "yes",
+    "dog": "yes",
+    "fee": "no",
+    "name": "Lloyd Jones Weir Campground",
+    "power_supply": "no",
+    "static_caravans": "yes",
+    "tourism": "camp_site"
+   },
+   "duplicate": "likely duplicate of n1811183588 Lloyd Jones Weir Campground, 17 m"
+  },
+  {
+   "id": "w865789357",
+   "name": "Captain Billy Landing Campground",
+   "lat": -11.631851,
+   "lon": 142.855926,
+   "tags": {
+    "name": "Captain Billy Landing Campground",
+    "tourism": "camp_site"
+   }
+  },
+  {
+   "id": "n14321602902",
+   "name": "Dingo beach",
+   "lat": -20.089505,
+   "lon": 148.497022,
+   "tags": {},
+   "note": "missing id, needs remap"
+  },
+  {
+   "id": "n1811183588",
+   "name": "Lloyd Jones Weir Campground",
+   "lat": -23.65,
+   "lon": 145.21583,
+   "tags": {},
+   "note": "missing id, needs remap"
+  },
+  {
+   "id": "n1811193487",
+   "name": "Ravensbourne Rest Area",
+   "lat": -27.35778,
+   "lon": 152.17639,
+   "tags": {},
+   "note": "missing id, needs remap"
+  },
+  {
+   "id": "n1811195462",
+   "name": "Somerset Park Campground",
+   "lat": -27.121336,
+   "lon": 152.550845,
+   "tags": {},
+   "note": "missing id, needs remap"
+  }
+ ]
+}

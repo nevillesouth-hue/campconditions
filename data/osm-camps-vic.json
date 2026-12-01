@@ -1,7 +1,7 @@
 {
  "attribution": "© OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright)",
- "count": 1325,
- "generated": "2026-11-24T04:10:11Z",
+ "count": 1329,
+ "generated": "2026-12-01T08:48:14Z",
  "sites": [
   {
    "name": "1 Wild Cherry Camp",
@@ -7322,6 +7322,25 @@
    "osm_id": "w366900664"
   },
   {
+   "name": "Cubby's Camp",
+   "lat": -38.237541,
+   "lon": 141.594859,
+   "operator": "Parks Victoria",
+   "website": "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---cubbys-camping-area",
+   "source_url": "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---cubbys-camping-area",
+   "description": "Great South West Walk camping area in Cobboboonee Forest Park.",
+   "category": "free",
+   "dogs": "no",
+   "needs_review": false,
+   "checked_date": "2026-11-26",
+   "closed_override": {
+    "source_url": "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---cubbys-camping-area",
+    "wording": "Department of Energy, Environment and Climate Action have informed Parks Victoria that Cubby's Camp and adjoining sections of the Great South West Walk, located within Cobboboonee Forest Park, are temporarily closed. It is unknown when the site and sections of walking track will be reopened.",
+    "checked_date": "2026-11-26"
+   },
+   "osm_id": "new:cubbys-camp-cobboboonee-forest-park"
+  },
+  {
    "name": "Cullulleraine West Rest Area",
    "category": "free",
    "suits": "unknown",
@@ -7371,6 +7390,25 @@
    "source_note": "Park's own site: unpowered garden and riverfront camp sites (tents, swags), book online, no pets, no powered sites, wash-up sinks, kiosk, fire drums. DataVic PLM25: Cumberland River Coastal Camping Reserve, Crown land managed by GORCAPA. The park is not on GORCAPA's own parks list, so it appears to be run by an operator on the reserve; the lease/operator is not stated officially (flag for Nev, as with Jan Juc).",
    "description": "Holiday park on the Cumberland River where it meets the sea, about 7 km south-west of Lorne, on a coastal Crown reserve. Unpowered garden and riverfront camp sites for tents, plus cabins; book ahead. No pets and no powered sites.",
    "checked_date": "2026-10-20"
+  },
+  {
+   "name": "Cut-Out Camp",
+   "lat": -38.185055,
+   "lon": 141.499339,
+   "operator": "Parks Victoria",
+   "website": "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---cut-out-camping-area",
+   "source_url": "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---cut-out-camping-area",
+   "description": "Great South West Walk camping area on the eastern fringe of Cobboboonee National Park.",
+   "category": "free",
+   "dogs": "no",
+   "needs_review": false,
+   "checked_date": "2026-11-26",
+   "closed_override": {
+    "source_url": "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---cut-out-camping-area",
+    "wording": "Works are underway to repair damage to Ralphs Bridge. Cut-Out Camp is closed to visitors for the duration of the works which are expected to conclude 12 February 2027.",
+    "checked_date": "2026-11-26"
+   },
+   "osm_id": "new:cut-out-camp-cobboboonee-national-park"
   },
   {
    "name": "Cutting Creek Camping Area",
@@ -9769,19 +9807,27 @@
    "suits": "unknown",
    "self_contained_only": "unknown",
    "max_nights": "",
-   "dogs": "unknown",
+   "dogs": "no",
    "dump_point": "unknown",
    "showers": "unknown",
    "toilets": "unknown",
    "phone": "",
    "email": "",
-   "website": "",
-   "operator": "",
+   "website": "https://www.parks.vic.gov.au/places-to-see/sites/the-fortress-hike-in-camp",
+   "operator": "Parks Victoria",
    "label": "check with operator",
-   "needs_review": true,
+   "needs_review": false,
    "lat": -37.311196,
    "lon": 142.305567,
-   "osm_id": "n1490233468"
+   "osm_id": "n1490233468",
+   "source_url": "https://www.parks.vic.gov.au/places-to-see/sites/the-fortress-hike-in-camp",
+   "source_note": "Official Parks Victoria name is The Fortress Hike-in Camp (Victoria Range Remote and Natural Area, Grampians). Official page coordinates (-37.311300, 142.305652) match this OSM node within 15 m. Existing page name and slug are kept so the URL does not change.",
+   "checked_date": "2026-11-26",
+   "closed_override": {
+    "source_url": "https://www.parks.vic.gov.au/places-to-see/sites/the-fortress-hike-in-camp",
+    "wording": "The Fortress Walk and The Fortress Hike-in Camp remain closed to visitors due to track damage from the 2024/25 summer bushfires.",
+    "checked_date": "2026-11-26"
+   }
   },
   {
    "name": "Four Mile Beach Campground, Lake Hindmarsh",
@@ -13820,7 +13866,7 @@
    "phone": "03 5350 2204",
    "email": "lbibc@bigpond.com",
    "website": "https://lakebolac.com.au/accommodation/lake-bolac-foreshore/",
-   "operator": "",
+   "operator": "Parks Victoria",
    "label": "check with operator",
    "needs_review": false,
    "lat": -37.72115,
@@ -18881,9 +18927,14 @@
    "lon": 145.989865,
    "osm_id": "n3900592581",
    "access_notes": "Eildon-Jamieson Road only; 4WD with small set-ups recommended, not long or towing vehicles",
-   "source_note": "PV site page: re-opened; vehicle access from Eildon-Jamieson Road only; for self-sufficient visitors; 4WD with small set-ups recommended; fireplaces temporarily removed, no solid-fuel fires (gas/electric only); no dogs, generators or horses.",
+   "source_note": "Parks Victoria O'Toole Flat Camping Area page, checked 26 Nov 2026: Gap Track and O'Toole Flat are closed during bridge construction works, expected to be finished by mid-December. Earlier 19 Oct note that the site had re-opened is superseded by this closure.",
    "description": "O'Toole Flat: small camping area in Lake Eildon National Park for self-sufficient visitors, reached from Eildon-Jamieson Road. Best for 4WDs with small set-ups. No dogs or generators; fireplaces are temporarily removed, so no wood fires.",
-   "checked_date": "2026-10-19"
+   "checked_date": "2026-11-26",
+   "closed_override": {
+    "source_url": "https://www.parks.vic.gov.au/places-to-see/sites/o'toole-flat-camping-area",
+    "wording": "Construction of a replacement bridge on Gap Track over O’Toole Creek began in mid-October and is expected to be finished by mid-December. During this time, the section of Gap Track, between Pinnacle Track and Eildon-Jameson Road, is closed. The O’Toole Flat Camping Area accessed by this section of Gap Track is also closed.",
+    "checked_date": "2026-11-26"
+   }
   },
   {
    "name": "Oasis",
@@ -23634,6 +23685,24 @@
    "osm_id": "new:steps-bend-camping-area-goulburn-river-heritage-river-lower-goulburn-national-park"
   },
   {
+   "name": "Stockyard Campground",
+   "lat": -38.8597471,
+   "lon": 146.2448452,
+   "operator": "Parks Victoria",
+   "website": "https://www.parks.vic.gov.au/places-to-see/parks/wilsons-promontory-national-park/where-to-stay/stockyard-picnic-area",
+   "source_url": "https://www.parks.vic.gov.au/places-to-see/parks/wilsons-promontory-national-park/where-to-stay/stockyard-picnic-area",
+   "description": "Stockyard campground and picnic area near the Wilsons Promontory National Park entrance. Parks Victoria says camping is currently not permitted.",
+   "category": "free",
+   "needs_review": false,
+   "checked_date": "2026-11-26",
+   "closed_override": {
+    "source_url": "https://www.parks.vic.gov.au/places-to-see/parks/wilsons-promontory-national-park/where-to-stay/stockyard-picnic-area",
+    "wording": "Stockyard Campground and Toilet Block are closed until further notice.",
+    "checked_date": "2026-11-26"
+   },
+   "osm_id": "new:stockyard-campground-wilsons-promontory-national-park"
+  },
+  {
    "name": "Strachans Campground (Grampians (Gariwerd) National Park)",
    "operator": "Parks Victoria",
    "source_url": "https://www.parks.vic.gov.au/places-to-see/sites/strachans-campground",
@@ -23657,7 +23726,7 @@
   {
    "name": "Stuart Mill South Rest Area",
    "category": "free",
-   "suits": "unknown",
+   "suits": "caravan",
    "self_contained_only": "unknown",
    "max_nights": "",
    "dogs": "unknown",
@@ -23670,8 +23739,8 @@
    "operator": "",
    "label": "check with operator",
    "needs_review": true,
-   "lat": -36.83972,
-   "lon": 143.31944,
+   "lat": -36.83966,
+   "lon": 143.319555,
    "osm_id": "n1808392129",
    "description": "Formal roadside rest area on the Sunraysia Highway near Stuart Mill (northbound). Listed facilities: none recorded. Overnight stays are not stated in the government data; follow signs on site.",
    "water_tap": "no",
@@ -23743,6 +23812,35 @@
    "description": "Warrnambool City Council's foreshore holiday park, with unpowered and powered sites. Council does not offer free camping in Warrnambool.",
    "source_url": "https://www.yoursaywarrnambool.com.au/engagement/warrnambool-holiday-parks-strategic-plan",
    "checked_date": "2026-10-17"
+  },
+  {
+   "name": "Surry Ridge Campground",
+   "category": "free",
+   "suits": "unknown",
+   "self_contained_only": "unknown",
+   "max_nights": "",
+   "dogs": "no",
+   "dump_point": "unknown",
+   "showers": "unknown",
+   "toilets": "unknown",
+   "phone": "",
+   "email": "",
+   "website": "https://www.parks.vic.gov.au/places-to-see/parks/cobboboonee-national-park",
+   "operator": "Parks Victoria",
+   "label": "check with operator",
+   "needs_review": false,
+   "lat": -38.18389,
+   "lon": 141.50417,
+   "osm_id": "n1808392132",
+   "source_url": "https://www.parks.vic.gov.au/places-to-see/parks/cobboboonee-national-park",
+   "source_note": "Official Parks Victoria closure is listed on the Cobboboonee National Park page (no separate site page). Coordinates are the existing OSM node n1808392132 (previously excluded). Official notices also spell this Surrey Ridge.",
+   "description": "Campground in Cobboboonee National Park. Parks Victoria says overnight camping is not permitted while the campground is closed due to lack of toilet facilities; the picnic ground remains open for day visitors.",
+   "checked_date": "2026-11-26",
+   "closed_override": {
+    "source_url": "https://www.parks.vic.gov.au/places-to-see/parks/cobboboonee-national-park",
+    "wording": "Surry Ridge Campground in Cobboboonee National Park is closed due to lack of toilet facilities. Camping overnight is not permitted at Surry Ridge campground. The Surry Ridge picnic ground is available for day visitor use.",
+    "checked_date": "2026-11-26"
+   }
   },
   {
    "name": "Swamp Tower Reserve",
@@ -27509,12 +27607,12 @@
   {
    "name": "Wooroonook Lake",
    "category": "free",
-   "suits": "unknown",
-   "self_contained_only": "unknown",
+   "suits": "tent|caravan",
+   "self_contained_only": "no",
    "max_nights": "",
    "dogs": "unknown",
    "dump_point": "unknown",
-   "showers": "unknown",
+   "showers": "yes",
    "toilets": "yes",
    "phone": "1300 520 520",
    "email": "buloke@buloke.vic.gov.au",
@@ -27522,8 +27620,8 @@
    "operator": "",
    "label": "check with operator",
    "needs_review": true,
-   "lat": -36.261203,
-   "lon": 143.194552,
+   "lat": -36.261473,
+   "lon": 143.195515,
    "osm_id": "w1076970426",
    "description": "Foreshore-committee lake on the Borung Hwy between Charlton and Donald; camp near the amenities block at the northern end, boat ramp available.",
    "source_url": "https://www.buloke.vic.gov.au/ArticleDocuments/642/BSC%20MEDIA%20RELEASE%20Wooroonook%20Lake%20open%20to%20camping%20FINAL.pdf.aspx",

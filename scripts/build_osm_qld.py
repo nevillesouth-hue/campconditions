@@ -30,6 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "osm-camps-qld.json")
 PBF = os.environ.get("QLD_OSM_PBF") or "/tmp/osm/queensland-latest.osm.pbf"
 LGAS = os.path.join(ROOT, "data", "qld-lgas.json")
+BOUNDARY_NOTE = "Queensland Local Government areas (QSpatial, CC BY 4.0), all 78 areas together."
 
 
 def load_outline(path=LGAS):
@@ -60,6 +61,8 @@ def inside(indexed, lon, lat):
 
 
 class Extractor(build_osm_nsw.Extractor):
+    state_slug = "qld"
+
     def __init__(self, outline):
         super().__init__([], [])
         self.outline = outline
@@ -80,6 +83,8 @@ class Extractor(build_osm_nsw.Extractor):
         row["lat"] = round(lat, 6)
         row["lon"] = round(lon, 6)
         row["osm_id"] = f"{kind}{ident}"
+        if self.keep_tags:
+            row["tags"] = tags
         self.camps.append(row)
 
 
@@ -88,9 +93,9 @@ def main():
     camps = build_osm.dedupe_internal(camps)
     camps = sorted(camps, key=lambda camp: (camp.get("name") or "").lower())
     doc = {
-        "attribution": "© OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright)",
-        "boundary": "Queensland Local Government areas (QSpatial, CC BY 4.0), all 78 areas together.",
-        "fee_note": "fee_type is set only from an OpenStreetMap fee or donation tag. A missing fee is category Camp, not Free.",
+        "attribution": build_osm_nsw.ATTRIBUTION,
+        "boundary": BOUNDARY_NOTE,
+        "fee_note": build_osm_nsw.FEE_NOTE,
         "count": len(camps),
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "sites": camps,

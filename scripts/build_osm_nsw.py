@@ -34,6 +34,9 @@ BOUNDARY = os.environ.get("NSW_ADMIN_GEOJSON") or "/tmp/nsw/ne_admin1.geojson"
 KEEP_ISO = "AU-NSW"
 DROP_ISO = "AU-ACT"
 # A showground road or a parking bay matches the camping rules on its name alone.
+BOUNDARY_NOTE = "Natural Earth 1:10m admin-1, New South Wales (AU-NSW), excluding the Australian Capital Territory. Points inside the Geoscape Victoria boundary are left out."
+FEE_NOTE = "fee_type is set only from an OpenStreetMap fee or donation tag. A missing fee is category Camp, not Free."
+ATTRIBUTION = "© OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright)"
 NOT_A_CAMP = re.compile(r"\b(parking|office|locked)\b|\broad$", re.I)
 
 
@@ -109,6 +112,10 @@ def _public(info, tags):
 
 
 class Extractor:
+    # The weekly refresh keeps the raw tags so a held-back camp can be reviewed.
+    keep_tags = False
+    state_slug = "nsw"
+
     def __init__(self, keep, drop):
         import osmium
         self.osmium = osmium
@@ -116,6 +123,24 @@ class Extractor:
         self.drop = drop
         self.camps = []
         self.seen = 0
+        # Already published ids (by kind). Their tags are kept even when the camp is
+        # filtered out, so a miss can be explained. See build_osm.track_removals().
+        self.watch = {"n": set(), "w": set()}
+        self.watched = {}
+
+    def set_watch(self, osm_ids):
+        self.watch = {"n": set(), "w": set()}
+        for osm_id in osm_ids:
+            text = str(osm_id or "")
+            if text[:1] in self.watch and text[1:].isdigit():
+                self.watch[text[0]].add(int(text[1:]))
+
+    def _watch(self, kind, ident, tags, lat, lon):
+        self.watched[f"{kind}{ident}"] = {
+            "reason": build_osm.explain_miss(tags, lat, lon, self._place(lat, lon), self.state_slug,
+                                             keep_name(tags.get("name"))),
+            "tags": tags, "lat": round(lat, 6), "lon": round(lon, 6),
+        }
 
     def _place(self, lat, lon):
         if build_osm.in_state(lat, lon):
@@ -139,12 +164,17 @@ class Extractor:
         row["lat"] = round(lat, 6)
         row["lon"] = round(lon, 6)
         row["osm_id"] = f"{kind}{ident}"
+        if self.keep_tags:
+            row["tags"] = tags
         self.camps.append(row)
 
     def node(self, node):
         if not node.location.valid():
             return
-        self._camp("n", node.id, {tag.k: tag.v for tag in node.tags}, node.location.lat, node.location.lon)
+        tags = {tag.k: tag.v for tag in node.tags}
+        if node.id in self.watch["n"]:
+            self._watch("n", node.id, tags, node.location.lat, node.location.lon)
+        self._camp("n", node.id, tags, node.location.lat, node.location.lon)
 
     def way(self, way):
         pts = [(node.location.lat, node.location.lon) for node in way.nodes if node.location.valid()]
@@ -152,7 +182,10 @@ class Extractor:
             return
         lat = sum(p[0] for p in pts) / len(pts)
         lon = sum(p[1] for p in pts) / len(pts)
-        self._camp("w", way.id, {tag.k: tag.v for tag in way.tags}, lat, lon)
+        tags = {tag.k: tag.v for tag in way.tags}
+        if way.id in self.watch["w"]:
+            self._watch("w", way.id, tags, lat, lon)
+        self._camp("w", way.id, tags, lat, lon)
 
     def run(self, path):
         handler = self.osmium.SimpleHandler()
@@ -168,9 +201,9 @@ def main():
     camps = build_osm.dedupe_internal(camps)
     camps = sorted(camps, key=lambda camp: (camp.get("name") or "").lower())
     doc = {
-        "attribution": "© OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright)",
-        "boundary": "Natural Earth 1:10m admin-1, New South Wales (AU-NSW), excluding the Australian Capital Territory. Points inside the Geoscape Victoria boundary are left out.",
-        "fee_note": "fee_type is set only from an OpenStreetMap fee or donation tag. A missing fee is category Camp, not Free.",
+        "attribution": ATTRIBUTION,
+        "boundary": BOUNDARY_NOTE,
+        "fee_note": FEE_NOTE,
         "count": len(camps),
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "sites": camps,

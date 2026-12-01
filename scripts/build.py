@@ -4186,6 +4186,10 @@ def about_body():
         else:
             wa_sources = ""
         if any(state["slug"] == "nt" for state in statecfg.enabled()):
+            lead = lead.replace(
+                "South Australia and Tasmania, with the rest of Australia coming soon",
+                "South Australia, Tasmania and the Northern Territory, with the rest of Australia coming soon",
+            )
             nt_copy = statecfg.by_slug("nt").get("copy") or {}
             sources += ('<h3 id="nt-sources">Northern Territory</h3><p>' + e(statecfg.by_slug("nt").get("credit") or "") + "</p><ul>" + (nt_copy.get("about_sources") or "") + "</ul>"
                         + "<p>" + (nt_copy.get("about_tail") or "") + "</p>")

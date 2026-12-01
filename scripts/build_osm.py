@@ -19,6 +19,14 @@ An OSM id is published when it already has a non-exclude correction, or when it 
 already in the published file and has not been excluded. Any other id is written to
 data/pending-osm.json and left off the map. A filled-in correction whose id is no
 longer in the extract is kept and logged as "missing id, needs remap".
+
+Removals are treated like additions. A camp that is already published but is missing
+from the new pull (gone from OpenStreetMap, moved outside the state, or newly dropped
+by a tag change such as access=private) stays published with its last-known record.
+It is logged in data/pending-osm-removals-vic.json with the date it was first missed
+and the reason, until a person checks it. Only a camp with an exclude record in the
+corrections file is removed. A camp that was dropped by the DataVic or duplicate rules
+is not a removal. See track_removals().
 """
 import csv
 import gzip
@@ -45,6 +53,7 @@ _STATE = states.by_slug("vic")
 CORRECTIONS = states.path(_STATE, "corrections")
 BOUNDARY = states.path(_STATE, "boundary")
 PENDING = states.path(_STATE, "pending")
+REMOVALS = states.path(_STATE, "pending_removals")
 PUBLISHED = states.path(_STATE, "osm_camps")
 CSV_PATH = states.path(_STATE, "osm_csv")
 TOWNS_PATH = states.path(_STATE, "towns")
@@ -54,6 +63,9 @@ WFS = ((_STATE.get("sources") or {}).get("recreation_sites") or {}).get("url") o
 BBOX = tuple((_STATE.get("osm") or {}).get("bbox") or ())
 OUTSIDE_NOTE = ((_STATE.get("osm") or {}).get("outside_note") or "outside Victoria")
 DUPLICATE_M = 600
+# A refresh that would shrink a published list by more than this share is treated as a bad
+# download or a broken extract, and the committed files are kept.
+MIN_KEEP = 0.8
 _FILLED = {"name", "category", "operator", "description", "phone", "website", "email", "fee_type", "booking", "toilets", "lat", "lon", "source_url", "source_url2", "suits"}
 UA = "CampConditions.au/0.1 (+https://campconditions.au)"
 STOP = {"camp", "camping", "ground", "area", "site", "reserve", "the", "park", "caravan", "campground"}
@@ -246,7 +258,14 @@ def dedupe_datavic(camps, official):
     return kept
 
 
-def dedupe_internal(camps):
+def dedupe_internal(camps, prefer=None):
+    """Drop a same-name camp within 500 m of one already kept. The first one wins.
+
+    prefer: ids already published. They go first, so a new twin never pushes out a camp
+    that is on the map (that would be a removal nobody has checked).
+    """
+    if prefer:
+        camps = sorted(camps, key=lambda camp: camp.get("osm_id") not in prefer)
     seen = {}
     kept = []
     for camp in camps:
@@ -275,6 +294,19 @@ class Extractor:
         self.osmium = osmium
         self.camps = []
         self.town_rows = []
+        # ids of already published camps. Their tags are kept even when the camp is
+        # filtered out, so a miss can be explained. See track_removals().
+        self.watch = set()
+        self.watched = {}
+
+    def _watch(self, kind, ident, tags, lat, lon):
+        osm_id = f"{kind}{ident}"
+        if osm_id not in self.watch:
+            return
+        self.watched[osm_id] = {
+            "reason": explain_miss(tags, lat, lon, in_victoria(lat, lon), "vic"),
+            "tags": tags, "lat": round(lat, 6), "lon": round(lon, 6),
+        }
 
     def run(self, path):
         handler = self.osmium.SimpleHandler()
@@ -287,6 +319,8 @@ class Extractor:
         if not node.location.valid():
             return
         lat, lon = node.location.lat, node.location.lon
+        if self.watch and f"n{node.id}" in self.watch:
+            self._watch("n", node.id, _tags(node), lat, lon)
         if not in_victoria(lat, lon):
             return
         tags = _tags(node)
@@ -297,6 +331,8 @@ class Extractor:
 
     def way(self, way):
         centre = _centroid(way)
+        if centre and self.watch and f"w{way.id}" in self.watch:
+            self._watch("w", way.id, _tags(way), centre[0], centre[1])
         if not centre or not in_victoria(*centre):
             return
         self._camp("w", way.id, _tags(way), centre[0], centre[1])
@@ -384,7 +420,7 @@ def _nearest_duplicate(camp, existing):
     return f"likely duplicate of {other.get('osm_id')} {other.get('name')}, {round(distance)} m"
 
 
-def vet_camps(inside, outside, corrections, previous):
+def vet_camps(inside, outside, corrections, previous, apply=True):
     """Choose published camps and the pending list. Does not write files.
 
     Published: a non-exclude correction, or a camp already in the published file
@@ -392,6 +428,10 @@ def vet_camps(inside, outside, corrections, previous):
     is outside the state boundary is not added unless it was already published or
     already has a keep record. A filled-in correction missing from the extract is
     kept when the previous file still has its coordinates, and always logged.
+
+    apply=False leaves the corrections overlay for the site build to apply, as the
+    New South Wales and Queensland files do. The choice of what is published or
+    pending is the same either way.
     """
     corrections = corrections or {}
     previous_by_id = {camp.get("osm_id"): camp for camp in previous or [] if camp.get("osm_id")}
@@ -405,6 +445,10 @@ def vet_camps(inside, outside, corrections, previous):
             seen.add(osm_id)
             record = corrections.get(osm_id)
             if isinstance(record, dict) and record.get("exclude"):
+                # With the overlay left to the site build, an excluded camp that was already
+                # in the file stays in it, exactly as before the refresh. The build drops it.
+                if not apply and osm_id in previous_by_id:
+                    publish.append(_public_row(camp))
                 continue
             known = isinstance(record, dict) or osm_id in previous_by_id
             if outside_state and not known:
@@ -417,7 +461,8 @@ def vet_camps(inside, outside, corrections, previous):
 
     take(inside or [], False)
     take(outside or [], True)
-    publish = apply_corrections(publish, corrections)
+    if apply:
+        publish = apply_corrections(publish, corrections)
     published_ids = {camp.get("osm_id") for camp in publish}
     for key, fields in corrections.items():
         if not isinstance(fields, dict) or str(key).startswith("new:") or fields.get("new") or not filled_in(fields):
@@ -455,10 +500,126 @@ def load_published(path=PUBLISHED):
     return list(doc) if isinstance(doc, list) else []
 
 
-def write_pending(entries, path=PENDING):
+def explain_miss(tags, lat, lon, place_ok, state_slug, name_ok=True):
+    """Why a feature that is still in OpenStreetMap no longer makes the camp list.
+
+    Returns a short reason, or "" when the feature still qualifies.
+    """
+    why = classify.why_dropped(tags, state_slug)
+    if why:
+        return why
+    if not name_ok:
+        return "name now matches the not-a-camp filter"
+    if not place_ok:
+        return "moved outside the state area"
+    return ""
+
+
+GONE_REASON = "gone from OpenStreetMap (the id is no longer in the extract: deleted, merged or replaced)"
+
+
+def track_removals(previous, extracted_ids, publish, corrections, watched, existing, today):
+    """Keep published camps that this pull no longer has, and list them for review.
+
+    previous: rows in the published file before this run.
+    extracted_ids: every OSM id the extractor classified as a camp this run, before
+      the duplicate rules. A camp in this set that is not published was dropped on
+      purpose (DataVic wins, same-name duplicate) and is not a removal.
+    publish: rows this run will publish. watched: tags of previous camps still in
+      the extract but filtered out, keyed by id. existing: the current removals file.
+    A camp with an exclude record stays excluded and is not a removal. Returns
+    (rows to add to the published list, removal entries). A camp that is back in the
+    pull drops off the list because it is no longer returned.
+    """
+    corrections = corrections or {}
+    watched = watched or {}
+    extracted_ids = set(extracted_ids or ())
+    earlier = {row.get("id"): row for row in existing or [] if isinstance(row, dict)}
+    published_ids = {camp.get("osm_id") for camp in publish}
+    kept = []
+    entries = []
+    for camp in previous or []:
+        osm_id = camp.get("osm_id")
+        if not osm_id or osm_id in published_ids or osm_id in extracted_ids:
+            continue
+        if str(osm_id).startswith("new:"):
+            continue
+        record = corrections.get(osm_id)
+        if isinstance(record, dict) and (record.get("exclude") or record.get("new")):
+            continue
+        seen = watched.get(osm_id)
+        reason = GONE_REASON if seen is None else (seen.get("reason") or "now filtered out by the refresh rules")
+        before = earlier.get(osm_id) or {}
+        entry = {
+            "id": osm_id,
+            "name": camp.get("name") or "",
+            "lat": camp.get("lat"),
+            "lon": camp.get("lon"),
+            "category": camp.get("category") or "",
+            "first_missed": before.get("first_missed") or today,
+            "last_checked": today,
+            "runs_missed": int(before.get("runs_missed") or 0) + 1,
+            "reason": reason,
+        }
+        if seen is not None:
+            entry["tags_now"] = seen.get("tags") or {}
+        entries.append(entry)
+        kept.append(_public_row(camp))
+    entries.sort(key=lambda row: (row["reason"], row["name"].lower(), row["id"]))
+    return kept, entries
+
+
+def check_shrink(previous, publish, corrections, label="state"):
+    """Backstop: refuse a refresh that would publish far fewer camps than the file already has.
+
+    Camps with an exclude record are left out of both counts, since the site drops them anyway.
+    """
+    def live(rows):
+        return sum(1 for row in rows if not (isinstance(corrections.get(row.get("osm_id")), dict)
+                                             and corrections[row.get("osm_id")].get("exclude")))
+    corrections = corrections or {}
+    before, after = live(previous or []), live(publish)
+    if before and after < MIN_KEEP * before:
+        raise RuntimeError(f"{label} would publish {after} camps against {before} already published; keeping the committed files")
+
+
+def load_removals(path):
+    if not path or not os.path.isfile(path):
+        return []
+    try:
+        with open(path, encoding="utf-8") as handle:
+            doc = json.load(handle)
+    except ValueError:
+        return []
+    return list(doc.get("sites") or []) if isinstance(doc, dict) else []
+
+
+def write_removals(entries, path, corrections_name="manual-corrections.json"):
+    """Write the pending-removal list. Unchanged lists are left alone to avoid commit noise."""
+    if not path:
+        return
+    old = load_removals(path)
+    strip = lambda rows: [{k: v for k, v in row.items() if k != "last_checked"} for row in rows]
+    if os.path.isfile(path) and strip(old) == strip(entries):
+        return
+    doc = {
+        "note": "Published OpenStreetMap camps that the latest pull no longer has. They stay on the map until "
+                "someone has checked them. Remove one only by adding an exclude record in %s." % corrections_name,
+        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "count": len(entries),
+        "sites": entries,
+    }
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(doc, handle, ensure_ascii=False, indent=1)
+        handle.write("\n")
+    print(f"Pending removals {len(entries)}")
+
+
+def write_pending(entries, path=PENDING, corrections_name="manual-corrections.json"):
     entries = sorted(entries, key=lambda row: (row.get("note") or "", str(row.get("id") or "")))
     doc = {
-        "note": "OpenStreetMap camps left off the map. A new id is published only after it has a record in manual-corrections.json.",
+        "note": "OpenStreetMap camps left off the map. A new id is published only after it has a record in %s." % corrections_name,
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "count": len(entries),
         "sites": entries,
@@ -473,8 +634,11 @@ def write_pending(entries, path=PENDING):
 def refresh(pbf_path=None):
     path = download_pbf(pbf_path or DEFAULT_PBF)
     official = fetch_datavic()
+    previous = load_published()
     extractor = Extractor()
+    extractor.watch = {camp.get("osm_id") for camp in previous if camp.get("osm_id")}
     camps, town_rows = extractor.run(path)
+    extracted_ids = {camp.get("osm_id") for camp in camps}
     inside, outside = [], []
     for camp in camps:
         if in_state(camp["lat"], camp["lon"]):
@@ -483,13 +647,20 @@ def refresh(pbf_path=None):
             outside.append(camp)
     print(f"Classified camps {len(camps)}; inside {_STATE['name']} {len(inside)}; outside {len(outside)}; place points {len(town_rows)}")
     before = len(inside)
-    inside = dedupe_internal(inside)
+    inside = dedupe_internal(inside, {camp.get("osm_id") for camp in previous})
     after_internal = len(inside)
     inside = dedupe_datavic(inside, official)
     print(f"Internal dedupe {before} -> {after_internal}; DataVic wins, dropped {after_internal - len(inside)}")
-    publish, pending = vet_camps(inside, outside, load_corrections(), load_published())
+    corrections = load_corrections()
+    publish, pending = vet_camps(inside, outside, corrections, previous)
+    kept, removals = track_removals(previous, extracted_ids, publish, corrections, extractor.watched,
+                                    load_removals(REMOVALS), datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+    publish = publish + kept
+    print(f"Published camps missing from this pull and kept for review: {len(kept)}")
+    check_shrink(previous, publish, corrections, _STATE["name"])
     write_outputs(publish, town_rows)
     write_pending(pending)
+    write_removals(removals, REMOVALS, os.path.basename(CORRECTIONS))
 
 
 def main():

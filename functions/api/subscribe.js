@@ -19,7 +19,7 @@ export function listEnrolment(env, states) {
   const plan = topicPlan(env, states);
   const segmentId = allSegmentId(env);
   const open = chosenStates(states, env);
-  const topicOnly = open.length > 0 && open.every((slug) => slug === "sa" || slug === "tas");
+  const topicOnly = open.length > 0 && open.every((slug) => slug === "sa" || slug === "tas" || slug === "wa");
   return {
     mode: "topics",
     ok: plan.missing.length === 0 && plan.topics.length > 0 && (Boolean(segmentId) || topicOnly),
@@ -31,15 +31,21 @@ export function listEnrolment(env, states) {
 
 // The longer sentence is only used once South Australia and Tasmania are both open.
 export function pickStateMessage(env) {
+  if (stateOpen(env, "sa") && stateOpen(env, "tas") && stateOpen(env, "wa")) {
+    return "Choose Victoria, New South Wales, Queensland, South Australia, Tasmania, Western Australia, or any mix of them.";
+  }
   if (stateOpen(env, "sa") && stateOpen(env, "tas")) {
     return "Choose Victoria, New South Wales, Queensland, South Australia, Tasmania, or any mix of them.";
+  }
+  if (stateOpen(env, "wa")) {
+    return "Choose Victoria, New South Wales, Queensland, Western Australia, or any mix of them.";
   }
   return "Choose Victoria, New South Wales, Queensland, or any mix of them.";
 }
 
 // Shared by the handler and tests. Closed slugs are never enrolled.
 // A request that names only closed states adds nobody and does not fall back to Victoria.
-// env omitted keeps today's hold on South Australia, Tasmania and the ACT.
+// env omitted keeps today's hold on South Australia, Tasmania, Western Australia and the ACT.
 export function signupChoice(rawStates, choosing, env) {
   if (!choosing) return { ok: true, states: ["vic"], explicit: false, enrol: ["vic"], reason: "" };
   const picked = chosenStates(rawStates, env);

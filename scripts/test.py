@@ -379,9 +379,20 @@ else:
     bad.append(("llms.txt", "trip-check"))
 _qld_priv = os.path.isdir(os.path.join(D, "qld"))
 # Privacy names every state with an open digest. SA and TAS switch on together (release.signup in config/states).
-_five_priv = all(json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "states", _s + ".json"), encoding="utf-8")).get("release", {}).get("signup") is True for _s in ("sa", "tas"))
-_priv_date = "Last updated 27 November 2026"
-_priv_states = "Victoria, New South Wales, Queensland, South Australia and Tasmania" if _five_priv else ("Victoria, New South Wales and Queensland" if _qld_priv else "Victoria and New South Wales")
+_cfg_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "states")
+def _signup_flag(slug):
+  return json.load(open(os.path.join(_cfg_dir, slug + ".json"), encoding="utf-8")).get("release", {}).get("signup") is True
+_five_priv = all(_signup_flag(_s) for _s in ("sa", "tas"))
+_wa_priv = _signup_flag("wa")
+if _five_priv and _wa_priv:
+  _priv_date = "Last updated 1 December 2026"
+  _priv_states = "Victoria, New South Wales, Queensland, South Australia, Tasmania and Western Australia"
+elif _five_priv:
+  _priv_date = "Last updated 27 November 2026"
+  _priv_states = "Victoria, New South Wales, Queensland, South Australia and Tasmania"
+else:
+  _priv_date = "Last updated 27 November 2026"
+  _priv_states = "Victoria, New South Wales and Queensland" if _qld_priv else "Victoria and New South Wales"
 priv_path = os.path.join(D, "privacy", "index.html")
 if not os.path.isfile(priv_path):
   bad.append(("/privacy/", "missing"))

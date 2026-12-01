@@ -419,7 +419,7 @@ def main():
     token_js = open(os.path.join(ROOT, "functions", "_lib", "token.js"), encoding="utf-8").read()
     confirm_js = open(os.path.join(ROOT, "functions", "api", "confirm.js"), encoding="utf-8").read()
     unsub_js = open(os.path.join(ROOT, "functions", "api", "unsubscribe.js"), encoding="utf-8").read()
-    expect('export const HELD_SIGNUP_STATES = ["act", "sa", "tas", "nt"];' in token_js, "signup hold")
+    expect('export const HELD_SIGNUP_STATES = ["act", "sa", "tas", "nt", "wa"];' in token_js, "signup hold")
     expect("env.RESEND_SEGMENT_ACT_ID" not in confirm_js and "env.RESEND_SEGMENT_SA_ID" not in confirm_js, "confirm does not read the segment id itself")
     expect("env.RESEND_SEGMENT_ACT_ID" not in unsub_js and "env.RESEND_SEGMENT_SA_ID" not in unsub_js, "unsubscribe ignores held env")
 
@@ -441,6 +441,10 @@ def main():
             expect('value="tas"' in page and 'value="tas" checked' not in page, "homepage offers TAS unticked")
         else:
             expect('value="tas"' not in page, "signup does not offer tas while the flag is off")
+        if states.signup_allowed(states.by_slug("wa")):
+            expect('value="wa"' in page and 'value="wa" checked' not in page, "homepage offers WA unticked")
+        else:
+            expect('<input type="checkbox" name="states" value="wa"' not in page, "signup does not offer wa while the flag is off")
         expect("Australian Capital Territory" not in page, "homepage does not name act")
         expect(os.path.isdir(os.path.join(ROOT, "dist", "sa")), "public build has sa pages")
         expect(os.path.isdir(os.path.join(ROOT, "dist", "tas")), "public build has tas pages")
@@ -882,7 +886,15 @@ def main():
     soon = sa_signup.coming_soon_html()
     expect(sa_signup.COMING_SOON in soon and "<form" not in soon and "/api/subscribe" not in soon, "coming soon has no form")
 
-    expect([state["slug"] for state in states.signup_states()] == (["vic", "nsw", "qld", "sa", "tas"] if sa_on and states.signup_allowed(states.by_slug("tas")) else ["vic", "nsw", "qld"]), "signup offers the open public states")
+    offered = [state["slug"] for state in states.signup_states()]
+    want = ["vic", "nsw", "qld"]
+    if sa_on:
+        want.append("sa")
+    if states.signup_allowed(states.by_slug("tas")):
+        want.append("tas")
+    if states.signup_allowed(states.by_slug("wa")):
+        want.append("wa")
+    expect(offered == want, "signup offers the open public states")
     refused = sa_digest.send_decision({"RESEND_SEGMENT_SA_ID": "abc"}, False)
     expect(refused["send"] is False and refused["reason"] == "region_disabled" and refused["called_resend"] is False, "disabled region refuses send")
     unset = sa_digest.send_decision({}, True)

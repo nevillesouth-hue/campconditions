@@ -3,7 +3,7 @@
   "name": "Western Australia",
   "adjective": "Western Australian",
   "abbrev": "WA",
-  "enabled": false,
+  "enabled": true,
   "banner": {
     "covering": "",
     "coming": ""
@@ -186,7 +186,7 @@
     ]
   },
   "release": {
-    "public": false,
+    "public": true,
     "signup": false,
     "digest": false,
     "live_html_parser": false,
@@ -194,19 +194,19 @@
     "targets_are_not_permission_to_ship": true,
     "decided": "Nev chose this route on 29 Nov 2026 at 9:27am AEDT: OpenStreetMap camps plus Main Roads rest areas and closures, with links out. Hidden until he approves a preview.",
     "code_holds": [
-      "functions/_lib/token.js HELD_SIGNUP_STATES",
+      "functions/_lib/token.js HELD_SIGNUP_STATES (WA signup and digest stay held)",
       "scripts/states.py public_build_allowed"
     ],
     "gates": [
       {
         "id": "preview_approved",
-        "ok": false,
-        "detail": "Nev has not approved the hidden preview."
+        "ok": true,
+        "detail": "Nev approved Lex's WA wording and publishing on 29 Nov 2026, after the regression check, and on 1 Dec 2026 at 9:54pm AEDT brought the go-live forward from 4 Dec (relayed by Micky)."
       },
       {
         "id": "licence_review",
-        "ok": false,
-        "detail": "Lex's wording (29 Nov 2026, 10:31am AEDT) is applied: About credits with the Commissioner notice, the WA footer, rest-area, closure and report-box wording. Nev has not yet approved the legal wording."
+        "ok": true,
+        "detail": "Lex's wording (29 Nov 2026, 10:31am AEDT) is applied: About credits with the Commissioner notice, the WA footer, rest-area, closure and report-box wording. Nev approved the wording on 29 Nov 2026."
       },
       {
         "id": "inventory_audit",
@@ -216,8 +216,8 @@
       },
       {
         "id": "rest_area_wording",
-        "ok": false,
-        "detail": "Rest areas use Lex's wording: Main Roads says 24-hour rest areas are not intended for camping and stopping should not exceed 24 consecutive hours. Check the signs on arrival. Nev's approval is pending."
+        "ok": true,
+        "detail": "Rest areas use Lex's wording: Main Roads says 24-hour rest areas are not intended for camping and stopping should not exceed 24 consecutive hours. Check the signs on arrival. Nev approved the wording on 29 Nov 2026, and said to keep all 35 Main Roads 24-hour rest areas, including the 5 truck bays."
       },
       {
         "id": "fire_linkout",
@@ -227,13 +227,15 @@
       {
         "id": "signup_digest",
         "ok": false,
-        "detail": "WA is not in token.js, the signup form, the digest or the privacy page. Add it only with a separate go-ahead."
+        "detail": "WA is not in token.js, the signup form, the digest or the privacy page. Add it only with a separate go-ahead.",
+        "blocks_public": false
       },
       {
         "id": "regression_activation",
-        "ok": false,
-        "detail": "Tests that expect WA hidden (seo home browse, titles disabled state built) must change at activation, and a fresh full build and test run is needed."
+        "ok": true,
+        "detail": "Full build and scripts/test.py ran with WA public and the other six states unchanged: 0 broken."
       }
-    ]
+    ],
+    "go_live": "Nev approved Lex's WA wording and publishing on 29 Nov 2026, after the regression check. On 1 Dec 2026 at 9:54pm AEDT he brought the go-live forward from Friday 4 Dec (relayed by Micky). All 35 Main Roads 24-hour rest areas stay in, including the 5 truck bays. WA signup and digest stay off."
   }
 }

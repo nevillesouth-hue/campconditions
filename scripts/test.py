@@ -73,7 +73,7 @@ for u in sm:
 feed=json.load(open(os.path.join(D,"status.json")))
 vic_feed=[c for c in feed["camps"] if "/vic/camp/" in c.get("url","")]
 _STATUS_FROM = {"o": "open", "k": "check", "x": "closed"}
-_STATE_FROM = {"v": ("vic", "Victoria"), "n": ("nsw", "New South Wales"), "q": ("qld", "Queensland"), "s": ("sa", "South Australia"), "t": ("tas", "Tasmania"), "u": ("nt", "Northern Territory")}
+_STATE_FROM = {"v": ("vic", "Victoria"), "n": ("nsw", "New South Wales"), "q": ("qld", "Queensland"), "s": ("sa", "South Australia"), "t": ("tas", "Tasmania"), "u": ("nt", "Northern Territory"), "w": ("wa", "Western Australia")}
 def expand_map_point(pt):
   if isinstance(pt, dict):
     return pt
@@ -295,7 +295,7 @@ for r, _, fs in os.walk(D):
         shared_ok = national and (os.path.dirname(rel) == D and f in ("index.html", "status.json", "llms.txt", "404.html") or any(bit in rel for bit in (f"{os.sep}about{os.sep}", f"{os.sep}privacy{os.sep}", f"{os.sep}terms{os.sep}", f"{os.sep}report{os.sep}", f"{os.sep}unsubscribe{os.sep}", f"{os.sep}summer{os.sep}", f"{os.sep}fire-season{os.sep}")))
         # CFA district ratings are an official feed. The old ban was the VicEmergency warning text.
         cfa_ok = needle == "fire danger" and ("cfa.vic.gov.au" in blob or "country fire authority" in blob)
-        if needle == "fire danger" and (f"{os.sep}vic{os.sep}camp{os.sep}" in rel or f"{os.sep}nsw{os.sep}" in rel or f"{os.sep}qld{os.sep}" in rel or f"{os.sep}sa{os.sep}" in rel or f"{os.sep}tas{os.sep}" in rel or f"{os.sep}nt{os.sep}" in rel or f == "parksvic-flags.json" or shared_ok or cfa_ok):
+        if needle == "fire danger" and (f"{os.sep}vic{os.sep}camp{os.sep}" in rel or f"{os.sep}nsw{os.sep}" in rel or f"{os.sep}qld{os.sep}" in rel or f"{os.sep}sa{os.sep}" in rel or f"{os.sep}tas{os.sep}" in rel or f"{os.sep}nt{os.sep}" in rel or f"{os.sep}wa{os.sep}" in rel or f == "parksvic-flags.json" or shared_ok or cfa_ok):
           continue
         # Parks SA and theLIST credits use CC BY 3.0 AU. That credit also appears on shared pages.
         if needle == "CC BY 3.0" and "cc by 3.0 au" in blob and ("parks.sa.gov.au" in blob or "state of tasmania" in blob):
@@ -753,16 +753,16 @@ for _slug in ("lions-park-numurkah", "numurkah-showgrounds", "lions-rv-park-tung
   _row = next((c for c in feed["camps"] if c.get("slug") == _slug), None)
   if not _row or _row.get("region") != "murray-mallee": bad.append((_slug, "region", _row and _row.get("region")))
 if states.by_slug("vic").get("credit") != CREDIT: bad.append(("states", "credit"))
-if [state["slug"] for state in states.enabled()] != ["vic", "nsw", "nt", "qld", "sa", "tas"]: bad.append(("states", "enabled"))
+if [state["slug"] for state in states.enabled()] != ["vic", "nsw", "nt", "qld", "sa", "tas", "wa"]: bad.append(("states", "enabled"))
 if not all(states.by_slug(_s).get("enabled") for _s in ("vic", "nsw", "qld")): bad.append(("states", "flags"))
 if states.by_slug("act").get("enabled"): bad.append(("states", "act enabled"))
 if not states.by_slug("nt").get("enabled"): bad.append(("states", "nt enabled"))
 os.environ["CAMPCONDITIONS_ENABLE"] = "nsw"
 try:
-  if [state["slug"] for state in states.enabled()] != ["vic", "nsw", "nt", "qld", "sa", "tas"]: bad.append(("states", "preview enable"))
+  if [state["slug"] for state in states.enabled()] != ["vic", "nsw", "nt", "qld", "sa", "tas", "wa"]: bad.append(("states", "preview enable"))
 finally:
   os.environ.pop("CAMPCONDITIONS_ENABLE", None)
-if [state["slug"] for state in states.enabled()] != ["vic", "nsw", "nt", "qld", "sa", "tas"]: bad.append(("states", "enable reset"))
+if [state["slug"] for state in states.enabled()] != ["vic", "nsw", "nt", "qld", "sa", "tas", "wa"]: bad.append(("states", "enable reset"))
 act_sa = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_act_sa.py")], cwd=root)
 if act_sa.returncode != 0: bad.append(("act-sa foundations", "test_act_sa.py failed"))
 tas_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_tas.py")], cwd=root)
@@ -772,7 +772,7 @@ if parks_sa_check.returncode != 0: bad.append(("parks sa closures", "test_parks_
 nt_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_nt.py")], cwd=root)
 if nt_check.returncode != 0: bad.append(("nt foundations", "test_nt.py failed"))
 wa_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_wa.py")], cwd=root)
-if wa_check.returncode != 0: bad.append(("wa hidden", "test_wa.py failed"))
+if wa_check.returncode != 0: bad.append(("wa foundations", "test_wa.py failed"))
 one_list = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_one_list.py")], cwd=root)
 if one_list.returncode != 0: bad.append(("one-list", "test_one_list.py failed"))
 consent_ret = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_consent_retention.py")], cwd=root)
@@ -797,7 +797,7 @@ else:
   _back_script = open(_back_script_path, encoding="utf-8").read()
   _names_v = hashlib.sha256(open(_back_names_path, "rb").read()).hexdigest()[:8]
   _script_v = asset_hash("/back.js")
-  if _back_names.get("/") != "the map" or _back_names.get("/vic/") != "Victoria" or _back_names.get("/nsw/") != "New South Wales" or _back_names.get("/qld/") != "Queensland" or _back_names.get("/sa/") != "South Australia" or _back_names.get("/tas/") != "Tasmania" or _back_names.get("/nt/") != "Northern Territory":
+  if _back_names.get("/") != "the map" or _back_names.get("/vic/") != "Victoria" or _back_names.get("/nsw/") != "New South Wales" or _back_names.get("/qld/") != "Queensland" or _back_names.get("/sa/") != "South Australia" or _back_names.get("/tas/") != "Tasmania" or _back_names.get("/nt/") != "Northern Territory" or _back_names.get("/wa/") != "Western Australia":
     bad.append(("back link", "state names"))
   if _back_names.get("/vic/grampians-south-west/") != "Grampians & South West":
     bad.append(("back link", "region name"))
@@ -969,7 +969,7 @@ for _state, _camps in _reports.items():
 if 'alt="CampConditions.au logo"' not in home or 'src="/assets/brand/logo-160.png"' not in home or 'width="160" height="160"' not in home or ".logo{width:4.8rem;height:4.8rem" not in home or "15.9vw" not in home:
   bad.append(("/", "logo"))
 if "optimum-quest" in home or "⛺" in home.split("<main>", 1)[0]: bad.append(("/", "old tent logo"))
-_codes = "VIC, NSW, NT, QLD, SA and TAS" if os.path.isdir(os.path.join(D, "nt")) else "VIC, NSW, QLD, SA and TAS" if os.path.isdir(os.path.join(D, "tas")) else ("VIC, NSW, QLD and SA" if os.path.isdir(os.path.join(D, "sa")) else ("VIC, NSW and QLD" if os.path.isdir(os.path.join(D, "qld")) else "VIC and NSW"))
+_codes = "VIC, NSW, NT, QLD, SA, TAS and WA" if os.path.isdir(os.path.join(D, "wa")) else "VIC, NSW, NT, QLD, SA and TAS" if os.path.isdir(os.path.join(D, "nt")) else "VIC, NSW, QLD, SA and TAS" if os.path.isdir(os.path.join(D, "tas")) else ("VIC, NSW, QLD and SA" if os.path.isdir(os.path.join(D, "sa")) else ("VIC, NSW and QLD" if os.path.isdir(os.path.join(D, "qld")) else "VIC and NSW"))
 for icon in ("/assets/brand/favicon.ico", "/assets/brand/favicon-32.png", "/assets/brand/apple-touch-icon.png", "/site.webmanifest", 'content="https://campconditions.au/assets/brand/og-image-vic-nsw-qld-sa-tas.png?v=20261110"', 'content="1200"', 'content="630"', 'content="summary_large_image"',
              'property="og:image:alt" content="CampConditions.au: 5,000+ campgrounds across VIC, NSW, QLD, SA and TAS, with the rest of Australia coming soon"', 'name="twitter:image:alt" content="CampConditions.au: 5,000+ campgrounds across VIC, NSW, QLD, SA and TAS, with the rest of Australia coming soon"',
              f'property="og:title" content="Camp conditions and closures for {_codes} | CampConditions.au"', f'name="twitter:title" content="Camp conditions and closures for {_codes} | CampConditions.au"'):
@@ -1033,7 +1033,7 @@ for fn in ("functions/api/confirm.js", "functions/api/subscribe.js"):
 for bit in ("Search by town or camp name", 'id="town-search"', 'role="combobox"', 'aria-haspopup="listbox"', 'aria-live="polite"', 'id="camp-filters"', "Known to be free", 'name="cost" value="free"', "Known to be paid", 'name="cost" value="paid"', "Showground", 'value="Council"', 'value="Rest area"', 'value="Parks Victoria"', "Dogs OK", "Known to suit caravans", "Known to suit motorhomes", "These filters only show sites where the detail is confirmed.", "Hide closed", 'data-flag="hide-closed"', 'id="filter-count"', "Showing ", " of ", " camps", "No camps match these filters", 'id="filter-clear"', "Clear filters", 'class="page-head"', 'class="head-counts"', 'id="filters-all"', 'id="filter-btn-cost"', 'id="filter-panel-facilities"', 'aria-expanded="false"', "font-size:16px", 'id="filter-done"', 'id="filter-sheet-close"', 'id="filter-backdrop"', "Show "):
   if bit not in overview: bad.append(("/", "missing " + bit))
 if "Known to be free/donation" in overview: bad.append(("/", "old cost filter label"))
-for _slug in ("nsw", "qld", "sa", "tas", "nt"):
+for _slug in ("nsw", "qld", "sa", "tas", "nt", "wa"):
   _hub = os.path.join(D, _slug, "index.html")
   if not os.path.isfile(_hub):
     continue
@@ -2265,11 +2265,11 @@ if os.path.isfile(nsw_index):
     held_digest_camps = 0
     for _c in feed["camps"]:
       _url = _c.get("url") or ""
-      for _slug in ("sa", "tas", "nt"):
+      for _slug in ("sa", "tas", "nt", "wa"):
         if f"/{_slug}/" in _url and not states.digest_allowed(states.by_slug(_slug)):
           held_digest_camps += 1
           break
-    for _slug in ("sa", "tas", "nt"):
+    for _slug in ("sa", "tas", "nt", "wa"):
       _extra = os.path.join(split, _slug, "digest.html")
       if states.digest_allowed(states.by_slug(_slug)) and os.path.isfile(_extra):
         digest_total += camp_count(open(_extra, encoding="utf-8").read())
@@ -2302,9 +2302,11 @@ if os.path.isfile(nsw_index):
   sa_n = sum(str(p.get("url", "")).startswith("/sa/camp/") for p in home_map_pts)
   tas_n = sum(str(p.get("url", "")).startswith("/tas/camp/") for p in home_map_pts)
   nt_n = sum(str(p.get("url", "")).startswith("/nt/camp/") for p in home_map_pts)
+  wa_n = sum(str(p.get("url", "")).startswith("/wa/camp/") for p in home_map_pts)
   if nt_n != 97: bad.append(("/", f"nt map points {nt_n}"))
-  if vic_n != len(vic_feed) or nsw_n < 1 or vic_n + nsw_n + qld_n + sa_n + tas_n + nt_n != len(home_map_pts) or (qld_n > 0) != os.path.isdir(os.path.join(D, "qld")) or (sa_n > 0) != os.path.isdir(os.path.join(D, "sa")) or (tas_n > 0) != os.path.isdir(os.path.join(D, "tas")): bad.append(("/", f"national points {vic_n}+{nsw_n}+{qld_n}+{sa_n}+{tas_n}+{nt_n}"))
-  if any(p.get("stateName") not in ("Victoria", "New South Wales", "Queensland", "South Australia", "Tasmania", "Northern Territory") for p in home_map_pts): bad.append(("/", "stateName"))
+  if os.path.isdir(os.path.join(D, "wa")) and wa_n != 48: bad.append(("/", f"wa map points {wa_n}"))
+  if vic_n != len(vic_feed) or nsw_n < 1 or vic_n + nsw_n + qld_n + sa_n + tas_n + nt_n + wa_n != len(home_map_pts) or (qld_n > 0) != os.path.isdir(os.path.join(D, "qld")) or (sa_n > 0) != os.path.isdir(os.path.join(D, "sa")) or (tas_n > 0) != os.path.isdir(os.path.join(D, "tas")) or (wa_n > 0) != os.path.isdir(os.path.join(D, "wa")): bad.append(("/", f"national points {vic_n}+{nsw_n}+{qld_n}+{sa_n}+{tas_n}+{nt_n}+{wa_n}"))
+  if any(p.get("stateName") not in ("Victoria", "New South Wales", "Queensland", "South Australia", "Tasmania", "Northern Territory", "Western Australia") for p in home_map_pts): bad.append(("/", "stateName"))
   if any(p.get("stateName") != "Victoria" for p in vic_pts): bad.append(("/vic/", "stateName on combined build"))
   nsw_towns = json.load(open(os.path.join(D, "nsw-towns.json"), encoding="utf-8"))
   town_names = {row.get("name", "").casefold() for row in nsw_towns}
@@ -2616,7 +2618,7 @@ if (src.includes("console.log") || /resend/i.test(src)) { console.error("log or 
   home_footer = home.split("<footer>", 1)[-1].split("</footer>", 1)[0]
   vic_footer = vic.split("<footer>", 1)[-1].split("</footer>", 1)[0]
   nsw_footer = nsw_html.split("<footer>", 1)[-1].split("</footer>", 1)[0]
-  _footer_p = 3 + (1 if os.path.isdir(os.path.join(D, "qld")) else 0) + (1 if os.path.isdir(os.path.join(D, "sa")) else 0) + (1 if os.path.isdir(os.path.join(D, "tas")) else 0) + (1 if os.path.isdir(os.path.join(D, "nt")) else 0)
+  _footer_p = 3 + (1 if os.path.isdir(os.path.join(D, "qld")) else 0) + (1 if os.path.isdir(os.path.join(D, "sa")) else 0) + (1 if os.path.isdir(os.path.join(D, "tas")) else 0) + (1 if os.path.isdir(os.path.join(D, "nt")) else 0) + (1 if os.path.isdir(os.path.join(D, "wa")) else 0)
   if home_footer.count("<p>") != _footer_p or 'href="/about/#vic-sources"' not in home_footer or 'href="/about/#nsw-sources"' not in home_footer:
     bad.append(("/", "footer lines"))
   if vic_footer.count("<p>") != 2 or 'href="/about/#vic-sources"' not in vic_footer or "nsw-sources" in vic_footer or "Victoria: DataVic, Explore Outdoors and Parks Victoria" not in vic_footer:
@@ -2638,7 +2640,7 @@ if (src.includes("console.log") || /resend/i.test(src)) { console.error("log or 
   _map_budget = 220000 if os.path.isdir(os.path.join(D, "tas")) else (180000 if os.path.isdir(os.path.join(D, "sa")) else (140000 if os.path.isdir(os.path.join(D, "qld")) else 110000))
   if not home_map_file.startswith(b"[[") or len(gzip.compress(home_map_file)) > _map_budget:
     bad.append(("home.json", f"raw {len(home_map_file)} gzip {len(gzip.compress(home_map_file))}"))
-  _region = "Victoria, New South Wales, Northern Territory, Queensland, South Australia and Tasmania, Australia" if os.path.isdir(os.path.join(D, "nt")) else "Victoria, New South Wales, Queensland, South Australia and Tasmania, Australia" if os.path.isdir(os.path.join(D, "tas")) else ("Victoria, New South Wales, Queensland and South Australia, Australia" if os.path.isdir(os.path.join(D, "sa")) else ("Victoria, New South Wales and Queensland, Australia" if os.path.isdir(os.path.join(D, "qld")) else "Victoria and New South Wales, Australia"))
+  _region = "Victoria, New South Wales, Northern Territory, Queensland, South Australia, Tasmania and Western Australia, Australia" if os.path.isdir(os.path.join(D, "wa")) else "Victoria, New South Wales, Northern Territory, Queensland, South Australia and Tasmania, Australia" if os.path.isdir(os.path.join(D, "nt")) else "Victoria, New South Wales, Queensland, South Australia and Tasmania, Australia" if os.path.isdir(os.path.join(D, "tas")) else ("Victoria, New South Wales, Queensland and South Australia, Australia" if os.path.isdir(os.path.join(D, "sa")) else ("Victoria, New South Wales and Queensland, Australia" if os.path.isdir(os.path.join(D, "qld")) else "Victoria and New South Wales, Australia"))
   if feed.get("region") != _region: bad.append(("status.json", feed.get("region")))
   joined = " ".join(feed.get("attribution") or [])
   if "Victoria:" not in feed.get("disclaimer", "") or "New South Wales:" not in feed.get("disclaimer", ""): bad.append(("status.json", "disclaimer"))
@@ -2949,7 +2951,7 @@ for _path in _info:
 if national:
     for _name in ("## Victoria", "## New South Wales", "### Victoria regions", "### New South Wales regions"):
         if _name not in _llms: bad.append(("llms.txt", "section", _name))
-    _attr_states = 2 + int(os.path.isfile(os.path.join(D, "qld", "index.html"))) + int(os.path.isfile(os.path.join(D, "sa", "index.html"))) + int(os.path.isfile(os.path.join(D, "tas", "index.html"))) + int(os.path.isfile(os.path.join(D, "nt", "index.html")))
+    _attr_states = 2 + int(os.path.isfile(os.path.join(D, "qld", "index.html"))) + int(os.path.isfile(os.path.join(D, "sa", "index.html"))) + int(os.path.isfile(os.path.join(D, "tas", "index.html"))) + int(os.path.isfile(os.path.join(D, "nt", "index.html"))) + int(os.path.isfile(os.path.join(D, "wa", "index.html")))
     if _llms.count("- Attribution: ") != _attr_states: bad.append(("llms.txt", "attribution per state"))
 _headers = open(os.path.join(D, "_headers"), encoding="utf-8").read()
 for _path in _info:
@@ -3783,7 +3785,7 @@ _about_head = about.split("</head>", 1)[0]
 _about_og = html.unescape(re.search(r'property="og:title" content="([^"]*)"', _about_head).group(1)) if re.search(r'property="og:title"', _about_head) else ""
 _about_tw = html.unescape(re.search(r'name="twitter:title" content="([^"]*)"', _about_head).group(1)) if re.search(r'name="twitter:title"', _about_head) else ""
 _about_og_desc = html.unescape(re.search(r'property="og:description" content="([^"]*)"', _about_head).group(1)) if re.search(r'property="og:description"', _about_head) else ""
-_about_want = "CampConditions.au is a free digest of campground conditions in Victoria, New South Wales, Queensland, South Australia, Tasmania and the Northern Territory"
+_about_want = "CampConditions.au is a free digest of campground conditions in Victoria, New South Wales, Queensland, South Australia, Tasmania, the Northern Territory and Western Australia"
 if not _about_plain.startswith(_about_want):
   bad.append(("seo", "about h1", _about_plain[:180]))
 if _about_desc != _about_plain or _about_og_desc != _about_plain:
@@ -3837,7 +3839,7 @@ else:
     _expected.append(f'<a href="/{_slug}/">{html.escape(_label)}</a>')
   if _lines != _expected:
     bad.append(("seo", "home browse lines", _lines, _expected))
-  for _hidden in ("act", "wa"):
+  for _hidden in ("act",):
     if f'href="/{_hidden}/"' in _browse_html:
       bad.append(("seo", "home browse hidden", _hidden))
 _home_main = home.split("<main>", 1)[-1].split("</main>", 1)[0]
@@ -4064,7 +4066,7 @@ for _st in ("vic", "nsw", "qld", "sa", "tas"):
             _name_bit = re.sub(r", (SA|TAS)$", "", _head)
             if _CAMP_WORD_RE.search(_name_bit):
                 bad.append((_st + "/camp/" + _slug, "extra camping", _title))
-for _off in ("act", "wa"):
+for _off in ("act",):
     if os.path.isdir(os.path.join(D, _off)):
         bad.append(("titles", "disabled state built", _off))
 if len(_title_all) < 1000:

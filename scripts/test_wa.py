@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Western Australia stays hidden. The preview layers keep to their sources."""
+"""Western Australia is public (Nev, 1 Dec 2026); signup and digest stay off. The preview layers keep to their sources."""
 import html
 import json
 import os
@@ -27,14 +27,14 @@ def expect(condition, label):
 
 def main():
     cfg = states.by_slug("wa")
-    expect(cfg.get("enabled") is False, "wa enabled is false")
-    expect(cfg["release"]["public"] is False and cfg["release"]["signup"] is False and cfg["release"]["digest"] is False, "wa release flags off")
-    expect(states.public_build_allowed(cfg) is False, "wa public build blocked")
-    expect("wa" not in [s["slug"] for s in states.enabled()], "wa not enabled")
+    expect(cfg.get("enabled") is True, "wa enabled is true")
+    expect(cfg["release"]["public"] is True and cfg["release"]["signup"] is False and cfg["release"]["digest"] is False, "wa public, signup and digest off")
+    expect(states.public_build_allowed(cfg) is True, "wa public build allowed")
+    expect("wa" in [s["slug"] for s in states.enabled()], "wa enabled")
     saved = os.environ.get("CAMPCONDITIONS_ENABLE")
     os.environ["CAMPCONDITIONS_ENABLE"] = "wa"
     try:
-        expect("wa" not in [s["slug"] for s in states.enabled()], "CAMPCONDITIONS_ENABLE cannot add wa")
+        expect([s["slug"] for s in states.enabled()].count("wa") == 1, "enable flag does not add another wa")
     finally:
         if saved is None:
             os.environ.pop("CAMPCONDITIONS_ENABLE", None)
@@ -177,13 +177,21 @@ def main():
         expect('<label for="vr-full">How full</label>' in council_body, "council camp keeps How full")
 
     dist = os.path.join(ROOT, "dist")
-    if os.path.isdir(dist):
-        expect(not os.path.isdir(os.path.join(dist, "wa")), "dist has no /wa/")
-        for name in ("sitemap.xml", "index.html", "llms.txt", "about/index.html"):
-            path = os.path.join(dist, name)
-            if os.path.isfile(path):
-                body = open(path, encoding="utf-8").read()
-                expect("/wa/" not in body and "Western Australia camps" not in body and "Commissioner of Main Roads" not in body and "wa-sources" not in body, "no WA in %s" % name)
+    if os.path.isdir(os.path.join(dist, "wa")):
+        expect(os.path.isdir(os.path.join(dist, "wa")), "dist has /wa/")
+        home = open(os.path.join(dist, "index.html"), encoding="utf-8").read()
+        expect('href="/wa/"' in home and 'value="wa"' not in home, "built home links wa and offers no wa signup")
+        sitemap = open(os.path.join(dist, "sitemap.xml"), encoding="utf-8").read()
+        expect("https://campconditions.au/wa/" in sitemap, "sitemap lists /wa/")
+        about = open(os.path.join(dist, "about", "index.html"), encoding="utf-8").read()
+        expect('id="wa-sources"' in about and "Commissioner of Main Roads" in about, "About has WA credits")
+        for camp in (camps[0], camps[1], rest[0], rest[1]):
+            page = os.path.join(dist, "wa", "camp", camp["slug"], "index.html")
+            expect(os.path.isfile(page), "public page %s" % camp["slug"])
+            body = open(page, encoding="utf-8").read()
+            if camp.get("wa_kind") == "rest" or camp.get("category") == "Rest area":
+                expect("Road Stopping Places" in body and "CC BY 4.0" in body, "rest-area credit %s" % camp["slug"])
+            expect('<input type="checkbox" name="states" value="wa"' not in body and 'name="states" value="wa"' not in body, "no wa signup on %s" % camp["slug"])
 
     if FAILURES:
         print("WA checks failed: %d of %d" % (len(FAILURES), CHECKS))

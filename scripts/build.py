@@ -727,8 +727,8 @@ for state in _page_states:
         loaded.append((state, official, [], []))
         continue
     if state.get("slug") == "wa" and (state.get("files") or {}).get("inventory"):
-        # Hidden preview only. Council-checked OpenStreetMap camps first, then
-        # Main Roads 24-hour rest areas as their own region.
+        # Council-checked OpenStreetMap camps first, then Main Roads 24-hour
+        # rest areas as their own region.
         import wa_inventory
         official = wa_inventory.load_camps(seen) + wa_inventory.load_rest_areas(seen)
         loaded.append((state, official, [], []))
@@ -4189,6 +4189,11 @@ def about_body():
             lead = lead.replace(
                 "South Australia and Tasmania, with the rest of Australia coming soon",
                 "South Australia, Tasmania and the Northern Territory, with the rest of Australia coming soon",
+            )
+        if any(state["slug"] == "wa" for state in statecfg.enabled()):
+            lead = lead.replace(
+                "South Australia, Tasmania and the Northern Territory, with the rest of Australia coming soon",
+                "South Australia, Tasmania, the Northern Territory and Western Australia, with the rest of Australia coming soon",
             )
             nt_copy = statecfg.by_slug("nt").get("copy") or {}
             sources += ('<h3 id="nt-sources">Northern Territory</h3><p>' + e(statecfg.by_slug("nt").get("credit") or "") + "</p><ul>" + (nt_copy.get("about_sources") or "") + "</ul>"

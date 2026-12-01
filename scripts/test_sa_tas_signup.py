@@ -86,7 +86,7 @@ def test_flags_off():
     else:
         expect(sa_on and tas_on, "switch-on opens both states together")
         expect(sa_signup.forms_allowed() is True and tas_signup.forms_allowed() is True, "forms follow release.signup")
-        expect(offered == ["vic", "nsw", "qld", "sa", "tas", "wa"], "switch-on config offers six states")
+        expect(offered == ["vic", "nsw", "nt", "qld", "sa", "tas", "wa"], "switch-on config offers seven states")
 
 
 def _opened(slug):
@@ -110,7 +110,7 @@ def test_switch_on_shape():
     states.signup_allowed = allow
     try:
         offered = states.signup_states()
-        expect([state["slug"] for state in offered] == ["vic", "nsw", "qld", "sa", "tas", "wa"], "switch-on offers six states")
+        expect([state["slug"] for state in offered] == ["vic", "nsw", "nt", "qld", "sa", "tas", "wa"], "switch-on offers seven states")
         home = states.signup_fieldset(offered, "")
         expect('value="sa"' in home and 'value="tas"' in home and 'value="sa" checked' not in home and 'value="tas" checked' not in home, "home leaves SA and TAS unticked")
         expect("> SA</label>" in home and "> TAS</label>" in home, "checkbox labels are the abbreviations")

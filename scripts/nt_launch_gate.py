@@ -217,8 +217,8 @@ def _signup():
         nt_signup.COMING_SOON in page
         and "<form" not in page
         and "/api/subscribe" not in page
-        and nt_signup.forms_allowed() is False
-        and states.signup_allowed(state) is False
+        and nt_signup.forms_allowed() is True
+        and states.signup_allowed(state) is True
         and states.digest_allowed(state) is True
         and (state.get("release") or {}).get("region_enabled") is False
         and '"nt"' in token
@@ -253,13 +253,13 @@ def _public(dist):
     camps_dir = os.path.join(nt_dir, "camp")
     camp_pages = len(os.listdir(camps_dir)) if os.path.isdir(camps_dir) else 0
     linked = 'href="/nt/"' in page
-    nt_off = 'value="nt"' not in page
+    nt_on = 'value="nt"' in page
     sitemap = os.path.join(dist, "sitemap.xml")
     in_sitemap = os.path.isfile(sitemap) and "/nt/" in open(sitemap, encoding="utf-8").read()
-    ok = hub and camp_pages == 97 and linked and nt_off and in_sitemap and states.by_slug("nt").get("enabled") is True
-    reason = "The public build lists the Northern Territory: hub, 97 camp pages, nav link and sitemap. No NT signup option on the home page."
+    ok = hub and camp_pages == 97 and linked and nt_on and in_sitemap and states.by_slug("nt").get("enabled") is True
+    reason = "The public build lists the Northern Territory: hub, 97 camp pages, nav link, sitemap and an NT signup option on the home page."
     if not ok:
-        reason = "NT public build is wrong: hub %s, camp pages %s, nav link %s, signup option off %s, sitemap %s" % (hub, camp_pages, linked, nt_off, in_sitemap)
+        reason = "NT public build is wrong: hub %s, camp pages %s, nav link %s, signup option on %s, sitemap %s" % (hub, camp_pages, linked, nt_on, in_sitemap)
     return _check("public_nt", ok, reason)
 
 
@@ -289,9 +289,9 @@ def _pages(preview):
             rel = os.path.relpath(path, root)
             camp_page = f"{os.sep}camp{os.sep}" in path
             state_page = rel == "index.html"
-            if nt_signup.COMING_SOON not in text:
+            if not nt_signup.forms_allowed() and nt_signup.COMING_SOON not in text:
                 missing_line.append(rel)
-            if 'action="/api/subscribe"' in text:
+            if not nt_signup.forms_allowed() and 'action="/api/subscribe"' in text:
                 forms.append(rel)
             if camp_page or state_page:
                 if nt_inventory.CAUTION not in text:
@@ -303,8 +303,9 @@ def _pages(preview):
             bad = _wording(text)
             if bad:
                 wording.append("%s (%s)" % (rel, ", ".join(bad)))
-    ok = pages > 0 and not missing_line and not missing_caution and not missing_credit and not forms and not wording and not crumbs
-    reason = "%s Northern Territory pages, caution, attribution, signup line, no subscribe form" % pages
+    hub_has_form = nt_signup.forms_allowed() and os.path.isfile(os.path.join(root, "index.html")) and 'action="/api/subscribe"' in open(os.path.join(root, "index.html"), encoding="utf-8").read() and 'value="nt"' in open(os.path.join(root, "index.html"), encoding="utf-8").read()
+    ok = pages > 0 and not missing_line and not missing_caution and not missing_credit and not forms and not wording and not crumbs and (hub_has_form if nt_signup.forms_allowed() else True)
+    reason = "%s Northern Territory pages, caution, attribution, and the state-page signup form" % pages if nt_signup.forms_allowed() else "%s Northern Territory pages, caution, attribution, signup line, no subscribe form" % pages
     if not ok:
         reason = "pages missing a line or showing a form, a repeated breadcrumb, or internal wording: " + "; ".join((missing_line + missing_caution + missing_credit + forms + wording + crumbs)[:8])
     return _check("nt_pages", ok, reason)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Northern Territory checks. NT is public (Nev, 29 Nov 2026); signup and rest areas stay off. The digest draft builds."""
+"""Northern Territory checks. NT is public (Nev, 29 Nov 2026); rest areas stay off. Signup and the digest draft are on."""
 import html
 import json
 import os
@@ -32,11 +32,11 @@ def test_flags():
     nt = states.by_slug("nt")
     expect(nt.get("enabled") is True, "nt enabled is true")
     expect(states.public_build_allowed(nt) is True, "public build is on")
-    expect(states.signup_allowed(nt) is False, "signup stays off")
+    expect(states.signup_allowed(nt) is True, "signup is on")
     expect(states.digest_allowed(nt) is True, "digest draft is on")
     expect((nt.get("release") or {}).get("region_enabled") is False, "region flag is off")
     expect("nt" in [state["slug"] for state in states.enabled()], "enabled list has nt")
-    expect("nt" not in [state["slug"] for state in states.signup_states()], "signup list omits nt")
+    expect("nt" in [state["slug"] for state in states.signup_states()], "signup list includes nt")
 
 
 def test_inventory():
@@ -87,8 +87,8 @@ def test_inventory():
 
 def test_signup_and_fire():
     soon = nt_signup.coming_soon_html()
-    expect(nt_signup.forms_allowed() is False, "form stays off")
-    expect("NT weekly email coming soon." in soon and "<form" not in soon, "coming soon line")
+    expect(nt_signup.forms_allowed() is True, "form is on")
+    expect("NT weekly email coming soon." in soon and "<form" not in soon, "coming soon line still has no form")
     line = nt_fire.html_line({})
     expect(nt_fire.FIRE_URL in line and "bom.gov.au" not in line.lower(), "fire link without bom")
     decision = nt_digest.perform_send()
@@ -114,7 +114,7 @@ def test_gate():
     home = os.path.join(ROOT, "dist", "index.html")
     if os.path.isfile(home):
         page = open(home, encoding="utf-8").read()
-        expect('href="/nt/"' in page and 'value="nt"' not in page, "built home links nt and offers no nt signup")
+        expect('href="/nt/"' in page and 'value="nt"' in page, "built home links nt and offers nt signup")
         real = nt_launch_gate.evaluate(os.path.join(ROOT, "dist"), os.path.join(ROOT, "dist"))
         expect(real["pass"] is True, "gate passes on the built site: " + json.dumps([c for c in real["checks"] if not c["pass"]])[:300])
 
@@ -154,7 +154,7 @@ def test_signup_ready_but_hidden():
         expect(nt_signup.forms_allowed() is True, "NT form follows release.signup once on")
     finally:
         states.signup_allowed = saved
-    expect(nt_signup.forms_allowed() is False and "nt" not in [state["slug"] for state in states.signup_states()], "with release.signup off the tickbox is hidden")
+    expect(nt_signup.forms_allowed() is True and "nt" in [state["slug"] for state in states.signup_states()], "with release.signup on the tickbox is offered")
 
 
 def test_places_in_dist():

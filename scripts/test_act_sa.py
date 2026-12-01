@@ -445,6 +445,10 @@ def main():
             expect('value="wa"' in page and 'value="wa" checked' not in page, "homepage offers WA unticked")
         else:
             expect('<input type="checkbox" name="states" value="wa"' not in page, "signup does not offer wa while the flag is off")
+        if states.signup_allowed(states.by_slug("nt")):
+            expect('value="nt"' in page and 'value="nt" checked' not in page, "homepage offers NT unticked")
+        else:
+            expect('<input type="checkbox" name="states" value="nt"' not in page, "signup does not offer nt while the flag is off")
         expect("Australian Capital Territory" not in page, "homepage does not name act")
         expect(os.path.isdir(os.path.join(ROOT, "dist", "sa")), "public build has sa pages")
         expect(os.path.isdir(os.path.join(ROOT, "dist", "tas")), "public build has tas pages")
@@ -887,7 +891,10 @@ def main():
     expect(sa_signup.COMING_SOON in soon and "<form" not in soon and "/api/subscribe" not in soon, "coming soon has no form")
 
     offered = [state["slug"] for state in states.signup_states()]
-    want = ["vic", "nsw", "qld"]
+    want = ["vic", "nsw"]
+    if states.signup_allowed(states.by_slug("nt")):
+        want.append("nt")
+    want.append("qld")
     if sa_on:
         want.append("sa")
     if states.signup_allowed(states.by_slug("tas")):

@@ -110,8 +110,8 @@
   "copy": {
     "digest_subject": "Northern Territory camps this week: {closed} closed",
     "digest_intro": "G'day! Here's what's changed for Northern Territory camps and campgrounds, {date}.",
-    "digest_warnings": "Warnings change quickly, so we don't list them here. <a href=\"https://www.pfes.nt.gov.au/fire-and-rescue-service\" style=\"color:#2f5d3a;\">Check NT Fire and Rescue</a> before you go.",
-    "digest_footer": "Not an official warning service. Parks and Wildlife Commission of the Northern Territory © Northern Territory Government. In an emergency call 000.<br>",
+    "digest_warnings": "We have no live camp status for the Northern Territory. A camp that is not listed as closed here is not confirmed open. Camp names and locations are from a saved NT Parks booking-system search, and some locations are not yet verified in the field. Warnings change quickly, so we don't list them here. Check the <a href=\"https://parkbookings.nt.gov.au/Web/\" style=\"color:#2f5d3a;\">NT Parks booking system</a> and <a href=\"https://www.pfes.nt.gov.au/fire-and-rescue-service\" style=\"color:#2f5d3a;\">NT Fire and Rescue</a> before you go.",
+    "digest_footer": "Not an official warning service. Parks and Wildlife Commission of the Northern Territory © Northern Territory Government, licensed under CC BY 4.0, with the source and licence notes on <a href=\"https://campconditions.au/about/#nt-sources\" style=\"color:#666666;\">About</a>. In an emergency call 000.<br>",
     "newsletter_h2": "Get the free weekly Northern Territory digest",
     "home_title": "Northern Territory camp conditions — {count} sites | CampConditions.au",
     "home_description": "{count} NT Parks campgrounds. Locations to be used with caution; some are not yet verified in the field. Check with NT Parks before you travel.",
@@ -143,13 +143,13 @@
   "release": {
     "public": true,
     "signup": false,
-    "digest": false,
+    "digest": true,
     "region_enabled": false,
     "live_html_parser": false,
     "live_fetch": false,
     "targets_are_not_permission_to_ship": true,
     "code_holds": [
-      "functions/_lib/token.js HELD_SIGNUP_STATES (NT signup and digest stay held)",
+      "functions/_lib/token.js HELD_SIGNUP_STATES (NT stays held until SIGNUP_OPEN_NT and RESEND_TOPIC_NT_ID are set)",
       "scripts/states.py public_build_allowed"
     ],
     "gates": [
@@ -188,7 +188,7 @@
         "id": "digest_topic",
         "ok": false,
         "blocks_public": false,
-        "detail": "Signup and the digest stay off while the region flag is off. No NT topic or segment is created."
+        "detail": "The NT tickbox is built but hidden: release.signup stays false until Nev confirms. The Worker opens NT only when SIGNUP_OPEN_NT and RESEND_TOPIC_NT_ID are both set. NT would use an opt_out private topic on the existing all-subscribers segment, no new segment. No NT topic exists yet. The digest draft is built and is skipped while NT has 0 subscribers."
       },
       {
         "id": "regression_activation",
@@ -196,6 +196,6 @@
         "detail": "Full build and scripts/test.py ran with NT public and the other five states unchanged: 0 broken."
       }
     ],
-    "go_live": "Nev approved publishing NT with the 97 NT Parks camps on 29 November 2026 at 10:20am AEDT (relayed by Micky). The 25 National Formal Rest Areas stay held. NT signup and digest stay off."
+    "go_live": "Nev approved publishing NT with the 97 NT Parks camps on 29 November 2026 at 10:20am AEDT (relayed by Micky). The 25 National Formal Rest Areas stay held. NT signup stays off until Nev confirms the NT digest."
   }
 }

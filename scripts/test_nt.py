@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Northern Territory checks. NT is public (Nev, 29 Nov 2026); signup, digest and rest areas stay off."""
+"""Northern Territory checks. NT is public (Nev, 29 Nov 2026); signup and rest areas stay off. The digest draft builds."""
+import html
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -31,7 +33,7 @@ def test_flags():
     expect(nt.get("enabled") is True, "nt enabled is true")
     expect(states.public_build_allowed(nt) is True, "public build is on")
     expect(states.signup_allowed(nt) is False, "signup stays off")
-    expect(states.digest_allowed(nt) is False, "digest stays off")
+    expect(states.digest_allowed(nt) is True, "digest draft is on")
     expect((nt.get("release") or {}).get("region_enabled") is False, "region flag is off")
     expect("nt" in [state["slug"] for state in states.enabled()], "enabled list has nt")
     expect("nt" not in [state["slug"] for state in states.signup_states()], "signup list omits nt")
@@ -127,14 +129,98 @@ if (REGION_ENABLED.nt !== false) process.exit(1);
 if (chosenStates(["nt"], {}).length !== 0) process.exit(2);
 if (heldSignupStates(["nt"], {}).join() !== "nt") process.exit(3);
 if (chosenStates(["vic", "nt"], {}).join() !== "vic") process.exit(4);
+// One lock is not enough: the flag alone and the topic alone both stay closed.
+if (chosenStates(["nt"], { SIGNUP_OPEN_NT: "1" }).length !== 0) process.exit(5);
+if (chosenStates(["nt"], { RESEND_TOPIC_NT_ID: "t" }).length !== 0) process.exit(6);
+if (chosenStates(["vic", "nt", "wa"], { SIGNUP_OPEN_NT: "1", RESEND_TOPIC_NT_ID: "t" }).join() !== "vic,nt") process.exit(7);
 """],
         cwd=ROOT, capture_output=True, text=True,
     )
     expect(node.returncode == 0, "token hold: " + (node.stderr or node.stdout)[-300:])
 
 
+def test_signup_ready_but_hidden():
+    """The NT tickbox is built and tested, and stays hidden until release.signup is switched on."""
+    nt = states.by_slug("nt")
+    expect("nt" in states.SIGNUP_SLUGS, "nt is a signup slug")
+    expect(list(states.SIGNUP_SLUGS) == ["vic", "nsw", "nt", "qld", "sa", "tas", "wa"], "tickbox order matches the nav order")
+    saved = states.signup_allowed
+    states.signup_allowed = lambda state: True
+    try:
+        offered = [state["slug"] for state in states.signup_states()]
+        expect(offered == ["vic", "nsw", "nt", "qld", "sa", "tas", "wa"], "switch-on offers seven states in nav order")
+        row = states.signup_fieldset(states.signup_states(), "")
+        expect('value="nt"' in row and "> NT</label>" in row and 'value="nt" checked' not in row, "NT tickbox is labelled NT and unticked on home")
+        expect(nt_signup.forms_allowed() is True, "NT form follows release.signup once on")
+    finally:
+        states.signup_allowed = saved
+    expect(nt_signup.forms_allowed() is False and "nt" not in [state["slug"] for state in states.signup_states()], "with release.signup off the tickbox is hidden")
+
+
+def test_places_in_dist():
+    """NT (and WA) appear in the JS-built map lists and the FAQ source lists, and the WA road box sits below the map."""
+    dist = os.path.join(ROOT, "dist")
+    if not os.path.isdir(dist):
+        return
+    for name in ("map-home.js", "map.js", "map-nt.js", "map-wa.js", "map-nsw.js"):
+        path = os.path.join(dist, name)
+        if not os.path.isfile(path):
+            continue
+        js = open(path, encoding="utf-8").read()
+        expect('u: "nt"' in js and 'u: "Northern Territory"' in js, "%s maps the NT state code" % name)
+        expect('w: "wa"' in js and 'w: "Western Australia"' in js, "%s maps the WA state code" % name)
+    faq = open(os.path.join(dist, "faq", "index.html"), encoding="utf-8").read()
+    expect("Northern Territory: campground names and locations from the NT Parks booking system" in faq, "FAQ names the NT source")
+    expect("NT Fire and Rescue in the Northern Territory" in faq, "FAQ names NT Fire and Rescue")
+    wa = open(os.path.join(dist, "wa", "index.html"), encoding="utf-8").read()
+    box = wa.find("Main Roads WA listed no road closures")
+    if box < 0:
+        box = wa.find("Main Roads WA road closures and restrictions")
+    expect(box > wa.find('id="camp-map"') > 0, "WA road closure box sits below the map")
+    expect("Road closures: WebEOC Road Closures and Road Incidents, Main Roads Western Australia" in wa, "WA keeps the Main Roads credit")
+    for slug in ("vic", "nsw", "nt", "qld", "sa", "tas", "wa"):
+        page = open(os.path.join(dist, slug, "index.html"), encoding="utf-8").read()
+        hub = re.search(r'<p class="muted hub-links">(.*?)</p>', page)
+        expect(hub is not None and (slug == "nt" or 'href="/nt/"' in hub.group(1)), "%s state page links NT in the top links" % slug)
+        expect(hub is not None and "(max-width:429px){.hub-links{font-size:clamp" in page, "%s top links shrink on phones so none is cut off" % slug)
+        before_map = page[: page.find('id="camp-map"')]
+        expect(before_map.count('class="box"') == 0, "%s has no dashed box before the map" % slug)
+
+
+def test_digest():
+    nt = states.by_slug("nt")
+    copy = nt["copy"]
+    blob = copy["digest_intro"] + copy["digest_warnings"] + copy["digest_footer"] + copy["digest_subject"]
+    expect("donat" not in blob.lower() and "always" not in blob.lower() and "forever" not in blob.lower(), "NT digest copy has no donate, always or forever wording")
+    expect(nt["licence"]["attribution_form"] in copy["digest_footer"], "NT digest footer carries the confirmed NT Parks credit")
+    expect("CC BY 4.0" in copy["digest_footer"] and "/about/#nt-sources" in copy["digest_footer"], "NT digest footer names the licence and links the About sources")
+    status = {"generated": "2026-12-03T08:00:00+11:00", "camps": []}
+    work = tempfile.mkdtemp(prefix="nt-digest-")
+    current = os.path.join(work, "status.json")
+    out = os.path.join(work, "out")
+    json.dump(status, open(current, "w", encoding="utf-8"))
+    ran = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "digest.py"), "--current", current, "--out", out], cwd=ROOT, capture_output=True, text=True)
+    expect(ran.returncode == 0, "digest.py builds with NT on: " + (ran.stderr or ran.stdout)[-240:])
+    path_html = os.path.join(out, "nt", "digest.html")
+    path_txt = os.path.join(out, "nt", "digest.txt")
+    expect(os.path.isfile(path_html) and os.path.isfile(path_txt), "NT digest files are written")
+    if os.path.isfile(path_html) and os.path.isfile(path_txt):
+        doc = open(path_html, encoding="utf-8").read()
+        plain = html.unescape(re.sub(r"<[^>]+>", " ", doc))
+        expect("Before you go" in doc and "We have no live camp status for the Northern Territory" in plain, "NT digest says there is no live camp status")
+        expect(nt["licence"]["attribution_form"] in plain and "CC BY 4.0" in plain, "NT digest carries the NT Parks source credit and licence")
+        expect("https://campconditions.au/about/#nt-sources" in doc, "NT digest links the About sources")
+        expect("https://www.pfes.nt.gov.au/fire-and-rescue-service" in doc and "https://parkbookings.nt.gov.au/Web/" in doc, "NT digest links the official sources")
+        expect("PREVIEW ONLY" not in doc and "Newly closed" in doc and "Closed, by region" in doc, "NT digest is a real digest with its sections")
+        expect("Supporter Pack" in doc and "Been somewhere lately?" in doc, "NT digest has the shared tip and report blocks")
+        expect("do not send" not in doc.lower(), "NT digest is not marked do-not-send")
+
+
 def main():
     test_flags()
+    test_signup_ready_but_hidden()
+    test_digest()
+    test_places_in_dist()
     test_inventory()
     test_signup_and_fire()
     test_gate()

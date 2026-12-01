@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Northern Territory digest signup. The form stays off while the region flag is off."""
+"""Northern Territory digest signup. The form is on only when release.signup is true."""
 import html
 
 import states
@@ -8,11 +8,12 @@ COMING_SOON = "NT weekly email coming soon"
 
 
 def forms_allowed():
-    """On only when the region flag and the release signup flag are both on."""
-    state = states.by_slug("nt")
-    if (state.get("release") or {}).get("region_enabled") is not True:
-        return False
-    return states.signup_allowed(state)
+    """On only when release.signup is true, as for Western Australia.
+
+    The Worker is a second lock: it enrols NT only when SIGNUP_OPEN_NT and
+    RESEND_TOPIC_NT_ID are both set.
+    """
+    return states.signup_allowed(states.by_slug("nt"))
 
 
 def coming_soon_html():

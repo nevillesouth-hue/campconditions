@@ -1,6 +1,120 @@
 {
  "note": "Published OpenStreetMap camps that the latest pull no longer has. They stay on the map until someone has checked them. Remove one only by adding an exclude record in manual-corrections-nsw.json.",
- "generated": "2026-11-29T01:12:38Z",
- "count": 0,
- "sites": []
+ "generated": "2026-12-01T09:06:27Z",
+ "count": 8,
+ "sites": [
+  {
+   "id": "n1811177515",
+   "name": "Greens Point",
+   "lat": -33.095555,
+   "lon": 149.732462,
+   "category": "osm_camp",
+   "first_missed": "2026-12-01",
+   "last_checked": "2026-12-01",
+   "runs_missed": 1,
+   "reason": "gone from OpenStreetMap (the id is no longer in the extract: deleted, merged or replaced)"
+  },
+  {
+   "id": "n1811197702",
+   "name": "The Shanty Reserve",
+   "lat": -35.1125,
+   "lon": 147.52083,
+   "category": "osm_camp",
+   "first_missed": "2026-12-01",
+   "last_checked": "2026-12-01",
+   "runs_missed": 1,
+   "reason": "gone from OpenStreetMap (the id is no longer in the extract: deleted, merged or replaced)"
+  },
+  {
+   "id": "n1811181752",
+   "name": "Lake Liddell Recreation Area",
+   "lat": -32.352611,
+   "lon": 150.995688,
+   "category": "osm_camp",
+   "first_missed": "2026-12-01",
+   "last_checked": "2026-12-01",
+   "runs_missed": 1,
+   "reason": "tag changed: no longer tagged as a camp site, caravan site, rest area or showground",
+   "tags_now": {}
+  },
+  {
+   "id": "n1811181833",
+   "name": "Lake Mannus",
+   "lat": -35.81215,
+   "lon": 147.979906,
+   "category": "osm_camp",
+   "first_missed": "2026-12-01",
+   "last_checked": "2026-12-01",
+   "runs_missed": 1,
+   "reason": "tag changed: no longer tagged as a camp site, caravan site, rest area or showground",
+   "tags_now": {}
+  },
+  {
+   "id": "n4797405128",
+   "name": "Mount Werong Campground",
+   "lat": -34.079734,
+   "lon": 149.927111,
+   "category": "free",
+   "first_missed": "2026-12-01",
+   "last_checked": "2026-12-01",
+   "runs_missed": 1,
+   "reason": "tag changed: no longer tagged as a camp site, caravan site, rest area or showground",
+   "tags_now": {}
+  },
+  {
+   "id": "n8320322785",
+   "name": "Woolomin Reserve",
+   "lat": -31.303884,
+   "lon": 151.147286,
+   "category": "free",
+   "first_missed": "2026-12-01",
+   "last_checked": "2026-12-01",
+   "runs_missed": 1,
+   "reason": "tag changed: no longer tagged as a camp site, caravan site, rest area or showground",
+   "tags_now": {}
+  },
+  {
+   "id": "w972973778",
+   "name": "Browns Creek Campsite",
+   "lat": -35.451171,
+   "lon": 148.241391,
+   "category": "osm_camp",
+   "first_missed": "2026-12-01",
+   "last_checked": "2026-12-01",
+   "runs_missed": 1,
+   "reason": "tagged backcountry",
+   "tags_now": {
+    "backcountry": "yes",
+    "caravans": "no",
+    "name": "Browns Creek Campsite",
+    "shower": "no",
+    "source": "LPI Base Map Feb 2017",
+    "tents": "yes",
+    "tourism": "camp_site"
+   }
+  },
+  {
+   "id": "w893877136",
+   "name": "Long Plain Hut Camping Area",
+   "lat": -35.696891,
+   "lon": 148.538046,
+   "category": "osm_camp",
+   "first_missed": "2026-12-01",
+   "last_checked": "2026-12-01",
+   "runs_missed": 1,
+   "reason": "tagged backcountry",
+   "tags_now": {
+    "backcountry": "yes",
+    "caravans": "no",
+    "fee": "no",
+    "internet_access": "no",
+    "name": "Long Plain Hut Camping Area",
+    "sanitary_dump_station": "no",
+    "shower": "no",
+    "tents": "yes",
+    "toilets": "yes",
+    "tourism": "camp_site"
+   }
+  }
+ ]
 }

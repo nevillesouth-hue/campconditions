@@ -1,6 +1,56 @@
 {
  "note": "Published OpenStreetMap camps that the latest pull no longer has. They stay on the map until someone has checked them. Remove one only by adding an exclude record in manual-corrections-qld.json.",
- "generated": "2026-11-29T01:12:38Z",
- "count": 0,
- "sites": []
+ "generated": "2026-12-01T09:15:55Z",
+ "count": 3,
+ "sites": [
+  {
+   "id": "n14321623901",
+   "name": "Dingo beach onight",
+   "lat": -20.089509,
+   "lon": 148.497022,
+   "category": "osm_camp",
+   "first_missed": "2026-12-01",
+   "last_checked": "2026-12-01",
+   "runs_missed": 1,
+   "reason": "gone from OpenStreetMap (the id is no longer in the extract: deleted, merged or replaced)"
+  },
+  {
+   "id": "n2204204450",
+   "name": "Captain Billy Landing Campground",
+   "lat": -11.631648,
+   "lon": 142.855867,
+   "category": "osm_camp",
+   "first_missed": "2026-12-01",
+   "last_checked": "2026-12-01",
+   "runs_missed": 1,
+   "reason": "tag changed: no longer tagged as a camp site, caravan site, rest area or showground",
+   "tags_now": {}
+  },
+  {
+   "id": "w969326729",
+   "name": "Isisford Barcoo Weir Camping Grounds (East)",
+   "lat": -24.253672,
+   "lon": 144.444789,
+   "category": "council_park",
+   "first_missed": "2026-12-01",
+   "last_checked": "2026-12-01",
+   "runs_missed": 1,
+   "reason": "tagged backcountry",
+   "tags_now": {
+    "access": "customers",
+    "backcountry": "yes",
+    "bin": "yes",
+    "charge": "Pay at Longreach Shire Isisford ofice M-F or Whitman's Cafe S-S",
+    "fee": "yes",
+    "name": "Isisford Barcoo Weir Camping Grounds (East)",
+    "note": "Boundary shape needs refinement",
+    "operator": "Longreach Regional Council",
+    "power_supply": "no",
+    "sanitary_dump_station": "no",
+    "shower": "no",
+    "toilets": "no",
+    "tourism": "camp_site"
+   }
+  }
+ ]
 }

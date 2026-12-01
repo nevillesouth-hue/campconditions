@@ -1,8 +1,24 @@
 {
  "note": "OpenStreetMap camps left off the map. A new id is published only after it has a record in manual-corrections.json.",
- "generated": "2026-11-24T04:10:11Z",
- "count": 21,
+ "generated": "2026-12-01T08:48:14Z",
+ "count": 35,
  "sites": [
+  {
+   "id": "n1080408439",
+   "name": "Talbot Recreational Reserve",
+   "lat": -37.168823,
+   "lon": 143.694149,
+   "tags": {
+    "laundry": "yes",
+    "name": "Talbot Recreational Reserve",
+    "phone": "+61 458 532 828",
+    "power_supply": "yes",
+    "shower": "yes",
+    "source": "Local knowledge",
+    "toilets": "yes",
+    "tourism": "caravan_site"
+   }
+  },
   {
    "id": "n11569682042",
    "name": "Rainbow Lake",
@@ -20,6 +36,28 @@
     "shower": "no",
     "tents": "yes",
     "toilets": "yes",
+    "tourism": "camp_site"
+   }
+  },
+  {
+   "id": "n12513958280",
+   "name": "Pioneer Racecourse 3 Camping Area",
+   "lat": -37.321876,
+   "lon": 147.038413,
+   "tags": {
+    "impromptu": "yes",
+    "name": "Pioneer Racecourse 3 Camping Area",
+    "tourism": "camp_site"
+   }
+  },
+  {
+   "id": "n12513958281",
+   "name": "Pioneer Racecourse 2 Camping Area",
+   "lat": -37.324403,
+   "lon": 147.039061,
+   "tags": {
+    "impromptu": "yes",
+    "name": "Pioneer Racecourse 2 Camping Area",
     "tourism": "camp_site"
    }
   },
@@ -98,6 +136,133 @@
    }
   },
   {
+   "id": "n14410530487",
+   "name": "Redesdale Hotel Freecamping",
+   "lat": -37.022479,
+   "lon": 144.531981,
+   "tags": {
+    "access": "customers",
+    "addr:housenumber": "2640",
+    "addr:postcode": "3444",
+    "addr:state": "VIC",
+    "addr:street": "Kyneton Redesdale Road",
+    "addr:suburb": "Redesdale",
+    "fee": "no",
+    "name": "Redesdale Hotel Freecamping",
+    "tourism": "camp_site",
+    "website": "https://theredesdalehotel.com.au/"
+   },
+   "duplicate": "likely duplicate of new:redesdale-hotel Redesdale Hotel, 590 m"
+  },
+  {
+   "id": "n14415977279",
+   "name": "Lake Bolac Foreshore Reserve (All of)",
+   "lat": -37.720189,
+   "lon": 142.846353,
+   "tags": {
+    "access": "customers",
+    "camp_site": "standard",
+    "caravans": "yes",
+    "charge": "Payment Box",
+    "description": "The entire foreshore reserve is available for paid camping",
+    "fee": "yes",
+    "name": "Lake Bolac Foreshore Reserve (All of)",
+    "operator": "Lake Bolac Foreshore Committee",
+    "payment:bank_transfer": "yes",
+    "payment:cash": "yes",
+    "phone": "+61 408 393 287",
+    "shower": "yes",
+    "static_caravans": "no",
+    "tents": "yes",
+    "toilets": "yes",
+    "tourism": "camp_site"
+   }
+  },
+  {
+   "id": "n14421863202",
+   "name": "Moroka Hut Camping Area",
+   "lat": -37.510086,
+   "lon": 146.932094,
+   "tags": {
+    "name": "Moroka Hut Camping Area",
+    "tourism": "camp_site"
+   }
+  },
+  {
+   "id": "n14422453613",
+   "name": "Station Track Camping Area",
+   "lat": -37.334498,
+   "lon": 147.051944,
+   "tags": {
+    "name": "Station Track Camping Area",
+    "tourism": "camp_site"
+   }
+  },
+  {
+   "id": "n14432020631",
+   "name": "Riggals Hut camp site",
+   "lat": -37.530702,
+   "lon": 146.81423,
+   "tags": {
+    "name": "Riggals Hut camp site",
+    "note": "Spelling of name is shown in accordance with the sign post and not in accordance with Vicnames.",
+    "tourism": "camp_site"
+   }
+  },
+  {
+   "id": "n14432338171",
+   "name": "Lake Meran (Bush Camp)",
+   "lat": -35.87298,
+   "lon": 143.799587,
+   "tags": {
+    "access": "yes",
+    "camp_site": "basic",
+    "caravans": "yes",
+    "description": "Donation box and amenities at picnic site north.",
+    "fee": "yes",
+    "name": "Lake Meran (Bush Camp)",
+    "payment:donation_box": "yes",
+    "power_supply": "no",
+    "shower": "no",
+    "tents": "yes",
+    "toilets": "no",
+    "tourism": "camp_site"
+   }
+  },
+  {
+   "id": "n2135501909",
+   "name": "Moonambel Recreation Reserve",
+   "lat": -36.991671,
+   "lon": 143.336277,
+   "tags": {
+    "access": "customers",
+    "camp_site": "serviced",
+    "caravans": "yes",
+    "charge": "15p/10np",
+    "email": "moonambelrec@gmail.com",
+    "fee": "yes",
+    "mobile": "+61 488 622 985",
+    "name": "Moonambel Recreation Reserve",
+    "payment:honesty_box": "yes",
+    "phone": "+61 3 5467 2211",
+    "power_supply": "yes",
+    "shower": "yes",
+    "tents": "yes",
+    "toilets": "yes",
+    "tourism": "camp_site"
+   }
+  },
+  {
+   "id": "n6696950050",
+   "name": "Howitt Hut Camping Area",
+   "lat": -37.231596,
+   "lon": 146.698588,
+   "tags": {
+    "name": "Howitt Hut Camping Area",
+    "tourism": "camp_site"
+   }
+  },
+  {
    "id": "n9587512132",
    "name": "Mount Taylor",
    "lat": -37.703091,
@@ -169,6 +334,26 @@
    }
   },
   {
+   "id": "w1586127188",
+   "name": "Lake Meran (with amenities)",
+   "lat": -35.868508,
+   "lon": 143.803316,
+   "tags": {
+    "access": "customers",
+    "camp_site": "standard",
+    "caravans": "yes",
+    "dog": "leashed",
+    "fee": "yes",
+    "name": "Lake Meran (with amenities)",
+    "note": "shape approx. west end has a hard line, \"no camping next 350 metres\"",
+    "payment:bank_transfer": "yes",
+    "payment:donation_box": "yes",
+    "power_supply": "yes",
+    "tents": "yes",
+    "tourism": "camp_site"
+   }
+  },
+  {
    "id": "w220415142",
    "name": "Sea Lake Caravan Park",
    "lat": -35.503055,
@@ -227,6 +412,14 @@
    "note": "missing id, needs remap"
   },
   {
+   "id": "n1808391958",
+   "name": "Landsborough Caravan Park",
+   "lat": -37.00833,
+   "lon": 143.13639,
+   "tags": {},
+   "note": "missing id, needs remap"
+  },
+  {
    "id": "n1808392044",
    "name": "Paradise Beach Campground",
    "lat": -38.19417,
@@ -247,6 +440,14 @@
    "name": "Sea Lake Caravan & Camping Park",
    "lat": -35.503169,
    "lon": 142.846109,
+   "tags": {},
+   "note": "missing id, needs remap"
+  },
+  {
+   "id": "n1808393381",
+   "name": "Gordon Park Camping Ground",
+   "lat": -36.26639,
+   "lon": 143.35028,
    "tags": {},
    "note": "missing id, needs remap"
   },

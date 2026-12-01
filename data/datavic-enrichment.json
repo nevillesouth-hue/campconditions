@@ -231,8 +231,9 @@
    "description": "Fee-paying campground in a DEECA-managed forest area: no dogs, reachable by 2WD, historic interest.",
    "website": "https://www.exploreoutdoors.vic.gov.au/activities/camping/bull-creek-campground",
    "source_url": "https://www.exploreoutdoors.vic.gov.au/activities/camping/bull-creek-campground",
-   "checked_date": "2026-10-18",
-   "fee_note": "permit"
+   "checked_date": "2026-12-02",
+   "fee_note": "permit",
+   "booking_required": "yes (camping permit, book online)"
   },
   "120359": {
    "name": "Bullocky Creek Campsite",

@@ -601,13 +601,9 @@
   "checked_date": "2026-11-03"
  },
  "n1811195462": {
-  "category": "council_park",
-  "operator": "Camping Somerset (Somerset Park Campground)",
-  "source_url": "https://experiencesomerset.com.au/stay/caravan-and-camping/",
-  "source_note": "Listed by Experience Somerset: powered and unpowered sites at 2210 Esk Kilcoy Rd; operator site campingsomerset.com.au not read.",
-  "needs_review": true,
-  "name": "Somerset Park Campground",
-  "checked_date": "2026-11-03"
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w669259327 (tags removed 11 Nov 2026 by scrytch, changeset 191776559 \"Merge Somerset Park Campground, mapped as a point and an area, into the area\"; area w669259327 is 151 m away). Camp details moved to w669259327.",
+  "checked_date": "2026-12-02"
  },
  "n708682813": {
   "category": "council_park",
@@ -1831,12 +1827,15 @@
   "category": "rest_area",
   "operator": "Queensland Department of Transport and Main Roads (TMR roadside amenity)",
   "source_url": "https://www.data.qld.gov.au/dataset/roadside-amenities-queensland",
-  "source_note": "Matches TMR roadside amenity 'Dingo Beach' (whit009, Motorist Rest Area with facilities, 0.19km) with toilets, non-potable water, showers, shelter, tables, BBQ, bins. TMR rule: vehicles may stop at rest areas up to 20 hours unless signed otherwise; rest areas are not camping sites.",
+  "source_note": "Matches TMR roadside amenity 'Dingo Beach' (whit009, Motorist Rest Area with facilities, 0.19km) with toilets, non-potable water, showers, shelter, tables, BBQ, bins. TMR rule: vehicles may stop at rest areas up to 20 hours unless signed otherwise; rest areas are not camping sites. 2026-12-02: OSM node deleted 4 Nov 2026 by Falcor (changeset 191447343 \"Delete Camp site.\"). The listing rests on the TMR roadside amenity record \"Dingo Beach\" (whit009), which is unchanged. Kept from this record (flagged new with its pin) so it no longer shows as a missing OSM id.",
   "needs_review": true,
   "toilets": "yes",
   "showers": "yes",
   "name": "Dingo beach",
-  "checked_date": "2026-11-04"
+  "checked_date": "2026-12-02",
+  "lat": -20.089505,
+  "lon": 148.497022,
+  "new": true
  },
  "n1811177737": {
   "category": "rest_area",
@@ -1855,7 +1854,7 @@
   "operator": "Banana Shire Council (designated short-term camping, planning scheme Schedule 6)",
   "max_nights": "7",
   "description": "Council designated Category 1 short-term camping (stays up to and including 7 days), Junction Park, Theodore.",
-  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/schedule_6_short_term_camping.pdf",
+  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/banana-shire-council-planning-scheme-2021/schedule_6_short_term_camping.pdf",
   "needs_review": false,
   "checked_date": "2026-11-04"
  },
@@ -1865,7 +1864,7 @@
   "operator": "Banana Shire Council (designated short-term camping, planning scheme Schedule 6)",
   "max_nights": "7",
   "description": "Council designated Category 1 short-term camping (up to 7 days), Moura Apex Park on the Dawson River, Dawson Hwy.",
-  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/schedule_6_short_term_camping.pdf",
+  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/banana-shire-council-planning-scheme-2021/schedule_6_short_term_camping.pdf",
   "needs_review": false,
   "checked_date": "2026-11-04"
  },
@@ -1875,7 +1874,7 @@
   "operator": "Banana Shire Council (designated short-term camping, planning scheme Schedule 6)",
   "max_nights": "7",
   "description": "Council designated Category 1 short-term camping (up to 7 days) at the end of Bedford St, Baralaba.",
-  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/schedule_6_short_term_camping.pdf",
+  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/banana-shire-council-planning-scheme-2021/schedule_6_short_term_camping.pdf",
   "needs_review": false,
   "checked_date": "2026-11-04"
  },
@@ -1885,7 +1884,7 @@
   "operator": "Banana Shire Council (designated short-term camping, planning scheme Schedule 6)",
   "max_nights": "7",
   "description": "Council designated Category 1 short-term camping (up to 7 days), Bryant St, Dululu. (OSM says 48 hours; council scheme allows 7 days.) Dump point at the public toilets.",
-  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/schedule_6_short_term_camping.pdf",
+  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/banana-shire-council-planning-scheme-2021/schedule_6_short_term_camping.pdf",
   "needs_review": false,
   "checked_date": "2026-11-04"
  },
@@ -1895,7 +1894,7 @@
   "operator": "Banana Shire Council (designated short-term camping, planning scheme Schedule 6)",
   "max_nights": "7",
   "description": "Council designated Category 1 short-term camping (up to 7 days), Burnett Hwy, Lawgi. (OSM says 72 hours.)",
-  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/schedule_6_short_term_camping.pdf",
+  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/banana-shire-council-planning-scheme-2021/schedule_6_short_term_camping.pdf",
   "needs_review": false,
   "checked_date": "2026-11-04"
  },
@@ -1905,7 +1904,7 @@
   "operator": "Banana Shire Council (designated short-term camping, planning scheme Schedule 6)",
   "max_nights": "7",
   "description": "Council designated Category 1 short-term camping (up to 7 days), Stone Crescent, Goovigen.",
-  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/schedule_6_short_term_camping.pdf",
+  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/banana-shire-council-planning-scheme-2021/schedule_6_short_term_camping.pdf",
   "needs_review": false,
   "checked_date": "2026-11-04"
  },
@@ -1915,7 +1914,7 @@
   "operator": "Banana Shire Council (designated short-term camping, planning scheme Schedule 6)",
   "max_nights": "7",
   "description": "Council designated Category 1 short-term camping (up to 7 days), between Chain Lagoons Rd and Palm Tree Creek only.",
-  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/schedule_6_short_term_camping.pdf",
+  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/banana-shire-council-planning-scheme-2021/schedule_6_short_term_camping.pdf",
   "needs_review": false,
   "checked_date": "2026-11-04"
  },
@@ -1925,14 +1924,14 @@
   "operator": "Banana Shire Council (designated short-term camping, planning scheme Schedule 6)",
   "max_nights": "3",
   "description": "Council designated Category 2 short-term camping (72-hour limit), Dee River Rd, Wowan.",
-  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/schedule_6_short_term_camping.pdf",
+  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/banana-shire-council-planning-scheme-2021/schedule_6_short_term_camping.pdf",
   "needs_review": false,
   "checked_date": "2026-11-04"
  },
  "n11966245891": {
   "category": "free",
   "operator": "Banana Shire Council",
-  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/schedule_6_short_term_camping.pdf",
+  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/banana-shire-council-planning-scheme-2021/schedule_6_short_term_camping.pdf",
   "source_note": "Council planning scheme Schedule 6 lists Category 1 short-term camping (up to 7 days) at Banana, Dawson Hwy, south of Sutherland Hall; not confirmed that this OSM point (Banana Hall) is that site.",
   "needs_review": true,
   "max_nights": "7",
@@ -1942,7 +1941,7 @@
  "w1217514889": {
   "category": "free",
   "operator": "check",
-  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/schedule_6_short_term_camping.pdf",
+  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/banana-shire-council-planning-scheme-2021/schedule_6_short_term_camping.pdf",
   "source_note": "Council planning scheme Schedule 6 lists Lake Callide Retreat (short-stay camping area) as Category 1 (up to 7 days); OSM 'Callide Dam Accomodation' assumed to be it.",
   "needs_review": true,
   "max_nights": "7",
@@ -1952,7 +1951,7 @@
  "n9215131592": {
   "category": "showground",
   "operator": "check",
-  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/schedule_6_short_term_camping.pdf",
+  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/banana-shire-council-planning-scheme-2021/schedule_6_short_term_camping.pdf",
   "source_note": "Council planning scheme Schedule 6 lists Theodore Showgrounds as Category 1 short-term camping (up to 7 days); OSM 'Theodore Sport and Recreation Grounds' may be that site.",
   "needs_review": true,
   "max_nights": "7",
@@ -1962,7 +1961,7 @@
  "w171033880": {
   "category": "showground",
   "operator": "check",
-  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/schedule_6_short_term_camping.pdf",
+  "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/banana-shire-council-planning-scheme-2021/schedule_6_short_term_camping.pdf",
   "source_note": "Council planning scheme Schedule 6 lists Jambin Campdraft Ground (Jambin-Dakenba Rd) as Category 1 (up to 7 days); not confirmed this OSM showground is it.",
   "needs_review": true,
   "max_nights": "7",
@@ -2606,7 +2605,7 @@
   "booking": "no (no prior approval needed)",
   "dogs": "yes (on leash)",
   "description": "Free camping for bona fide travellers and tourists, Warrego Hwy, Wallumbilla; no council approval needed. Stays limited to 3 nights.",
-  "source_url": "https://www.maranoa.qld.gov.au/files/assets/public/v/1/about-council/policies-and-procedures/documents/showgrounds_camping_policy.pdf",
+  "source_url": "https://www.maranoa.qld.gov.au/files/assets/public/v/1/about-council/governance/policies-and-procedures/documents/showgrounds_camping_policy.pdf",
   "needs_review": false,
   "checked_date": "2026-11-04"
  },
@@ -2623,7 +2622,7 @@
  "w111588880": {
   "category": "showground",
   "operator": "Maranoa Regional Council",
-  "source_url": "https://www.maranoa.qld.gov.au/files/assets/public/v/1/about-council/policies-and-procedures/documents/showgrounds_camping_policy.pdf",
+  "source_url": "https://www.maranoa.qld.gov.au/files/assets/public/v/1/about-council/governance/policies-and-procedures/documents/showgrounds_camping_policy.pdf",
   "source_note": "Council Showgrounds Camping Policy (approved 10 Jul 2019): prior approval required; only for eligible travellers (livestock/oversize vehicles, event participants, armed forces, charity tours, whole-complex events); max 3 nights; dogs on leash. Not a general public camp.",
   "needs_review": true,
   "name": "Bassett Park Showgrounds, Roma",
@@ -2635,7 +2634,7 @@
  "n1811193737": {
   "category": "showground",
   "operator": "Maranoa Regional Council",
-  "source_url": "https://www.maranoa.qld.gov.au/files/assets/public/v/1/about-council/policies-and-procedures/documents/showgrounds_camping_policy.pdf",
+  "source_url": "https://www.maranoa.qld.gov.au/files/assets/public/v/1/about-council/governance/policies-and-procedures/documents/showgrounds_camping_policy.pdf",
   "source_note": "Council Showgrounds Camping Policy (approved 10 Jul 2019): prior approval required; only for eligible travellers (livestock/oversize vehicles, event participants, armed forces, charity tours, whole-complex events); max 3 nights; dogs on leash. Not a general public camp.",
   "needs_review": true,
   "name": "Roma Bassett Park Showgrounds",
@@ -2647,7 +2646,7 @@
  "w1313329240": {
   "category": "showground",
   "operator": "Maranoa Regional Council",
-  "source_url": "https://www.maranoa.qld.gov.au/files/assets/public/v/1/about-council/policies-and-procedures/documents/showgrounds_camping_policy.pdf",
+  "source_url": "https://www.maranoa.qld.gov.au/files/assets/public/v/1/about-council/governance/policies-and-procedures/documents/showgrounds_camping_policy.pdf",
   "source_note": "Council Showgrounds Camping Policy (approved 10 Jul 2019): prior approval required; only for eligible travellers (livestock/oversize vehicles, event participants, armed forces, charity tours, whole-complex events); max 3 nights; dogs on leash. Not a general public camp.",
   "needs_review": true,
   "name": "Mitchell Showgrounds",
@@ -3074,14 +3073,24 @@
   "checked_date": "2026-11-04"
  },
  "w499187866": {
-  "category": "free",
+  "category": "council_park",
   "operator": "Campervan and Motorhome Club of Australia",
-  "source_url": "https://www.cairns.qld.gov.au/experience-cairns/parks-beaches-community-venues/camping-and-caravan",
-  "source_note": "Council lists Greenpatch Campground, Gordonvale as a council RV dump point (seasonal closures apply); camping terms are on the CMCA page, not checked.",
-  "needs_review": true,
+  "source_url": "https://parks.cmca.au/park/gordonvale",
+  "source_note": "2026-12-02 monthly recheck: CMCA park page says the council-owned campground is now CMCA-managed and no longer free; payment required to confirm a booking.",
+  "needs_review": false,
   "dump_point": "yes",
   "name": "CMCA Greenpatch Campground",
-  "checked_date": "2026-11-04"
+  "checked_date": "2026-12-02",
+  "fee_type": "paid",
+  "booking": "required (pay before each night)",
+  "max_nights": "7 nights in any 21",
+  "dogs": "yes (on leash, max 2 per site)",
+  "self_contained_only": "no",
+  "toilets": "yes (public amenities next door)",
+  "showers": "yes (coin-operated)",
+  "website": "https://parks.cmca.au/park/gordonvale",
+  "source_url2": "https://www.cairns.qld.gov.au/experience-cairns/parks-beaches-community-venues/camping-and-caravan",
+  "description": "Council-owned riverside campground on the Mulgrave River at Gordonvale, now managed by CMCA and no longer free. 42 unpowered grass sites with an on-site custodian, public dump point and coin showers next door. Book and pay before each night; stay up to 7 nights in any 21. Dogs on leads; no campfires. Gates close 6pm."
  },
  "w429801790": {
   "exclude": true,
@@ -3290,11 +3299,13 @@
   "category": "showground",
   "operator": "Charters Towers Regional Council",
   "fee_type": "paid",
-  "booking": "recommended (book before arrival; patchy phone coverage)",
+  "booking": "required (book online before arrival; no cash)",
   "description": "Council allows camping at the Ravenswood Showgrounds/Camping Reserve, 89 Deighton St, Ravenswood.",
   "source_url": "https://www.charterstowers.qld.gov.au/Services/Facilities-and-services/Showgrounds",
   "needs_review": false,
-  "checked_date": "2026-11-04"
+  "checked_date": "2026-12-02",
+  "source_url2": "https://www.visitcharterstowers.com.au/free-camping",
+  "source_note": "2026-12-02: council tourism page says Ravenswood Reserve is no longer a free camping site; all sites must be pre-booked online, no cash."
  },
  "n8597489377": {
   "category": "free",
@@ -4297,5 +4308,59 @@
   "exclude": true,
   "exclude_reason": "Gone from OpenStreetMap: node \"Dingo beach onight\" (a typo duplicate created 26 Oct 2026) was deleted 4 Nov 2026 by Falcor, changeset 191447365 \"Delete Camp site.\" The Dingo beach listing backed by the TMR roadside amenity record is unaffected.",
   "checked_date": "2026-12-01"
+ },
+ "n1751926315": {
+  "exclude": true,
+  "exclude_reason": "Duplicate: the QPWS record \"Mount French vehicle-based camping area\" (Moogerah Peaks National Park) is already published.",
+  "checked_date": "2026-12-02"
+ },
+ "n14369543095": {
+  "name": "Birdsville Free Bush Camp",
+  "lat": -25.900988,
+  "lon": 139.363391,
+  "new": true,
+  "category": "free",
+  "fee_type": "free",
+  "potable_water": "yes (bore water taps)",
+  "suits": "tent|caravan|motorhome",
+  "dogs": "unknown",
+  "toilets": "unknown",
+  "operator": "Diamantina Shire Council (Town Common)",
+  "website": "https://www.thediamantina.com.au/Discover/Birdsville",
+  "source_url": "https://www.thediamantina.com.au/Discover/Birdsville",
+  "description": "Free camping on the Birdsville Town Common, between the Diamantina River and the town. The council says Birdsville tap water comes from the artesian bore and is safe to drink, and there are plenty of taps at the free camping area.",
+  "label": "check with operator",
+  "needs_review": false,
+  "checked_date": "2026-12-02",
+  "source_note": "Accepted from pending-osm-qld in the Dec 2026 recheck; facts from the Diamantina Shire Council tourism page. visitbirdsville.com (OSM website) returned a 403 challenge and was not read. \"Birdsville Windmill\" (n1811162741, 1.1 km) may sit in the same common; left as is."
+ },
+ "w969326729": {
+  "name": "Isisford Barcoo Weir Camping Grounds (East)",
+  "lat": -24.253672,
+  "lon": 144.444789,
+  "new": true,
+  "category": "council_park",
+  "fee_type": "paid",
+  "operator": "Longreach Regional Council",
+  "booking": "register at the Isisford council office",
+  "website": "https://experiencelongreach.com.au/our-region/isisford/",
+  "source_url": "https://experiencelongreach.com.au/our-region/isisford/",
+  "description": "Council camping ground beside the Barcoo Weir at Isisford, a short walk to the pub, cafe and amenities. Register at the Isisford council office before camping. Subject to wet weather and flooding, so check conditions first.",
+  "label": "check with operator",
+  "needs_review": false,
+  "checked_date": "2026-12-02",
+  "source_note": "Still a real council campground. OSM backcountry=yes was added 8 Nov 2026 by BholeKiBhasam in changeset 191635058, whose comment is about streams and tracks, so it looks accidental; it made the camp rules drop this camp. Kept from this record (flagged new). Its sister (West) w942473237 is still published."
+ },
+ "w669259327": {
+  "category": "council_park",
+  "operator": "Camping Somerset (Somerset Park Campground)",
+  "source_url": "https://experiencesomerset.com.au/stay/caravan-and-camping/",
+  "source_note": "Listed by Experience Somerset: powered and unpowered sites at 2210 Esk Kilcoy Rd; operator site campingsomerset.com.au not read. Replaces OSM n1811195462: tags removed 11 Nov 2026 by scrytch, changeset 191776559 \"Merge Somerset Park Campground, mapped as a point and an area, into the area\"; area w669259327 is 151 m away. Flagged new so the build shows it from this record (OSM tags on the new id are filtered out by the camp rules, e.g. fee=yes without a council operator).",
+  "needs_review": true,
+  "name": "Somerset Park Campground",
+  "checked_date": "2026-12-02",
+  "lat": -27.12272,
+  "lon": 152.551248,
+  "new": true
  }
 }

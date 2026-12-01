@@ -111,13 +111,13 @@ def write_digest(state, rows, prev_rows, generated, generated_text, dest, alerts
     ]
     body_rows.append(h2(digest_layout.what_matters_heading()))
     body_rows.append(para("<br>".join(e(line) for line in summary)))
-    if prev_rows is not None or slug in ("sa", "tas", "wa"):
+    if prev_rows is not None or slug in ("sa", "tas", "wa", "nt"):
         body_rows += [h2("Newly closed"), para("<br>".join(f"{link(c)} — {e((c['closure'] or {}).get('desc') or 'Closed')}" for c in newly_closed) or "None this week."),
                       h2("Reopened"), para("<br>".join(link(c) for c in reopened) or "None this week.")]
     warnings = copy["digest_warnings"]
     if "{built}" in warnings:
         warnings = warnings.format(built=e(date))
-    if slug == "wa":
+    if slug in ("wa", "nt"):
         body_rows.append(h2("Before you go"))
     body_rows.append(para(warnings))
     body_rows.append(h2("Closed, by region"))

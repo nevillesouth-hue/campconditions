@@ -179,6 +179,9 @@ function withoutTopics(extra = {}) {
 assert(signupChoice(["sa"], true).reason === "not_open", "SA signup stays closed");
 assert(signupChoice(["tas"], true).reason === "not_open", "TAS signup stays closed");
 assert(signupChoice(["wa"], true).reason === "not_open", "WA signup stays closed");
+assert(signupChoice(["nt"], true).reason === "not_open", "NT signup stays closed with no flag");
+assert(signupChoice(["nt"], true, base({ SIGNUP_OPEN_NT: "1" })).reason === "not_open", "NT flag without a topic stays closed");
+assert(signupChoice(["nt"], true, base({ RESEND_TOPIC_NT_ID: "topic-nt" })).reason === "not_open", "NT topic without the flag stays closed");
 assert(pickStateMessage({}) === "Choose Victoria, New South Wales, Queensland, or any mix of them.", "pick-a-state text is unchanged while the flags are off");
 
 const openSa = base({ SIGNUP_OPEN_SA: "1" });
@@ -207,6 +210,27 @@ assert(pickStateMessage(openAll) === "Choose Victoria, New South Wales, Queensla
   assert(calls.some((call) => call.method === "POST" && call.url.endsWith("/segments/" + ALL)), "WA-only joins the all segment when it is set");
   assert(!calls.some((call) => call.url.includes(vicSegment) || call.url.includes("wa-segment")), "WA-only writes no state segment");
   assert(calls.some((call) => call.body && call.body.includes('"states":"wa"')), "WA-only stores wa");
+}
+
+const openNt = base({ SIGNUP_OPEN_NT: "1", RESEND_TOPIC_NT_ID: "topic-nt" });
+assert(stateOpen(openNt, "nt") === true && stateOpen(openWa, "nt") === false && stateOpen({}, "nt") === false, "NT opens only with its own flag and topic");
+assert(signupChoice(["nt"], true, openNt).ok === true && signupChoice(["nt"], true, openNt).states.join(",") === "nt", "NT-only choice");
+assert(signupChoice(["vic", "nt", "wa"], true, openNt).states.join(",") === "vic,nt", "NT is enrolled only when open; WA stays closed");
+assert(pickStateMessage(openNt) === "Choose Victoria, New South Wales, Northern Territory, Queensland, or any mix of them.", "NT joins the pick-a-state list when open");
+assert(pickStateMessage(base({ SIGNUP_OPEN_SA: "1", SIGNUP_OPEN_TAS: "1", SIGNUP_OPEN_WA: "1", SIGNUP_OPEN_NT: "1", RESEND_TOPIC_TAS_ID: "topic-tas", RESEND_TOPIC_WA_ID: "topic-wa", RESEND_TOPIC_NT_ID: "topic-nt" })) === "Choose Victoria, New South Wales, Northern Territory, Queensland, South Australia, Tasmania, Western Australia, or any mix of them.", "all open states are named");
+{
+  const note = confirmationMessage("https://campconditions.au", "https://campconditions.au/api/confirm?token=abc", "https://campconditions.au/unsubscribe/", ["nt"], "reader@example.com", openNt);
+  assert(note.html.includes("digest for Northern Territory") && note.text.includes("digest for Northern Territory"), "NT confirmation wording uses the state phrase");
+}
+{
+  const { calls, fetch } = recorder(() => okResponse());
+  const result = await confirmSubscription(openNt, email, fetch, ["nt"], true);
+  assert(result.ok, "NT-only confirm");
+  const topicCall = calls.find((call) => call.url.endsWith("/topics") && call.method === "PATCH");
+  assert(topicCall && jsonBody(topicCall).length === 1 && jsonBody(topicCall)[0].id === "topic-nt" && jsonBody(topicCall)[0].subscription === "opt_in", "NT-only opts into the NT topic");
+  assert(calls.some((call) => call.method === "POST" && call.url.endsWith("/segments/" + ALL)), "NT-only joins the all segment when it is set");
+  assert(!calls.some((call) => call.url.includes(vicSegment)), "NT-only writes no state segment");
+  assert(calls.some((call) => call.body && call.body.includes('"states":"nt"')), "NT-only stores nt");
 }
 
 {
@@ -395,6 +419,10 @@ const waOn = broadcastBody(base({ ONE_LIST_MODE: "1", RESEND_TOPIC_WA_ID: "topic
 assert(waOn.ok && waOn.body.segment_id === ALL && waOn.body.topic_id === "topic-wa", "WA broadcast uses the all segment and topic");
 const waMissing = broadcastBody(base({ ONE_LIST_MODE: "1", RESEND_TOPIC_WA_ID: "" }), "wa", fields);
 assert(!waMissing.ok && waMissing.reason === "state_not_open", "WA broadcast without a topic is refused");
+const ntOn = broadcastBody(base({ ONE_LIST_MODE: "1", RESEND_TOPIC_NT_ID: "topic-nt" }), "nt", fields);
+assert(ntOn.ok && ntOn.body.segment_id === ALL && ntOn.body.topic_id === "topic-nt", "NT broadcast uses the all segment and topic");
+const ntMissing = broadcastBody(base({ ONE_LIST_MODE: "1", RESEND_TOPIC_NT_ID: "" }), "nt", fields);
+assert(!ntMissing.ok && ntMissing.reason === "state_not_open", "NT broadcast without a topic is refused");
 const qldBare = broadcastBody({ RESEND_SEGMENT_QLD_ID: "" }, "qld", fields);
 assert(!qldBare.ok && qldBare.reason === "segment_unset", "queensland send never uses the deleted segment id");
 const qldOff = broadcastBody(base({ RESEND_SEGMENT_QLD_ID: "none" }), "qld", fields);

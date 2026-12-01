@@ -219,7 +219,7 @@ def _signup():
         and "/api/subscribe" not in page
         and nt_signup.forms_allowed() is False
         and states.signup_allowed(state) is False
-        and states.digest_allowed(state) is False
+        and states.digest_allowed(state) is True
         and (state.get("release") or {}).get("region_enabled") is False
         and '"nt"' in token
         and "nt: false" in token
@@ -235,7 +235,7 @@ def _signup():
         and forced["send"] is False
         and forced["called_resend"] is False
     )
-    reason = "Region flag off. Weekly email line, no form, no segment and no topic."
+    reason = "release.signup off. Weekly email line, no form, no segment and no topic. The NT digest draft builds; the Worker opens NT only with its own flag and topic."
     if not ok:
         reason = "signup is open, or a page or API file would create an NT segment or topic"
     return _check("nt_signup", ok, reason)

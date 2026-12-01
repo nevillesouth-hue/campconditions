@@ -30,17 +30,17 @@ function sameHex(a, b) {
   return diff === 0;
 }
 
-export const STATE_ORDER = ["vic", "nsw", "qld", "sa", "tas", "wa"];
-const STATE_LABELS = { vic: "Victoria", nsw: "New South Wales", qld: "Queensland", sa: "South Australia", tas: "Tasmania", wa: "Western Australia" };
+export const STATE_ORDER = ["vic", "nsw", "nt", "qld", "sa", "tas", "wa"];
+const STATE_LABELS = { vic: "Victoria", nsw: "New South Wales", qld: "Queensland", sa: "South Australia", tas: "Tasmania", wa: "Western Australia", nt: "Northern Territory" };
 const ALWAYS_OPEN = ["vic", "nsw", "qld"];
-const TOPIC_ONLY = ["sa", "tas", "wa"];
+const TOPIC_ONLY = ["sa", "tas", "wa", "nt"];
 
 // Held until inventory, licence, fire, digest and regression gates pass.
 // chosenStates ignores these, so a crafted body cannot enrol them.
 // Creating RESEND_SEGMENT_ACT_ID, RESEND_SEGMENT_SA_ID or RESEND_SEGMENT_TAS_ID must not change that.
 // Activation has to remove the slug here in the same change that opens the gate.
 export const HELD_SIGNUP_STATES = ["act", "sa", "tas", "nt", "wa"];
-// Region flags for signup and the digest send. NT stays false. SA and TAS stay false here until their env flags are on.
+// Region flags for signup and the digest send. These stay false here: SA, TAS, WA and NT open only through their SIGNUP_OPEN_* env flag and topic id.
 export const REGION_ENABLED = { act: false, sa: false, tas: false, nt: false, wa: false };
 
 export function saDigestSend(env, regionEnabled = REGION_ENABLED.sa) {
@@ -73,7 +73,7 @@ function listedSlugs(raw) {
   return have;
 }
 
-// VIC, NSW and QLD are always open. SA, TAS and WA open only when their flag is on
+// VIC, NSW and QLD are always open. SA, TAS, WA and NT open only when their flag is on
 // and the topic id is set. ACT stays closed. env omitted is every flag off.
 export function stateOpen(env, slug) {
   const state = String(slug || "").trim().toLowerCase();
@@ -81,6 +81,7 @@ export function stateOpen(env, slug) {
   if (state === "sa") return flagOn(env && env.SIGNUP_OPEN_SA) && Boolean(topicId(env, "sa"));
   if (state === "tas") return flagOn(env && env.SIGNUP_OPEN_TAS) && Boolean(topicId(env, "tas"));
   if (state === "wa") return flagOn(env && env.SIGNUP_OPEN_WA) && Boolean(topicId(env, "wa"));
+  if (state === "nt") return flagOn(env && env.SIGNUP_OPEN_NT) && Boolean(topicId(env, "nt"));
   return false;
 }
 
@@ -131,7 +132,7 @@ export function legacySegmentWrite(env) {
   return flagOn(env && env.SIGNUP_WRITE_LEGACY_SEGMENTS);
 }
 
-// Live state topics. SA, TAS and WA stay closed until SIGNUP_OPEN_SA / SIGNUP_OPEN_TAS / SIGNUP_OPEN_WA and the topic id are both set.
+// Live state topics. SA, TAS, WA and NT stay closed until SIGNUP_OPEN_SA / SIGNUP_OPEN_TAS / SIGNUP_OPEN_WA / SIGNUP_OPEN_NT and the topic id are both set.
 export const TOPIC_ENV = {
   vic: "RESEND_TOPIC_VIC_ID",
   nsw: "RESEND_TOPIC_NSW_ID",
@@ -139,6 +140,7 @@ export const TOPIC_ENV = {
   sa: "RESEND_TOPIC_SA_ID",
   tas: "RESEND_TOPIC_TAS_ID",
   wa: "RESEND_TOPIC_WA_ID",
+  nt: "RESEND_TOPIC_NT_ID",
 };
 
 // Deleted 19 Nov 2026. Unsubscribe still removes it when RESEND_SEGMENT_QLD_ID is unset.

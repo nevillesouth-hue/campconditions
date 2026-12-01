@@ -6,13 +6,13 @@ each state keeps its own segment and the body has no topic_id. With the flag
 on, every state uses the all-subscribers segment plus that state's topic.
 
 A body aimed at the all-subscribers segment with no topic_id is refused.
-South Australia, Tasmania and Western Australia are accepted only in one-list mode when the
+South Australia, Tasmania, Western Australia and the Northern Territory are accepted only in one-list mode when the
 all-subscribers segment and that state's topic are both set.
 """
 import os
 
 LEGACY_STATES = ("vic", "nsw", "qld")
-TOPIC_STATES = ("sa", "tas", "wa")
+TOPIC_STATES = ("sa", "tas", "wa", "nt")
 TOPIC_ENV = {
     "vic": "RESEND_TOPIC_VIC_ID",
     "nsw": "RESEND_TOPIC_NSW_ID",
@@ -20,6 +20,7 @@ TOPIC_ENV = {
     "sa": "RESEND_TOPIC_SA_ID",
     "tas": "RESEND_TOPIC_TAS_ID",
     "wa": "RESEND_TOPIC_WA_ID",
+    "nt": "RESEND_TOPIC_NT_ID",
 }
 SEGMENT_ENV = {
     "vic": "RESEND_SEGMENT_ID",

@@ -92,7 +92,7 @@ def signup_allowed(state):
     return release.get("signup") is True
 
 
-SIGNUP_SLUGS = ("vic", "nsw", "qld", "sa", "tas", "wa", "nt")
+SIGNUP_SLUGS = ("vic", "nsw", "nt", "qld", "sa", "tas", "wa")
 
 
 def weekend_closures_line(region_name, state_name):
@@ -130,7 +130,8 @@ def signup_fieldset(offered, preselect=""):
 def signup_states():
     """States offered on the public form and reopen alert.
 
-    South Australia, Tasmania and Western Australia are in the list and are omitted while signup is not allowed.
+    South Australia, Tasmania, Western Australia and the Northern Territory are in the list and are omitted while signup is not allowed.
+    The order is the one the nav and the state links use: Victoria first, then by name.
     """
     offered = []
     for slug in SIGNUP_SLUGS:

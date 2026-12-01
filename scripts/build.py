@@ -1038,7 +1038,7 @@ nav a{color:#e8f0e9;text-decoration:none;font-weight:400;font-size:.95rem;white-
 @media (max-width:370px){nav{gap:.08rem .2rem}nav a{font-size:.64rem}}
 @media (max-width:430px){.nav-x{display:none}}
 @media (max-width:359px){.digest-cta{padding:.1rem .28rem;gap:.12rem;font-size:.68rem}.digest-icon{width:12px;height:12px}.digest-cta-narrow{display:none}.digest-cta-mini{display:inline}}
-main{max-width:980px;margin:0 auto;padding:1rem}h1{font-size:1.7rem;margin:.6rem 0}.muted{color:#666;font-size:.9rem}.hub-links{white-space:nowrap;max-width:100%;overflow-x:auto}
+main{max-width:980px;margin:0 auto;padding:1rem}h1{font-size:1.7rem;margin:.6rem 0}.muted{color:#666;font-size:.9rem}.hub-links{white-space:nowrap;max-width:100%;overflow-x:auto}@media (max-width:429px){.hub-links{font-size:clamp(.66rem,3.2vw,.9rem)}}
 .page-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem .75rem;margin:.1rem 0 .15rem}
 .page-head h1{margin:0;flex:1 1 auto}.head-counts{margin:0;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -2923,18 +2923,14 @@ def render_map_js(cluster="{showCoverageOnHover: false, maxClusterRadius: 42}", 
             'var stateName = {v: "Victoria", n: "New South Wales", s: "South Australia"};',
             'var stateName = {v: "Victoria", n: "New South Wales", s: "South Australia", t: "Tasmania"};',
         )
-    if (STATE or {}).get("slug") == "nt":
-        js = js.replace(
-            'var stateSlug = {v: "vic", n: "nsw", q: "qld", s: "sa", t: "tas"};',
-            'var stateSlug = {v: "vic", n: "nsw", q: "qld", s: "sa", t: "tas", u: "nt"};',
-        ).replace(
-            'var stateName = {v: "Victoria", n: "New South Wales", q: "Queensland", s: "South Australia", t: "Tasmania"};',
-            'var stateName = {v: "Victoria", n: "New South Wales", q: "Queensland", s: "South Australia", t: "Tasmania", u: "Northern Territory"};',
-        )
-    if (STATE or {}).get("slug") == "wa":
-        # Hidden WA preview pages only. The public build never binds WA.
-        js = re.sub(r"var stateSlug = \{([^}]*)\};", lambda m: 'var stateSlug = {%s, w: "wa"};' % m.group(1), js)
-        js = re.sub(r"var stateName = \{([^}]*)\};", lambda m: 'var stateName = {%s, w: "Western Australia"};' % m.group(1), js)
+    # The compact map points carry a one-letter state code (u = NT, w = WA). Every map script that can
+    # show those points needs the code, or a pin from that state links to /undefined/ and has no state name.
+    live = {state["slug"] for state in statecfg.enabled()} | {(STATE or {}).get("slug")}
+    for slug, code, label in (("nt", "u", "Northern Territory"), ("wa", "w", "Western Australia")):
+        if slug not in live:
+            continue
+        js = re.sub(r"var stateSlug = \{([^}]*)\};", lambda m, s=slug, c=code: m.group(0) if f'{c}: "{s}"' in m.group(1) else 'var stateSlug = {%s, %s: "%s"};' % (m.group(1), c, s), js)
+        js = re.sub(r"var stateName = \{([^}]*)\};", lambda m, l=label, c=code: m.group(0) if f'{c}: "{l}"' in m.group(1) else 'var stateName = {%s, %s: "%s"};' % (m.group(1), c, l), js)
     return js
 def _qld_enabled():
     return any(state["slug"] == "qld" for state in statecfg.enabled())
@@ -2943,6 +2939,10 @@ def _signup_open(slug):
         return statecfg.signup_allowed(statecfg.by_slug(slug))
     except KeyError:
         return False
+def _nt_enabled():
+    return any(state["slug"] == "nt" for state in statecfg.enabled())
+def _wa_enabled():
+    return any(state["slug"] == "wa" for state in statecfg.enabled())
 def _sa_enabled():
     return any(state["slug"] == "sa" for state in statecfg.enabled())
 def _tas_enabled():
@@ -3706,6 +3706,7 @@ def emit_state(state, camps, include_home):
         full_home(f"/{SLUG}/", True)
     else:
         sa_note = ""
+        wa_roads_note = ""
         if state.get("slug") == "sa":
             import sa_signup
             if not sa_signup.forms_allowed():
@@ -3721,8 +3722,10 @@ def emit_state(state, camps, include_home):
         elif state.get("slug") == "wa":
             import wa_inventory
             _wa_events = WA_ROADS["events"] if WA_ROADS else []
-            sa_note = wa_inventory.road_events_html(_wa_events, WA_ROADS, built=STAMP)
-        state_body = f"<div class=\"page-head\"><h1>{COPY['state_h1']}</h1><p class=\"head-counts\"><span class=\"badge closed\" id=\"count-closed\">{n_closed} closed</span> <span class=\"badge check\" id=\"count-check\">{n_check} to check</span></p></div><p>{COPY['state_intro'].format(count=len(camps))}</p>{sa_note}{weekend_line(SLUG)}{map_block(camps, COPY['home_map'], external=SLUG)}{"" if SLUG == "wa" else SAFETY}<div class='grid'>{reg_cards}</div>{static_camp_section(camps)}{town_section(chosen)}{notice_phase.windows_tag(camps)}"
+            # The Main Roads box is real content (closure status and the CC BY credit). It sits
+            # below the map so the map is where it is on the other state pages.
+            wa_roads_note = wa_inventory.road_events_html(_wa_events, WA_ROADS, built=STAMP)
+        state_body = f"<div class=\"page-head\"><h1>{COPY['state_h1']}</h1><p class=\"head-counts\"><span class=\"badge closed\" id=\"count-closed\">{n_closed} closed</span> <span class=\"badge check\" id=\"count-check\">{n_check} to check</span></p></div><p>{COPY['state_intro'].format(count=len(camps))}</p>{sa_note}{weekend_line(SLUG)}{map_block(camps, COPY['home_map'], external=SLUG)}{wa_roads_note}{"" if SLUG == "wa" else SAFETY}<div class='grid'>{reg_cards}</div>{static_camp_section(camps)}{town_section(chosen)}{notice_phase.windows_tag(camps)}"
         # WA keeps its road-events note and still shows the digest form once signup is allowed.
         # A coming-soon note (SA/TAS/NT while held) leaves news_section empty because the slug is not offered.
         if multi:
@@ -4318,9 +4321,11 @@ def faq_items():
         ("Where does the information come from?",
          "Victoria: DataVic Recreation Sites and Explore Outdoors (DEECA), Parks Victoria / DEECA MapShare closures and CFA fire danger ratings. "
          "New South Wales: the NPWS Visitor Area layer, the NPWS alerts and closures data and NSW RFS fire danger ratings. "
+         + ("Northern Territory: campground names and locations from the NT Parks booking system, with links to NT Fire and Rescue. " if _nt_enabled() else "")
          + ("Queensland: QPWS camping grounds from the QSpatial tourist points layer, the QPWS park alerts RSS and Bureau of Meteorology fire danger ratings. " if _qld_enabled() else "")
          + ("South Australia: Parks SA campgrounds and notices, council and community camps, and the SA Country Fire Service ratings page linked from each camp. " if _sa_enabled() else "")
          + ("Tasmania: Parks and Wildlife Service campgrounds, camps outside reserves, and links to the Tasmania Fire Service and TasALERT. " if _tas_enabled() else "")
+         + ("Western Australia: council-checked OpenStreetMap camps, Main Roads 24-hour rest areas and Main Roads road closures, with links to EmergencyWA. " if _wa_enabled() else "")
          + "Extra campgrounds come from OpenStreetMap. The About the data page lists every source."),
         ("How often is the site updated?", UPDATE_CADENCE),
         ("What do Closed, Check conditions and No known issues mean?",
@@ -4332,9 +4337,11 @@ def faq_items():
          "NPWS times such as 2pm are taken into account."),
         ("Does the site show bushfire, flood or other emergency warnings?",
          "No. Incident warnings are linked, not republished. Check VicEmergency in Victoria, NSW Rural Fire Service and NSW SES in New South Wales, "
+         + ("NT Fire and Rescue in the Northern Territory, " if _nt_enabled() else "")
          + ("the Queensland Fire Department and QLDTraffic in Queensland, " if _qld_enabled() else "")
          + ("the SA Country Fire Service in South Australia, " if _sa_enabled() else "")
          + ("the Tasmania Fire Service and TasALERT in Tasmania, " if _tas_enabled() else "")
+         + ("EmergencyWA in Western Australia, " if _wa_enabled() else "")
          + "and the Bureau of Meteorology before you travel. In an emergency call 000."),
         ("Which camps are closed this weekend?",
          "The Closures this weekend page lists every camp with a recorded closure over the coming Saturday and Sunday, and closures that start during the weekend. It is rebuilt with the rest of the site."),

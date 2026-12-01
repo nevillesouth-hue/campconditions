@@ -19,7 +19,7 @@ export function listEnrolment(env, states) {
   const plan = topicPlan(env, states);
   const segmentId = allSegmentId(env);
   const open = chosenStates(states, env);
-  const topicOnly = open.length > 0 && open.every((slug) => slug === "sa" || slug === "tas" || slug === "wa");
+  const topicOnly = open.length > 0 && open.every((slug) => slug === "sa" || slug === "tas" || slug === "wa" || slug === "nt");
   return {
     mode: "topics",
     ok: plan.missing.length === 0 && plan.topics.length > 0 && (Boolean(segmentId) || topicOnly),
@@ -30,7 +30,7 @@ export function listEnrolment(env, states) {
 }
 
 // The longer sentence is only used once South Australia and Tasmania are both open.
-export function pickStateMessage(env) {
+function basePickStateMessage(env) {
   if (stateOpen(env, "sa") && stateOpen(env, "tas") && stateOpen(env, "wa")) {
     return "Choose Victoria, New South Wales, Queensland, South Australia, Tasmania, Western Australia, or any mix of them.";
   }
@@ -41,6 +41,13 @@ export function pickStateMessage(env) {
     return "Choose Victoria, New South Wales, Queensland, Western Australia, or any mix of them.";
   }
   return "Choose Victoria, New South Wales, Queensland, or any mix of them.";
+}
+
+// Northern Territory joins the list only while it is open, after New South Wales as on the form.
+export function pickStateMessage(env) {
+  const base = basePickStateMessage(env);
+  if (!stateOpen(env, "nt")) return base;
+  return base.replace("New South Wales, ", "New South Wales, Northern Territory, ");
 }
 
 // Shared by the handler and tests. Closed slugs are never enrolled.

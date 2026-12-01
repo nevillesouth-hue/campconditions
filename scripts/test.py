@@ -384,7 +384,11 @@ def _signup_flag(slug):
   return json.load(open(os.path.join(_cfg_dir, slug + ".json"), encoding="utf-8")).get("release", {}).get("signup") is True
 _five_priv = all(_signup_flag(_s) for _s in ("sa", "tas"))
 _wa_priv = _signup_flag("wa")
-if _five_priv and _wa_priv:
+_nt_priv = _signup_flag("nt")
+if _five_priv and _wa_priv and _nt_priv:
+  _priv_date = "Last updated 2 December 2026"
+  _priv_states = "Victoria, New South Wales, Northern Territory, Queensland, South Australia, Tasmania and Western Australia"
+elif _five_priv and _wa_priv:
   _priv_date = "Last updated 1 December 2026"
   _priv_states = "Victoria, New South Wales, Queensland, South Australia, Tasmania and Western Australia"
 elif _five_priv:

@@ -108,7 +108,7 @@
     "emergency_name": "NT Fire and Rescue"
   },
   "copy": {
-    "digest_subject": "Northern Territory camps this week: {closed} closed",
+    "digest_subject": "NT camps this week: check before you go",
     "digest_intro": "G'day! Here's what's changed for Northern Territory camps and campgrounds, {date}.",
     "digest_warnings": "We have no live camp status for the Northern Territory. A camp that is not listed as closed here is not confirmed open. Camp names and locations are from a saved NT Parks booking-system search, and some locations are not yet verified in the field. Warnings change quickly, so we don't list them here. Check the <a href=\"https://parkbookings.nt.gov.au/Web/\" style=\"color:#2f5d3a;\">NT Parks booking system</a> and <a href=\"https://www.pfes.nt.gov.au/fire-and-rescue-service\" style=\"color:#2f5d3a;\">NT Fire and Rescue</a> before you go.",
     "digest_footer": "Not an official warning service. Parks and Wildlife Commission of the Northern Territory © Northern Territory Government, licensed under CC BY 4.0, with the source and licence notes on <a href=\"https://campconditions.au/about/#nt-sources\" style=\"color:#666666;\">About</a>. In an emergency call 000.<br>",
@@ -142,7 +142,7 @@
   },
   "release": {
     "public": true,
-    "signup": false,
+    "signup": true,
     "digest": true,
     "region_enabled": false,
     "live_html_parser": false,

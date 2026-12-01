@@ -4221,13 +4221,15 @@ page("/about/", about_title(about_body.plain), about_body.plain, _about_html)
 privacy_who = COPY["privacy_who"]
 if len(statecfg.enabled()) > 1:
     privacy_who = 'CampConditions.au is operated by Camp Conditions (ABN 35 589 319 392), a registered business name. We publish a free weekly digest of campground conditions for Victoria and New South Wales. Contact us at <a href="mailto:campconditions@outlook.com">campconditions@outlook.com</a>.'
-    if _signup_open("sa") and _signup_open("tas") and _signup_open("wa"):
+    if _signup_open("sa") and _signup_open("tas") and _signup_open("wa") and _signup_open("nt"):
+        privacy_who = 'CampConditions.au is operated by Camp Conditions (ABN 35 589 319 392), a registered business name. We publish a free weekly digest of campground conditions for Victoria, New South Wales, Northern Territory, Queensland, South Australia, Tasmania and Western Australia. Contact us at <a href="mailto:campconditions@outlook.com">campconditions@outlook.com</a>.'
+    elif _signup_open("sa") and _signup_open("tas") and _signup_open("wa"):
         privacy_who = 'CampConditions.au is operated by Camp Conditions (ABN 35 589 319 392), a registered business name. We publish a free weekly digest of campground conditions for Victoria, New South Wales, Queensland, South Australia, Tasmania and Western Australia. Contact us at <a href="mailto:campconditions@outlook.com">campconditions@outlook.com</a>.'
     elif _signup_open("sa") and _signup_open("tas"):
         privacy_who = 'CampConditions.au is operated by Camp Conditions (ABN 35 589 319 392), a registered business name. We publish a free weekly digest of campground conditions for Victoria, New South Wales, Queensland, South Australia and Tasmania. Contact us at <a href="mailto:campconditions@outlook.com">campconditions@outlook.com</a>.'
 # Policy text follows Lex's legal review of 25 Nov 2026 (section 5.4), trimmed to what the
 # site and the consent-retention job actually record. Change this date when the text changes.
-privacy_date = "1 December 2026" if _signup_open("wa") else "27 November 2026"
+privacy_date = "2 December 2026" if _signup_open("nt") else ("1 December 2026" if _signup_open("wa") else "27 November 2026")
 page("/privacy/", "Privacy | CampConditions.au", "How CampConditions.au handles your email address and other personal information.",
  f"<h1>Privacy</h1><p>Last updated {privacy_date}.</p>\n<h2>Who we are</h2><p>{privacy_who}</p>\n{SMALL_PRINT_HTML}\n" + """<h2>What we collect</h2><p>If you subscribe to the digest: nothing is stored until you click the confirmation link. Then we keep your email address, the states you choose, and the date and time you confirmed. If you unsubscribe, we record the date we first see that you have unsubscribed. We don't record your IP address with your subscription.</p>
 <p>If you join the Trip Check waitlist: your email address, first name, the states you're interested in, and the date and time you confirmed.</p>

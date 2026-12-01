@@ -1,17 +1,17 @@
 {
  "schema": 1,
  "note": "State for the monthly camp details recheck (VIC, NSW, QLD, SA, TAS). Fires on the 1st, 2nd and 3rd of each month at 1:30am AEDT. The 2nd and 3rd only finish leftovers, or end quietly once the month is complete. Work in chunks of about 100 URLs and push this branch after each chunk so a stopped run can resume. Seeded 29 Nov 2026 before the first widened run on 1 Dec 2026.",
- "updated": "2026-12-02T06:05:46+11:00",
+ "updated": "2026-12-02T06:25:54+11:00",
  "month": "2026-12",
- "status": "in_progress",
+ "status": "complete",
  "chunk_size": 100,
- "next_run": "2026-12-01T01:30:00+11:00",
+ "next_run": "2027-01-01T01:30:00+11:00",
  "why_1_nov_failed": "The 1 Nov 2026 run tried to open all 1,045 source pages in one go, stopped part-way and lost its progress. Fix: fingerprint-diff checking, chunks of about 100 URLs with a push after each, resume runs on the 2nd and 3rd.",
  "states": {
   "vic": {
    "urls_total": 1045,
    "urls_done": 1045,
-   "status": "in_progress",
+   "status": "complete",
    "changed": [],
    "blocked": [
     "https://forrestholidaypark.com.au/",
@@ -123,7 +123,7 @@
   "nsw": {
    "urls_total": 537,
    "urls_done": 537,
-   "status": "in_progress",
+   "status": "complete",
    "changed": [],
    "blocked": [
     "https://balranald.nsw.gov.au/businesses/homebush-hotel-caravan-backpacker-accommodation/",
@@ -200,7 +200,7 @@
   "qld": {
    "urls_total": 446,
    "urls_done": 446,
-   "status": "in_progress",
+   "status": "complete",
    "changed": [],
    "blocked": [
     "https://douglas.qld.gov.au/camping-grounds-caravan-parks/",
@@ -435,7 +435,7 @@
   "sa": {
    "urls_total": 162,
    "urls_done": 162,
-   "status": "in_progress",
+   "status": "complete",
    "changed": [],
    "blocked": [
     "https://www.rapidbaycampground.com.au/"
@@ -457,7 +457,7 @@
   "tas": {
    "urls_total": 32,
    "urls_done": 32,
-   "status": "in_progress",
+   "status": "complete",
    "changed": [],
    "blocked": [],
    "urls_remaining": [],
@@ -658,7 +658,7 @@
  ],
  "work_dir_note": "Box working files: /workspace/cc/recheck-work-2026-12 (results.jsonl, pages/). Main-branch worktree: /workspace/cc/recheck-2026-12 on branch chuck/monthly-recheck-2026-12.",
  "pending_osm_vetting_2026_12": {
-  "pr": "held: chuck/monthly-recheck-2026-12 at 2e185bf; no PR opened because tests failed",
+  "pr": "https://github.com/nevillesouth-hue/campconditions/pull/122 merged as 7e66d5a5af0529fe943fb1159624de67b28e3cd2",
   "accepted": {
    "vic": [
     "n11569682042 Rainbow Lake",
@@ -752,16 +752,15 @@
   "tas_inventory": "theLIST layers 79 (115), 46 (99) and 81 (83) are unchanged: nothing added, removed or renamed. 7 Parks and Wildlife pages moved from old .aspx addresses to new pages (redirects work)."
  },
  "follow_ups_2026_12": [
-  "WRAP-UP HELD 2 Dec: data branch chuck/monthly-recheck-2026-12 (2e185bf) is on GitHub but no PR was opened. Full build passed; tests failed with 37 broken, 22 warnings (baseline 0 broken, 22 warnings). Do not merge until Micky approves the test/data fixes.",
-  "Test failures: (1) 34 NSW Kinchega / Cawndilla / Emu Lake camps closed 6am Wed 2 Dec to 8pm Fri 4 Dec (reopen date Saturday 5 Dec) are correctly left off the weekend page, but scripts/test.py treats reopen >= Saturday as \"closed into the weekend\". Pre-existing mid-week date-boundary bug, not caused by the recheck records. (2) Four new VIC OSM camps (Mia Mia Recreation Reserve, Wando Vale Memorial Hall, Lake Meran Bush Camp, Lake Meran with amenities) used category osm_camp, which publishes as \"Camp\", a label not in the VIC OSM allow-list. (3) VIC corrections count 1362 vs test pin 1340, exclusions 235 vs test pin 220; those pins need updating for the added records.",
   "Broken source links to re-source (no redirect): VIC 4, NSW 9, QLD 14, SA 2 (expired Parks SA notices). Full list in council-fingerprints.json and blocked-sources.md. Not yet logged in pending-site-changes (last row there is 75).",
   "QUESTION FOR NEV: Gulf Areas 1 to 4 numbering (see leftovers).",
   "Decision: Mount Taylor (VIC). DataVic dropped it in Nov; OSM n9587512132 (operator DELWP Bairnsdale, fee=no) still maps it. Re-add from OSM or leave out?",
-  "Decision: Nutbush Retreat (SA) is closed until April 2027 per its own site. There is no manual closure field for SA council camps.",
+  "Decision: Nutbush Retreat (SA) is closed until April 2027 per its own site. There is no manual closure field for SA council camps. Todoist task 6j6QHhv38jw3x4jH created.",
   "Data check: Ravenswood (QLD) has 4 OSM points within about 120 m (w297831254, n11885334564, n11885334565, n11885334566). Likely duplicates; check before excluding.",
   "Data check: Birdsville Windmill n1811162741 may be the same Town Common camp as the newly accepted Birdsville Free Bush Camp.",
   "Data check: Quaama rest area n1811172562 uses an aggregator (caravancaravan, now campingaustralia) as its OSM website. It is not our source."
  ],
- "pr_2026_12": "held: no PR; branch chuck/monthly-recheck-2026-12 @ 2e185bf; tests 37 broken",
- "wrap_up_note": "Review and data application finished 2 Dec; tests failed so the site PR was not opened and status stays in_progress for the 3 Dec catch-up (or a manual finish after approval)."
+ "pr_2026_12": "https://github.com/nevillesouth-hue/campconditions/pull/122 merged as 7e66d5a5af0529fe943fb1159624de67b28e3cd2; local tests 5,416 pages, 0 broken, 22 warnings; Actions run 46724282252 (Build and deploy #544) success",
+ "wrap_up_note": "Complete 2 Dec after Micky approved the two site-fix follow-ups at 6:06am AEDT. Weekend test now matches weekend_rows(); four VIC OSM camps relabelled Camping area. PR #122 merge-committed as 7e66d5a; Actions deploy #544 succeeded at 6:22am AEDT; live checks of Candlebark (Lake Eildon), Greenpatch Gordonvale, Mia Mia Recreation Reserve, Lake Meran (Bush Camp) and /closures-this-weekend/ passed. Todoist in Camp Conditions / Chuck: 6j6QHhq3cHMrmV3H (re-source 29 broken links) and 6j6QHhv38jw3x4jH (SA council manual closure field).",
+ "completed": "2026-12-02T06:25:54+11:00"
 }

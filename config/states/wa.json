@@ -142,11 +142,11 @@
     "booking_name": "Park Stay WA"
   },
   "copy": {
-    "digest_subject": "PREVIEW ONLY WA camps — do not send",
-    "digest_intro": "Preview of Western Australia. This draft is not a digest and must not be sent.",
-    "digest_warnings": "",
-    "digest_footer": "",
-    "newsletter_h2": "",
+    "digest_subject": "Western Australia camps this week: {closed} closed",
+    "digest_intro": "G'day! Here's what's changed for Western Australian camps and campgrounds, {date}.",
+    "digest_warnings": "We have no live camp status for Western Australia. If no road closure is listed here, that does not mean a camp or rest area is open. A listed road closure is road-level information as at {built}; it does not by itself mean a camp or rest area is closed. Check the <a href=\"https://www.mainroads.wa.gov.au/travelmap/\">Main Roads Travel Map</a>, <a href=\"https://alerts.dbca.wa.gov.au/\">Explore Parks WA park alerts</a> and <a href=\"https://www.emergency.wa.gov.au/\">EmergencyWA</a> before you travel.",
+    "digest_footer": "Not an official warning service. Western Australia: camp locations © OpenStreetMap contributors (ODbL). Rest areas: Road Stopping Places, and road closures: WebEOC Road Closures and Road Incidents, Main Roads Western Australia, CC BY 4.0, with the Commissioner notice and change notes on <a href=\"https://campconditions.au/about/#wa-sources\" style=\"color:#666666;\">About</a>. In an emergency call 000.<br>",
+    "newsletter_h2": "Get the free weekly Western Australia digest",
     "home_title": "Western Australia camp conditions — {count} places | CampConditions.au",
     "home_description": "{count} places in Western Australia: council-checked camps and Main Roads 24-hour rest areas. No closure listed here does not mean a camp is open, so check before you travel.",
     "home_h1": "Western Australia camp conditions",
@@ -187,14 +187,14 @@
   },
   "release": {
     "public": true,
-    "signup": false,
-    "digest": false,
+    "signup": true,
+    "digest": true,
     "live_html_parser": false,
     "live_fetch": false,
     "targets_are_not_permission_to_ship": true,
     "decided": "Nev chose this route on 29 Nov 2026 at 9:27am AEDT: OpenStreetMap camps plus Main Roads rest areas and closures, with links out. Hidden until he approves a preview.",
     "code_holds": [
-      "functions/_lib/token.js HELD_SIGNUP_STATES (WA signup and digest stay held)",
+      "functions/_lib/token.js HELD_SIGNUP_STATES (WA stays held until SIGNUP_OPEN_WA and RESEND_TOPIC_WA_ID are set)",
       "scripts/states.py public_build_allowed"
     ],
     "gates": [
@@ -226,8 +226,8 @@
       },
       {
         "id": "signup_digest",
-        "ok": false,
-        "detail": "WA is not in token.js, the signup form, the digest or the privacy page. Add it only with a separate go-ahead.",
+        "ok": true,
+        "detail": "WA signup and digest use a Resend opt_out private topic on the existing all-subscribers segment (no new segment). The Worker opens when SIGNUP_OPEN_WA and RESEND_TOPIC_WA_ID are set. Nev asked to add WA to the digest sign-up on 1 Dec 2026 at 10:41pm AEDT (relayed by Micky).",
         "blocks_public": false
       },
       {
@@ -236,6 +236,6 @@
         "detail": "Full build and scripts/test.py ran with WA public and the other six states unchanged: 0 broken."
       }
     ],
-    "go_live": "Nev approved Lex's WA wording and publishing on 29 Nov 2026, after the regression check. On 1 Dec 2026 at 9:54pm AEDT he brought the go-live forward from Friday 4 Dec (relayed by Micky). All 35 Main Roads 24-hour rest areas stay in, including the 5 truck bays. WA signup and digest stay off."
+    "go_live": "Nev approved Lex's WA wording and publishing on 29 Nov 2026, after the regression check. On 1 Dec 2026 at 9:54pm AEDT he brought the go-live forward from Friday 4 Dec (relayed by Micky). All 35 Main Roads 24-hour rest areas stay in, including the 5 truck bays. On 1 Dec 2026 at 10:41pm AEDT he asked to add WA to the digest sign-up and to draft the first digest to go out on Thursday 3 Dec (relayed by Micky). Merge waits on the Resend topic and Pages env."
   }
 }

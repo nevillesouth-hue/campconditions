@@ -178,6 +178,7 @@ function withoutTopics(extra = {}) {
 
 assert(signupChoice(["sa"], true).reason === "not_open", "SA signup stays closed");
 assert(signupChoice(["tas"], true).reason === "not_open", "TAS signup stays closed");
+assert(signupChoice(["wa"], true).reason === "not_open", "WA signup stays closed");
 assert(pickStateMessage({}) === "Choose Victoria, New South Wales, Queensland, or any mix of them.", "pick-a-state text is unchanged while the flags are off");
 
 const openSa = base({ SIGNUP_OPEN_SA: "1" });
@@ -188,6 +189,26 @@ assert(signupChoice(["sa"], true, openSa).ok === true && signupChoice(["sa"], tr
 assert(signupChoice(["sa"], true, base({ SIGNUP_OPEN_SA: "1", RESEND_TOPIC_SA_ID: "" })).reason === "not_open", "a flag without a topic stays held");
 assert(pickStateMessage(openSa) === "Choose Victoria, New South Wales, Queensland, or any mix of them.", "one open state keeps today's pick-a-state text");
 assert(pickStateMessage(openBoth) === "Choose Victoria, New South Wales, Queensland, South Australia, Tasmania, or any mix of them.", "both open states use the longer sentence");
+const openWa = base({ SIGNUP_OPEN_WA: "1", RESEND_TOPIC_WA_ID: "topic-wa" });
+const openAll = base({ SIGNUP_OPEN_SA: "1", SIGNUP_OPEN_TAS: "1", SIGNUP_OPEN_WA: "1", RESEND_TOPIC_TAS_ID: "topic-tas", RESEND_TOPIC_WA_ID: "topic-wa" });
+assert(stateOpen(openWa, "wa") === true && stateOpen(base({ SIGNUP_OPEN_WA: "1" }), "wa") === false, "WA opens only with the flag and the topic");
+assert(signupChoice(["wa"], true, openWa).ok === true && signupChoice(["wa"], true, openWa).states.join(",") === "wa", "WA-only choice");
+assert(pickStateMessage(openAll) === "Choose Victoria, New South Wales, Queensland, South Australia, Tasmania, Western Australia, or any mix of them.", "WA joins the pick-a-state list when open");
+{
+  const note = confirmationMessage("https://campconditions.au", "https://campconditions.au/api/confirm?token=abc", "https://campconditions.au/unsubscribe/", ["wa"], "reader@example.com", openWa);
+  assert(note.html.includes("digest for Western Australia") && note.text.includes("digest for Western Australia"), "WA confirmation wording uses the state phrase");
+}
+{
+  const { calls, fetch } = recorder(() => okResponse());
+  const result = await confirmSubscription(openWa, email, fetch, ["wa"], true);
+  assert(result.ok, "WA-only confirm");
+  const topicCall = calls.find((call) => call.url.endsWith("/topics") && call.method === "PATCH");
+  assert(topicCall && jsonBody(topicCall).length === 1 && jsonBody(topicCall)[0].id === "topic-wa" && jsonBody(topicCall)[0].subscription === "opt_in", "WA-only opts into the WA topic");
+  assert(calls.some((call) => call.method === "POST" && call.url.endsWith("/segments/" + ALL)), "WA-only joins the all segment when it is set");
+  assert(!calls.some((call) => call.url.includes(vicSegment) || call.url.includes("wa-segment")), "WA-only writes no state segment");
+  assert(calls.some((call) => call.body && call.body.includes('"states":"wa"')), "WA-only stores wa");
+}
+
 {
   const note = confirmationMessage("https://campconditions.au", "https://campconditions.au/api/confirm?token=abc", "https://campconditions.au/unsubscribe/", ["sa"], "reader@example.com", openSa);
   assert(note.html.includes("digest for South Australia") && note.text.includes("digest for South Australia"), "confirmation wording uses the state phrase");
@@ -368,6 +389,12 @@ const tasBare = broadcastBody({ ONE_LIST_MODE: "1", RESEND_TOPIC_TAS_ID: "topic-
 assert(!tasBare.ok && tasBare.reason === "state_not_open", "TAS broadcast without the all segment is refused");
 const tasOn = broadcastBody(base({ ONE_LIST_MODE: "1", RESEND_TOPIC_TAS_ID: "topic-tas" }), "tas", fields);
 assert(tasOn.ok && tasOn.body.topic_id === "topic-tas" && tasOn.body.segment_id === ALL, "TAS broadcast uses the all segment and topic");
+const waOff = broadcastBody(base(), "wa", fields);
+assert(!waOff.ok && waOff.reason === "state_not_open", "WA broadcast stays closed in legacy mode");
+const waOn = broadcastBody(base({ ONE_LIST_MODE: "1", RESEND_TOPIC_WA_ID: "topic-wa" }), "wa", fields);
+assert(waOn.ok && waOn.body.segment_id === ALL && waOn.body.topic_id === "topic-wa", "WA broadcast uses the all segment and topic");
+const waMissing = broadcastBody(base({ ONE_LIST_MODE: "1", RESEND_TOPIC_WA_ID: "" }), "wa", fields);
+assert(!waMissing.ok && waMissing.reason === "state_not_open", "WA broadcast without a topic is refused");
 const qldBare = broadcastBody({ RESEND_SEGMENT_QLD_ID: "" }, "qld", fields);
 assert(!qldBare.ok && qldBare.reason === "segment_unset", "queensland send never uses the deleted segment id");
 const qldOff = broadcastBody(base({ RESEND_SEGMENT_QLD_ID: "none" }), "qld", fields);

@@ -60,7 +60,7 @@ export function existingStates(result, env) {
   return chosenStates(raw, env);
 }
 
-// Segment ids this confirmation would touch. South Australia and Tasmania are topic-only.
+// Segment ids this confirmation would touch. South Australia, Tasmania and Western Australia are topic-only.
 // A request that names only closed states does not fall back to the Victoria segment.
 // No chosen state follows sign-up (signupChoice): Victoria. It does not join the deleted Queensland segment.
 export function segmentPlan(env, states, recordStates) {
@@ -88,7 +88,7 @@ function notOpen() {
 // Resend state topics (private, opt_out). The digests send with topic_id, so a contact
 // that is in a segment but not opted in to its state topic gets no digest.
 // Topic ids are not secrets. RESEND_TOPIC_<STATE>_ID overrides each one when set.
-// SA and TAS have no built-in id: they stay topic-env-only and held until opened.
+// SA, TAS and WA have no built-in id: they stay topic-env-only and held until opened.
 export const LIVE_TOPIC_IDS = {
   vic: "7911f74b-59eb-4c9c-ba63-e6c8f344d6f7",
   nsw: "166c5fbd-9691-4dbc-9b62-b6c600b0e076",
@@ -160,7 +160,7 @@ async function syncStates(env, email, doFetch, want, created) {
 // An empty Queensland segment id joins the all-subscribers segment instead of the deleted Queensland segment.
 // That fallback does not add a topic. Only the states already chosen are opted in.
 // A Queensland id of none or deleted skips that write. A 404 on a legacy segment does not fail the confirm.
-// South Australia and Tasmania are topic-only: no segment is created for them.
+// South Australia, Tasmania and Western Australia are topic-only: no segment is created for them.
 // When a VIC, NSW or QLD topic id is set, the contact is also opted into that topic.
 async function confirmLegacy(env, email, doFetch, states, recordStates) {
   const plan = segmentPlan(env, states, recordStates);
@@ -185,7 +185,7 @@ async function confirmLegacy(env, email, doFetch, states, recordStates) {
     const added = await addFallbackAllSegment(env, email, doFetch);
     if (!added.ok) return added;
   }
-  if (want.some((slug) => slug === "sa" || slug === "tas")) {
+  if (want.some((slug) => slug === "sa" || slug === "tas" || slug === "wa")) {
     const added = await addAllSegment(env, email, doFetch);
     if (!added.ok) return added;
   }
@@ -205,7 +205,7 @@ async function confirmOneList(env, email, doFetch, states, recordStates) {
   const want = plan.enrol;
   const planned = topicPlan(env, want);
   const allId = allSegmentId(env);
-  const topicOnly = want.length > 0 && want.every((slug) => slug === "sa" || slug === "tas");
+  const topicOnly = want.length > 0 && want.every((slug) => slug === "sa" || slug === "tas" || slug === "wa");
   if (planned.missing.length || !planned.topics.length || (!allId && !topicOnly)) {
     return { ok: false, status: 503, data: { name: "one_list_not_configured", message: "State topics are not configured." } };
   }
@@ -232,7 +232,7 @@ async function confirmOneList(env, email, doFetch, states, recordStates) {
       const added = await resend(env, segmentPath(email, allId), "POST", undefined, doFetch);
       if (!added.ok && added.status !== 409) return added;
     }
-  } else if (want.some((slug) => slug === "sa" || slug === "tas")) {
+  } else if (want.some((slug) => slug === "sa" || slug === "tas" || slug === "wa")) {
     const opted = await patchTopics(env, email, doFetch, topicPayload);
     if (!opted.ok) return opted;
   }

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Western Australia is public (Nev, 1 Dec 2026); signup and digest stay off. The preview layers keep to their sources."""
+"""Western Australia is public (Nev, 1 Dec 2026); signup and digest are on (1 Dec follow-up). The preview layers keep to their sources."""
 import html
 import json
 import os
 import re
 import subprocess
+import tempfile
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,7 +29,7 @@ def expect(condition, label):
 def main():
     cfg = states.by_slug("wa")
     expect(cfg.get("enabled") is True, "wa enabled is true")
-    expect(cfg["release"]["public"] is True and cfg["release"]["signup"] is False and cfg["release"]["digest"] is False, "wa public, signup and digest off")
+    expect(cfg["release"]["public"] is True and cfg["release"]["signup"] is True and cfg["release"]["digest"] is True, "wa public, signup and digest on")
     expect(states.public_build_allowed(cfg) is True, "wa public build allowed")
     expect("wa" in [s["slug"] for s in states.enabled()], "wa enabled")
     saved = os.environ.get("CAMPCONDITIONS_ENABLE")
@@ -41,7 +42,16 @@ def main():
         else:
             os.environ["CAMPCONDITIONS_ENABLE"] = saved
     token = open(os.path.join(ROOT, "functions", "_lib", "token.js"), encoding="utf-8").read()
-    expect('"wa"' not in token, "wa not in signup code")
+    expect('"wa"' in token and "RESEND_TOPIC_WA_ID" in token and "SIGNUP_OPEN_WA" in token, "wa is in signup code")
+    expect("Western Australia" in token, "token labels Western Australia")
+    expect(states.signup_allowed(cfg) is True and states.digest_allowed(cfg) is True, "wa signup and digest allowed")
+    expect("wa" in [s["slug"] for s in states.signup_states()], "wa offered on the public form")
+    expect("donat" not in (cfg["copy"]["digest_intro"] + cfg["copy"]["digest_warnings"] + cfg["copy"]["digest_footer"]).lower(), "digest copy has no donate wording")
+    expect(all(word not in (cfg["copy"]["digest_intro"] + cfg["copy"]["digest_subject"]).lower() for word in ("always", "forever")), "digest subject and intro do not promise always or forever")
+    expect("PREVIEW ONLY" not in cfg["copy"]["digest_subject"] and "must not be sent" not in cfg["copy"]["digest_intro"], "digest copy is not the preview placeholder")
+    import wa_signup
+    expect(wa_signup.forms_allowed() is True, "wa_signup follows release.signup")
+
 
     text = json.dumps(cfg, ensure_ascii=False) + open(os.path.join(ROOT, "scripts", "wa_inventory.py"), encoding="utf-8").read().replace("fee_or_donation", "")
     expect(not re.search(r"donat", text, re.I), "no donate wording in WA copy")
@@ -180,7 +190,10 @@ def main():
     if os.path.isdir(os.path.join(dist, "wa")):
         expect(os.path.isdir(os.path.join(dist, "wa")), "dist has /wa/")
         home = open(os.path.join(dist, "index.html"), encoding="utf-8").read()
-        expect('href="/wa/"' in home and 'value="wa"' not in home, "built home links wa and offers no wa signup")
+        expect('href="/wa/"' in home, "built home links wa")
+        expect('<input type="checkbox" name="states" value="wa"' in home and 'name="states" value="wa" checked' not in home, "built home offers wa signup unchecked")
+        hub = open(os.path.join(dist, "wa", "index.html"), encoding="utf-8").read()
+        expect('<input type="checkbox" name="states" value="wa" checked' in hub or 'name="states" value="wa"' in hub, "wa hub offers wa signup")
         sitemap = open(os.path.join(dist, "sitemap.xml"), encoding="utf-8").read()
         expect("https://campconditions.au/wa/" in sitemap, "sitemap lists /wa/")
         about = open(os.path.join(dist, "about", "index.html"), encoding="utf-8").read()
@@ -191,7 +204,34 @@ def main():
             body = open(page, encoding="utf-8").read()
             if camp.get("wa_kind") == "rest" or camp.get("category") == "Rest area":
                 expect("Road Stopping Places" in body and "CC BY 4.0" in body, "rest-area credit %s" % camp["slug"])
-            expect('<input type="checkbox" name="states" value="wa"' not in body and 'name="states" value="wa"' not in body, "no wa signup on %s" % camp["slug"])
+            expect('name="states" value="wa"' in body and 'action="/api/subscribe"' in body, "wa signup on %s" % camp["slug"])
+
+
+    lex_intro_plain = (
+        "We have no live camp status for Western Australia. If no road closure is listed here, that does not mean a camp or rest area is open. "
+        "A listed road closure is road-level information as at 3 December 2026; it does not by itself mean a camp or rest area is closed. "
+        "Check the Main Roads Travel Map, Explore Parks WA park alerts and EmergencyWA before you travel."
+    )
+    status = {"generated": "2026-12-03T08:00:00+11:00", "camps": []}
+    work = tempfile.mkdtemp(prefix="wa-digest-")
+    current = os.path.join(work, "status.json")
+    out = os.path.join(work, "out")
+    json.dump(status, open(current, "w", encoding="utf-8"))
+    ran = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "digest.py"), "--current", current, "--out", out], cwd=ROOT, capture_output=True, text=True)
+    expect(ran.returncode == 0, "digest.py builds with WA on: " + (ran.stderr or ran.stdout)[-240:])
+    wa_html = os.path.join(out, "wa", "digest.html")
+    wa_txt = os.path.join(out, "wa", "digest.txt")
+    expect(os.path.isfile(wa_html) and os.path.isfile(wa_txt), "WA digest files are written")
+    if os.path.isfile(wa_html) and os.path.isfile(wa_txt):
+        html_doc = open(wa_html, encoding="utf-8").read()
+        txt_doc = open(wa_txt, encoding="utf-8").read()
+        expect("Before you go" in html_doc and "Before you go" in txt_doc, "WA digest has Before you go")
+        expect(lex_intro_plain in re.sub(r"<[^>]+>", "", html_doc.replace("<br>", " ")) or lex_intro_plain in html.unescape(re.sub(r"<[^>]+>", "", html_doc)), "WA digest HTML keeps Lex intro")
+        stripped = re.sub(r" \(https://[^)]+\)", "", txt_doc)
+        expect(lex_intro_plain in stripped, "WA digest text keeps Lex intro")
+        expect("Main Roads Western Australia, CC BY 4.0" in html_doc and "Commissioner notice" in html_doc, "WA digest has Lex official source note")
+        expect("PREVIEW ONLY" not in html_doc and "do not send" not in html_doc.lower() and "must not be sent" not in html_doc, "WA digest is not a preview")
+        expect("https://www.mainroads.wa.gov.au/travelmap/" in html_doc and "https://www.emergency.wa.gov.au/" in html_doc, "WA digest links official sources")
 
     if FAILURES:
         print("WA checks failed: %d of %d" % (len(FAILURES), CHECKS))

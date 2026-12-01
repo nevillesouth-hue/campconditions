@@ -2750,6 +2750,10 @@ def inline_signup(kind, region_name, camp=None):
         import nt_signup
         if not nt_signup.forms_allowed():
             return nt_signup.coming_soon_html()
+    if SLUG == "wa":
+        import wa_signup
+        if not wa_signup.forms_allowed():
+            return wa_signup.coming_soon_html()
     if not statecfg.signup_allowed(STATE):
         return ""
     state = STATE.get("abbrev") or STATE["name"]
@@ -3718,7 +3722,9 @@ def emit_state(state, camps, include_home):
             _wa_events = WA_ROADS["events"] if WA_ROADS else []
             sa_note = wa_inventory.road_events_html(_wa_events, WA_ROADS, built=STAMP)
         state_body = f"<div class=\"page-head\"><h1>{COPY['state_h1']}</h1><p class=\"head-counts\"><span class=\"badge closed\" id=\"count-closed\">{n_closed} closed</span> <span class=\"badge check\" id=\"count-check\">{n_check} to check</span></p></div><p>{COPY['state_intro'].format(count=len(camps))}</p>{sa_note}{weekend_line(SLUG)}{map_block(camps, COPY['home_map'], external=SLUG)}{"" if SLUG == "wa" else SAFETY}<div class='grid'>{reg_cards}</div>{static_camp_section(camps)}{town_section(chosen)}{notice_phase.windows_tag(camps)}"
-        if not sa_note and multi:
+        # WA keeps its road-events note and still shows the digest form once signup is allowed.
+        # A coming-soon note (SA/TAS/NT while held) leaves news_section empty because the slug is not offered.
+        if multi:
             state_body += news_section()
         state_ld = hub_jsonld(f"/{SLUG}/", COPY["website_description"].format(count=len(camps)), COPY.get("faq"))
         state_ld.append(crumbs([("Home", "/"), (STATE["name"], f"/{SLUG}/")]))
@@ -4211,11 +4217,13 @@ page("/about/", about_title(about_body.plain), about_body.plain, _about_html)
 privacy_who = COPY["privacy_who"]
 if len(statecfg.enabled()) > 1:
     privacy_who = 'CampConditions.au is operated by Camp Conditions (ABN 35 589 319 392), a registered business name. We publish a free weekly digest of campground conditions for Victoria and New South Wales. Contact us at <a href="mailto:campconditions@outlook.com">campconditions@outlook.com</a>.'
-    if _signup_open("sa") and _signup_open("tas"):
+    if _signup_open("sa") and _signup_open("tas") and _signup_open("wa"):
+        privacy_who = 'CampConditions.au is operated by Camp Conditions (ABN 35 589 319 392), a registered business name. We publish a free weekly digest of campground conditions for Victoria, New South Wales, Queensland, South Australia, Tasmania and Western Australia. Contact us at <a href="mailto:campconditions@outlook.com">campconditions@outlook.com</a>.'
+    elif _signup_open("sa") and _signup_open("tas"):
         privacy_who = 'CampConditions.au is operated by Camp Conditions (ABN 35 589 319 392), a registered business name. We publish a free weekly digest of campground conditions for Victoria, New South Wales, Queensland, South Australia and Tasmania. Contact us at <a href="mailto:campconditions@outlook.com">campconditions@outlook.com</a>.'
 # Policy text follows Lex's legal review of 25 Nov 2026 (section 5.4), trimmed to what the
 # site and the consent-retention job actually record. Change this date when the text changes.
-privacy_date = "27 November 2026"
+privacy_date = "1 December 2026" if _signup_open("wa") else "27 November 2026"
 page("/privacy/", "Privacy | CampConditions.au", "How CampConditions.au handles your email address and other personal information.",
  f"<h1>Privacy</h1><p>Last updated {privacy_date}.</p>\n<h2>Who we are</h2><p>{privacy_who}</p>\n{SMALL_PRINT_HTML}\n" + """<h2>What we collect</h2><p>If you subscribe to the digest: nothing is stored until you click the confirmation link. Then we keep your email address, the states you choose, and the date and time you confirmed. If you unsubscribe, we record the date we first see that you have unsubscribed. We don't record your IP address with your subscription.</p>
 <p>If you join the Trip Check waitlist: your email address, first name, the states you're interested in, and the date and time you confirmed.</p>

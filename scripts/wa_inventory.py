@@ -57,6 +57,9 @@ REST_BLURB = ("Rest areas Main Roads WA lists as 24-hour stops. Main Roads says 
               "and stopping should not exceed 24 consecutive hours. Check signs on arrival.")
 REST_STATUS = "Check signs on arrival"
 CAMP_STATUS = "Check before you go"
+STATION_PRODUCT = "shire_listed_station_camp"
+STATION_TYPE_LINE = "Station-managed camp, listed by the shire"
+STATION_NOTE = "Managed by a station, not the shire. Check with operator before you go."
 ROAD_RADIUS_KM = 20
 
 LINK_OUTS = (
@@ -159,9 +162,11 @@ def load_camps(seen=None, path=None):
         product = (row.get("product_class") or "").strip()
         camp = _blank_camp(_unique_slug(name, seen, ident), ident, name, lat, lon, CAMP_REGION)
         camp.update({
-            "category": "Council park",
+            "category": "Camping area" if product == STATION_PRODUCT else "Council park",
             "wa_kind": "camp",
             "wa_council_checked": product.startswith("council_confirmed"),
+            "wa_station_managed": product == STATION_PRODUCT,
+            "wa_checked_on": (row.get("booking_page_checked_at_melbourne") or "").strip()[:10],
             "wa_product": product,
             "status_label": CAMP_STATUS,
             "osm_id": (row.get("osm_id") or "").strip(),
@@ -172,7 +177,9 @@ def load_camps(seen=None, path=None):
             "attribution": CAMP_CREDIT,
             "coordinate_source": "OSM",
         })
-        if product.endswith("caravan_park"):
+        if product == STATION_PRODUCT:
+            camp["wa_type_line"] = STATION_TYPE_LINE
+        elif product.endswith("caravan_park"):
             camp["wa_type_line"] = "Council caravan park"
         else:
             camp["wa_type_line"] = "Council camp"
@@ -494,10 +501,15 @@ def html_block(camp):
         bits.append('<div class="box" id="camp-closure"><p><strong>Check before you go.</strong> '
                     "We have no live status for this camp. No closure listed here does not mean it is open.</p></div>")
         bits.append(f"<p>Type: {e(camp.get('wa_type_line') or 'Council camp')}</p>")
-        if camp.get("lga"):
+        if camp.get("wa_station_managed"):
+            if camp.get("lga"):
+                bits.append(f"<p>Listed by: {e(camp['lga'])}</p>")
+            bits.append(f"<p>{e(STATION_NOTE)}</p>")
+        elif camp.get("lga"):
             bits.append(f"<p>Council: {e(camp['lga'])}</p>")
         if camp.get("council_url"):
-            bits.append(f'<p><a class="btn" href="{e(camp["council_url"])}">Council page</a></p>')
+            label = "Shire listing" if camp.get("wa_station_managed") else "Council page"
+            bits.append(f'<p><a class="btn" href="{e(camp["council_url"])}">{label}</a></p>')
     near = camp.get("wa_road_events") or []
     if near:
         bits.append(f"<h2>Main Roads road closures and restrictions within {ROAD_RADIUS_KM} km</h2>"
@@ -537,6 +549,8 @@ def page_title(camp, abbrev="WA"):
 def description(camp):
     if camp.get("wa_kind") == "rest_area":
         return REST_LINE
+    if camp.get("wa_station_managed"):
+        return f"{camp['name']}: station-managed camp in Western Australia, listed by the shire. No live status here, so check with the operator before you go."
     return f"{camp['name']}: council-checked camp in Western Australia. No live status here, so check before you go."
 
 

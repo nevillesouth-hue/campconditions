@@ -61,8 +61,27 @@ def main():
     camps = wa.load_camps()
     rows = wa._read_inventory()
     eligible = [r for r in rows if r.get("decision") == "eligible"]
-    expect(len(eligible) == 14 and len(camps) == 13, "13 camps from 14 eligible rows")
-    expect(all(c["wa_council_checked"] for c in camps), "every camp is council checked")
+    expect(len(eligible) == 40 and len(camps) == 38, "38 camps from 40 eligible rows")
+    station = [c for c in camps if c["wa_station_managed"]]
+    expect([c["name"] for c in station] == ["Gladstone Campground"], "only Gladstone is station-managed")
+    expect(all(c["wa_council_checked"] != c["wa_station_managed"] for c in camps), "every camp is council checked or station-managed, never both")
+    for c in station:
+        text = html.unescape(wa.html_block(c) + wa.description(c) + wa.list_note(c)).lower()
+        expect("check with operator" in text and "station-managed" in text, "station camp says station-managed, check with operator")
+        expect("council camp" not in text and "council-checked" not in text and "council-run" not in text, "station camp is not called council-run")
+    for c in camps:
+        if c["wa_council_checked"]:
+            expect("check with operator" not in html.unescape(wa.html_block(c)).lower(), "council camp not labelled station-managed")
+    new = [r for r in eligible if r.get("booking_page_checked_at_melbourne")]
+    expect(len(new) == 26, "26 new rows carry an official check date")
+    expect(all(r["booking_page_checked_at_melbourne"] == "2026-12-02" and r["official_url"].startswith("https://") for r in new), "new rows record evidence URL and check date")
+    from math import radians, sin, cos, asin, sqrt
+    def km(a, b):
+        p1, p2 = radians(a["lat"]), radians(b["lat"])
+        h = sin((p2 - p1) / 2) ** 2 + cos(p1) * cos(p2) * sin(radians(b["lon"] - a["lon"]) / 2) ** 2
+        return 6371 * 2 * asin(sqrt(h))
+    rest_all = wa.load_rest_areas()
+    expect(all(km(c, r) > 0.5 for c in camps for r in rest_all), "no camp duplicates an MRWA rest area")
     ids = {r["campground_record_id"]: r["decision"] for r in rows}
     expect(all(ids.get(c["id"]) == "eligible" for c in camps), "held and excluded rows stay out")
     expect(sum(c["name"] == "Cosy Corner East" for c in camps) == 1, "Cosy Corner East collapsed")

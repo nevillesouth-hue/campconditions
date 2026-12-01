@@ -1035,11 +1035,11 @@
    "drinking_water": "no",
    "booking_required": "no",
    "fee_type": "free",
-   "access_notes": "2WD access",
-   "description": "Free campground in a DEECA-managed forest area: no booking needed, dogs allowed, reachable by 2WD.",
+   "access_notes": "2WD access in dry weather only. Seasonal closure each year from after the King's Birthday weekend in June until the weekend before Melbourne Cup.",
+   "description": "Free hut campground in a DEECA-managed forest area about 1.5 hours south of Corryong: no booking, dogs allowed, toilet, fire pits and horse yards. Water comes from a nearby stream and needs boiling. Closed in winter; dry-weather 2WD access.",
    "website": "https://www.exploreoutdoors.vic.gov.au/activities/camping/pinnibar-gibsons-hut",
    "source_url": "https://www.exploreoutdoors.vic.gov.au/activities/camping/pinnibar-gibsons-hut",
-   "checked_date": "2026-10-18"
+   "checked_date": "2026-12-01"
   },
   "206597": {
    "name": "Pioneer Bridges ",

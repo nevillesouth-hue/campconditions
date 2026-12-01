@@ -580,9 +580,11 @@
   "fee_note": "tents $20/night ($120/week); caravans and campers $30/night ($180/week); base 2 adults, extra $10/person/night; under 5 free",
   "dump_point": "yes",
   "description": "Showground camping for caravans, campers, tents and swags close to Toogoolawah. Dump point (fees, per Experience Somerset).",
-  "source_url": "https://www.toogoolawahshow.com.au/camping",
-  "needs_review": false,
-  "checked_date": "2026-11-03"
+  "source_url": "https://experiencesomerset.com.au/stay/caravan-and-camping/",
+  "needs_review": true,
+  "checked_date": "2026-12-01",
+  "website": "https://experiencesomerset.com.au/stay/caravan-and-camping/",
+  "source_note": "1 Dec 2026: the show society's camping page (toogoolawahshow.com.au/camping) now redirects to an unrelated site, and the OSM website toogoolawahshowsociety.org.au returns 404. Experience Somerset (council tourism) still lists Toogoolawah Showground camping and a dump point (fees apply). Fees and rates not re-confirmed."
  },
  "n316606304": {
   "name": "Lake Cressbrook Campground",
@@ -868,16 +870,9 @@
   "checked_date": "2026-11-03"
  },
  "n1811193487": {
-  "name": "Ravensbourne Rest Area",
-  "category": "council_park",
-  "operator": "Toowoomba Regional Council",
-  "max_nights": "1",
-  "toilets": "yes",
-  "dogs": "yes (on leash)",
-  "description": "24 hours in a 7-day period. Shelter, tables, bins, toilets and tennis courts.",
-  "source_url": "https://www.tr.qld.gov.au/Places-and-activities/Sport-and-recreation/Lakes-dams-and-camping/Camping",
-  "needs_review": false,
-  "checked_date": "2026-11-03"
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by n14353764552 (node deleted 7 Nov 2026 by GeeMaps!, \"Deleted duplicate camp site in wrong location\"; the correctly placed node n14353764552 is 341 m away on Esk Hampton Road). Camp details moved to n14353764552.",
+  "checked_date": "2026-12-01"
  },
  "n1811201915": {
   "name": "Walpole Park, Millmerran",
@@ -3754,14 +3749,9 @@
   "checked_date": "2026-11-04"
  },
  "n1811183588": {
-  "name": "Charles Lloyd Jones Weir",
-  "operator": "Barcaldine Regional Council (camping area at a state-owned weir)",
-  "toilets": "yes",
-  "potable_water": "no",
-  "description": "Alice River, 15 km south-west of Barcaldine. Dry-weather access only. Council picnic and camping area with big-rig access, toilets, shelter, tables, fire pits and bins. Mobile reception.",
-  "source_url": "https://www.qld.gov.au/environment/water/catchments/state-owned-dams",
-  "needs_review": false,
-  "checked_date": "2026-11-04"
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w1496349762 (tags removed 11 Nov 2026 by scrytch, merged into area w1496349762, 17 m away). Camp details moved to w1496349762.",
+  "checked_date": "2026-12-01"
  },
  "n8636816824": {
   "category": "rest_area",
@@ -4231,11 +4221,81 @@
   "exclude_reason": "Commercial or private caravan park, not a council or community camp (Nev approved removal 13 Nov 2026): Privately operated park at 16 Main Street, Rubyvale, with its own commercial website (cabins, powered sites, pool); GPS on the site matches this OSM record.",
   "source_url": "https://rubyvalecaravanpark.com.au/",
   "checked_date": "2026-11-13"
- }
-,
+ },
  "n8084810873": {
   "exclude": true,
   "exclude_reason": "OpenStreetMap duplicate of the official QPWS Carter Creek Camping Area page (carter-creek-camping-area). The OSM point is about 4.6 km north of the QPWS record; keep the QPWS page and 301 the old slug.",
   "checked_date": "2026-11-26"
+ },
+ "w865789357": {
+  "name": "Captain Billy Landing Campground",
+  "source_note": "Replaces OSM n2204204450: tags removed 11 Nov 2026 by scrytch, changeset 191773935 \"merge ... mapped as a point and an area, into the area\"; area 23 m away. The QPWS record for this campground is what the site shows. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
+  "needs_review": true,
+  "checked_date": "2026-12-01",
+  "source_url": "https://parks.qld.gov.au/parks/apudthama/camping/captain-billy-landing",
+  "category": "osm_camp",
+  "suits": "unknown",
+  "self_contained_only": "unknown",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "toilets": "unknown",
+  "label": "check with operator",
+  "lat": -11.631851,
+  "lon": 142.855926,
+  "new": true
+ },
+ "n2204204450": {
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w865789357 (tags removed 11 Nov 2026 by scrytch, changeset 191773935 \"merge ... mapped as a point and an area, into the area\"; area 23 m away. The QPWS record for this campground is what the site shows).",
+  "checked_date": "2026-12-01"
+ },
+ "w1496349762": {
+  "name": "Charles Lloyd Jones Weir",
+  "operator": "Barcaldine Regional Council (camping area at a state-owned weir)",
+  "toilets": "yes",
+  "potable_water": "no",
+  "description": "Alice River, 15 km south-west of Barcaldine. Dry-weather access only. Council picnic and camping area with big-rig access, toilets, shelter, tables, fire pits and bins. Mobile reception.",
+  "source_url": "https://www.qld.gov.au/environment/water/catchments/state-owned-dams",
+  "needs_review": false,
+  "checked_date": "2026-11-04",
+  "source_note": "Moved from OSM n1811183588 on 2026-12-01: tags removed 11 Nov 2026 by scrytch, merged into area w1496349762, 17 m away. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
+  "category": "free",
+  "suits": "caravan",
+  "self_contained_only": "unknown",
+  "dogs": "yes",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "label": "check with operator",
+  "fee_type": "free",
+  "lat": -23.65008,
+  "lon": 145.215971,
+  "new": true
+ },
+ "n14353764552": {
+  "name": "Ravensbourne Rest Area",
+  "category": "council_park",
+  "operator": "Toowoomba Regional Council",
+  "max_nights": "1",
+  "toilets": "yes",
+  "dogs": "yes (on leash)",
+  "description": "24 hours in a 7-day period. Shelter, tables, bins, toilets and tennis courts.",
+  "source_url": "https://www.tr.qld.gov.au/Places-and-activities/Sport-and-recreation/Lakes-dams-and-camping/Camping",
+  "needs_review": false,
+  "checked_date": "2026-11-03",
+  "source_note": "Moved from OSM n1811193487 on 2026-12-01: node deleted 7 Nov 2026 by GeeMaps!, \"Deleted duplicate camp site in wrong location\"; the correctly placed node n14353764552 is 341 m away on Esk Hampton Road. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
+  "suits": "unknown",
+  "self_contained_only": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "label": "check with operator",
+  "lat": -27.36084,
+  "lon": 152.176541,
+  "new": true
+ },
+ "n14321623901": {
+  "exclude": true,
+  "exclude_reason": "Gone from OpenStreetMap: node \"Dingo beach onight\" (a typo duplicate created 26 Oct 2026) was deleted 4 Nov 2026 by Falcor, changeset 191447365 \"Delete Camp site.\" The Dingo beach listing backed by the TMR roadside amenity record is unaffected.",
+  "checked_date": "2026-12-01"
  }
 }

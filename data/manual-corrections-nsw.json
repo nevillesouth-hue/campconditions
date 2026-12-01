@@ -644,14 +644,15 @@
   "operator": "Central Coast Council",
   "fee_type": "paid",
   "phone": "02 4304 7621",
-  "website": "https://patongacamping.cchp.com.au/",
+  "website": "https://patongacamping.com.au/",
   "dump_point": "yes",
   "suits": "tent|caravan|motorhome",
   "description": "Council-run caravan and camping area at Bay Street, Patonga, about 25 km south of Gosford. 36 powered and 45 unpowered grassed sites; accessible amenities, laundry, electric barbecues, dump point, boat ramp, and the ferry to Palm Beach 500 m away. No cabins. Campfires permitted in winter months (rules apply).",
-  "source_url": "https://patongacamping.cchp.com.au/",
+  "source_url": "https://patongacamping.com.au/",
   "source_url2": "https://www.centralcoast.nsw.gov.au/illegal-camping",
   "needs_review": false,
-  "checked_date": "2026-10-29"
+  "checked_date": "2026-10-29",
+  "source_note": "1 Dec 2026: the old Central Coast Holiday Parks address patongacamping.cchp.com.au now redirects to patongacamping.com.au; link updated."
  },
  "n13375133384": {
   "exclude": true,
@@ -5085,5 +5086,114 @@
   "phone": "0408 023 568",
   "source_note": "Owner correction 7 Nov 2026 via camp-page form (Andrew Osborne): phone updated to mobile.",
   "checked_date": "2026-11-08"
+ },
+ "w636532541": {
+  "name": "Greens Point",
+  "source_note": "Replaces OSM n1811177515: node deleted 10 Nov 2026 by wombatmaper, changeset 191766435 \"Fixed duplicate camp sites\"; area 4 m away. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
+  "needs_review": true,
+  "checked_date": "2026-12-01",
+  "category": "osm_camp",
+  "suits": "unknown",
+  "self_contained_only": "unknown",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "toilets": "unknown",
+  "label": "check with operator",
+  "lat": -33.095585,
+  "lon": 149.732432,
+  "new": true
+ },
+ "n1811177515": {
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w636532541 (node deleted 10 Nov 2026 by wombatmaper, changeset 191766435 \"Fixed duplicate camp sites\"; area 4 m away).",
+  "checked_date": "2026-12-01"
+ },
+ "w650415352": {
+  "name": "Lake Liddell Recreation Area",
+  "source_note": "Replaces OSM n1811181752: tags removed 11 Nov 2026 by scrytch, changeset 191774224 \"merge ... mapped as a point and an area, into the area\"; area 93 m away. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
+  "needs_review": true,
+  "checked_date": "2026-12-01",
+  "category": "osm_camp",
+  "suits": "unknown",
+  "self_contained_only": "unknown",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "toilets": "unknown",
+  "label": "check with operator",
+  "lat": -32.353445,
+  "lon": 150.995671,
+  "new": true
+ },
+ "n1811181752": {
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w650415352 (tags removed 11 Nov 2026 by scrytch, changeset 191774224 \"merge ... mapped as a point and an area, into the area\"; area 93 m away).",
+  "checked_date": "2026-12-01"
+ },
+ "w444245457": {
+  "name": "Mount Werong Campground",
+  "source_note": "Replaces OSM n4797405128: tags removed 5 Nov 2026 by scrytch, changeset 191497323 \"Merge a camp site mapped twice\"; area 167 m away. The NPWS record for this campground is what the site shows. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
+  "needs_review": false,
+  "checked_date": "2026-12-01",
+  "source_url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/mount-werong-campground",
+  "category": "free",
+  "suits": "tent",
+  "self_contained_only": "no",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "toilets": "yes",
+  "website": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/mount-werong-campground",
+  "label": "check with operator",
+  "fee_type": "free",
+  "lat": -34.078291,
+  "lon": 149.926605,
+  "new": true
+ },
+ "n4797405128": {
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w444245457 (tags removed 5 Nov 2026 by scrytch, changeset 191497323 \"Merge a camp site mapped twice\"; area 167 m away. The NPWS record for this campground is what the site shows).",
+  "checked_date": "2026-12-01"
+ },
+ "w699154001": {
+  "name": "Woolomin Reserve",
+  "source_note": "Replaces OSM n8320322785: tags removed 11 Nov 2026 by scrytch, changeset 191776067 \"merge ... mapped as a point and an area, into the area\"; area 21 m away. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
+  "needs_review": false,
+  "checked_date": "2026-12-01",
+  "category": "free",
+  "suits": "tent|caravan",
+  "self_contained_only": "no",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "no",
+  "toilets": "yes",
+  "operator": "Tamworth Regiional Council",
+  "label": "check with operator",
+  "fee_type": "free",
+  "lat": -31.30383,
+  "lon": 151.1475,
+  "new": true
+ },
+ "n8320322785": {
+  "exclude": true,
+  "exclude_reason": "OSM id replaced by w699154001 (tags removed 11 Nov 2026 by scrytch, changeset 191776067 \"merge ... mapped as a point and an area, into the area\"; area 21 m away).",
+  "checked_date": "2026-12-01"
+ },
+ "n1811197702": {
+  "exclude": true,
+  "exclude_reason": "Duplicate: OSM node deleted 5 Nov 2026 by scrytch, changeset 191498040 \"Merge a camp site mapped twice\". Already published as n316588171 Shanty Reserve (alt name The Shanty Reserve), 68 m away.",
+  "checked_date": "2026-12-01"
+ },
+ "n1811181833": {
+  "exclude": true,
+  "exclude_reason": "Duplicate: OSM tags removed 5 Nov 2026 by scrytch, changeset 191498004 \"Merge a camp site mapped twice\". Already published as w1083769201 Lake Mannus Campground (alt name Lake Mannus), 55 m away.",
+  "checked_date": "2026-12-01"
+ },
+ "w893877136": {
+  "exclude": true,
+  "exclude_reason": "OSM copy of an NPWS campground. The site already shows the official NPWS record Long Plain Hut campground (N0018B-V0897-CGLNG); this OSM area was hidden behind it and was newly tagged backcountry=yes on 5 Nov 2026 (scrytch, changeset 191497897). No visible change.",
+  "checked_date": "2026-12-01",
+  "source_url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/long-plain-hut-campground"
  }
 }

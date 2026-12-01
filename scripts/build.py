@@ -107,6 +107,10 @@ def bind(state):
     clo = (state.get("sources") or {}).get("closures") or {}
     WFS = rec.get("url") or ""
     MS = clo.get("url_template") or ""
+    if SLUG == "wa":
+        # "{built}" in the WA copy is the build time, for Lex's "as at" wording.
+        COPY = {key: (text.replace("{built}", STAMP) if isinstance(text, str) else text) for key, text in COPY.items()}
+        SAFETY = SAFETY.replace("{built}", STAMP)
 
 bind(statecfg.enabled()[0])
 OSM_CATEGORIES = ["Free", "Camping area", "Donation", "Showground", "Council park", "Council park (leased)", "Rest area", "Pub stay", PV_LABEL]
@@ -722,6 +726,13 @@ for state in _page_states:
         official = nt_inventory.load_camps(seen)
         loaded.append((state, official, [], []))
         continue
+    if state.get("slug") == "wa" and (state.get("files") or {}).get("inventory"):
+        # Council-checked OpenStreetMap camps first, then Main Roads 24-hour
+        # rest areas as their own region.
+        import wa_inventory
+        official = wa_inventory.load_camps(seen) + wa_inventory.load_rest_areas(seen)
+        loaded.append((state, official, [], []))
+        continue
     CAT_LABEL["park_campground"] = PV_LABEL
     visitor = (STATE.get("sources") or {}).get("npws_visitor_areas") or {}
     if visitor.get("url") and visitor.get("camping_subtype") not in (None, ""):
@@ -856,6 +867,7 @@ def disambiguate_names(group):
                 camp["page_name"] = f"{camp['name']} ({ref})"
 by_state = {}
 TAS_ALERT_RESULT = None
+WA_ROADS = None
 for state, official, osm_rows, state_closures in loaded:
     bind(state)
     visitor = (state.get("sources") or {}).get("npws_visitor_areas") or {}
@@ -915,6 +927,16 @@ for state, official, osm_rows, state_closures in loaded:
             "TAS alerts: %s amber, %s closed, %s campfire note%s"
             % (counted["amber"], counted["closed"], counted["campfire"], " (last good)" if fetched.get("stale") else "")
         )
+    if state.get("slug") == "wa":
+        import wa_inventory
+        WA_ROADS = wa_inventory.load_road_events(fetch)
+        near = wa_inventory.apply_road_events(state_camps, WA_ROADS["events"], (state.get("roads") or {}).get("radius_km") or wa_inventory.ROAD_RADIUS_KM)
+        fire = state.get("fire") or {}
+        for camp in state_camps:
+            camp["fire_link"] = {"label": fire.get("unmapped_label") or "", "url": fire.get("url") or "", "button": "EmergencyWA"}
+        print("WA: %s camps, %s rest areas, %s road closures, %s incidents with a closure, %s places near one%s" % (
+            sum(c.get("wa_kind") == "camp" for c in state_camps), sum(c.get("wa_kind") == "rest_area" for c in state_camps),
+            WA_ROADS["closures"], WA_ROADS["incidents"], near, " (preview fixture)" if WA_ROADS.get("fixture") else ""))
     for camp in state_camps:
         shown = re.sub(r"\s+", " ", camp.get("name") or "").strip()
         if shown and shown != camp.get("name"):
@@ -1809,6 +1831,24 @@ def visitor_report_box(c):
 <p class="muted">Or <a href="{report_href(c)}">use the report page</a>.</p>
 <p class="muted" id="visitor-report-sent" hidden>If your email app did not open, <a id="visitor-report-fallback" href="{report_href(c)}">open the report page</a> with this report filled in. Send the email yourself. It is not shown here until we have checked it.</p>
 {VISITOR_REPORT_JS}</div>"""
+_visitor_report_box = visitor_report_box
+def visitor_report_box(c):
+    """WA rest areas get Lex's wording (29 Nov 2026). Every other page is unchanged."""
+    html_out = _visitor_report_box(c)
+    if c.get("wa_kind") != "rest_area":
+        return html_out
+    for old, new in (
+        (">Been here recently?</h2>", ">Been to this rest area recently?</h2>"),
+        ("Leave a short report for the next camper: how full, the road in, water and phone coverage.",
+         "Leave a short report for the next visitor: how busy it was, the road in, water and phone coverage."),
+        ("Official sources still decide whether the camp is open or closed.",
+         "Official signs and sources still decide how the rest area may be used."),
+        ('placeholder="For example, 3 of 12 sites taken"', 'placeholder="For example, busy, or plenty of space"'),
+        ('<label for="vr-full">How full</label>', '<label for="vr-full">How busy</label>'),
+    ):
+        assert old in html_out, old
+        html_out = html_out.replace(old, new)
+    return html_out
 def region_label(c):
     slug = c.get("state_slug") or SLUG
     names = region_label.cache.get(slug)
@@ -1818,7 +1858,7 @@ def region_label(c):
     return names.get(c.get("region") or "", "")
 region_label.cache = {}
 _STATUS_CODE = {"open": "o", "check": "k", "closed": "x"}
-_STATE_CODE = {"vic": "v", "nsw": "n", "qld": "q", "sa": "s", "tas": "t", "nt": "u"}
+_STATE_CODE = {"vic": "v", "nsw": "n", "qld": "q", "sa": "s", "tas": "t", "nt": "u", "wa": "w"}
 def _flag_cell(c, field):
     value = c.get(field)
     if value is True: return 1
@@ -1872,7 +1912,7 @@ def map_points_object(c):
     if cl.get("outdated"): pt["note"] = "Closure record may be outdated"
     if len(statecfg.enabled()) > 1:
         slug = c.get("state_slug") or SLUG
-        pt["stateName"] = {"vic": "Victoria", "nsw": "New South Wales", "qld": "Queensland", "sa": "South Australia", "tas": "Tasmania", "nt": "Northern Territory"}.get(slug, slug)
+        pt["stateName"] = {"vic": "Victoria", "nsw": "New South Wales", "qld": "Queensland", "sa": "South Australia", "tas": "Tasmania", "nt": "Northern Territory", "wa": "Western Australia"}.get(slug, slug)
     if (c.get("state_slug") or SLUG) in ("nsw", "qld"):
         label = region_label(c)
         if label:
@@ -2886,6 +2926,10 @@ def render_map_js(cluster="{showCoverageOnHover: false, maxClusterRadius: 42}", 
             'var stateName = {v: "Victoria", n: "New South Wales", q: "Queensland", s: "South Australia", t: "Tasmania"};',
             'var stateName = {v: "Victoria", n: "New South Wales", q: "Queensland", s: "South Australia", t: "Tasmania", u: "Northern Territory"};',
         )
+    if (STATE or {}).get("slug") == "wa":
+        # Hidden WA preview pages only. The public build never binds WA.
+        js = re.sub(r"var stateSlug = \{([^}]*)\};", lambda m: 'var stateSlug = {%s, w: "wa"};' % m.group(1), js)
+        js = re.sub(r"var stateName = \{([^}]*)\};", lambda m: 'var stateName = {%s, w: "Western Australia"};' % m.group(1), js)
     return js
 def _qld_enabled():
     return any(state["slug"] == "qld" for state in statecfg.enabled())
@@ -3067,6 +3111,9 @@ def list_note(c):
         return c.get("status_label") or ""
     if c.get("source") == "tas":
         return c.get("tas_list_note") or ""
+    if c.get("source") == "wa":
+        import wa_inventory
+        return wa_inventory.list_note(c)
     if c.get("source") == "osm":
         if c.get("status") == "closed" and (c.get("closure") or {}).get("desc"):
             return c["closure"]["desc"]
@@ -3375,6 +3422,11 @@ def nearby_camps_html(c, index):
             f'<li><a href="{camp_url(other)}">{e(label)}</a> {badge(other)} '
             f'<span class="muted">{e(town_pages.km_text(dist))}</span>{note_html}</li>'
         )
+    if c.get("wa_kind") == "rest_area":
+        return (f'<h2>Nearby camps and rest areas</h2><p class="muted">Other camps and rest areas listed in {e(STATE["name"])} within '
+                f'{town_pages.RADIUS_KM:g} kilometres in a straight line, closest first. Distances are not by road. '
+                'A nearby camp is not a suggestion that this rest area is for camping.</p>'
+                f'<ul class="near-camps">{"".join(items)}</ul>')
     return (f'<h2>Nearby camps</h2><p class="muted">Other camps in {e(STATE["name"])} within '
             f'{town_pages.RADIUS_KM:g} kilometres in a straight line, closest first. Distances are not by road.</p>'
             f'<ul class="near-camps">{"".join(items)}</ul>')
@@ -3578,6 +3630,10 @@ def assign_page_titles(camps):
     titles = seo.resolve_title_collisions(camps, lambda camp: make(camp), make)
     for camp, title in zip(camps, titles):
         camp["page_title"] = title
+        if camp.get("wa_kind") == "rest_area":
+            # A rest area title never says camping.
+            import wa_inventory
+            camp["page_title"] = wa_inventory.page_title(camp, abbrev)
 
 
 def assign_fact_summaries(camps):
@@ -3626,7 +3682,8 @@ def emit_state(state, camps, include_home):
     n_check = sum(c["status"] == "check" for c in camps)
     n_osm = sum(c.get("source") == "osm" for c in camps)
     n_dv = len(camps) - n_osm
-    reg_cards = "".join(f'<div class="card" data-region="{k}"><a href="/{SLUG}/{k}/">{e(n)}</a><p class="muted region-counts">{len(by_reg[k])} campgrounds · {sum(c["status"]=="closed" for c in by_reg[k])} closed · {sum(c["status"]=="check" for c in by_reg[k])} to check</p><p>{e(d)}</p></div>' for k, (n, d) in REGIONS.items())
+    reg_cfg = STATE.get("regions") or {}
+    reg_cards = "".join(f'<div class="card" data-region="{k}"><a href="/{SLUG}/{k}/">{e(n)}</a><p class="muted region-counts">{len(by_reg[k])} {e((reg_cfg.get(k) or {}).get("unit") or "campgrounds")} · {sum(c["status"]=="closed" for c in by_reg[k])} closed · {sum(c["status"]=="check" for c in by_reg[k])} to check</p><p>{e(d)}</p></div>' for k, (n, d) in REGIONS.items())
     home_counts = {"count": len(camps), "osm": n_osm, "official": n_dv}
     def full_home(path, on_home):
         plan_link = weekend_line(SLUG) if path != "/" else ""
@@ -3656,7 +3713,11 @@ def emit_state(state, camps, include_home):
             import nt_signup
             if not nt_signup.forms_allowed():
                 sa_note = nt_signup.coming_soon_html()
-        state_body = f"<div class=\"page-head\"><h1>{COPY['state_h1']}</h1><p class=\"head-counts\"><span class=\"badge closed\" id=\"count-closed\">{n_closed} closed</span> <span class=\"badge check\" id=\"count-check\">{n_check} to check</span></p></div><p>{COPY['state_intro'].format(count=len(camps))}</p>{sa_note}{weekend_line(SLUG)}{map_block(camps, COPY['home_map'], external=SLUG)}{SAFETY}<div class='grid'>{reg_cards}</div>{static_camp_section(camps)}{town_section(chosen)}{notice_phase.windows_tag(camps)}"
+        elif state.get("slug") == "wa":
+            import wa_inventory
+            _wa_events = WA_ROADS["events"] if WA_ROADS else []
+            sa_note = wa_inventory.road_events_html(_wa_events, WA_ROADS, built=STAMP)
+        state_body = f"<div class=\"page-head\"><h1>{COPY['state_h1']}</h1><p class=\"head-counts\"><span class=\"badge closed\" id=\"count-closed\">{n_closed} closed</span> <span class=\"badge check\" id=\"count-check\">{n_check} to check</span></p></div><p>{COPY['state_intro'].format(count=len(camps))}</p>{sa_note}{weekend_line(SLUG)}{map_block(camps, COPY['home_map'], external=SLUG)}{"" if SLUG == "wa" else SAFETY}<div class='grid'>{reg_cards}</div>{static_camp_section(camps)}{town_section(chosen)}{notice_phase.windows_tag(camps)}"
         if not sa_note and multi:
             state_body += news_section()
         state_ld = hub_jsonld(f"/{SLUG}/", COPY["website_description"].format(count=len(camps)), COPY.get("faq"))
@@ -3676,7 +3737,7 @@ def emit_state(state, camps, include_home):
         region_crumb = crumb_nav(region_items)
         region_ld = crumbs(region_items)
         page(f"/{SLUG}/{k}/", COPY["region_title"].format(name=n, count=len(lst)), COPY["region_description"].format(count=len(lst), name=n, blurb=d),
-             f'{region_crumb}<h1>{e(n)} campgrounds</h1><p>{e(d)} <strong>{len(lst)}</strong> sites.</p>{town_links_for_region(k, chosen)}{inline_signup("region", n)}{map_block(lst, f"Map of {n} campgrounds", external=SLUG + "-" + k)}{SAFETY}<table id="camp-list"><thead><tr><th>Campground</th><th>Type</th><th>Status</th><th>Notes</th></tr></thead><tbody>{rows or "<tr><td colspan=4>No campgrounds listed.</td></tr>"}</tbody></table>{news_section()}',
+             f'{region_crumb}<h1>{e((reg_cfg.get(k) or {}).get("h1") or (n + " campgrounds"))}</h1><p>{e(d)} <strong>{len(lst)}</strong> sites.</p>{town_links_for_region(k, chosen)}{inline_signup("region", n)}{map_block(lst, f"Map of {n} campgrounds", external=SLUG + "-" + k)}{SAFETY}<table id="camp-list"><thead><tr><th>{e((reg_cfg.get(k) or {}).get("col") or "Campground")}</th><th>Type</th><th>Status</th><th>Notes</th></tr></thead><tbody>{rows or "<tr><td colspan=4>No campgrounds listed.</td></tr>"}</tbody></table>{news_section()}',
              [region_ld, il], head=leaflet_head(True), foot=leaflet_foot(True))
     for c in camps:
         rn = REGIONS[c["region"]][0]
@@ -3787,6 +3848,12 @@ def emit_state(state, camps, include_home):
             summary = c.get("tas_list_note") or label
             desc = seo.with_disclaimer(c["name"], "Tasmania", summary)
             dated = c.get("attribution") or ""
+        elif c.get("source") == "wa":
+            import wa_inventory
+            condition = wa_inventory.html_block(c)
+            title = c.get("page_title") or f"{page_name} | CampConditions.au"
+            desc = wa_inventory.description(c)
+            dated = wa_inventory.source_line(c)
         elif c.get("source") in ("parks_sa", "sa_operator", "council", "tourism", "operator"):
             label = c.get("status_label") or "No current notice"
             summary = c.get("notice_summary") or "No current Parks SA campground notice is matched to this camp."
@@ -3839,7 +3906,7 @@ def emit_state(state, camps, include_home):
             if closed_desc:
                 desc = closed_desc
         camp_path = camp_url(c)
-        camp_ld = {"@context": "https://schema.org", "@type": "Campground", "name": c["name"], "url": f"{SITE}{camp_path}", "description": (c.get("description") or c["about"] or desc)[:300],
+        camp_ld = {"@context": "https://schema.org", "@type": c.get("ld_type") or "Campground", "name": c["name"], "url": f"{SITE}{camp_path}", "description": (c.get("description") or c["about"] or desc)[:300],
                    "geo": {"@type": "GeoCoordinates", "latitude": c["lat"], "longitude": c["lon"]}, "address": {"@type": "PostalAddress", "addressRegion": STATE.get("abbrev") or "", "addressCountry": "AU"},
                    "containedInPlace": {"@type": "AdministrativeArea", "name": COPY["place_admin"].format(region=rn)}, "publicAccess": c["status"] != "closed", "identifier": str(c["id"])}
         if rn.strip().casefold() == (STATE.get("name") or "").strip().casefold():
@@ -4112,14 +4179,26 @@ def about_body():
             roads += "<p>" + (tas_copy.get("directions_note") or "Check the Tasmania Fire Service, TasALERT and Tasmanian roadworks before you travel.") + "</p>"
             sources += ('<h3 id="tas-sources">Tasmania</h3><ul>' + (tas_copy.get("about_sources") or "") + "</ul>"
                         + "<p>" + (tas_copy.get("about_tail") or "") + "</p>")
+        if any(state["slug"] == "wa" for state in statecfg.page_states()):
+            # Only when WA is enabled, or in a local preview written outside dist.
+            wa_copy = statecfg.by_slug("wa").get("copy") or {}
+            wa_sources = '<h3 id="wa-sources">Western Australia</h3><ul>' + (wa_copy.get("about_sources") or "") + "</ul>"
+        else:
+            wa_sources = ""
         if any(state["slug"] == "nt" for state in statecfg.enabled()):
             lead = lead.replace(
                 "South Australia and Tasmania, with the rest of Australia coming soon",
                 "South Australia, Tasmania and the Northern Territory, with the rest of Australia coming soon",
             )
+        if any(state["slug"] == "wa" for state in statecfg.enabled()):
+            lead = lead.replace(
+                "South Australia, Tasmania and the Northern Territory, with the rest of Australia coming soon",
+                "South Australia, Tasmania, the Northern Territory and Western Australia, with the rest of Australia coming soon",
+            )
             nt_copy = statecfg.by_slug("nt").get("copy") or {}
             sources += ('<h3 id="nt-sources">Northern Territory</h3><p>' + e(statecfg.by_slug("nt").get("credit") or "") + "</p><ul>" + (nt_copy.get("about_sources") or "") + "</ul>"
                         + "<p>" + (nt_copy.get("about_tail") or "") + "</p>")
+        sources += wa_sources
     lead += " CampConditions.au is run by Camp Conditions, a registered Australian business name."
     about_body.plain = plain_fragment(lead)
     lead = link_plain_state_names(lead)

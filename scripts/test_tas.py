@@ -52,14 +52,14 @@ def main():
         segment = next(gate for gate in tas["release"]["gates"] if gate.get("id") == "digest_segment")
         expect(segment.get("ok") is False and segment.get("blocks_public") is False, "tas signup segment stays off")
     expect(act.get("enabled") is False and states.public_build_allowed(act) is False, "act stays off")
-    expect([state["slug"] for state in states.enabled()] == ["vic", "nsw", "nt", "qld", "sa", "tas"], "enabled states include tas")
+    expect([state["slug"] for state in states.enabled()] == ["vic", "nsw", "nt", "qld", "sa", "tas", "wa"], "enabled states include tas")
 
     saved_enable = os.environ.get("CAMPCONDITIONS_ENABLE")
     saved_preview = os.environ.get("CAMPCONDITIONS_PREVIEW")
     saved_out = os.environ.get("CAMPCONDITIONS_OUT")
     try:
         os.environ["CAMPCONDITIONS_ENABLE"] = "tas"
-        expect([state["slug"] for state in states.enabled()] == ["vic", "nsw", "nt", "qld", "sa", "tas"], "enable flag does not add another tas")
+        expect([state["slug"] for state in states.enabled()] == ["vic", "nsw", "nt", "qld", "sa", "tas", "wa"], "enable flag does not add another tas")
         os.environ["CAMPCONDITIONS_ENABLE"] = "act"
         expect("act" not in [state["slug"] for state in states.enabled()], "enable flag cannot add act")
         os.environ.pop("CAMPCONDITIONS_ENABLE", None)

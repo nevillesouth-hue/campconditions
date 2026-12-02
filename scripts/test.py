@@ -342,19 +342,19 @@ else:
     "Trip Check is a planned add-on for CampConditions.au. You would enter the camps or towns you plan to stay at, and the dates, and we would check each night against the same closure data we already publish. You would get a printable trip pack, and an email if a camp on your dates changes status before or during the trip. You can edit the trip with a private link if your dates or stops change.",
     "This page is a waitlist only. Nobody is charged, and joining does not create a booking or a subscription.",
     "The weekly digest stays free.",
-    "Trip Check would cover camps in Victoria, New South Wales, Queensland, South Australia and Tasmania, with the rest of Australia coming soon. Western Australia and the Northern Territory are not covered until those states are live on the site.",
+    "Trip Check would cover camps in Victoria, New South Wales, Queensland, South Australia, Tasmania, Western Australia and the Northern Territory.",
     "Planned prices (these are planned, not a charge):",
     "Single trip: A$4.99 per trip",
     "Season pass: A$24.99 a year",
     "Founding offer for everyone on this waitlist and current digest subscribers: A$14.99 for the first year",
     "Which states are you interested in?",
     "(interest only, this does not sign you up to the digest)",
-    "> VIC<", "> NSW<", "> QLD<", "> SA<", "> TAS<",
+    "> VIC<", "> NSW<", "> QLD<", "> SA<", "> TAS<", "> WA<", "> NT<",
     "I understand this is a waitlist, not a purchase. CampConditions.au can email me at this address about Trip Check. I can ask to be removed at any time.",
     ">Join the waitlist<",
     'action="/api/trip-check-waitlist"',
     'name="email"', 'name="first_name"', 'name="company"', 'name="consent"', 'name="states"',
-    'value="vic"', 'value="nsw"', 'value="qld"', 'value="sa"', 'value="tas"',
+    'value="vic"', 'value="nsw"', 'value="qld"', 'value="sa"', 'value="tas"', 'value="wa"', 'value="nt"',
     'for="trip-email"', ">Email<", ">First name<",
   ):
     if bit not in trip:
@@ -377,6 +377,14 @@ else:
     bad.append(("sitemap.xml", "missing trip-check"))
   if "/trip-check" in open(os.path.join(D, "llms.txt"), encoding="utf-8").read():
     bad.append(("llms.txt", "trip-check"))
+# The site no longer promises "the rest of Australia coming soon".
+for r, _, fs in os.walk(D):
+  if draft_dir(r): continue
+  for f in fs:
+    if not f.endswith((".html", ".txt", ".json", ".xml", ".js", ".css")): continue
+    pth = os.path.join(r, f)
+    if "with the rest of Australia coming soon" in open(pth, encoding="utf-8").read():
+      bad.append((pth[len(D):] or "/", "coming soon phrase"))
 _qld_priv = os.path.isdir(os.path.join(D, "qld"))
 # Privacy names every state with an open digest. SA and TAS switch on together (release.signup in config/states).
 _cfg_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "states")
@@ -660,7 +668,7 @@ if (res.status !== 200 || !html.includes("You&#39;re confirmed") || !html.includ
   console.error("success page", res.status);
   process.exit(1);
 }
-if (!html.includes('href="/summer/"') || !html.includes("Your free Summer Camp Check Kit: one page of official links for VIC, NSW, QLD, SA and TAS, with the rest of Australia coming soon.")) {
+if (!html.includes('href="/summer/"') || !html.includes("Your free Summer Camp Check Kit: one page of official links for VIC, NSW, QLD, SA and TAS.")) {
   console.error("summer kit line");
   process.exit(1);
 }
@@ -1020,13 +1028,13 @@ if 'alt="CampConditions.au logo"' not in home or 'src="/assets/brand/logo-160.pn
 if "optimum-quest" in home or "⛺" in home.split("<main>", 1)[0]: bad.append(("/", "old tent logo"))
 _codes = "VIC, NSW, NT, QLD, SA, TAS and WA" if os.path.isdir(os.path.join(D, "wa")) else "VIC, NSW, NT, QLD, SA and TAS" if os.path.isdir(os.path.join(D, "nt")) else "VIC, NSW, QLD, SA and TAS" if os.path.isdir(os.path.join(D, "tas")) else ("VIC, NSW, QLD and SA" if os.path.isdir(os.path.join(D, "sa")) else ("VIC, NSW and QLD" if os.path.isdir(os.path.join(D, "qld")) else "VIC and NSW"))
 for icon in ("/assets/brand/favicon.ico", "/assets/brand/favicon-32.png", "/assets/brand/apple-touch-icon.png", "/site.webmanifest", 'content="https://campconditions.au/assets/brand/og-image-vic-nsw-qld-sa-tas.png?v=20261110"', 'content="1200"', 'content="630"', 'content="summary_large_image"',
-             'property="og:image:alt" content="CampConditions.au: 5,000+ campgrounds across VIC, NSW, QLD, SA and TAS, with the rest of Australia coming soon"', 'name="twitter:image:alt" content="CampConditions.au: 5,000+ campgrounds across VIC, NSW, QLD, SA and TAS, with the rest of Australia coming soon"',
+             'property="og:image:alt" content="CampConditions.au: 5,000+ campgrounds across VIC, NSW, QLD, SA and TAS"', 'name="twitter:image:alt" content="CampConditions.au: 5,000+ campgrounds across VIC, NSW, QLD, SA and TAS"',
              f'property="og:title" content="Camp conditions and closures for {_codes} | CampConditions.au"', f'name="twitter:title" content="Camp conditions and closures for {_codes} | CampConditions.au"'):
   if icon not in home: bad.append(("/", "icon " + icon))
 # Link-preview description: rounded count (row 56), never above the live total, same for Twitter.
 _og_desc = re.search(r'property="og:description" content="([^"]*)"', home)
 _tw_desc = re.search(r'name="twitter:description" content="([^"]*)"', home)
-_og_n = re.search(r"for ([\d,]+)\+ campgrounds across " + re.escape(_codes) + r", with the rest of Australia coming soon\.$", _og_desc.group(1)) if _og_desc else None
+_og_n = re.search(r"for ([\d,]+)\+ campgrounds across " + re.escape(_codes) + r"\.$", _og_desc.group(1)) if _og_desc else None
 if not _og_n or not _tw_desc or _tw_desc.group(1) != _og_desc.group(1): bad.append(("/", "og description", _og_desc and _og_desc.group(1)))
 elif not (len(feed["camps"]) - 100 < int(_og_n.group(1).replace(",", "")) <= len(feed["camps"])): bad.append(("/", "og rounded count", _og_n.group(1), len(feed["camps"])))
 if "VIC and NSW" in home.split("</head>", 1)[0] and os.path.isdir(os.path.join(D, "qld")): bad.append(("/", "VIC and NSW share text"))

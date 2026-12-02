@@ -3101,7 +3101,12 @@ shutil.copyfile(os.path.join(ROOT, "assets", "brand", "site.webmanifest"), os.pa
 # it; it does not run Chromium.
 os.makedirs(os.path.join(OUT, "summer"), exist_ok=True)
 _summer_html = open(os.path.join(ROOT, "assets", "summer", "index.html"), encoding="utf-8").read()
-if _signup_open("sa") and _signup_open("tas"):
+if all(_signup_open(slug) for slug in ("sa", "tas", "wa", "nt")):
+    _summer_html = _summer_html.replace(
+        "(The email covers VIC, NSW and QLD for now.)",
+        "(The email covers VIC, NSW, NT, QLD, SA, TAS and WA.)",
+    )
+elif _signup_open("sa") and _signup_open("tas"):
     _summer_html = _summer_html.replace(
         "(The email covers VIC, NSW and QLD for now.)",
         "(The email covers VIC, NSW, QLD, SA and TAS.)",

@@ -1,4 +1,4 @@
-import gzip,os,re,json,sys,html,math,subprocess,tempfile,urllib.parse,hashlib
+import gzip,os,re,json,sys,html,math,subprocess,tempfile,urllib.parse,hashlib,zlib
 def tip_presentation(label, html_blob, txt_blob, bad):
   """Approved digest tip presentation (HTML + plain text). Chip in appears once, in the tip block."""
   if '<strong>Been somewhere lately?</strong>' not in html_blob: bad.append((label, "bold report"))
@@ -668,7 +668,7 @@ if (res.status !== 200 || !html.includes("You&#39;re confirmed") || !html.includ
   console.error("success page", res.status);
   process.exit(1);
 }
-if (!html.includes('href="/summer/"') || !html.includes("Your free Summer Camp Check Kit: one page of official links for VIC, NSW, QLD, SA and TAS.")) {
+if (!html.includes('href="/summer/"') || !html.includes("Your free Summer Camp Check Kit: one page of official links for VIC, NSW, NT, QLD, SA, TAS and WA.")) {
   console.error("summer kit line");
   process.exit(1);
 }
@@ -2442,6 +2442,29 @@ if os.path.isfile(nsw_index):
     bad.append(("/summer/", "wording or insecure link"))
   if 'href="/fire-season/"' not in summer or "Fire season" not in summer:
     bad.append(("/summer/", "fire season link"))
+  if 'data-s="WA"' not in summer or 'data-s="NT"' not in summer:
+    bad.append(("/summer/", "WA and NT columns"))
+  if "We have no live camp status for Western Australia" not in summer or "We have no live camp status for the Northern Territory" not in summer:
+    bad.append(("/summer/", "no live camp status wording"))
+  for _url in (
+    "https://www.emergency.wa.gov.au/",
+    "https://www.dfes.wa.gov.au/hazard-information/bushfire/total-fire-ban",
+    "https://exploreparks.dbca.wa.gov.au/campfires-firewood-and-cooking-appliances",
+    "https://alerts.dbca.wa.gov.au/",
+    "https://www.mainroads.wa.gov.au/travelmap/",
+    "https://parkstay.dbca.wa.gov.au/",
+    "https://www.pfes.nt.gov.au/fire-and-rescue-service",
+    "https://www.pfes.nt.gov.au/fire-and-rescue-service/fire-safety",
+    "https://parkbookings.nt.gov.au/Web/",
+    "https://roadreport.nt.gov.au/",
+  ):
+    if f'href="{_url}"' not in summer:
+      bad.append(("/summer/", "missing official link", _url))
+  if "5,100+" in summer or "QLD, SA and TAS," in summer:
+    bad.append(("/summer/", "old five-state kit wording"))
+  if os.path.isdir(os.path.join(D, "wa")) and os.path.isdir(os.path.join(D, "nt")):
+    if "(The email covers VIC, NSW, NT, QLD, SA, TAS and WA.)" not in summer:
+      bad.append(("/summer/", "email coverage should name all seven states"))
   fire_season_path = os.path.join(D, "fire-season", "index.html")
   fire_season = open(fire_season_path, encoding="utf-8").read() if os.path.isfile(fire_season_path) else ""
   if not fire_season:
@@ -2570,11 +2593,37 @@ if os.path.isfile(nsw_index):
       bad.append(("/support/thanks/", "function must not send email"))
     if 'from "../_lib/supporter-pack.bin"' not in open(pack_fn, encoding="utf-8").read():
       bad.append(("/support/thanks/", "pack must be imported as a binary module"))
-  pack_sha = "b8bac948aa114b746957625149d284d7322e3f2e7d1d303f23ec914cd45797c7"
+  pack_sha = "20431b3c2c5d465e2457fccb1b6a23c77dd2e39d7cd45fdea610b683fdbe307d"
   if not os.path.isfile(pack_bin):
     bad.append(("/support/thanks/", "pack binary missing from the function sources"))
   elif hashlib.sha256(open(pack_bin, "rb").read()).hexdigest() != pack_sha:
     bad.append(("/support/thanks/", "pack binary hash"))
+  else:
+    _pack_bytes = open(pack_bin, "rb").read()
+    _pack_blob = [_pack_bytes]
+    for _m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", _pack_bytes, re.S):
+      for _cand in (_m.group(1), _m.group(1).strip()):
+        try:
+          _pack_blob.append(zlib.decompress(_cand))
+          break
+        except Exception:
+          pass
+    _pack_blob = b"".join(_pack_blob)
+    for _url in (
+      "https://alerts.dbca.wa.gov.au/",
+      "https://parkstay.dbca.wa.gov.au/",
+      "https://www.mainroads.wa.gov.au/travelmap/",
+      "https://www.emergency.wa.gov.au/",
+      "https://exploreparks.dbca.wa.gov.au/campfires-firewood-and-cooking-appliances",
+      "https://www.dfes.wa.gov.au/hazard-information/bushfire/total-fire-ban",
+      "https://www.fuelwatch.wa.gov.au/",
+      "https://parkbookings.nt.gov.au/Web/",
+      "https://roadreport.nt.gov.au/",
+      "https://www.pfes.nt.gov.au/fire-and-rescue-service",
+      "https://www.pfes.nt.gov.au/fire-and-rescue-service/fire-safety",
+    ):
+      if _url.encode() not in _pack_blob:
+        bad.append(("/support/thanks/", "pack missing official link", _url))
   for rel in (
     "supporter-pack.pdf",
     "supporter-pack.bin",

@@ -481,6 +481,30 @@ if (m.headers["List-Unsubscribe-Post"] !== "List-Unsubscribe=One-Click") process
 """], cwd=root, capture_output=True, text=True)
 if confirm.returncode != 0:
   bad.append(("confirm email", (confirm.stderr or confirm.stdout)[-240:]))
+subscribe_retry = subprocess.run(["node", "--input-type=module", "-e", """
+import { onRequestPost, isDuplicateSend } from "./functions/api/subscribe.js";
+const env = { RESEND_API_KEY: "test", CONFIRM_SECRET: "secret-secret-secret", FROM_EMAIL: "CampConditions.au <digest@mail.campconditions.au>", SITE_URL: "https://campconditions.au", RESEND_SEGMENT_ID: "seg", SIGNUP_OPEN_WA: "1", RESEND_TOPIC_WA_ID: "wa-topic" };
+const post = () => onRequestPost({ request: new Request("https://campconditions.au/api/subscribe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "reader@example.com", states: ["wa"], choose_states: "1" }) }), env });
+const reply = (status, body) => { globalThis.fetch = async () => new Response(JSON.stringify(body), { status }); };
+reply(200, { id: "e1" });
+let r = await post();
+if (r.status !== 200 || !(await r.text()).includes("Check your email")) { console.error("first send"); process.exit(1); }
+reply(409, { name: "invalid_idempotent_request" });
+r = await post();
+if (r.status !== 200 || !(await r.text()).includes("Check your email")) { console.error("repeat send must not be an error"); process.exit(1); }
+reply(409, { name: "concurrent_idempotent_requests" });
+r = await post();
+if (r.status !== 200) { console.error("concurrent send"); process.exit(1); }
+reply(500, { name: "application_error" });
+r = await post();
+if (r.status !== 502) { console.error("real failure must stay 502"); process.exit(1); }
+reply(409, { name: "something_else" });
+r = await post();
+if (r.status !== 502) { console.error("other 409 must stay 502"); process.exit(1); }
+if (isDuplicateSend(500, { name: "invalid_idempotent_request" })) process.exit(1);
+"""], cwd=root, capture_output=True, text=True)
+if subscribe_retry.returncode != 0:
+  bad.append(("subscribe repeat send", (subscribe_retry.stderr or subscribe_retry.stdout)[-240:]))
 confirm_api = subprocess.run(["node", "--input-type=module", "-e", """
 import { readFileSync } from "node:fs";
 import { confirmSubscription, failureMessage, segmentPath } from "./functions/api/confirm.js";

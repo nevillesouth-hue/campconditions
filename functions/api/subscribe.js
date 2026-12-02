@@ -90,6 +90,13 @@ export function confirmationMessage(site, link, unsubscribeUrl, states = ["vic"]
   return { html, text, headers: listUnsubscribeHeaders(unsub) };
 }
 
+// Resend replies 409 invalid_idempotent_request or concurrent_idempotent_requests when this
+// address and state choice already has a confirmation email today.
+export function isDuplicateSend(status, data) {
+  const name = String((data && data.name) || "");
+  return status === 409 && /idempotent/i.test(name);
+}
+
 async function readSignup(request) {
   const type = request.headers.get("content-type") || "";
   if (type.includes("application/json")) {
@@ -141,6 +148,16 @@ export async function onRequestPost({ request, env }) {
       headers: message.headers,
     }),
   });
-  if (!res.ok) return page("Could not send", "We couldn't send the confirmation email. Please try again later.", 502);
+  if (!res.ok) {
+    // The idempotency key is per address, states and day, so Resend answers 409 when the same
+    // person submits again after the first email went out (the token inside differs each time).
+    // The first email and its 48-hour link are still good. Show the normal success page, not a 502
+    // (Cloudflare replaces a 502 from a function with a bare "error code: 502").
+    const data = await res.json().catch(() => ({}));
+    if (isDuplicateSend(res.status, data)) {
+      return page("Check your email", "We've sent a confirmation link. You won't be added to the list until you click it.");
+    }
+    return page("Could not send", "We couldn't send the confirmation email. Please try again later.", 502);
+  }
   return page("Check your email", "We've sent a confirmation link. You won't be added to the list until you click it.");
 }

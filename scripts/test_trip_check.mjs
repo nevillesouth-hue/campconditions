@@ -33,9 +33,9 @@ function memoryKv() {
 const secret = "test-secret";
 const email = "ada@example.com";
 
-const token = await signTripCheck({ email: "Ada@Example.com", first_name: "José", states: ["tas", "qld", "vic", "wa", "act"] }, secret);
+const token = await signTripCheck({ email: "Ada@Example.com", first_name: "José", states: ["tas", "qld", "vic", "wa", "nt", "act"] }, secret);
 const parsed = await readTripCheck(token, secret);
-check(!!parsed && parsed.email === email && parsed.first_name === "José" && parsed.states.join(",") === "vic,qld,tas", "sign and verify");
+check(!!parsed && parsed.email === email && parsed.first_name === "José" && parsed.states.join(",") === "vic,qld,tas,wa,nt", "sign and verify");
 check(await readTripCheck(token, "other-secret") === null, "wrong secret");
 check(await readTripCheck(token.slice(0, -1) + (token.endsWith("a") ? "b" : "a"), secret) === null, "bad token");
 check(await readTripCheck(await signTripCheck({ email, first_name: "Ada", states: ["vic"] }, secret, -30), secret) === null, "expired token");

@@ -4,7 +4,7 @@
 // Mail is sent only by functions/api/trip-check-waitlist.js, and only to the transactional send API.
 
 export const EMAIL_RE = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
-export const TRIP_STATES = ["vic", "nsw", "qld", "sa", "tas"];
+export const TRIP_STATES = ["vic", "nsw", "qld", "sa", "tas", "wa", "nt"];
 export const ADMIN_HEADER = "x-tripcheck-key";
 export const TOKEN_TTL_SEC = 60 * 60 * 48;
 const PURPOSE = "trip-check";

@@ -26,10 +26,10 @@
   h2 { font-size: 10.6pt; color: #1b4d3e; margin: 8px 0 3px; border-bottom: 1px solid #c5d4cc; padding-bottom: 1px; }
   ol, ul { margin: 1px 0 2px 15px; padding: 0; }
   li { margin: 0 0 1px; }
-  table.src { width: 100%; border-collapse: collapse; font-size: 8.3pt; table-layout: fixed; }
-  table.src th, table.src td { border: 1px solid #c5d4cc; padding: 2.5px 4px; vertical-align: top; }
+  table.src { width: 100%; border-collapse: collapse; font-size: 7.5pt; table-layout: fixed; }
+  table.src th, table.src td { border: 1px solid #c5d4cc; padding: 2px 3px; vertical-align: top; }
   table.src thead th { background: #1b4d3e; color: #fff; text-align: left; font-weight: 600; }
-  table.src tbody th { background: #eef4f0; text-align: left; font-weight: 600; width: 15%; }
+  table.src tbody th { background: #eef4f0; text-align: left; font-weight: 600; width: 11%; }
   table.src td .n { font-weight: 700; white-space: nowrap; }
   .note { font-size: 7.9pt; color: #444; margin: 2px 0 0; }
   .cols { display: flex; gap: 10px; }
@@ -67,9 +67,9 @@
 <header>
   <div>
     <h1>Summer Camp Check Kit</h1>
-    <p class="sub">Victoria · New South Wales · Queensland · South Australia · Tasmania</p>
+    <p class="sub">Victoria · New South Wales · Northern Territory · Queensland · South Australia · Tasmania · Western Australia</p>
   </div>
-  <div class="brand"><strong>CampConditions.au</strong><br>Free closures and conditions for 5,100+ campgrounds</div>
+  <div class="brand"><strong>CampConditions.au</strong><br>Free closures and conditions for 5,300+ campgrounds</div>
 </header>
 <p class="intro">Everything to check before you drive to a camp this summer, on one page. Every link goes to an official source.</p>
 <p class="warn">CampConditions.au is an independent site, not an official warning service. Always check the official sources below before you travel and follow their advice. <strong>In an emergency call 000.</strong></p>
@@ -86,53 +86,67 @@
 
 <h2>2. Official sources by state</h2>
 <table class="src">
-  <thead><tr><th></th><th>VIC</th><th>NSW</th><th>QLD</th><th>SA</th><th>TAS</th></tr></thead>
+  <thead><tr><th></th><th>VIC</th><th>NSW</th><th>NT</th><th>QLD</th><th>SA</th><th>TAS</th><th>WA</th></tr></thead>
   <tbody>
     <tr><th>1. Warnings</th>
       <td data-s="VIC"><a href="https://www.emergency.vic.gov.au/respond/" target="_blank" rel="noopener noreferrer">VicEmergency</a></td>
       <td data-s="NSW"><a href="https://www.nsw.gov.au/emergency/hazards-near-me-app" target="_blank" rel="noopener noreferrer">Hazards Near Me</a> · <a href="https://www.rfs.nsw.gov.au/fire-information/fires-near-me" target="_blank" rel="noopener noreferrer">Fires Near Me</a></td>
+      <td data-s="NT"><a href="https://www.pfes.nt.gov.au/fire-and-rescue-service" target="_blank" rel="noopener noreferrer">NT Fire and Rescue</a></td>
       <td data-s="QLD"><a href="https://www.disaster.qld.gov.au/current-warnings" target="_blank" rel="noopener noreferrer">Qld warnings</a></td>
       <td data-s="SA"><a href="https://www.alert.sa.gov.au" target="_blank" rel="noopener noreferrer">Alert SA</a></td>
-      <td data-s="TAS"><a href="https://alert.tas.gov.au" target="_blank" rel="noopener noreferrer">TasALERT</a></td></tr>
+      <td data-s="TAS"><a href="https://alert.tas.gov.au" target="_blank" rel="noopener noreferrer">TasALERT</a></td>
+      <td data-s="WA"><a href="https://www.emergency.wa.gov.au/" target="_blank" rel="noopener noreferrer">EmergencyWA</a></td></tr>
     <tr><th>2. Fire danger &amp; bans</th>
       <td data-s="VIC"><a href="https://www.cfa.vic.gov.au/warnings-and-restrictions/fire-bans-ratings-and-restrictions/total-fire-bans-fire-danger-ratings/total-fire-bans-fire-danger-ratings" target="_blank" rel="noopener noreferrer">CFA bans &amp; ratings</a></td>
       <td data-s="NSW"><a href="https://www.rfs.nsw.gov.au/fire-information/fdr-and-tobans" target="_blank" rel="noopener noreferrer">RFS bans &amp; ratings</a></td>
+      <td data-s="NT"><a href="https://www.pfes.nt.gov.au/fire-and-rescue-service/fire-safety" target="_blank" rel="noopener noreferrer">NT Fire and Rescue fire safety</a></td>
       <td data-s="QLD"><a href="https://www.fire.qld.gov.au/safety-education/using-fire-outdoors/fire-bans-and-restrictions" target="_blank" rel="noopener noreferrer">QFD fire bans</a> (local bans, no “Total Fire Ban”)</td>
       <td data-s="SA"><a href="https://www.cfs.sa.gov.au/warnings-restrictions/restrictions/total-fire-bans-ratings/" target="_blank" rel="noopener noreferrer">CFS bans &amp; ratings</a></td>
-      <td data-s="TAS"><a href="https://www.fire.tas.gov.au/total-fire-bans-fire-permits-burn-registrations/" target="_blank" rel="noopener noreferrer">TFS bans &amp; permits</a></td></tr>
+      <td data-s="TAS"><a href="https://www.fire.tas.gov.au/total-fire-bans-fire-permits-burn-registrations/" target="_blank" rel="noopener noreferrer">TFS bans &amp; permits</a></td>
+      <td data-s="WA"><a href="https://www.dfes.wa.gov.au/hazard-information/bushfire/total-fire-ban" target="_blank" rel="noopener noreferrer">DFES Total Fire Ban</a></td></tr>
     <tr><th>3. What can I light?</th>
       <td data-s="VIC"><a href="https://www.cfa.vic.gov.au/warnings-and-restrictions/fire-bans-ratings-and-restrictions/can-i-or-cant-i" target="_blank" rel="noopener noreferrer">CFA Can I or can’t I?</a></td>
       <td data-s="NSW"><a href="https://www.rfs.nsw.gov.au/fire-information/fdr-and-tobans/total-fire-ban-rules" target="_blank" rel="noopener noreferrer">RFS Total Fire Ban rules</a></td>
+      <td data-s="NT"><a href="https://www.pfes.nt.gov.au/fire-and-rescue-service/fire-safety" target="_blank" rel="noopener noreferrer">NT Fire and Rescue fire safety</a></td>
       <td data-s="QLD"><a href="https://parks.qld.gov.au/camping/fires" target="_blank" rel="noopener noreferrer">QPWS camp fires &amp; cooking</a></td>
       <td data-s="SA"><a href="https://www.cfs.sa.gov.au/warnings-restrictions/restrictions/what-can-i-do/" target="_blank" rel="noopener noreferrer">CFS What can I do?</a> · <a href="https://www.parks.sa.gov.au/know-before-you-go/campfires-and-bbqs" target="_blank" rel="noopener noreferrer">Parks SA fires</a></td>
-      <td data-s="TAS"><a href="https://www.fire.tas.gov.au/about/rules-during-fire-permit-periods-and-total-fire-bans/" target="_blank" rel="noopener noreferrer">TFS fire rules</a> · <a href="https://parks.tas.gov.au/explore-our-parks/know-before-you-go/campfires-and-fire-bans" target="_blank" rel="noopener noreferrer">Parks campfires</a></td></tr>
+      <td data-s="TAS"><a href="https://www.fire.tas.gov.au/about/rules-during-fire-permit-periods-and-total-fire-bans/" target="_blank" rel="noopener noreferrer">TFS fire rules</a> · <a href="https://parks.tas.gov.au/explore-our-parks/know-before-you-go/campfires-and-fire-bans" target="_blank" rel="noopener noreferrer">Parks campfires</a></td>
+      <td data-s="WA"><a href="https://exploreparks.dbca.wa.gov.au/campfires-firewood-and-cooking-appliances" target="_blank" rel="noopener noreferrer">Explore Parks campfires</a></td></tr>
     <tr><th>4. Park alerts</th>
       <td data-s="VIC"><a href="https://www.parks.vic.gov.au/coc-listing" target="_blank" rel="noopener noreferrer">Parks Victoria</a></td>
       <td data-s="NSW"><a href="https://www.nationalparks.nsw.gov.au/alerts" target="_blank" rel="noopener noreferrer">NPWS alerts</a></td>
+      <td data-s="NT"><a href="https://parkbookings.nt.gov.au/Web/" target="_blank" rel="noopener noreferrer">NT Parks booking system</a></td>
       <td data-s="QLD"><a href="https://parks.qld.gov.au/park-alerts" target="_blank" rel="noopener noreferrer">QPWS alerts</a></td>
       <td data-s="SA"><a href="https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts" target="_blank" rel="noopener noreferrer">Parks SA alerts</a></td>
-      <td data-s="TAS"><a href="https://parks.tas.gov.au/explore-our-parks/know-before-you-go/alerts" target="_blank" rel="noopener noreferrer">Parks &amp; Wildlife alerts</a></td></tr>
+      <td data-s="TAS"><a href="https://parks.tas.gov.au/explore-our-parks/know-before-you-go/alerts" target="_blank" rel="noopener noreferrer">Parks &amp; Wildlife alerts</a></td>
+      <td data-s="WA"><a href="https://alerts.dbca.wa.gov.au/" target="_blank" rel="noopener noreferrer">Explore Parks WA park alerts</a></td></tr>
     <tr><th>5. Roads</th>
       <td data-s="VIC"><a href="https://traffic.transport.vic.gov.au/" target="_blank" rel="noopener noreferrer">VicTraffic</a></td>
       <td data-s="NSW"><a href="https://www.livetraffic.com" target="_blank" rel="noopener noreferrer">Live Traffic NSW</a></td>
+      <td data-s="NT"><a href="https://roadreport.nt.gov.au/" target="_blank" rel="noopener noreferrer">Road Report NT</a></td>
       <td data-s="QLD"><a href="https://qldtraffic.qld.gov.au/" target="_blank" rel="noopener noreferrer">QLDTraffic</a></td>
       <td data-s="SA"><a href="https://www.traffic.sa.gov.au" target="_blank" rel="noopener noreferrer">Traffic SA</a></td>
-      <td data-s="TAS"><a href="https://alert.tas.gov.au" target="_blank" rel="noopener noreferrer">TasALERT</a> and local council</td></tr>
+      <td data-s="TAS"><a href="https://alert.tas.gov.au" target="_blank" rel="noopener noreferrer">TasALERT</a> and local council</td>
+      <td data-s="WA"><a href="https://www.mainroads.wa.gov.au/travelmap/" target="_blank" rel="noopener noreferrer">Main Roads Travel Map</a></td></tr>
     <tr><th>6. Bookings &amp; permits</th>
       <td data-s="VIC"><a href="https://www.parks.vic.gov.au/where-to-stay/booking-information" target="_blank" rel="noopener noreferrer">Parks Vic bookings</a>: many park camps must be booked</td>
       <td data-s="NSW"><a href="https://www.nationalparks.nsw.gov.au/camping-and-accommodation" target="_blank" rel="noopener noreferrer">NPWS camping</a> · <a href="https://www.nationalparks.nsw.gov.au/passes-and-fees" target="_blank" rel="noopener noreferrer">entry fees</a></td>
+      <td data-s="NT"><a href="https://parkbookings.nt.gov.au/Web/" target="_blank" rel="noopener noreferrer">NT Parks booking system</a></td>
       <td data-s="QLD"><a href="https://parks.qld.gov.au/camping/bookings" target="_blank" rel="noopener noreferrer">QPWS camping permit</a>: book before you arrive</td>
       <td data-s="SA"><a href="https://www.parks.sa.gov.au/book-and-pay" target="_blank" rel="noopener noreferrer">Parks SA book &amp; pay</a> · passes</td>
-      <td data-s="TAS"><a href="https://passes.parks.tas.gov.au/" target="_blank" rel="noopener noreferrer">Tasmania Parks Pass</a>: needed in all national parks</td></tr>
+      <td data-s="TAS"><a href="https://passes.parks.tas.gov.au/" target="_blank" rel="noopener noreferrer">Tasmania Parks Pass</a>: needed in all national parks</td>
+      <td data-s="WA"><a href="https://parkstay.dbca.wa.gov.au/" target="_blank" rel="noopener noreferrer">Park Stay WA</a></td></tr>
     <tr><th>7. Info lines</th>
       <td data-s="VIC">VicEmergency Hotline <span class="n">1800 226 226</span></td>
       <td data-s="NSW">RFS Bush Fire Info <span class="n">1800 679 737</span></td>
+      <td data-s="NT">Fire assistance <span class="n">08 8999 3473</span></td>
       <td data-s="QLD">QFD fire ban line <span class="n">1800 020 440</span></td>
       <td data-s="SA">CFS Info Hotline <span class="n">1800 362 361</span></td>
-      <td data-s="TAS">TFS <span class="n">1800 000 699</span> · Parks <span class="n">1300 827 727</span> (1300 TASPARKS)</td></tr>
+      <td data-s="TAS">TFS <span class="n">1800 000 699</span> · Parks <span class="n">1300 827 727</span> (1300 TASPARKS)</td>
+      <td data-s="WA">13 DFES <span class="n">13 33 37</span> · TFB Hotline <span class="n">1800 709 355</span></td></tr>
   </tbody>
 </table>
-<p class="note">Emergency: 000 in every state. Deaf, hard of hearing or speech impaired: use the National Relay Service and ask for the number. Get the official app for your state (VicEmergency, Hazards Near Me, Alert SA) before you lose signal.</p>
+<p class="note">We have no live camp status for Western Australia. If no road closure is listed, that does not mean a camp or rest area is open. We have no live camp status for the Northern Territory. A camp that is not listed as closed is not confirmed open. Emergency: 000 in every state. Deaf, hard of hearing or speech impaired: use the National Relay Service and ask for the number. Get the official app for your state (VicEmergency, Hazards Near Me, Alert SA, EmergencyWA) before you lose signal.</p>
 
 <div class="cols">
 <div>
@@ -167,10 +181,10 @@
 <div class="cta">
   <div style="flex:1">
     <p class="big">Check any camp, any time, free: campconditions.au</p>
-    <p>Closures and conditions for 5,100+ campgrounds in VIC, NSW, QLD, SA and TAS, rebuilt through the day from official sources. Want a heads-up before the weekend? Get the <strong>free Thursday email</strong>: what’s closed, what’s reopened and what’s coming up, with links to the official notices. (The email covers VIC, NSW and QLD for now.)</p>
+    <p>Closures and conditions for 5,300+ campgrounds across VIC, NSW, NT, QLD, SA, TAS and WA. We have no live camp status for Western Australia or the Northern Territory. Want a heads-up before the weekend? Get the <strong>free Thursday email</strong>: what’s closed, what’s reopened and what’s coming up, with links to the official notices. (The email covers VIC, NSW and QLD for now.)</p>
   </div>
   <a class="btn" href="https://campconditions.au/#newsletter" target="_blank" rel="noopener noreferrer">Sign up free at campconditions.au</a>
 </div>
-<footer>Spotted a camp that’s wrong or missing? Tell us at <a href="https://campconditions.au/report/" target="_blank" rel="noopener noreferrer">campconditions.au/report</a>. Links checked 16 Nov 2026. CampConditions.au is independent and not affiliated with any government agency.</footer>
+<footer>Spotted a camp that’s wrong or missing? Tell us at <a href="https://campconditions.au/report/" target="_blank" rel="noopener noreferrer">campconditions.au/report</a>. Links checked 3 Dec 2026. CampConditions.au is independent and not affiliated with any government agency.</footer>
 </body>
 </html>

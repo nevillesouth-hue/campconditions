@@ -90,8 +90,21 @@ export function confirmationMessage(site, link, unsubscribeUrl, states = ["vic"]
   return { html, text, headers: listUnsubscribeHeaders(unsub) };
 }
 
+// One confirmation email per address per 10-minute UTC bucket. A later submit in a new
+// bucket sends a fresh link. Within the same bucket Resend returns 409 and we show
+// the normal success page without sending again.
+export const CONFIRM_RESEND_MS = 10 * 60 * 1000;
+
+export function confirmSendBucket(now = Date.now()) {
+  return Math.floor(Number(now) / CONFIRM_RESEND_MS);
+}
+
+export function confirmIdempotencyKey(email, now = Date.now()) {
+  return `confirm/${String(email || "").trim().toLowerCase()}/${confirmSendBucket(now)}`;
+}
+
 // Resend replies 409 invalid_idempotent_request or concurrent_idempotent_requests when this
-// address and state choice already has a confirmation email today.
+// address already has a confirmation email in the current 10-minute bucket.
 export function isDuplicateSend(status, data) {
   const name = String((data && data.name) || "");
   return status === 409 && /idempotent/i.test(name);
@@ -131,13 +144,12 @@ export async function onRequestPost({ request, env }) {
   const link = `${site}/api/confirm?token=${encodeURIComponent(token)}`;
   const unsub = unsubscribeLink(site, email, await makeUnsubscribeToken(email, env.CONFIRM_SECRET));
   const message = confirmationMessage(env.SITE_URL, link, unsub, states, email, env);
-  const day = new Date().toISOString().slice(0, 10);
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       authorization: `Bearer ${env.RESEND_API_KEY}`,
       "content-type": "application/json",
-      "idempotency-key": explicit ? `confirm/${email}/${states.join(",")}/${day}` : `confirm/${email}/${day}`,
+      "idempotency-key": confirmIdempotencyKey(email),
     },
     body: JSON.stringify({
       from: env.FROM_EMAIL,
@@ -149,10 +161,10 @@ export async function onRequestPost({ request, env }) {
     }),
   });
   if (!res.ok) {
-    // The idempotency key is per address, states and day, so Resend answers 409 when the same
-    // person submits again after the first email went out (the token inside differs each time).
-    // The first email and its 48-hour link are still good. Show the normal success page, not a 502
-    // (Cloudflare replaces a 502 from a function with a bare "error code: 502").
+    // The idempotency key is per address and 10-minute bucket, so Resend answers 409 when the
+    // same person submits again inside that window (the token inside differs each time). Show
+    // the normal success page, not a 502 (Cloudflare replaces a 502 from a function with a
+    // bare "error code: 502"). After the bucket rolls over, a new confirmation email is sent.
     const data = await res.json().catch(() => ({}));
     if (isDuplicateSend(res.status, data)) {
       return page("Check your email", "We've sent a confirmation link. You won't be added to the list until you click it.");

@@ -482,13 +482,23 @@ if (m.headers["List-Unsubscribe-Post"] !== "List-Unsubscribe=One-Click") process
 if confirm.returncode != 0:
   bad.append(("confirm email", (confirm.stderr or confirm.stdout)[-240:]))
 subscribe_retry = subprocess.run(["node", "--input-type=module", "-e", """
-import { onRequestPost, isDuplicateSend } from "./functions/api/subscribe.js";
+import { onRequestPost, isDuplicateSend, confirmIdempotencyKey, confirmSendBucket, CONFIRM_RESEND_MS } from "./functions/api/subscribe.js";
+if (CONFIRM_RESEND_MS !== 10 * 60 * 1000) { console.error("window"); process.exit(1); }
+const t0 = confirmSendBucket(1700000000000) * CONFIRM_RESEND_MS;
+const k1 = confirmIdempotencyKey("Reader@example.com", t0);
+const k2 = confirmIdempotencyKey("reader@example.com", t0 + CONFIRM_RESEND_MS - 1);
+const k3 = confirmIdempotencyKey("reader@example.com", t0 + CONFIRM_RESEND_MS);
+if (k1 !== "confirm/reader@example.com/" + confirmSendBucket(t0)) { console.error("key shape"); process.exit(1); }
+if (k1 !== k2) { console.error("same bucket must share a key"); process.exit(1); }
+if (k1 === k3) { console.error("next bucket must get a new key"); process.exit(1); }
 const env = { RESEND_API_KEY: "test", CONFIRM_SECRET: "secret-secret-secret", FROM_EMAIL: "CampConditions.au <digest@mail.campconditions.au>", SITE_URL: "https://campconditions.au", RESEND_SEGMENT_ID: "seg", SIGNUP_OPEN_WA: "1", RESEND_TOPIC_WA_ID: "wa-topic" };
 const post = () => onRequestPost({ request: new Request("https://campconditions.au/api/subscribe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "reader@example.com", states: ["wa"], choose_states: "1" }) }), env });
-const reply = (status, body) => { globalThis.fetch = async () => new Response(JSON.stringify(body), { status }); };
+const keys = [];
+const reply = (status, body) => { globalThis.fetch = async (_url, init) => { keys.push(init.headers["idempotency-key"]); return new Response(JSON.stringify(body), { status }); }; };
 reply(200, { id: "e1" });
 let r = await post();
 if (r.status !== 200 || !(await r.text()).includes("Check your email")) { console.error("first send"); process.exit(1); }
+if (keys[0] !== confirmIdempotencyKey("reader@example.com")) { console.error("handler key"); process.exit(1); }
 reply(409, { name: "invalid_idempotent_request" });
 r = await post();
 if (r.status !== 200 || !(await r.text()).includes("Check your email")) { console.error("repeat send must not be an error"); process.exit(1); }

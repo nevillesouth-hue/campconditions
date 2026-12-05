@@ -4105,7 +4105,7 @@ page("/support/thanks/", "Thanks | CampConditions.au",
  head='<meta name="robots" content="noindex">')
 page("/unsubscribe/", "Unsubscribe | CampConditions.au", "Unsubscribe from the CampConditions.au weekly digest.",
  """<h1>Unsubscribe</h1>
-<p>Every CampConditions email has a one-click unsubscribe link. It works without an account, and you don't need to log in. Open the link in the email and you're off the list.</p>
+<p>Every CampConditions email has a one-click unsubscribe link. It works without an account, and you don't need to log in. Open the link in the email, press Unsubscribe me, and you're off the list.</p>
 <p>Can't find that email? Enter your address and we'll send a fresh one-click link. You stay subscribed until you open it.</p>
 <form id="unsub-form" class="signup box" action="/api/unsubscribe-request" method="post" data-js-submit="1" data-bot-check="1"><label for="unsub-email">Your email</label><div class="signup-row"><input id="unsub-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email"> <button type="submit">Email me an unsubscribe link</button></div></form>
 <div id="unsub-note" class="notice" role="alert" aria-live="assertive" tabindex="-1" hidden></div>

@@ -664,7 +664,7 @@ if confirm_api.returncode != 0:
   bad.append(("confirm api", (confirm_api.stderr or confirm_api.stdout)[-400:]))
 confirm_share = subprocess.run(["node", "--input-type=module", "-e", """
 import { readFileSync } from "node:fs";
-import { onRequestGet } from "./functions/api/confirm.js";
+import { onRequestGet, onRequestPost } from "./functions/api/confirm.js";
 import { makeToken } from "./functions/_lib/token.js";
 import { SHARE_CLICK_SOURCE, SHARE_TEXT } from "./functions/_lib/share-click.js";
 const secret = "test-secret";
@@ -682,11 +682,20 @@ const encoded = encodeURIComponent(SHARE_TEXT);
 const facebook = "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fcampconditions.au%2F";
 const whatsapp = "https://wa.me/?text=" + encoded;
 const sms = "sms:?&body=" + encoded;
-globalThis.fetch = async () => new Response(JSON.stringify({ id: "c1" }), { status: 201 });
-const res = await onRequestGet({
-  request: new Request("https://campconditions.au/api/confirm?token=" + encodeURIComponent(token)),
+let confirmCalls = 0;
+globalThis.fetch = async () => { confirmCalls += 1; return new Response(JSON.stringify({ id: "c1" }), { status: 201 }); };
+// Opening the link (GET) only shows a button; a mail scanner's prefetch confirms nothing.
+const shown = await onRequestGet({ request: new Request("https://campconditions.au/api/confirm?token=" + encodeURIComponent(token)), env });
+const shownHtml = await shown.text();
+if (shown.status !== 200 || confirmCalls !== 0 || !shownHtml.includes('method="post" action="/api/confirm?token=' + encodeURIComponent(token) + '"') || !shownHtml.includes("Confirm my subscription") || shownHtml.includes("You&#39;re confirmed")) {
+  console.error("confirm GET must show a button and change nothing", shown.status, confirmCalls);
+  process.exit(1);
+}
+const res = await onRequestPost({
+  request: new Request("https://campconditions.au/api/confirm?token=" + encodeURIComponent(token), { method: "POST" }),
   env,
 });
+if (confirmCalls === 0) { console.error("confirm POST must call Resend"); process.exit(1); }
 const html = await res.text();
 if (res.status !== 200 || !html.includes("You&#39;re confirmed") || !html.includes("you're confirmed for the free weekly CampConditions.au digest for Victoria.") || !html.includes("The first one goes out on Thursday.")) {
   console.error("success page", res.status);
@@ -788,7 +797,12 @@ globalThis.fetch = async (url, init) => {
   return new Response("{}", { status: 200 });
 };
 const url = "https://campconditions.au/api/unsubscribe?e=" + encodeURIComponent(email) + "&t=" + token;
-const got = await onRequestGet({ request: new Request(url), env });
+// Opening the link (GET) shows a button and changes nothing.
+const shown = await onRequestGet({ request: new Request(url), env });
+const shownHtml = await shown.text();
+if (shown.status !== 200 || calls.length !== 0 || shownHtml.includes("You're unsubscribed") || !shownHtml.includes("Unsubscribe me") || !shownHtml.includes('method="post" action="/api/unsubscribe?e=reader%40example.com&amp;t=' + token + '"')) { console.error("unsubscribe GET must only show a button"); process.exit(1); }
+// The button posts back to the same signed URL with an empty body.
+const got = await onRequestPost({ request: new Request(url, { method: "POST" }), env });
 const html = await got.text();
 if (got.status !== 200 || !html.includes("You're unsubscribed") || !html.includes("/privacy/")) process.exit(1);
 if (calls.length !== 3 || calls[0].method !== "PATCH" || !calls[0].body.includes('"unsubscribed":true')) process.exit(1);
@@ -800,6 +814,8 @@ if (posted.status !== 200 || !(await posted.text()).includes("You're unsubscribe
 calls.length = 0;
 const badToken = await onRequestGet({ request: new Request(url + "nope"), env });
 if (badToken.status !== 400 || calls.length !== 0) process.exit(1);
+const badPost = await onRequestPost({ request: new Request(url + "nope", { method: "POST", body: "List-Unsubscribe=One-Click" }), env });
+if (badPost.status !== 400 || calls.length !== 0) process.exit(1);
 const headers = listUnsubscribeHeaders(url);
 if (!headers["List-Unsubscribe"].startsWith("<https://") || headers["List-Unsubscribe-Post"] !== "List-Unsubscribe=One-Click") process.exit(1);
 const gone = await unsubscribeContact(env, email, async () => new Response("{}", { status: 404 }));

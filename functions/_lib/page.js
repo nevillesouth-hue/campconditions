@@ -29,3 +29,12 @@ ${after}<p><a href="/">Back to CampConditions.au</a> · <a href="/privacy/">Priv
 </body></html>`;
   return new Response(html, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
 }
+
+// A page whose only action is a button. Opening an emailed link (or a mail scanner
+// prefetching it) never changes anything; the POST from this button does.
+// actionUrl keeps the signed query string, so the POST carries the same token.
+export function buttonPage(title, introHtml, buttonLabel, actionUrl, status = 200) {
+  const head = `<meta name="robots" content="noindex"><style>.act-form{margin:1rem 0 0}.act-btn{min-height:48px;padding:.6rem 1.2rem;border-radius:8px;border:0;background:var(--g);color:#fff;font:inherit;font-size:1.1rem;font-weight:700;cursor:pointer}.act-btn:focus-visible{outline:3px solid var(--o);outline-offset:2px}</style>`;
+  const body = `${introHtml}<form class="act-form" method="post" action="${esc(actionUrl)}"><button class="act-btn" type="submit">${esc(buttonLabel)}</button></form>`;
+  return sitePage(title, body, status, { head });
+}

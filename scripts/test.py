@@ -22,6 +22,30 @@ def tip_presentation(label, html_blob, txt_blob, bad):
     head = "Newly closed" if "Newly closed" in blob else "Closed, by region"
     if any(i < 0 for i in at) or any(at[i] >= at[i + 1] for i in range(len(at) - 1)) or not (0 <= at[0] < blob.find(head)): bad.append((label, "tip order"))
 D=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),"dist");bad=[];warnings=[];n=0;ldn=0;spoken_dates=0
+# A camp name containing </script> must stay inside the JSON-LD block (no script breakout).
+# ld() is read from source so this check does not import build.py, which would run a full site build.
+_ld_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "build.py"), encoding="utf-8").read()
+_ld_match = re.search(r"^def ld\(obj\): return .+?$", _ld_src, re.M)
+if not _ld_match:
+    bad.append(("json-ld", "ld() missing"))
+else:
+    _ld_ns = {"json": json}
+    exec(_ld_match.group(0), _ld_ns)
+    _poison = "Willow </script><img src=x onerror=alert(1)> Camp"
+    _ld_html = _ld_ns["ld"]({"@context": "https://schema.org", "@type": "Campground", "name": _poison})
+    _ld_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', _ld_html, re.S)
+    if len(_ld_blocks) != 1:
+        bad.append(("json-ld", "script breakout", len(_ld_blocks)))
+    else:
+        try:
+            _ld_parsed = json.loads(_ld_blocks[0])
+        except json.JSONDecodeError:
+            bad.append(("json-ld", "invalid json after </script> name"))
+        else:
+            if _ld_parsed.get("name") != _poison:
+                bad.append(("json-ld", "name not recovered"))
+            if "<" in _ld_blocks[0]:
+                bad.append(("json-ld", "raw < in json-ld"))
 def draft_dir(path):
   return "digest" in path.replace("\\", "/").split("/")
 _asset_hash = {}

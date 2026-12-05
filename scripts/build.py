@@ -1256,7 +1256,7 @@ ICONS = """<link rel="icon" href="/assets/brand/favicon.ico" sizes="any"><link r
 <meta property="og:image" content="https://campconditions.au/assets/brand/og-image-vic-nsw-nt-qld-sa-tas-wa.png?v=20261203"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="CampConditions.au: 5,300+ campgrounds across VIC, NSW, NT, QLD, SA, TAS and WA">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://campconditions.au/assets/brand/og-image-vic-nsw-nt-qld-sa-tas-wa.png?v=20261203"><meta name="twitter:image:alt" content="CampConditions.au: 5,300+ campgrounds across VIC, NSW, NT, QLD, SA, TAS and WA">"""
 
-def ld(obj): return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+def ld(obj): return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c")}</script>'
 A2HS = """<div id="a2hs" class="a2hs" hidden><p id="a2hs-text"></p><button type="button" id="a2hs-dismiss" aria-label="Dismiss add to home screen tip">×</button></div>
 <script>
 (function () {

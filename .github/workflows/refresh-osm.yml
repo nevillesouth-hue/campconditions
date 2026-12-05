@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install pyosmium
-        run: python3 -m pip install osmium
+        run: python3 -m pip install "osmium==4.3.2"
       - name: Rebuild Victorian camps and towns
         run: python3 scripts/build_osm.py
       # New South Wales and Queensland run after Victoria. Each step is allowed to

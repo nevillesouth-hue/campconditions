@@ -4779,9 +4779,21 @@ def versioned_asset_cache():
     for rel in sorted(found):
         parts += [rel, "  Cache-Control: public, max-age=31536000, immutable", ""]
     return parts
+# Security headers on every static file. functions/_middleware.js sends the same list on
+# Function-rendered pages; scripts/test.py checks the two match.
+# The CSP is report-only (browsers log what it would block). Do NOT switch it to an
+# enforced Content-Security-Policy without telling Micky first.
+SECURITY_HEADERS = [
+    ("X-Frame-Options", "DENY"),
+    ("X-Content-Type-Options", "nosniff"),
+    ("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=()"),
+    ("Content-Security-Policy-Report-Only", "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https://cdnjs.cloudflare.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"),
+]
 def headers_text():
-    """Cache rules. State paths are filled from the enabled configs and keep this order."""
-    parts = ["/", "  Cache-Control: no-cache", "", "/index.html", "  Cache-Control: no-cache", "", "/404.html", "  Cache-Control: no-cache", ""]
+    """Security headers for every path, then cache rules. State paths are filled from the enabled configs and keep this order."""
+    # Pages already sends nosniff on static files; listing it again would duplicate it.
+    parts = ["/*"] + [f"  {name}: {value}" for name, value in SECURITY_HEADERS if name != "X-Content-Type-Options"] + [""]
+    parts += ["/", "  Cache-Control: no-cache", "", "/index.html", "  Cache-Control: no-cache", "", "/404.html", "  Cache-Control: no-cache", ""]
     for state in statecfg.page_states():
         parts += [f"/{state['slug']}/*", "  Cache-Control: no-cache", ""]
     parts += ["/about/*", "  Cache-Control: no-cache", "", "/faq/*", "  Cache-Control: no-cache", "", "/about-the-data/*", "  Cache-Control: no-cache", "", "/closures-this-weekend/*", "  Cache-Control: no-cache", "", "/privacy/*", "  Cache-Control: no-cache", "", "/terms/*", "  Cache-Control: no-cache", "", "/report/*", "  Cache-Control: no-cache", "", "/summer/*", "  Cache-Control: no-cache", "", "/fire-season/*", "  Cache-Control: no-cache", "", "/summer-camp-check-kit.pdf", "  Cache-Control: no-cache", "", "/unsubscribe/*", "  Cache-Control: no-cache", "", "/trip-check/*", "  Cache-Control: no-cache", "", "/status.json", "  Cache-Control: no-cache", ""]

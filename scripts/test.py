@@ -2309,6 +2309,30 @@ finally:
 if "20 18 * * 1" not in refresh: bad.append(("refresh-osm.yml", "weekly schedule"))
 if "feature/more-sites" in wf or "17 */3 * * *" not in wf: bad.append(("build-deploy.yml", "production schedule"))
 if "CAMPCONDITIONS_ENABLE" in wf: bad.append(("build-deploy.yml", "preview enable"))
+# Security headers: _headers carries them for every path, the middleware sends the same list,
+# and the CSP stays report-only (enforcing it needs Micky told first).
+_hdr = open(os.path.join(D, "_headers"), encoding="utf-8").read()
+if not _hdr.startswith("/*\n"): bad.append(("_headers", "security block must come first"))
+for _name, _value in [("X-Frame-Options", "DENY"), ("Permissions-Policy", "camera=()"), ("Content-Security-Policy-Report-Only", "frame-ancestors 'none'")]:
+  _line = [l for l in _hdr.split("\n\n")[0].splitlines() if l.strip().startswith(_name + ":")]
+  if not _line or _value not in _line[0]: bad.append(("_headers", "missing " + _name))
+if re.search(r"(?im)^\s*Content-Security-Policy:", _hdr): bad.append(("_headers", "CSP must stay report-only"))
+_sec = subprocess.run(["node", "--input-type=module", "-e", """
+import { SECURITY_HEADERS, headersToAdd } from "./functions/_middleware.js";
+import { readFileSync } from "node:fs";
+const block = readFileSync(process.argv[1], "utf8").split("\\n\\n")[0].split("\\n").slice(1);
+for (const line of block) {
+  const i = line.indexOf(":"); const name = line.slice(0, i).trim(); const value = line.slice(i + 1).trim();
+  if (SECURITY_HEADERS[name] !== value) { console.error("middleware differs: " + name); process.exit(1); }
+}
+if (Object.keys(SECURITY_HEADERS).some((k) => k === "Content-Security-Policy")) { console.error("enforced CSP"); process.exit(1); }
+const fn = headersToAdd("campconditions.au", new Headers());
+if (fn["X-Frame-Options"] !== "DENY" || !fn["Content-Security-Policy-Report-Only"] || fn["X-Robots-Tag"]) { console.error("function page headers"); process.exit(1); }
+const stat = headersToAdd("campconditions.au", new Headers(SECURITY_HEADERS));
+if (Object.keys(stat).length) { console.error("must not duplicate existing headers"); process.exit(1); }
+if (headersToAdd("x.campconditions.pages.dev", new Headers(SECURITY_HEADERS))["X-Robots-Tag"] !== "noindex, nofollow") { console.error("pages.dev noindex"); process.exit(1); }
+""", os.path.join(D, "_headers")], cwd=root, capture_output=True, text=True)
+if _sec.returncode != 0: bad.append(("security headers", (_sec.stderr or _sec.stdout)[-300:]))
 # Build hardening: the Cloudflare token only reaches the deploy step; tools are pinned.
 _deploy_at = wf.find("- name: Deploy to Cloudflare Pages")
 if _deploy_at < 0 or "secrets.CLOUDFLARE_API_TOKEN" in wf[:_deploy_at]: bad.append(("build-deploy.yml", "Cloudflare token must be scoped to the deploy step"))

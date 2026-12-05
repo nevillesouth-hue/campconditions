@@ -179,6 +179,7 @@ export async function readWaitlist(request) {
       states: Array.isArray(states) ? states : (states ? String(states).split(",") : []),
       consent: String(body.consent || ""),
       company: String(body.company || ""),
+      turnstile: String(body["cf-turnstile-response"] || body.turnstile || "").trim(),
     };
   }
   const form = await request.formData();
@@ -188,6 +189,7 @@ export async function readWaitlist(request) {
     states: form.getAll("states"),
     consent: String(form.get("consent") || ""),
     company: String(form.get("company") || ""),
+    turnstile: String(form.get("cf-turnstile-response") || "").trim(),
   };
 }
 

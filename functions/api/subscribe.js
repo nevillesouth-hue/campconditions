@@ -4,6 +4,7 @@
 //   FROM_EMAIL = "CampConditions.au <digest@mail.campconditions.au>", SITE_URL e.g. https://campconditions.au,
 //   RESEND_SEGMENT_ID
 import { makeToken, makeUnsubscribeToken, EMAIL_RE, signupsReady, unsubscribeLink, listUnsubscribeHeaders, chosenStates, heldSignupStates, statePhrase, stateOpen, oneListMode, topicPlan, allSegmentId } from "../_lib/token.js";
+import { verifyTurnstile, tokenFromForm, tokenFromJson, BOT_CHECK_TITLE, BOT_CHECK_MESSAGE } from "../_lib/turnstile.js";
 import { sitePage as page } from "../_lib/page.js";
 
 const soon = () => new Response("Sign-ups open soon", { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
@@ -119,10 +120,11 @@ async function readSignup(request) {
       email: String(body.email || "").trim(),
       states: Array.isArray(states) ? states : (states ? String(states).split(",") : []),
       choosing: body.choose_states,
+      turnstile: tokenFromJson(body),
     };
   }
   const form = await request.formData();
-  return { email: String(form.get("email") || "").trim(), states: form.getAll("states"), choosing: form.get("choose_states") };
+  return { email: String(form.get("email") || "").trim(), states: form.getAll("states"), choosing: form.get("choose_states"), turnstile: tokenFromForm(form) };
 }
 
 export async function onRequestPost({ request, env }) {
@@ -130,6 +132,7 @@ export async function onRequestPost({ request, env }) {
   const signup = await readSignup(request);
   const email = signup.email.toLowerCase();
   if (!EMAIL_RE.test(email)) return page("Check that address", "That doesn't look like an email address.", 400);
+  if (!(await verifyTurnstile(env, signup.turnstile, request)).ok) return page(BOT_CHECK_TITLE, BOT_CHECK_MESSAGE, 403);
   const choosing = String(signup.choosing || "") === "1";
   const choice = signupChoice(signup.states, choosing, env);
   if (!choice.ok && choice.reason === "not_open") {

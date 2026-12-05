@@ -2570,7 +2570,7 @@ def page(path, title, desc, body, extra_ld=(), head="", foot="", on_home=None):
 <link rel="alternate" type="application/json" href="/status.json" title="Campground status feed"><style>{CSS}</style>{head}{''.join(ld(x) for x in extra_ld)}</head><body>
 {banner(on_home, national, own_form=path.startswith("/qld/") and 'id="newsletter"' in body)}
 {FRESH_BAR}
-<main>{body}</main>{footer(shared, show_credits)}{foot}</body></html>"""
+<main>{body}</main>{footer(shared, show_credits)}{foot}{TURNSTILE_JS if any(f in body or f in foot for f in TURNSTILE_FORMS) else ""}</body></html>"""
     h = stamp_local_assets(external_blank(_multi_state(h)))
     fp = os.path.join(OUT, path.lstrip("/"), "index.html") if path.endswith("/") else os.path.join(OUT, path.lstrip("/"))
     os.makedirs(os.path.dirname(fp), exist_ok=True); open(fp, "w", encoding="utf-8").write(h)
@@ -2639,7 +2639,7 @@ def hub_jsonld(path, description, faq_items):
         blocks.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": entities})
     return blocks
 NEWS = """<section class="box" id="newsletter"><h2>__NEWSLETTER_H2__</h2><p>Every Thursday: what's closed, which roads are shut, and what campers are reporting — region by region. We'll email a confirmation link first; you're not on the list until you click it.</p>
-<form id="digest-form" class="signup" action="/api/subscribe" method="post"><label for="digest-email">Your email</label><div class="signup-row"><input id="digest-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email"> <button type="submit">Subscribe</button></div></form>
+<form id="digest-form" class="signup" action="/api/subscribe" method="post" data-js-submit="1" data-bot-check="1"><label for="digest-email">Your email</label><div class="signup-row"><input id="digest-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email"> <button type="submit">Subscribe</button></div></form>
 <div id="digest-note" class="notice" role="alert" aria-live="assertive" tabindex="-1" hidden></div>
 <p class="muted">We'll only use your email to send the CampConditions digest. We never sell or share it. <a href="/unsubscribe/">Unsubscribe any time</a>.</p>
 <p class="muted"><strong>The digests stay free. If they’re useful, you can <a href="/support/">chip in</a>.</strong></p>
@@ -2668,6 +2668,7 @@ document.getElementById("digest-form").addEventListener("submit", async (ev) => 
   note.textContent = "One moment…";
   button.disabled = true;
   try {
+    if (window.ccBotCheck) { try { await window.ccBotCheck(form); } catch (err) {} }
     const res = await fetch("/api/subscribe", { method: "POST", body: new FormData(form), headers: { accept: "text/plain" } });
     const text = (await res.text()).replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim();
     if (res.ok) {
@@ -2677,6 +2678,7 @@ document.getElementById("digest-form").addEventListener("submit", async (ev) => 
       return;
     }
     button.disabled = false;
+    if (window.ccBotReset) window.ccBotReset(form);
     show("err", res.status === 503 ? "Sign-ups open soon." : (text.slice(0, 240) || "Something went wrong. Please try again."));
   } catch (err) {
     button.disabled = false;
@@ -2705,6 +2707,92 @@ document.getElementById("digest-form").addEventListener("submit", async (ev) => 
 })();
 </script>
 </section>"""
+# Cloudflare Turnstile (free) on the three forms that send email. The site key is public.
+# The secret is the TURNSTILE_SECRET_KEY Pages secret and is checked in functions/_lib/turnstile.js.
+TURNSTILE_SITEKEY = os.environ.get("TURNSTILE_SITEKEY", "").strip() or "0x4AAAAAAGgnoLUlwWj-iJBg"
+TURNSTILE_FORMS = ('action="/api/subscribe"', 'action="/api/unsubscribe-request"', 'action="/api/trip-check-waitlist"')
+TURNSTILE_JS = """<script>
+(function () {
+  var KEY = "__TS_KEY__";
+  var SEL = 'form[data-bot-check]';
+  var loading = null;
+  function load() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (loading) return loading;
+    loading = new Promise(function (resolve, reject) {
+      window.ccTurnstileLoaded = function () { resolve(window.turnstile); };
+      var s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=ccTurnstileLoaded";
+      s.async = true;
+      s.onerror = function () { loading = null; reject(new Error("bot check did not load")); };
+      document.head.appendChild(s);
+    });
+    return loading;
+  }
+  function state(form) {
+    if (form._cc) return form._cc;
+    var box = document.createElement("div");
+    box.className = "cc-bot-check";
+    var button = form.querySelector('button[type="submit"],button:not([type])');
+    if (button && button.parentNode) button.parentNode.insertBefore(box, button.nextSibling); else form.appendChild(box);
+    form._cc = { box: box, id: null, token: "", waiters: [] };
+    return form._cc;
+  }
+  function render(form) {
+    var st = state(form);
+    return load().then(function (ts) {
+      if (st.id === null) {
+        st.id = ts.render(st.box, {
+          sitekey: KEY,
+          appearance: "interaction-only",
+          callback: function (token) { st.token = token; st.waiters.splice(0).forEach(function (fn) { fn(token); }); },
+          "expired-callback": function () { st.token = ""; },
+          "error-callback": function () { st.token = ""; }
+        });
+      }
+      return ts;
+    });
+  }
+  window.ccBotCheck = function (form) {
+    var st = state(form);
+    return render(form).then(function () {
+      if (st.token) return st.token;
+      return new Promise(function (resolve) {
+        st.waiters.push(resolve);
+        setTimeout(function () { resolve(st.token || ""); }, 30000);
+      });
+    });
+  };
+  window.ccBotReset = function (form) {
+    var st = form && form._cc;
+    if (!st || st.id === null || !window.turnstile) return;
+    st.token = "";
+    try { window.turnstile.reset(st.id); } catch (err) {}
+  };
+  document.querySelectorAll(SEL).forEach(function (form) {
+    var warm = function () { render(form).catch(function () {}); };
+    form.addEventListener("focusin", warm, { once: true });
+    form.addEventListener("pointerdown", warm, { once: true });
+    if (form.getAttribute("data-js-submit") === "1") return;
+    // Plain-post forms (Trip Check): wait for the bot check, then submit.
+    form.addEventListener("submit", function (ev) {
+      if (form._ccReady) return;
+      ev.preventDefault();
+      var button = form.querySelector('button[type="submit"],button:not([type])');
+      if (button) button.disabled = true;
+      window.ccBotCheck(form).then(function () {
+        form._ccReady = true;
+        if (button) button.disabled = false;
+        if (typeof form.requestSubmit === "function") form.requestSubmit(button || undefined); else form.submit();
+      }, function () {
+        if (button) button.disabled = false;
+        form._ccReady = true;
+        form.submit();
+      });
+    });
+  });
+})();
+</script>""".replace("__TS_KEY__", TURNSTILE_SITEKEY)
 INLINE_SIGNUP_JS = """<script>
 (function () {
   document.querySelectorAll("form.inline-signup").forEach(function (form) {
@@ -2716,6 +2804,7 @@ INLINE_SIGNUP_JS = """<script>
       show("", "One moment\u2026");
       button.disabled = true;
       try {
+        if (window.ccBotCheck) { try { await window.ccBotCheck(form); } catch (err) {} }
         var res = await fetch("/api/subscribe", { method: "POST", body: new FormData(form), headers: { accept: "text/plain" } });
         if (res.ok) {
           show("ok", "Check your email and click the confirmation link. You won't be added until you do.");
@@ -2723,7 +2812,8 @@ INLINE_SIGNUP_JS = """<script>
           return;
         }
         button.disabled = false;
-        show("err", res.status === 503 ? "Sign-ups open soon." : "Please check that address and try again.");
+        if (window.ccBotReset) window.ccBotReset(form);
+        show("err", res.status === 503 ? "Sign-ups open soon." : (res.status === 403 ? "We couldn't confirm the form was sent by a person. Please try again." : "Please check that address and try again."));
       } catch (err) {
         button.disabled = false;
         show("err", "Something went wrong. Please try again.");
@@ -2779,7 +2869,7 @@ def inline_signup(kind, region_name, camp=None):
         sub = e(statecfg.weekend_closures_line(region_name, STATE.get("name") or ""))
         btn = "Sign me up"
     return (f'<section class="inline-signup-box {e(kind)}" aria-label="Email sign-up"><p>{head} {sub}</p>'
-            f'<form class="signup inline-signup" action="/api/subscribe" method="post">{hidden}'
+            f'<form class="signup inline-signup" action="/api/subscribe" method="post" data-js-submit="1" data-bot-check="1">{hidden}'
             f'<label for="{fid}" class="sr-only">Your email</label><div class="signup-row"><input id="{fid}" type="email" name="email" required placeholder="you@example.com" autocomplete="email"> <button type="submit">{btn}</button></div></form>'
             '<div class="notice inline-signup-note" role="status" aria-live="polite" hidden></div>'
             '<p class="muted inline-signup-small">Free. We email a confirmation link first. <a href="/unsubscribe/">Unsubscribe any time</a>.</p>'
@@ -4017,7 +4107,7 @@ page("/unsubscribe/", "Unsubscribe | CampConditions.au", "Unsubscribe from the C
  """<h1>Unsubscribe</h1>
 <p>Every CampConditions email has a one-click unsubscribe link. It works without an account, and you don't need to log in. Open the link in the email and you're off the list.</p>
 <p>Can't find that email? Enter your address and we'll send a fresh one-click link. You stay subscribed until you open it.</p>
-<form id="unsub-form" class="signup box" action="/api/unsubscribe-request" method="post"><label for="unsub-email">Your email</label><div class="signup-row"><input id="unsub-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email"> <button type="submit">Email me an unsubscribe link</button></div></form>
+<form id="unsub-form" class="signup box" action="/api/unsubscribe-request" method="post" data-js-submit="1" data-bot-check="1"><label for="unsub-email">Your email</label><div class="signup-row"><input id="unsub-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email"> <button type="submit">Email me an unsubscribe link</button></div></form>
 <div id="unsub-note" class="notice" role="alert" aria-live="assertive" tabindex="-1" hidden></div>
 <script>
 const preset = new URLSearchParams(location.search).get("e");
@@ -4036,6 +4126,7 @@ document.getElementById("unsub-form").addEventListener("submit", async (ev) => {
     note.scrollIntoView({ behavior: "smooth", block: "center" });
   };
   try {
+    if (window.ccBotCheck) { try { await window.ccBotCheck(form); } catch (err) {} }
     const res = await fetch("/api/unsubscribe-request", { method: "POST", body: new FormData(form), headers: { accept: "text/html" } });
     const text = (await res.text()).replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim();
     if (res.ok) {
@@ -4045,6 +4136,7 @@ document.getElementById("unsub-form").addEventListener("submit", async (ev) => {
       return;
     }
     button.disabled = false;
+    if (window.ccBotReset) window.ccBotReset(form);
     show("err", text.slice(0, 240) || "Something went wrong. Please try again.");
   } catch (err) {
     button.disabled = false;
@@ -4070,7 +4162,7 @@ page("/trip-check/", "Trip Check waitlist | CampConditions.au",
 <li>Season pass: A$24.99 a year</li>
 <li>Founding offer for everyone on this waitlist and current digest subscribers: A$14.99 for the first year</li>
 </ul>
-<form class="signup box trip-form" action="/api/trip-check-waitlist" method="post">
+<form class="signup box trip-form" action="/api/trip-check-waitlist" method="post" data-bot-check="1">
 <div class="sr-only" aria-hidden="true"><input id="trip-company" type="text" name="company" tabindex="-1" autocomplete="off" value=""></div>
 <label for="trip-email">Email</label>
 <div class="signup-row"><input id="trip-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com"></div>

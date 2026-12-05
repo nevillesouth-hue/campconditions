@@ -2309,6 +2309,12 @@ finally:
 if "20 18 * * 1" not in refresh: bad.append(("refresh-osm.yml", "weekly schedule"))
 if "feature/more-sites" in wf or "17 */3 * * *" not in wf: bad.append(("build-deploy.yml", "production schedule"))
 if "CAMPCONDITIONS_ENABLE" in wf: bad.append(("build-deploy.yml", "preview enable"))
+# Build hardening: the Cloudflare token only reaches the deploy step; tools are pinned.
+_deploy_at = wf.find("- name: Deploy to Cloudflare Pages")
+if _deploy_at < 0 or "secrets.CLOUDFLARE_API_TOKEN" in wf[:_deploy_at]: bad.append(("build-deploy.yml", "Cloudflare token must be scoped to the deploy step"))
+if "actions: write" in wf: bad.append(("build-deploy.yml", "actions: write is not needed"))
+if not re.search(r"npx --yes wrangler@\d+\.\d+\.\d+ pages deploy", wf): bad.append(("build-deploy.yml", "wrangler must be pinned to an exact version"))
+if not re.search(r'pip install "osmium==\d+\.\d+\.\d+"', refresh): bad.append(("refresh-osm.yml", "osmium must be pinned to an exact version"))
 nsw_index = os.path.join(D, "nsw", "index.html")
 if os.path.isfile(nsw_index):
   nsw_html = open(nsw_index, encoding="utf-8").read()

@@ -6,7 +6,8 @@ import {
   readTripCheck, signTripCheck, thanksText, tripSecret,
 } from "../functions/_lib/trip-check.js";
 import { onRequestPost } from "../functions/api/trip-check-waitlist.js";
-import { onRequestGet as confirmGet } from "../functions/api/trip-check-confirm.js";
+import { onRequestGet as confirmGet, onRequestPost as confirmPostRaw } from "../functions/api/trip-check-confirm.js";
+const confirmPost = ({ request, env }) => confirmPostRaw({ request: new Request(request.url, { method: "POST" }), env });
 import { onRequestGet as countGet } from "../functions/api/trip-check-count.js";
 
 const failures = [];
@@ -160,11 +161,18 @@ const badHtml = await bad.text();
 check(bad.status === 400 && badHtml.includes("Link not valid") && calls.length === 0, "bad token rejected");
 check(kv.store.size === 0, "bad token stored nothing");
 
-const unsaved = await confirmGet({ request: new Request(link), env: { ...env, TRIPCHECK_KV: undefined } });
+// Opening the link (GET) shows a button and saves nothing.
+const shown = await confirmGet({ request: new Request(link), env });
+const shownHtml = await shown.text();
+check(shown.status === 200 && shownHtml.includes("Confirm my place") && shownHtml.includes('method="post" action="/api/trip-check-confirm?token=') && kv.store.size === 0, "GET shows a button only");
+const badPost = await confirmPost({ request: new Request("https://campconditions.au/api/trip-check-confirm?token=nope"), env });
+check(badPost.status === 400 && kv.store.size === 0, "bad token POST stores nothing");
+
+const unsaved = await confirmPost({ request: new Request(link), env: { ...env, TRIPCHECK_KV: undefined } });
 const unsavedHtml = await unsaved.text();
 check(unsaved.status === 503 && unsavedHtml.includes("couldn't save") && !unsavedHtml.includes("You&#39;re on the waitlist"), "confirm without kv");
 
-const ok = await confirmGet({ request: new Request(link), env });
+const ok = await confirmPost({ request: new Request(link), env });
 const okHtml = await ok.text();
 check(ok.status === 200 && okHtml.includes("You&#39;re on the waitlist") && okHtml.includes(thanksText(email)), "thank you");
 check(kv.store.size === 1 && kv.store.has(email), "stored once by lower-case email");
@@ -173,7 +181,7 @@ check(first.first_name === "José" && first.states.join(",") === "qld,tas" && fi
 first.confirmed_at = "2020-01-01T00:00:00.000Z";
 kv.store.set(email, JSON.stringify(first));
 const againToken = await signTripCheck({ email, first_name: "Ada", states: ["nsw", "vic"] }, secret);
-const again = await confirmGet({
+const again = await confirmPost({
   request: new Request("https://campconditions.au/api/trip-check-confirm?token=" + encodeURIComponent(againToken)),
   env,
 });
@@ -183,7 +191,7 @@ const second = JSON.parse(kv.store.get(email));
 check(second.confirmed_at === "2020-01-01T00:00:00.000Z" && second.first_name === "Ada" && second.states.join(",") === "vic,nsw", "re-join updates the same record");
 
 const otherToken = await signTripCheck({ email: "Bob@Example.com", first_name: "", states: ["sa"] }, secret);
-const other = await confirmGet({
+const other = await confirmPost({
   request: new Request("https://campconditions.au/api/trip-check-confirm?token=" + encodeURIComponent(otherToken)),
   env,
 });

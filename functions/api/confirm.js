@@ -6,7 +6,7 @@
 //   POST  /contacts/{email}/segments/{id}    no body (ALL segment, plus legacy state segments while SIGNUP_WRITE_LEGACY_SEGMENTS=1)
 // A sending-only key can send the confirmation email but cannot create contacts (401 restricted_api_key).
 import { readToken, signupsReady, makeUnsubscribeToken, chosenStates, heldSignupStates, statePhrase, oneListMode, legacySegmentWrite, topicPlan, topicId, allSegmentId, legacySegmentId } from "../_lib/token.js";
-import { sitePage as page } from "../_lib/page.js";
+import { sitePage as page, buttonPage } from "../_lib/page.js";
 import { confirmShareExtras } from "../_lib/share-click.js";
 
 const soon = () => new Response("Sign-ups open soon", { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
@@ -248,10 +248,32 @@ export async function confirmSubscription(env, email, doFetch = fetch, states = 
   return confirmLegacy(env, email, doFetch, states, recordStates);
 }
 
+async function tokenFrom(request) {
+  const fromQuery = new URL(request.url).searchParams.get("token");
+  if (fromQuery) return fromQuery;
+  if (request.method !== "POST") return "";
+  const form = await request.formData().catch(() => null);
+  return String((form && form.get("token")) || "");
+}
+
+// GET only checks the link and shows a button. Nothing is confirmed until the POST.
 export async function onRequestGet({ request, env }) {
   try {
     if (!signupsReady(env)) return soon();
-    const token = new URL(request.url).searchParams.get("token") || "";
+    const token = await tokenFrom(request);
+    const parsed = await readToken(token, env.CONFIRM_SECRET, env);
+    if (!parsed) return page("Link not valid", "That confirmation link is invalid or has expired. Please sign up again.", 400);
+    if (parsed.notOpen) return page("Not open yet", "Those digests are not open. No address was added.", 400);
+    return buttonPage("Confirm your subscription", `Press the button to confirm the free weekly CampConditions.au digest for ${statePhrase(parsed.states)}.`, "Confirm my subscription", "/api/confirm?token=" + encodeURIComponent(token));
+  } catch {
+    return page("Could not confirm", failureMessage(null), 503);
+  }
+}
+
+export async function onRequestPost({ request, env }) {
+  try {
+    if (!signupsReady(env)) return soon();
+    const token = await tokenFrom(request);
     const parsed = await readToken(token, env.CONFIRM_SECRET, env);
     if (!parsed) return page("Link not valid", "That confirmation link is invalid or has expired. Please sign up again.", 400);
     if (parsed.notOpen) return page("Not open yet", "Those digests are not open. No address was added.", 400);

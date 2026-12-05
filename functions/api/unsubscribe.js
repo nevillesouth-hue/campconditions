@@ -1,9 +1,9 @@
-// One-click unsubscribe. GET and POST /api/unsubscribe?e=<email>&t=<HMAC>.
+// Unsubscribe. GET /api/unsubscribe?e=<email>&t=<HMAC> shows a button; POST to the same URL unsubscribes.
 // The token is HMAC-SHA256 of "unsubscribe\n" + the lowercase email, keyed with CONFIRM_SECRET.
 // POST is the RFC 8058 one-click action (List-Unsubscribe-Post: List-Unsubscribe=One-Click).
 // A valid token marks the Resend contact unsubscribed and removes it from RESEND_SEGMENT_ID.
 import { signupsReady, unsubscribeTokenMatches, oneListMode, topicId, TOPIC_ENV } from "../_lib/token.js";
-import { sitePage } from "../_lib/page.js";
+import { sitePage, buttonPage } from "../_lib/page.js";
 import { segmentPath, qldSegmentId } from "./confirm.js";
 
 function failureMessage(result) {
@@ -78,5 +78,21 @@ async function handle(request, env) {
   return sitePage("You're unsubscribed", "You're unsubscribed from the CampConditions.au digest. You won't receive any more weekly emails.");
 }
 
-export function onRequestGet(ctx) { return handle(ctx.request, ctx.env); }
+// GET (opening the emailed link) only checks the link and shows a button.
+// POST does the unsubscribe: the button, and mail apps' RFC 8058 one-click POST
+// (body List-Unsubscribe=One-Click) to the same signed URL.
+async function showButton(request, env) {
+  if (!signupsReady(env)) {
+    return sitePage("Unsubscribe unavailable", 'Unsubscribe isn\'t available just now. Email <a href="mailto:campconditions@outlook.com">campconditions@outlook.com</a> and we\'ll remove you.', 503);
+  }
+  const url = new URL(request.url);
+  const email = url.searchParams.get("e") || "";
+  const token = url.searchParams.get("t") || "";
+  if (!(await unsubscribeTokenMatches(email, token, env.CONFIRM_SECRET))) {
+    return sitePage("Link not valid", 'That unsubscribe link is not valid. <a href="/unsubscribe/">Request a new one</a>.', 400);
+  }
+  return buttonPage("Unsubscribe", "Press the button to unsubscribe from the CampConditions.au digest.", "Unsubscribe me", "/api/unsubscribe" + url.search);
+}
+
+export function onRequestGet(ctx) { return showButton(ctx.request, ctx.env); }
 export function onRequestPost(ctx) { return handle(ctx.request, ctx.env); }

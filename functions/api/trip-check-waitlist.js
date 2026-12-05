@@ -12,6 +12,7 @@ import {
   EMAIL_RE, checkEmailText, cleanName, cleanStates, clientIp, confirmationMessage, kvReady, mailReady,
   normalEmail, rateLimited, readWaitlist, signTripCheck, siteOrigin, tripSecret,
 } from "../_lib/trip-check.js";
+import { verifyTurnstile, BOT_CHECK_TITLE, BOT_CHECK_MESSAGE } from "../_lib/turnstile.js";
 
 function unavailable() {
   return page("Waitlist unavailable", 'The waitlist isn\'t available just now. Email <a href="mailto:campconditions@outlook.com">campconditions@outlook.com</a> and we\'ll note your interest. Nobody has been charged.', 503);
@@ -33,6 +34,7 @@ export async function onRequestPost({ request, env }) {
       return page("Consent needed", "Tick the box to join the waitlist. Nobody has been charged.", 400);
     }
     if (!mailReady(env) || !kvReady(env)) return unavailable();
+    if (!(await verifyTurnstile(env, signup.turnstile, request)).ok) return page(BOT_CHECK_TITLE, BOT_CHECK_MESSAGE + " Nobody has been charged.", 403);
     const first_name = cleanName(signup.first_name);
     const states = cleanStates(signup.states);
     const token = await signTripCheck({ email, first_name, states }, tripSecret(env));

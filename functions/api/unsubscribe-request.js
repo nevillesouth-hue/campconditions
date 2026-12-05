@@ -1,6 +1,7 @@
 // Sends a one-click unsubscribe link to the address the visitor typed. Does not unsubscribe by itself.
 import { EMAIL_RE, makeUnsubscribeToken, signupsReady, unsubscribeLink, listUnsubscribeHeaders } from "../_lib/token.js";
 import { sitePage } from "../_lib/page.js";
+import { verifyTurnstile, tokenFromForm, tokenFromJson, BOT_CHECK_TITLE, BOT_CHECK_MESSAGE } from "../_lib/turnstile.js";
 
 const soon = () => sitePage("Unsubscribe unavailable", 'Unsubscribe isn\'t available just now. Email <a href="mailto:campconditions@outlook.com">campconditions@outlook.com</a> and we\'ll remove you.', 503);
 
@@ -8,16 +9,18 @@ async function readEmail(request) {
   const type = request.headers.get("content-type") || "";
   if (type.includes("application/json")) {
     const body = await request.json().catch(() => ({}));
-    return String(body.email || "").trim();
+    return { email: String(body.email || "").trim(), turnstile: tokenFromJson(body) };
   }
   const form = await request.formData();
-  return String(form.get("email") || "").trim();
+  return { email: String(form.get("email") || "").trim(), turnstile: tokenFromForm(form) };
 }
 
 export async function onRequestPost({ request, env }) {
   if (!signupsReady(env)) return soon();
-  const email = (await readEmail(request)).toLowerCase();
+  const sent = await readEmail(request);
+  const email = sent.email.toLowerCase();
   if (!EMAIL_RE.test(email)) return sitePage("Check that address", "That doesn't look like an email address.", 400);
+  if (!(await verifyTurnstile(env, sent.turnstile, request)).ok) return sitePage(BOT_CHECK_TITLE, BOT_CHECK_MESSAGE, 403);
   const site = String(env.SITE_URL).replace(/\/$/, "");
   const token = await makeUnsubscribeToken(email, env.CONFIRM_SECRET);
   const link = unsubscribeLink(site, email, token);

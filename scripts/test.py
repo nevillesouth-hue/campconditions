@@ -868,6 +868,22 @@ pages_robots = subprocess.run(["node", os.path.join(root, "scripts", "test_pages
 if pages_robots.returncode != 0: bad.append(("pages robots", (pages_robots.stderr or pages_robots.stdout)[-500:]))
 back_js = subprocess.run(["node", os.path.join(root, "scripts", "test_back.mjs")], cwd=root, capture_output=True, text=True)
 if back_js.returncode != 0: bad.append(("back link", (back_js.stderr or back_js.stdout)[-500:]))
+turnstile_js = subprocess.run(["node", os.path.join(root, "scripts", "test_turnstile.mjs")], cwd=root, capture_output=True, text=True)
+if turnstile_js.returncode != 0: bad.append(("turnstile", (turnstile_js.stderr or turnstile_js.stdout)[-500:]))
+# Every built page with an email-sending form also carries the Turnstile loader.
+_ts_forms = ('action="/api/subscribe"', 'action="/api/unsubscribe-request"', 'action="/api/trip-check-waitlist"')
+_ts_pages = _ts_missing = 0
+for _r, _, _fs in os.walk(D):
+  if draft_dir(_r): continue
+  for _f in _fs:
+    if not _f.endswith(".html"): continue
+    _t = open(os.path.join(_r, _f), encoding="utf-8").read()
+    if any(_x in _t for _x in _ts_forms):
+      _ts_pages += 1
+      if "window.ccBotCheck" not in _t or "challenges.cloudflare.com/turnstile/v0/api.js" not in _t:
+        _ts_missing += 1
+        if _ts_missing <= 3: bad.append(("turnstile loader missing", os.path.join(_r, _f)[len(D):]))
+if _ts_pages < 3: bad.append(("turnstile", "too few form pages", _ts_pages))
 _BACK_MARK = '<p class="camp-back" id="camp-back" hidden><a class="back-map" href=""></a></p>'
 _back_names_path = os.path.join(D, "back-names.json")
 _back_script_path = os.path.join(D, "back.js")

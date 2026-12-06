@@ -58,6 +58,7 @@ REST_BLURB = ("Rest areas Main Roads WA lists as 24-hour stops. Main Roads says 
 REST_STATUS = "Check signs on arrival"
 CAMP_STATUS = "Check before you go"
 STATION_PRODUCT = "shire_listed_station_camp"
+LEASED_PRODUCT = "council_confirmed_leased_park"
 STATION_TYPE_LINE = "Station-managed camp, listed by the shire"
 STATION_NOTE = "Managed by a station, not the shire. Check with operator before you go."
 ROAD_RADIUS_KM = 20
@@ -162,7 +163,7 @@ def load_camps(seen=None, path=None):
         product = (row.get("product_class") or "").strip()
         camp = _blank_camp(_unique_slug(name, seen, ident), ident, name, lat, lon, CAMP_REGION)
         camp.update({
-            "category": "Camping area" if product == STATION_PRODUCT else "Council park",
+            "category": "Camping area" if product == STATION_PRODUCT else ("Council park (leased)" if product == LEASED_PRODUCT else "Council park"),
             "wa_kind": "camp",
             "wa_council_checked": product.startswith("council_confirmed"),
             "wa_station_managed": product == STATION_PRODUCT,
@@ -179,6 +180,8 @@ def load_camps(seen=None, path=None):
         })
         if product == STATION_PRODUCT:
             camp["wa_type_line"] = STATION_TYPE_LINE
+        elif product == LEASED_PRODUCT:
+            camp["wa_type_line"] = "Council park (leased)"
         elif product.endswith("caravan_park"):
             camp["wa_type_line"] = "Council caravan park"
         else:

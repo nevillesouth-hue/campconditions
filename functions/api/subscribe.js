@@ -69,25 +69,31 @@ export function confirmationMessage(site, link, unsubscribeUrl, states = ["vic"]
   const picked = chosenStates(states, env);
   const where = statePhrase(picked.length ? picked : ["vic"]);
   const address = String(email || "").trim();
-  const ask = address
-    ? `Please confirm you'd like updates sent to ${address}.`
-    : "Please confirm you'd like these updates.";
-  const safeLink = esc(link);
+  const opener = address
+    ? `Someone, hopefully you, asked for the weekly CampConditions digest for ${where}, sent to ${address}.`
+    : `Someone, hopefully you, asked for the weekly CampConditions digest for ${where}.`;
+  const what = "CampConditions is a short Thursday email about campgrounds in the states you choose. Each week it covers weekend weather, fire danger, and official camp closures we know about, drawn from official sources. You'll get one email a week for those states, usually on Thursday morning in Australia. It's a brief read: what's changed, what's closed, and what the weather and fire danger look like for the coming weekend. Conditions can change from one day to the next, so we still ask you to check with the land manager before you travel.";
+  const action = "If this was you, use the button below to confirm you'd like those updates. You won't be added to the list until you do, and the link expires in 48 hours.";
+  const fallback = "If the button does not work, copy this link into your browser:";
+  const ignore = "If this wasn't you, you can ignore this email. You won't be added, and you won't hear from us again about this request.";
   const style = "font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#222222;";
+  const small = "font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#666666;";
+  const safeLink = esc(link);
   const button = `<a href="${safeLink}" style="display:inline-block;background:#2f5d3a;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;line-height:20px;text-decoration:none;padding:12px 22px;border-radius:8px;">Confirm my subscription</a>`;
   const html = `<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><title>Confirm your CampConditions.au digest</title></head>
 <body style="margin:0;background:#fbfaf6;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;padding:8px 24px 24px;">
-<tr><td style="padding-top:16px;"><img src="https://campconditions.au/assets/brand/logo-160.png" width="77" height="77" alt="CampConditions.au" style="display:block;border:0;"></td></tr>
+<tr><td style="padding-top:16px;"><img src="https://campconditions.au/assets/brand/logo-160.png" width="56" height="56" alt="CampConditions.au" style="display:block;border:0;"></td></tr>
 <tr><td style="${style}font-size:22px;line-height:28px;font-weight:bold;color:#2f5d3a;padding-top:8px;">CampConditions.au</td></tr>
-<tr><td style="${style}padding-top:16px;">${esc(ask)}</td></tr>
-<tr><td style="${style}padding-top:8px;">Confirm you want the free weekly CampConditions.au digest for ${esc(where)}.</td></tr>
+<tr><td style="${style}padding-top:16px;">${esc(opener)}</td></tr>
+<tr><td style="${style}padding-top:8px;">${esc(what)}</td></tr>
+<tr><td style="${style}padding-top:16px;">${esc(action)}</td></tr>
 <tr><td style="padding-top:16px;">${button}</td></tr>
-<tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#666666;padding-top:12px;">If the button does not work, copy this link into your browser:<br><a href="${safeLink}" style="color:#2f5d3a;word-break:break-all;">${safeLink}</a></td></tr>
-<tr><td style="${style}padding-top:8px;">This link expires in 48 hours. If you didn't ask for this, you can ignore it — you won't be added until you click.</td></tr>
-<tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#666666;padding-top:24px;">CampConditions.au<br><a href="${esc(privacy)}" style="color:#666666;">Privacy</a><br><a href="${esc(unsub)}" style="color:#666666;">Unsubscribe</a></td></tr>
+<tr><td style="${small}padding-top:12px;">${esc(fallback)}<br><a href="${safeLink}" style="color:#2f5d3a;word-break:break-all;">${safeLink}</a></td></tr>
+<tr><td style="${style}padding-top:16px;">${esc(ignore)}</td></tr>
+<tr><td style="${small}padding-top:24px;">CampConditions.au<br><a href="${esc(privacy)}" style="color:#666666;">Privacy</a><br><a href="${esc(unsub)}" style="color:#666666;">Unsubscribe</a></td></tr>
 </table></td></tr></table></body></html>`;
-  const text = `${ask}\n\nConfirm you want the free weekly CampConditions.au digest for ${where}.\n\nConfirm my subscription:\n${link}\n\nThis link expires in 48 hours. If you didn't ask for this, ignore this email.\n\nCampConditions.au\nPrivacy: ${privacy}\nUnsubscribe: ${unsub}\n`;
+  const text = `${opener}\n\n${what}\n\n${action}\n\nConfirm my subscription:\n${link}\n\n${fallback}\n${link}\n\n${ignore}\n\nCampConditions.au\nPrivacy: ${privacy}\nUnsubscribe: ${unsub}\n`;
   return { html, text, headers: listUnsubscribeHeaders(unsub) };
 }
 

@@ -2436,7 +2436,7 @@ if os.path.isfile(nsw_index):
   nt_n = sum(str(p.get("url", "")).startswith("/nt/camp/") for p in home_map_pts)
   wa_n = sum(str(p.get("url", "")).startswith("/wa/camp/") for p in home_map_pts)
   if nt_n != 97: bad.append(("/", f"nt map points {nt_n}"))
-  if os.path.isdir(os.path.join(D, "wa")) and wa_n != 109: bad.append(("/", f"wa map points {wa_n}"))
+  if os.path.isdir(os.path.join(D, "wa")) and wa_n != 121: bad.append(("/", f"wa map points {wa_n}"))
   if vic_n != len(vic_feed) or nsw_n < 1 or vic_n + nsw_n + qld_n + sa_n + tas_n + nt_n + wa_n != len(home_map_pts) or (qld_n > 0) != os.path.isdir(os.path.join(D, "qld")) or (sa_n > 0) != os.path.isdir(os.path.join(D, "sa")) or (tas_n > 0) != os.path.isdir(os.path.join(D, "tas")) or (wa_n > 0) != os.path.isdir(os.path.join(D, "wa")): bad.append(("/", f"national points {vic_n}+{nsw_n}+{qld_n}+{sa_n}+{tas_n}+{nt_n}+{wa_n}"))
   if any(p.get("stateName") not in ("Victoria", "New South Wales", "Queensland", "South Australia", "Tasmania", "Northern Territory", "Western Australia") for p in home_map_pts): bad.append(("/", "stateName"))
   if any(p.get("stateName") != "Victoria" for p in vic_pts): bad.append(("/vic/", "stateName on combined build"))

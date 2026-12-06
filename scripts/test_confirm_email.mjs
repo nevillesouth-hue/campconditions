@@ -70,9 +70,10 @@ if (noEmail.text.includes("sent to")) fail("no-email must omit sent to");
 
 import { confirmReplyTo, confirmationSendBody, onRequestPost } from "../functions/api/subscribe.js";
 
-if (confirmReplyTo() !== "" || confirmReplyTo({}) !== "" || confirmReplyTo({ CONFIRM_REPLY_TO: "" }) !== "") fail("reply-to off when unset");
-if (confirmReplyTo({ CONFIRM_REPLY_TO: "not-an-email" }) !== "") fail("reply-to off when invalid");
-if (confirmReplyTo({ CONFIRM_REPLY_TO: "campconditions@outlook.com" }) !== "campconditions@outlook.com") fail("reply-to on when valid");
+if (confirmReplyTo() !== "campconditions@outlook.com" || confirmReplyTo({}) !== "campconditions@outlook.com" || confirmReplyTo({ CONFIRM_REPLY_TO: "" }) !== "campconditions@outlook.com") fail("reply-to defaults when unset");
+if (confirmReplyTo({ CONFIRM_REPLY_TO: "not-an-email" }) !== "campconditions@outlook.com") fail("reply-to defaults when invalid");
+if (confirmReplyTo({ CONFIRM_REPLY_TO: "campconditions@outlook.com" }) !== "campconditions@outlook.com") fail("reply-to keeps the default when set to it");
+if (confirmReplyTo({ CONFIRM_REPLY_TO: "other@example.com" }) !== "other@example.com") fail("CONFIRM_REPLY_TO overrides the default");
 
 const baseSend = {
   from: "CampConditions.au <digest@mail.campconditions.au>",
@@ -82,13 +83,13 @@ const baseSend = {
   text: m.text,
   headers: m.headers,
 };
-const offBody = confirmationSendBody({ ...baseSend, replyTo: confirmReplyTo({}) });
-if ("reply_to" in offBody) fail("payload must omit reply_to when the toggle is off");
-if (offBody.from !== baseSend.from || offBody.subject !== baseSend.subject) fail("from and subject must stay the same");
-if (offBody.headers["List-Unsubscribe"] !== m.headers["List-Unsubscribe"]) fail("headers must stay the same");
-const onBody = confirmationSendBody({ ...baseSend, replyTo: confirmReplyTo({ CONFIRM_REPLY_TO: "campconditions@outlook.com" }) });
-if (onBody.reply_to !== "campconditions@outlook.com") fail("payload reply_to when toggle is on");
-if (onBody.from !== baseSend.from || onBody.subject !== baseSend.subject) fail("from and subject must stay the same with reply-to");
+const defaultBody = confirmationSendBody({ ...baseSend, replyTo: confirmReplyTo({}) });
+if (defaultBody.reply_to !== "campconditions@outlook.com") fail("payload uses the default reply_to");
+if (defaultBody.from !== baseSend.from || defaultBody.subject !== baseSend.subject) fail("from and subject must stay the same");
+if (defaultBody.headers["List-Unsubscribe"] !== m.headers["List-Unsubscribe"]) fail("headers must stay the same");
+const overrideBody = confirmationSendBody({ ...baseSend, replyTo: confirmReplyTo({ CONFIRM_REPLY_TO: "other@example.com" }) });
+if (overrideBody.reply_to !== "other@example.com") fail("payload reply_to when override is set");
+if (overrideBody.from !== baseSend.from || overrideBody.subject !== baseSend.subject) fail("from and subject must stay the same with override");
 
 const sendEnv = {
   RESEND_API_KEY: "test",
@@ -119,10 +120,10 @@ async function postedPayload(env) {
 }
 
 const without = await postedPayload(sendEnv);
-if (!without || "reply_to" in without) fail("send omits reply_to when CONFIRM_REPLY_TO is unset");
-if (without.from !== sendEnv.FROM_EMAIL || without.subject !== "Confirm your CampConditions.au digest") fail("from/subject unchanged without reply-to");
+if (!without || without.reply_to !== "campconditions@outlook.com") fail("send uses default reply_to when CONFIRM_REPLY_TO is unset");
+if (without.from !== sendEnv.FROM_EMAIL || without.subject !== "Confirm your CampConditions.au digest") fail("from/subject unchanged with default reply-to");
 if (!without.headers || without.headers["List-Unsubscribe-Post"] !== "List-Unsubscribe=One-Click") fail("List-Unsubscribe headers still sent");
 
-const withReply = await postedPayload({ ...sendEnv, CONFIRM_REPLY_TO: "campconditions@outlook.com" });
-if (!withReply || withReply.reply_to !== "campconditions@outlook.com") fail("send includes reply_to when toggle is on");
-if (withReply.from !== sendEnv.FROM_EMAIL || withReply.subject !== "Confirm your CampConditions.au digest") fail("from/subject unchanged with reply-to");
+const withReply = await postedPayload({ ...sendEnv, CONFIRM_REPLY_TO: "other@example.com" });
+if (!withReply || withReply.reply_to !== "other@example.com") fail("send uses CONFIRM_REPLY_TO override");
+if (withReply.from !== sendEnv.FROM_EMAIL || withReply.subject !== "Confirm your CampConditions.au digest") fail("from/subject unchanged with override");

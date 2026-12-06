@@ -3,9 +3,9 @@
 //   RESEND_API_KEY (secret), CONFIRM_SECRET (secret, long random string),
 //   FROM_EMAIL = "CampConditions.au <digest@mail.campconditions.au>", SITE_URL e.g. https://campconditions.au,
 //   RESEND_SEGMENT_ID
-// Optional, off by default: CONFIRM_REPLY_TO (a valid email). When set, confirmation
-// emails include a Reply-To header. Leave it unset in Pages until Nev approves the
-// sender wording. If approved, the address to use is campconditions@outlook.com.
+// Confirmation emails set Reply-To to campconditions@outlook.com by default.
+// Optional override: CONFIRM_REPLY_TO (a valid email). Invalid or unset values
+// keep the default. No Pages setting is required for the default address.
 import { makeToken, makeUnsubscribeToken, EMAIL_RE, signupsReady, unsubscribeLink, listUnsubscribeHeaders, chosenStates, heldSignupStates, statePhrase, stateOpen, oneListMode, topicPlan, allSegmentId } from "../_lib/token.js";
 import { verifyTurnstile, tokenFromForm, tokenFromJson, BOT_CHECK_TITLE, BOT_CHECK_MESSAGE } from "../_lib/turnstile.js";
 import { sitePage as page } from "../_lib/page.js";
@@ -66,11 +66,13 @@ export function signupChoice(rawStates, choosing, env) {
   return { ok: true, states: picked, explicit: true, enrol: picked, reason: "" };
 }
 
-// Reply-To is omitted unless CONFIRM_REPLY_TO is a valid email. This is a toggle so
-// the header can be dropped without changing the message copy.
+// Reply-To defaults to campconditions@outlook.com. CONFIRM_REPLY_TO overrides it
+// when it is a valid email; otherwise the default is kept.
+export const DEFAULT_CONFIRM_REPLY_TO = "campconditions@outlook.com";
+
 export function confirmReplyTo(env) {
   const raw = String((env && env.CONFIRM_REPLY_TO) || "").trim();
-  return EMAIL_RE.test(raw) ? raw : "";
+  return EMAIL_RE.test(raw) ? raw : DEFAULT_CONFIRM_REPLY_TO;
 }
 
 export function confirmationSendBody({ from, to, subject, html, text, headers, replyTo }) {

@@ -886,6 +886,8 @@ back_js = subprocess.run(["node", os.path.join(root, "scripts", "test_back.mjs")
 if back_js.returncode != 0: bad.append(("back link", (back_js.stderr or back_js.stdout)[-500:]))
 turnstile_js = subprocess.run(["node", os.path.join(root, "scripts", "test_turnstile.mjs")], cwd=root, capture_output=True, text=True)
 if turnstile_js.returncode != 0: bad.append(("turnstile", (turnstile_js.stderr or turnstile_js.stdout)[-500:]))
+states_merge_js = subprocess.run(["node", os.path.join(root, "scripts", "test_states_merge.mjs")], cwd=root, capture_output=True, text=True)
+if states_merge_js.returncode != 0: bad.append(("states merge", (states_merge_js.stderr or states_merge_js.stdout)[-500:]))
 # Every built page with an email-sending form also carries the Turnstile loader.
 _ts_forms = ('action="/api/subscribe"', 'action="/api/unsubscribe-request"', 'action="/api/trip-check-waitlist"')
 _ts_pages = _ts_missing = 0

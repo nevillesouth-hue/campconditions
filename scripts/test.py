@@ -561,20 +561,16 @@ const src = readFileSync("./functions/api/confirm.js", "utf8");
 if (src.includes(", 502)") || src.includes("status: 502")) { console.error("still returns 502"); process.exit(1); }
 const envWithSecret = { ...env, CONFIRM_SECRET: "test-secret", FROM_EMAIL: "CampConditions.au <digest@mail.campconditions.au>", SITE_URL: "https://campconditions.au" };
 const calls2 = [];
-let contactPosts = 0;
 const mock2 = async (url, init) => {
   calls2.push({ url, method: init.method, body: init.body });
-  if (url.endsWith("/contacts") && init.method === "POST") {
-    contactPosts += 1;
-    if (contactPosts === 1) return new Response(JSON.stringify({ name: "validation_error" }), { status: 422 });
-    return new Response(JSON.stringify({ id: "c1" }), { status: 201 });
-  }
+  if (url.endsWith("/contacts") && init.method === "POST") return new Response(JSON.stringify({ id: "c1" }), { status: 201 });
   if (url.endsWith("/segments/" + segment)) return new Response(JSON.stringify({ id: segment }), { status: 200 });
   if (url.endsWith("/topics") && init.method === "PATCH") return new Response(JSON.stringify({ id: "c1" }), { status: 200 });
   return new Response("no", { status: 500 });
 };
-const retried = await confirmSubscription(envWithSecret, email, mock2);
-if (!retried.ok || calls2.length !== 4 || !calls2[0].body.includes("unsubscribe_token") || calls2[1].body.includes("unsubscribe_token")) process.exit(1);
+const created = await confirmSubscription(envWithSecret, email, mock2);
+const createBody = String((calls2.find((c) => c.method === "POST" && String(c.url).endsWith("/contacts")) || {}).body || "");
+if (!created.ok || createBody.includes("unsubscribe_token") || createBody.includes('"properties"')) process.exit(1);
 import { makeToken, readToken } from "./functions/_lib/token.js";
 const oldToken = await makeToken(email, "test-secret");
 const oldRead = await readToken(oldToken, "test-secret");

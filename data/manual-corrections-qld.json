@@ -236,7 +236,8 @@
   "description": "Council park where camping is allowed for 24 hours. Dump point at Apex Park, Allora.",
   "source_url": "https://www.sdrc.qld.gov.au/living-here/parks-sports-recreation/camping/caravan-camping-information",
   "needs_review": false,
-  "checked_date": "2026-11-03"
+  "checked_date": "2026-11-03",
+  "website": "https://www.sdrc.qld.gov.au/living-here/parks-sports-recreation/caravan-camping-information"
  },
  "w1376900615": {
   "name": "Leyburn Sports Grounds",
@@ -247,7 +248,8 @@
   "description": "Council park camping at Leyburn Sports Grounds, Tummaville Rd, 72 hours maximum; dump point.",
   "source_url": "https://www.sdrc.qld.gov.au/living-here/parks-sports-recreation/camping/caravan-camping-information",
   "needs_review": false,
-  "checked_date": "2026-11-03"
+  "checked_date": "2026-11-03",
+  "website": "https://www.sdrc.qld.gov.au/living-here/parks-sports-recreation/caravan-camping-information"
  },
  "n1811179388": {
   "name": "Jim Mitchell Park, Dalveen",
@@ -259,7 +261,8 @@
   "description": "24-hour caravan stopover with toilet, picnic tables, shelters and dump point.",
   "source_url": "https://www.sdrc.qld.gov.au/our-region/parks---open-spaces/regional-parks",
   "needs_review": false,
-  "checked_date": "2026-11-03"
+  "checked_date": "2026-11-03",
+  "website": "https://www.sdrc.qld.gov.au/living-here/parks-sports-recreation/caravan-camping-information"
  },
  "n316607779": {
   "name": "Washpool Reserve Camping Area, Leslie Dam",
@@ -273,7 +276,8 @@
   "description": "34 powered and 46 unpowered sites incl. drive-through sites at Leslie Dam; max 7 nights. Book with the caretaker, 12pm-5pm.",
   "source_url": "https://www.sdrc.qld.gov.au/living-here/parks-sports-recreation/caravan-camping-information/washpool-reserve-camping-area",
   "needs_review": false,
-  "checked_date": "2026-11-03"
+  "checked_date": "2026-11-03",
+  "website": "https://www.sdrc.qld.gov.au/living-here/parks-sports-recreation/caravan-camping-information/washpool-reserve-camping-area"
  },
  "n11932150843": {
   "name": "Allora Showgrounds",
@@ -4362,5 +4366,13 @@
   "lat": -27.12272,
   "lon": 152.551248,
   "new": true
+ },
+ "w187997563": {
+  "checked_date": "2026-12-06",
+  "website": "https://www.lockyervalley.qld.gov.au/our-region/facilities/showgrounds"
+ },
+ "w204787966": {
+  "checked_date": "2026-12-06",
+  "website": "https://www.goldcoast.qld.gov.au/Services/Venues-facilities/Find-an-event-site/Major-outdoor-event-sites/Mudgeeraba-Showgrounds-event-site"
  }
 }

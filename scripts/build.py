@@ -4699,10 +4699,10 @@ def fire_season_page():
     """Static explainer. Rules are the ones read from the linked official pages.
     No live rating or warning text is copied here. Not added to the nav."""
     desc = ("How fire danger ratings and Total Fire Bans affect camping in Victoria, New South Wales, "
-            "Queensland, South Australia and Tasmania. Links to the official sources.")
+            "Queensland, South Australia, Tasmania, the Northern Territory and Western Australia. Links to the official sources.")
     body = """<h1>Fire season</h1>
 <div class="warn"><strong>Not an official warning service.</strong> Check the official sources linked on each page before you travel. In an emergency call <a href="tel:000">000</a>.</div>
-<p>This page is for campers in Victoria, New South Wales, Queensland, South Australia and Tasmania. It explains fire danger ratings and Total Fire Bans. It does not list today's ratings or warnings.</p>
+<p>This page is for campers in Victoria, New South Wales, Queensland, South Australia, Tasmania, the Northern Territory and Western Australia. It explains fire danger ratings and Total Fire Bans. It does not list today's ratings or warnings.</p>
 <p>Ratings and bans change. Check the official source on the day you travel, including the morning you leave.</p>
 <h2>Fire danger ratings</h2>
 <p>The <a href="https://www.afdrs.com.au/">Australian Fire Danger Rating System</a> is used across Australia. A rating describes how dangerous a fire could be if one started. The <a href="https://www.cfs.sa.gov.au/warnings-restrictions/restrictions/total-fire-bans-ratings/">SA Country Fire Service</a> says it is not a prediction that a bushfire will start. The same four levels are used in every state.</p>
@@ -4735,6 +4735,10 @@ def fire_season_page():
 <p>The <a href="https://www.fire.tas.gov.au/about/rules-during-fire-permit-periods-and-total-fire-bans/">Tasmania Fire Service</a> says that during a Total Fire Ban you are not allowed to light any fires outside. A campfire or bonfire is not allowed. An electric or gas barbecue is allowed only when the conditions on that page are met. Fire use is also subject to park and reserve restrictions.</p>
 <p>Outside a Total Fire Ban, a Fire Permit Period can apply to a council area, a region, or the whole state. Campfires then have conditions on the same TFS page.</p>
 <p>A Total Fire Ban can cover a council area, a region, or the whole state. Current bans: <a href="https://www.fire.tas.gov.au/total-fire-bans-fire-permits-burn-registrations/">Tasmania Fire Service Total Fire Bans</a>. Warnings: <a href="https://alert.tas.gov.au/">TasALERT</a>. TFS Information Line <a href="tel:1800000699">1800 000 699</a>.</p>
+<h3>Northern Territory</h3>
+<p>This site does not show a fire danger rating for Northern Territory camps. Check <a href="https://www.pfes.nt.gov.au/fire-and-rescue-service">NT Fire and Rescue</a> before you travel.</p>
+<h3>Western Australia</h3>
+<p>This site does not show a fire danger rating for Western Australia camps. Check <a href="https://www.emergency.wa.gov.au/">EmergencyWA</a> for fire danger ratings and total fire bans before you travel.</p>
 <h2>How this site shows fire information</h2>
 <p>Camp pages do not copy incident warnings. What they show depends on the state.</p>
 <ul>
@@ -4743,11 +4747,13 @@ def fire_season_page():
 <li><strong>Queensland.</strong> The camp page shows the Bureau of Meteorology fire danger rating for that camp's Queensland fire weather district. Local fire bans are not copied. The page links to the Queensland Fire Department.</li>
 <li><strong>South Australia.</strong> The camp page links to the SA Country Fire Service. It does not show a district rating.</li>
 <li><strong>Tasmania.</strong> The camp page links to the Tasmania Fire Service and TasALERT. It does not show a rating.</li>
+<li><strong>Northern Territory.</strong> The camp page links to NT Fire and Rescue. It does not show a rating.</li>
+<li><strong>Western Australia.</strong> The camp page links to EmergencyWA. It does not show a rating.</li>
 </ul>
 <h3>No fire district mapped</h3>
 <p>Some camps in Victoria, New South Wales and Queensland are outside every official district. That is often an offshore island. Those pages say <strong>No fire district mapped</strong>.</p>
 <p>That sentence is not a fire danger rating. Do not read it as No Rating. This site uses the words No Rating only when the agency published that rating for the camp's district.</p>
-<p>A camp within 1 kilometre of a district boundary can show the nearest official district. The page says it is the nearest district. South Australia and Tasmania camp pages do not use the "No fire district mapped" sentence. They link out, as above.</p>
+<p>A camp within 1 kilometre of a district boundary can show the nearest official district. The page says it is the nearest district. South Australia, Tasmania, the Northern Territory and Western Australia camp pages do not use the "No fire district mapped" sentence. They link out, as above.</p>
 <h2>Official sources</h2>
 <p>Use these pages for the day you travel. This site does not republish them.</p>
 <ul>
@@ -4758,6 +4764,8 @@ def fire_season_page():
 <li>Queensland: <a href="https://www.fire.qld.gov.au/safety-education/using-fire-outdoors/fire-bans-and-restrictions">QFD fire bans and restrictions</a>, <a href="https://reg.bom.gov.au/qld/forecasts/fire-danger-ratings.shtml">Bureau of Meteorology Queensland fire danger ratings</a></li>
 <li>South Australia: <a href="https://www.cfs.sa.gov.au/warnings-restrictions/restrictions/total-fire-bans-ratings/">CFS Total Fire Bans and ratings</a>, <a href="https://www.cfs.sa.gov.au/warnings-restrictions/restrictions/what-can-i-do/">What can I do?</a></li>
 <li>Tasmania: <a href="https://www.fire.tas.gov.au/total-fire-bans-fire-permits-burn-registrations/">TFS Total Fire Bans</a>, <a href="https://www.fire.tas.gov.au/about/rules-during-fire-permit-periods-and-total-fire-bans/">rules during a Total Fire Ban</a>, <a href="https://alert.tas.gov.au/">TasALERT</a></li>
+<li>Northern Territory: <a href="https://www.pfes.nt.gov.au/fire-and-rescue-service">NT Fire and Rescue</a></li>
+<li>Western Australia: <a href="https://www.emergency.wa.gov.au/">EmergencyWA</a></li>
 </ul>
 <p class="muted">See also: <a href="/summer/">Summer Camp Check Kit</a> · <a href="/faq/">FAQ</a> · <a href="/about-the-data/">About the data</a></p>"""
     webpage = {"@context": "https://schema.org", "@type": "WebPage", "name": "Fire season",

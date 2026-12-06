@@ -35,16 +35,7 @@ DIST = os.path.join(ROOT, "dist")
 # written up. When a gap is fixed, delete its line. A line for a gap that is
 # already fixed only prints a note, so a copy fix never blocks a deploy.
 KNOWN_GAPS = {
-    ("fire-season-meta-description", "nt"): "fire-season meta description names only VIC, NSW, QLD, SA, TAS",
-    ("fire-season-meta-description", "wa"): "fire-season meta description names only VIC, NSW, QLD, SA, TAS",
-    ("fire-season-intro", "nt"): "fire-season intro sentence names only VIC, NSW, QLD, SA, TAS",
-    ("fire-season-intro", "wa"): "fire-season intro sentence names only VIC, NSW, QLD, SA, TAS",
-    ("fire-season-state-sections", "nt"): "fire-season has no Northern Territory section or source list",
-    ("fire-season-state-sections", "wa"): "fire-season has no Western Australia section or source list",
-    ("summer-kit-pdf-email-line", "nt"): "Summer Camp Check Kit PDF says the email covers VIC, NSW and QLD for now",
-    ("summer-kit-pdf-email-line", "sa"): "Summer Camp Check Kit PDF says the email covers VIC, NSW and QLD for now",
-    ("summer-kit-pdf-email-line", "tas"): "Summer Camp Check Kit PDF says the email covers VIC, NSW and QLD for now",
-    ("summer-kit-pdf-email-line", "wa"): "Summer Camp Check Kit PDF says the email covers VIC, NSW and QLD for now",
+    # No known gaps. Add a commented (place id, slug) line only for a gap Nev has not approved a fix for.
 }
 
 

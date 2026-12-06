@@ -29,8 +29,12 @@ const env = {
   SIGNUP_OPEN_TAS: "1",
 };
 
-// existing: null for a new contact (POST /contacts succeeds), else
-// { property, opted: [slugs], propertyShape: "string" | "object" | "none" } for a 409 contact.
+// existing: null for a new contact, else
+// { property, opted: [slugs], propertyShape: "string" | "object" | "none" } for an existing one.
+// Resend's POST /contacts is an upsert: for an existing email it answers 201 with the existing id,
+// not 409 (seen in the Resend API log on 6 Dec 2026). That is the default here. opts.create409 keeps
+// the older 409 answer so both shapes stay covered. The properties in a create body are never applied
+// by the fake, as with Resend: only the PATCH writes `states`.
 function fakeResend(existing, opts = {}) {
   const calls = [];
   let getCount = 0;
@@ -39,9 +43,17 @@ function fakeResend(existing, opts = {}) {
     calls.push(call);
     const u = call.url.replace("https://api.resend.com", "");
     if (call.method === "POST" && u === "/contacts") {
-      return existing ? new Response("{}", { status: 409 }) : new Response(JSON.stringify({ id: "c1" }), { status: 201 });
+      if (opts.create422First && !calls.some((c) => c !== call && c.method === "POST" && c.url.endsWith("/contacts"))) {
+        return new Response(JSON.stringify({ name: "validation_error", message: "One or more properties do not exist" }), { status: 422 });
+      }
+      if (existing && opts.create409) return new Response("{}", { status: 409 });
+      return new Response(JSON.stringify({ id: "c1", object: "contact" }), { status: 201 });
+    }
+    if (call.method === "PATCH" && opts.patch429 && u === "/contacts/" + encodeURIComponent(email) && String(call.body || "").includes('"states"') && opts.patch429.n-- > 0) {
+      return new Response("{}", { status: 429 });
     }
     if (call.method === "GET" && u.includes("/topics")) {
+      if (!existing) return new Response("{}", { status: 404 });
       if (opts.topicsFail) return new Response("{}", { status: 500 });
       const rows = Object.entries(TOPICS).map(([slug, id]) => ({ id, name: slug, subscription: (existing.opted || []).includes(slug) ? "opt_in" : "opt_out" }));
       return new Response(JSON.stringify({ object: "list", data: rows, has_more: false }), { status: 200 });
@@ -53,6 +65,7 @@ function fakeResend(existing, opts = {}) {
         if (status !== 200) return new Response("{}", { status });
       }
       if (opts.getAlways) return new Response("{}", { status: opts.getAlways });
+      if (!existing) return new Response(JSON.stringify({ name: "not_found" }), { status: 404 });
       const props = {};
       if (existing.propertyShape === "object") props.states = { type: "string", value: existing.property };
       else if (existing.propertyShape !== "none") props.states = existing.property;
@@ -71,7 +84,7 @@ function storedStates(calls) {
 
 async function confirm(existing, want, opts) {
   const fake = fakeResend(existing, opts);
-  const result = await confirmSubscription(env, email, fake.fetch, want, true);
+  const result = await confirmSubscription((opts && opts.env) || env, email, fake.fetch, want, true);
   return { result, calls: fake.calls, stored: storedStates(fake.calls), gets: fake.getCount() };
 }
 
@@ -90,12 +103,12 @@ check(mergeStates(undefined, null, "").length === 0, "merge: nothing in, nothing
   check(r.stored === "vic,nsw,wa", "existing vic,nsw + wa stores vic,nsw,wa (got " + r.stored + ")");
 }
 
-// 2. New contact: exactly the chosen states, no lookup.
+// 2. New contact: the lookup is a 404, so exactly the chosen states are stored.
 {
   const r = await confirm(null, ["wa"]);
   check(r.result.ok, "new contact: confirms");
   check(r.stored === "wa", "new contact stores wa (got " + r.stored + ")");
-  check(r.gets === 0, "new contact makes no lookup");
+  check(r.gets === 1, "new contact reads the contact once (404) and does not list topics (gets " + r.gets + ")");
   const r2 = await confirm(null, ["nsw", "vic"]);
   check(r2.stored === "vic,nsw", "new contact with two states is stored in fixed order (got " + r2.stored + ")");
 }
@@ -149,6 +162,63 @@ check(mergeStates(undefined, null, "").length === 0, "merge: nothing in, nothing
 {
   const r = await confirm({ property: "vic,nsw", opted: ["vic", "nsw"] }, ["wa"]);
   check(r.calls.every((call) => !String(call.body || "").includes("opt_out")), "no opt_out is ever sent");
+}
+
+// 11. Create returns 201 (an upsert) for an existing contact, the live Resend behaviour of 6 Dec 2026:
+// the seed contact held nsw,nt,qld,sa,tas,wa with all seven topics opted in, and a VIC-only confirm
+// must end with every state. Same with the property behind the topics, and with a 409 create.
+for (const mode of [{}, { create409: true }]) {
+  const tag = mode.create409 ? " (create 409)" : " (create 201 upsert)";
+  const seed = { property: "nsw,nt,qld,sa,tas,wa", opted: ["vic", "nsw", "nt", "qld", "sa", "tas", "wa"] };
+  let r = await confirm(seed, ["vic"], mode);
+  check(r.result.ok, "seed + vic confirms" + tag);
+  check(r.stored === "vic,nsw,nt,qld,sa,tas,wa", "seed nsw,nt,qld,sa,tas,wa + vic stores all seven (got " + r.stored + ")" + tag);
+  r = await confirm({ property: "vic", opted: ["vic", "nsw", "qld", "sa", "tas", "wa"] }, ["nsw", "nt", "qld", "sa", "tas", "wa"], { ...mode, env: { ...env, SIGNUP_OPEN_NT: "1" } });
+  check(r.stored === "vic,nsw,nt,qld,sa,tas,wa", "vic kept when the six others are chosen (got " + r.stored + ")" + tag);
+  r = await confirm({ property: "vic,nsw", opted: ["vic", "nsw"] }, ["wa"], mode);
+  check(r.stored === "vic,nsw,wa", "vic,nsw + wa" + tag + " (got " + r.stored + ")");
+  r = await confirm({ propertyShape: "none", opted: ["vic", "nsw", "qld"] }, ["wa"], mode);
+  check(r.stored === "vic,nsw,qld,wa", "restored contact: no property, topics vic,nsw,qld + wa (got " + r.stored + ")" + tag);
+  r = await confirm({ property: "vic,nsw", opted: ["vic", "nsw"] }, ["wa"], { ...mode, getAlways: 503 });
+  check(r.stored === null && r.result.ok, "failed lookup writes no states, signup still ok" + tag);
+}
+
+// 12. No create body ever carries `states`, so the upsert cannot overwrite it with the new value.
+{
+  for (const existing of [null, { property: "vic,nsw", opted: ["vic", "nsw"] }]) {
+    for (const mode of [{}, { create422First: true }]) {
+      const r = await confirm(existing, ["wa"], mode);
+      const creates = r.calls.filter((call) => call.method === "POST" && call.url.endsWith("/contacts"));
+      check(creates.length >= 1, "a create call is made");
+      check(creates.every((call) => !String(call.body || "").includes("states")), "create body has no states property" + (existing ? " (existing)" : " (new)"));
+      if (mode.create422First) check(creates.length === 2, "422 on the first create is retried once (got " + creates.length + ")");
+    }
+  }
+}
+
+// 13. Per-confirm call count, so the extra reads stay inside Resend's rate limit. The first create
+// is a 422 in production (the unsubscribe_token property does not exist), so that case is counted too.
+{
+  const wa = await confirm({ property: "vic,nsw", opted: ["vic", "nsw"] }, ["wa"], { create422First: true });
+  const nsw = await confirm({ property: "vic", opted: ["vic"] }, ["nsw"], { create422First: true });
+  const fresh = await confirm(null, ["wa"], { create422First: true });
+  console.log("calls per confirm: existing+wa " + wa.calls.length + ", existing+nsw " + nsw.calls.length + ", new+wa " + fresh.calls.length);
+  check(wa.calls.length <= 8 && nsw.calls.length <= 8 && fresh.calls.length <= 8, "a confirm makes at most 8 Resend calls");
+  const reads = (r) => r.calls.filter((call) => call.method === "GET").length;
+  check(reads(wa) === 2 && reads(fresh) === 1, "reads: 2 for an existing contact (contact, topics), 1 for a new one (got " + reads(wa) + " and " + reads(fresh) + ")");
+}
+
+// 14. A 429 on the states write is retried, and the retry carries the same merged value.
+{
+  const r = await confirm({ property: "vic,nsw", opted: ["vic", "nsw"] }, ["wa"], { patch429: { n: 1 } });
+  const writes = r.calls.filter((call) => call.method === "PATCH" && String(call.body || "").includes('"states"'));
+  check(writes.length === 2 && writes.every((call) => JSON.parse(call.body).properties.states === "vic,nsw,wa"), "states write retried after a 429 with the same value (writes " + writes.length + ")");
+}
+
+// 15. Topic list failed and there is no stored property: skip the write, do not store the new choice alone.
+{
+  const r = await confirm({ propertyShape: "none", opted: ["vic"] }, ["wa"], { topicsFail: true });
+  check(r.result.ok && r.stored === null, "no property and no topic list: no states write (got " + r.stored + ")");
 }
 
 if (failures.length) {

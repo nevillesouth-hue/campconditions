@@ -188,20 +188,44 @@ async function resendRead(env, path, doFetch) {
   return out;
 }
 
-// Store the contact's states property. A new contact gets exactly the chosen states. An existing
-// contact (409) gets the union of: its stored property, its opted-in state topics, and the new
-// choice. Subscribing never removes a state. If the contact lookup fails, the property is left
-// as it was: writing only the new choice would erase the states that were already there.
+// The states write is the one write this code depends on, so it is retried on a 429 as well.
+// PATCHing the same value twice is harmless.
+async function resendPatchStates(env, path, body, doFetch) {
+  let out = await resend(env, path, "PATCH", body, doFetch);
+  for (let attempt = 1; attempt <= 3 && !out.ok && out.status === 429; attempt++) {
+    await sleep(350 * attempt);
+    out = await resend(env, path, "PATCH", body, doFetch);
+  }
+  return out;
+}
+
+// Store the contact's states property. POST /contacts is an upsert: for an email that already
+// exists it answers 201 with the existing id (observed in the Resend API log on 6 Dec 2026), not
+// 409, so nothing here may depend on the create status. The create body never carries `states`.
+// After the create, always read the contact:
+//   404                -> a new contact: exactly the chosen states.
+//   read still failing -> leave the property as it was. Writing only the new choice would erase
+//                         the states that were already there.
+//   found              -> the union of its stored property, its opted-in state topics and the
+//                         new choice. Subscribing never removes a state.
+// If the topic list cannot be read and there is no stored property to extend, the write is
+// skipped too: the new choice alone would be a partial value.
+// `created` is kept for callers; only its absence of a `states` field matters.
 export async function syncStates(env, email, doFetch, want, created) {
   const target = `/contacts/${encodeURIComponent(email)}`;
-  let stored = mergeStates(want);
-  if (created.status === 409) {
-    const existing = await resendRead(env, target, doFetch);
-    if (!existing.ok) return { ok: false, skipped: "lookup_failed", states: [] };
+  const existing = await resendRead(env, target, doFetch);
+  let stored;
+  if (existing.status === 404) {
+    stored = mergeStates(want);
+  } else if (!existing.ok) {
+    return { ok: false, skipped: "lookup_failed", states: [] };
+  } else {
     const topics = await resendRead(env, `${target}/topics?limit=100`, doFetch);
-    stored = mergeStates(existingStates(existing), topicOptedStates(topics, env), want);
+    const had = existingStates(existing);
+    if (!topics.ok && !had.length) return { ok: false, skipped: "topics_lookup_failed", states: [] };
+    stored = mergeStates(had, topicOptedStates(topics, env), want);
   }
-  const written = await resend(env, target, "PATCH", { properties: { states: stored.join(",") } }, doFetch);
+  const written = await resendPatchStates(env, target, { properties: { states: stored.join(",") } }, doFetch);
   return { ok: written.ok, states: stored };
 }
 

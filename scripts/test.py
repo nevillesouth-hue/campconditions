@@ -655,7 +655,8 @@ if (!merged.ok || !callsMerge.some((c) => c.method === "PATCH" && c.body && c.bo
 if (callsMerge.some((c) => String(c.url).endsWith("/segments/" + segment))) process.exit(6);
 const callsNew = [];
 await confirmSubscription(envWithSecret, email, async (url, init) => { callsNew.push({ url, method: init.method, body: init.body }); return new Response(JSON.stringify({ id: "c1" }), { status: 201 }); }, ["qld"], true);
-if (callsNew.some((c) => c.method === "GET") || !callsNew.some((c) => c.method === "PATCH" && c.body && c.body.includes('"states":"qld"'))) process.exit(7);
+// POST /contacts is an upsert, so even a new contact is read before states is written. No create body carries states.
+if (!callsNew.some((c) => c.method === "PATCH" && c.body && c.body.includes('"states":"qld"')) || callsNew.some((c) => c.method === "POST" && String(c.url).endsWith("/contacts") && String(c.body || "").includes("states"))) process.exit(7);
 const callsLookupFail = [];
 const lookupFail = await confirmSubscription(envWithSecret, email, async (url, init) => { callsLookupFail.push({ url, method: init.method, body: init.body }); if (url.endsWith("/contacts") && init.method === "POST") return new Response("{}", { status: 409 }); if (init.method === "GET") return new Response("no", { status: 500 }); return new Response("{}", { status: 200 }); }, ["qld"], true);
 // A failed lookup must not overwrite the stored states with only the new choice (6 Dec 2026 fix).

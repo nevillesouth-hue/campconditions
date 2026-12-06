@@ -657,8 +657,11 @@ const callsNew = [];
 await confirmSubscription(envWithSecret, email, async (url, init) => { callsNew.push({ url, method: init.method, body: init.body }); return new Response(JSON.stringify({ id: "c1" }), { status: 201 }); }, ["qld"], true);
 if (callsNew.some((c) => c.method === "GET") || !callsNew.some((c) => c.method === "PATCH" && c.body && c.body.includes('"states":"qld"'))) process.exit(7);
 const callsLookupFail = [];
-await confirmSubscription(envWithSecret, email, async (url, init) => { callsLookupFail.push({ url, method: init.method, body: init.body }); if (url.endsWith("/contacts") && init.method === "POST") return new Response("{}", { status: 409 }); if (init.method === "GET") return new Response("no", { status: 500 }); return new Response("{}", { status: 200 }); }, ["qld"], true);
-if (!callsLookupFail.some((c) => c.method === "PATCH" && c.body && c.body.includes('"states":"qld"'))) process.exit(8);
+const lookupFail = await confirmSubscription(envWithSecret, email, async (url, init) => { callsLookupFail.push({ url, method: init.method, body: init.body }); if (url.endsWith("/contacts") && init.method === "POST") return new Response("{}", { status: 409 }); if (init.method === "GET") return new Response("no", { status: 500 }); return new Response("{}", { status: 200 }); }, ["qld"], true);
+// A failed lookup must not overwrite the stored states with only the new choice (6 Dec 2026 fix).
+// The signup still confirms and the contact is still opted in to the new topic.
+if (!lookupFail.ok || callsLookupFail.some((c) => c.method === "PATCH" && c.body && c.body.includes('"states"'))) process.exit(8);
+if (!callsLookupFail.some((c) => c.method === "PATCH" && String(c.url).endsWith("/topics"))) process.exit(9);
 """], cwd=root, capture_output=True, text=True)
 if confirm_api.returncode != 0:
   bad.append(("confirm api", (confirm_api.stderr or confirm_api.stdout)[-400:]))

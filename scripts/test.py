@@ -657,8 +657,11 @@ const callsNew = [];
 await confirmSubscription(envWithSecret, email, async (url, init) => { callsNew.push({ url, method: init.method, body: init.body }); return new Response(JSON.stringify({ id: "c1" }), { status: 201 }); }, ["qld"], true);
 if (callsNew.some((c) => c.method === "GET") || !callsNew.some((c) => c.method === "PATCH" && c.body && c.body.includes('"states":"qld"'))) process.exit(7);
 const callsLookupFail = [];
-await confirmSubscription(envWithSecret, email, async (url, init) => { callsLookupFail.push({ url, method: init.method, body: init.body }); if (url.endsWith("/contacts") && init.method === "POST") return new Response("{}", { status: 409 }); if (init.method === "GET") return new Response("no", { status: 500 }); return new Response("{}", { status: 200 }); }, ["qld"], true);
-if (!callsLookupFail.some((c) => c.method === "PATCH" && c.body && c.body.includes('"states":"qld"'))) process.exit(8);
+const lookupFail = await confirmSubscription(envWithSecret, email, async (url, init) => { callsLookupFail.push({ url, method: init.method, body: init.body }); if (url.endsWith("/contacts") && init.method === "POST") return new Response("{}", { status: 409 }); if (init.method === "GET") return new Response("no", { status: 500 }); return new Response("{}", { status: 200 }); }, ["qld"], true);
+// A failed lookup must not overwrite the stored states with only the new choice (6 Dec 2026 fix).
+// The signup still confirms and the contact is still opted in to the new topic.
+if (!lookupFail.ok || callsLookupFail.some((c) => c.method === "PATCH" && c.body && c.body.includes('"states"'))) process.exit(8);
+if (!callsLookupFail.some((c) => c.method === "PATCH" && String(c.url).endsWith("/topics"))) process.exit(9);
 """], cwd=root, capture_output=True, text=True)
 if confirm_api.returncode != 0:
   bad.append(("confirm api", (confirm_api.stderr or confirm_api.stdout)[-400:]))
@@ -886,6 +889,8 @@ back_js = subprocess.run(["node", os.path.join(root, "scripts", "test_back.mjs")
 if back_js.returncode != 0: bad.append(("back link", (back_js.stderr or back_js.stdout)[-500:]))
 turnstile_js = subprocess.run(["node", os.path.join(root, "scripts", "test_turnstile.mjs")], cwd=root, capture_output=True, text=True)
 if turnstile_js.returncode != 0: bad.append(("turnstile", (turnstile_js.stderr or turnstile_js.stdout)[-500:]))
+states_merge_js = subprocess.run(["node", os.path.join(root, "scripts", "test_states_merge.mjs")], cwd=root, capture_output=True, text=True)
+if states_merge_js.returncode != 0: bad.append(("states merge", (states_merge_js.stderr or states_merge_js.stdout)[-500:]))
 # Every built page with an email-sending form also carries the Turnstile loader.
 _ts_forms = ('action="/api/subscribe"', 'action="/api/unsubscribe-request"', 'action="/api/trip-check-waitlist"')
 _ts_pages = _ts_missing = 0

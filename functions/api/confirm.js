@@ -5,7 +5,7 @@
 //   PATCH /contacts/{email}/topics           bare array [{ id, subscription: "opt_in" }] for the chosen states only
 //   POST  /contacts/{email}/segments/{id}    no body (ALL segment, plus legacy state segments while SIGNUP_WRITE_LEGACY_SEGMENTS=1)
 // A sending-only key can send the confirmation email but cannot create contacts (401 restricted_api_key).
-import { readToken, signupsReady, makeUnsubscribeToken, chosenStates, heldSignupStates, statePhrase, oneListMode, legacySegmentWrite, topicPlan, topicId, allSegmentId, legacySegmentId } from "../_lib/token.js";
+import { readToken, signupsReady, makeUnsubscribeToken, chosenStates, heldSignupStates, statePhrase, oneListMode, legacySegmentWrite, topicPlan, topicId, allSegmentId, legacySegmentId, STATE_ORDER } from "../_lib/token.js";
 import { sitePage as page, buttonPage } from "../_lib/page.js";
 import { confirmShareExtras } from "../_lib/share-click.js";
 
@@ -49,15 +49,49 @@ async function resend(env, path, method, body, doFetch) {
   return { ok: res.ok, status: res.status, data };
 }
 
-// States already saved on an existing contact, so a reader adding QLD keeps VIC and NSW.
-// Unknown shapes or a failed lookup give no states (the new choice is still saved).
-export function existingStates(result, env) {
+// States saved on an existing contact's `states` property, in STATE_ORDER, then any slug
+// this code does not know (kept so a later write never removes it). Closed states (SA, TAS, WA,
+// NT while their flag is off) are kept too: this reads what is stored, it is not an enrol check.
+// A failed lookup or an unknown shape gives []. syncStates does not write after a failed lookup.
+function storedList(raw) {
+  const list = Array.isArray(raw) ? raw : String(raw == null ? "" : raw).split(/[,\s]+/);
+  const have = [];
+  for (const item of list) {
+    const slug = String(item || "").trim().toLowerCase();
+    if (slug && !have.includes(slug)) have.push(slug);
+  }
+  return have;
+}
+
+// Union of state lists. Known slugs come out in STATE_ORDER, unknown ones after, in first-seen order.
+export function mergeStates(...lists) {
+  const have = [];
+  for (const raw of lists) for (const slug of storedList(raw)) if (!have.includes(slug)) have.push(slug);
+  return [...STATE_ORDER.filter((slug) => have.includes(slug)), ...have.filter((slug) => !STATE_ORDER.includes(slug))];
+}
+
+export function existingStates(result) {
   if (!result || !result.ok) return [];
   const data = result.data || {};
   const props = data.properties || (data.data && data.data.properties) || {};
   let raw = props.states;
   if (raw && typeof raw === "object" && !Array.isArray(raw)) raw = raw.value;
-  return chosenStates(raw, env);
+  return mergeStates(raw);
+}
+
+// States the contact is opted in to by topic. The digest send filters on topics, so this is the
+// truth for who gets which digest. Reads GET /contacts/{email}/topics: { data: [{ id, subscription }] }.
+export function topicOptedStates(result, env) {
+  if (!result || !result.ok) return [];
+  const data = result.data || {};
+  const rows = Array.isArray(data) ? data : Array.isArray(data.data) ? data.data : Array.isArray(data.topics) ? data.topics : [];
+  const optedIds = new Set(rows.filter((row) => row && row.subscription === "opt_in").map((row) => String(row.id || "")));
+  const found = [];
+  for (const slug of STATE_ORDER) {
+    const ids = [topicId(env, slug), LIVE_TOPIC_IDS[slug]].filter(Boolean);
+    if (ids.some((id) => optedIds.has(id))) found.push(slug);
+  }
+  return found;
 }
 
 // Segment ids this confirmation would touch. South Australia, Tasmania, Western Australia and the Northern Territory are topic-only.
@@ -142,14 +176,33 @@ async function addLegacySegments(env, email, doFetch, segmentIds, created) {
   return { ok: true, status: added.status, data: added.data || created.data || {} };
 }
 
-async function syncStates(env, email, doFetch, want, created) {
-  let stored = want;
-  if (created.status === 409) {
-    const existing = await resend(env, `/contacts/${encodeURIComponent(email)}`, "GET", undefined, doFetch);
-    stored = chosenStates([...existingStates(existing, env), ...want], env);
+// Resend allows about 2 requests a second, and a confirm makes several calls in a row, so a
+// read can come back 429. Retry the read; a read that still fails is not treated as "no states".
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+async function resendRead(env, path, doFetch) {
+  let out = await resend(env, path, "GET", undefined, doFetch);
+  for (let attempt = 1; attempt <= 3 && !out.ok && (out.status === 429 || out.status >= 500); attempt++) {
+    await sleep(350 * attempt);
+    out = await resend(env, path, "GET", undefined, doFetch);
   }
-  await resend(env, `/contacts/${encodeURIComponent(email)}`, "PATCH", { properties: { states: stored.join(",") } }, doFetch);
-  return stored;
+  return out;
+}
+
+// Store the contact's states property. A new contact gets exactly the chosen states. An existing
+// contact (409) gets the union of: its stored property, its opted-in state topics, and the new
+// choice. Subscribing never removes a state. If the contact lookup fails, the property is left
+// as it was: writing only the new choice would erase the states that were already there.
+export async function syncStates(env, email, doFetch, want, created) {
+  const target = `/contacts/${encodeURIComponent(email)}`;
+  let stored = mergeStates(want);
+  if (created.status === 409) {
+    const existing = await resendRead(env, target, doFetch);
+    if (!existing.ok) return { ok: false, skipped: "lookup_failed", states: [] };
+    const topics = await resendRead(env, `${target}/topics?limit=100`, doFetch);
+    stored = mergeStates(existingStates(existing), topicOptedStates(topics, env), want);
+  }
+  const written = await resend(env, target, "PATCH", { properties: { states: stored.join(",") } }, doFetch);
+  return { ok: written.ok, states: stored };
 }
 
 // Create the contact, then add them to the segment for each chosen open state.

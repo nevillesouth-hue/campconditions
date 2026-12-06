@@ -1738,10 +1738,10 @@
   "category": "council_park",
   "phone": "03 5153 9500",
   "email": "feedback@egipps.vic.gov.au",
-  "website": "https://www.eastgippsland.vic.gov.au/business-tourism-and-agriculture/caravan-parks-and-campgrounds",
+  "website": "https://www.eastgippsland.vic.gov.au/facilities/genoa-caravan-park",
   "dogs": "yes (leashed/contained)",
   "description": "Council-owned stopover campground at Genoa off the Princes Hwy; first come, first served, cold water only, no power. Short-stay limit (48–72 hours) to confirm.",
-  "source_url": "https://www.eastgippsland.vic.gov.au/business-tourism-and-agriculture/caravan-parks-and-campgrounds",
+  "source_url": "https://www.eastgippsland.vic.gov.au/facilities/genoa-caravan-park",
   "needs_review": true,
   "checked_date": "2026-10-16"
  },
@@ -1752,11 +1752,11 @@
   "category": "council_park",
   "phone": "03 5153 9500",
   "email": "feedback@egipps.vic.gov.au",
-  "website": "https://www.eastgippsland.vic.gov.au/business-tourism-and-agriculture/caravan-parks-and-campgrounds",
+  "website": "https://www.eastgippsland.vic.gov.au/facilities/cann-river-rainforest-caravan-park",
   "dogs": "yes (leashed/contained)",
   "suits": "tent|caravan|motorhome",
   "description": "Council-owned stopover park at 7536 Princes Hwy, Cann River; first come, first served, cold water only, no power. Short-stay limit to confirm.",
-  "source_url": "https://www.eastgippsland.vic.gov.au/business-tourism-and-agriculture/caravan-parks-and-campgrounds",
+  "source_url": "https://www.eastgippsland.vic.gov.au/facilities/cann-river-rainforest-caravan-park",
   "needs_review": true,
   "checked_date": "2026-10-16",
   "new": true
@@ -1894,7 +1894,7 @@
   "suits": "tent|caravan|motorhome",
   "phone": "1800 807 056",
   "email": "tourism@sthgrampians.vic.gov.au",
-  "website": "https://www.visitsoutherngrampians.com.au/sites-settings-the-ultimate-caravan-camping-guidefor-the-southern-grampians/",
+  "website": "https://www.visitsoutherngrampians.com.au/wannon-falls/",
   "description": "Free one-night camping near the Wannon Falls lookout, with short walks and basic facilities. Suits tents, caravans and motorhomes. No camping on Extreme or Catastrophic fire danger days.",
   "source_url": "https://www.visitsoutherngrampians.com.au/wp-content/uploads/2026/07/Southern-Grampians-Caravan-Camping-Guide.pdf",
   "needs_review": false,
@@ -1938,7 +1938,7 @@
   "suits": "caravan|motorhome",
   "phone": "1800 807 056",
   "description": "Southern Grampians Shire says Branxholme offers a free campsite for caravan and RV travellers. Exact spot to confirm.",
-  "source_url": "https://visitgreaterhamilton.com.au/wp-content/uploads/2024/05/Southern-Grampians-Caravan-and-Camping-Guide.pdf",
+  "source_url": "https://www.visitsoutherngrampians.com.au/wp-content/uploads/2026/07/Southern-Grampians-Caravan-Camping-Guide.pdf",
   "needs_review": true,
   "checked_date": "2026-10-17"
  },
@@ -1948,7 +1948,7 @@
   "phone": "03 5576 5220",
   "website": "https://www.sthgrampians.vic.gov.au/Caravan-Parks/Penshurst-Caravan-Park",
   "description": "Small park in Cox Street, Penshurst, beside the Botanic Wetland Gardens and pool, with eight powered sites. Bookings are essential, through the Penshurst Post Office.",
-  "source_url": "https://www.visitsoutherngrampians.com.au/sites-settings-the-ultimate-caravan-camping-guidefor-the-southern-grampians/",
+  "source_url": "https://www.visitsoutherngrampians.com.au/accommodation/penshurst-caravan-park/",
   "needs_review": true,
   "checked_date": "2026-10-17"
  },
@@ -3006,7 +3006,7 @@
   "needs_review": true,
   "checked_date": "2026-10-18",
   "fee_type": "free",
-  "source_url2": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)"
+  "source_url2": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1"
  },
  "n4010648828": {
   "name": "Hamilton Showgrounds",
@@ -4237,7 +4237,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4248,7 +4248,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4259,7 +4259,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4270,7 +4270,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4281,7 +4281,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4292,7 +4292,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4303,7 +4303,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4314,7 +4314,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4325,7 +4325,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4336,7 +4336,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4347,7 +4347,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4358,7 +4358,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4369,7 +4369,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4380,7 +4380,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4391,7 +4391,7 @@
   "water_tap": "no",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4402,7 +4402,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4413,7 +4413,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4424,7 +4424,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4435,7 +4435,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4446,7 +4446,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4457,7 +4457,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4468,7 +4468,7 @@
   "water_tap": "no",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4479,7 +4479,7 @@
   "water_tap": "no",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4490,7 +4490,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4501,7 +4501,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4512,7 +4512,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4523,7 +4523,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4534,7 +4534,7 @@
   "water_tap": "no",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4545,7 +4545,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4556,7 +4556,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4567,7 +4567,7 @@
   "water_tap": "no",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4578,7 +4578,7 @@
   "water_tap": "no",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4589,7 +4589,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4600,7 +4600,7 @@
   "water_tap": "no",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4611,7 +4611,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4622,7 +4622,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4633,7 +4633,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4644,7 +4644,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4655,7 +4655,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4666,7 +4666,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4677,7 +4677,7 @@
   "water_tap": "no",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4688,7 +4688,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4699,7 +4699,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4710,7 +4710,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4721,7 +4721,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4732,7 +4732,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4743,7 +4743,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4754,7 +4754,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4765,7 +4765,7 @@
   "water_tap": "no",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4776,7 +4776,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4787,7 +4787,7 @@
   "water_tap": "no",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4798,7 +4798,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4809,7 +4809,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4820,7 +4820,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4831,7 +4831,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4842,7 +4842,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4853,7 +4853,7 @@
   "water_tap": "no",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4864,7 +4864,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "no",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -4875,7 +4875,7 @@
   "water_tap": "yes",
   "heavy_vehicles": "yes",
   "fee_type": "free",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "checked_date": "2026-10-17",
   "needs_review": true
  },
@@ -13360,7 +13360,7 @@
   "heavy_vehicles": "yes",
   "fee_type": "free",
   "description": "Formal roadside rest area on the Princes Highway East near Maramingo Creek (eastbound). Listed facilities: water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
@@ -13369,7 +13369,7 @@
   "water_tap": "yes",
   "fee_type": "free",
   "description": "Formal roadside rest area on the Princes Highway East near Rosedale (eastbound). Listed facilities: toilets, water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
@@ -13378,7 +13378,7 @@
   "water_tap": "yes",
   "fee_type": "free",
   "description": "Formal roadside rest area on the Bass Highway near Koo Wee Rup (eastbound). Listed facilities: water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
@@ -13386,7 +13386,7 @@
   "toilets": "yes",
   "fee_type": "free",
   "description": "Formal roadside rest area on the Omeo Highway near Tallangatta South (southbound). Listed facilities: toilets, table or chair, shade, bbq. Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
@@ -13395,7 +13395,7 @@
   "water_tap": "yes",
   "fee_type": "free",
   "description": "Formal roadside rest area on the Princes Highway West near Tyrendarra (westbound). Listed facilities: water, shade, bin. Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
@@ -13404,7 +13404,7 @@
   "water_tap": "yes",
   "fee_type": "free",
   "description": "Formal roadside rest area on the Wimmera Highway near Gre Gre South (southbound). Listed facilities: water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
@@ -13413,7 +13413,7 @@
   "water_tap": "yes",
   "fee_type": "free",
   "description": "Formal roadside rest area on the Sunraysia Highway near Tempy (northbound). Listed facilities: toilets, water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
@@ -13421,7 +13421,7 @@
   "toilets": "no",
   "fee_type": "free",
   "description": "Formal roadside rest area on the Princes Highway East near Toorloo Arm (westbound). Listed facilities: table or chair, shade, bbq. Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
@@ -13430,7 +13430,7 @@
   "heavy_vehicles": "yes",
   "fee_type": "free",
   "description": "Formal roadside rest area on the Princes Highway West near Pirron Yallock (eastbound). Listed facilities: shade. Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
@@ -13439,14 +13439,14 @@
   "water_tap": "yes",
   "fee_type": "free",
   "description": "Formal roadside rest area on the Princes Highway East near Munro (westbound). Listed facilities: toilets, water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
  "n1808392091": {
   "fee_type": "free",
   "description": "Formal roadside rest area on the Northern Highway near Runnymede (northbound). Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
@@ -13455,7 +13455,7 @@
   "water_tap": "yes",
   "fee_type": "free",
   "description": "Formal roadside rest area on the Murray Valley Highway near Ebden (eastbound). Listed facilities: toilets, water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
@@ -13464,7 +13464,7 @@
   "water_tap": "yes",
   "fee_type": "free",
   "description": "Formal roadside rest area on the Rokewood-Skipton Road near Pitfield (westbound). Listed facilities: water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
@@ -13472,7 +13472,7 @@
   "toilets": "no",
   "fee_type": "free",
   "description": "Formal roadside rest area on the Midland Highway near Campbells Creek (northbound). Listed facilities: table or chair, shade, bbq. Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
@@ -13480,7 +13480,7 @@
   "toilets": "no",
   "fee_type": "free",
   "description": "Formal roadside rest area on the Tyers Road near Tyers (northbound). Listed facilities: shade. Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
@@ -13490,7 +13490,7 @@
   "heavy_vehicles": "yes",
   "fee_type": "free",
   "description": "Formal roadside rest area on the Calder Highway near Culgoa (northbound). Listed facilities: water, shade, bin. Overnight stays are not stated in the government data; follow signs on site.",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "needs_review": true,
   "checked_date": "2026-10-18"
  },
@@ -14071,7 +14071,7 @@
  },
  "w200144091": {
   "toilets": "yes",
-  "source_url2": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url2": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "operator": "Parks Victoria",
   "description": "Camping ground at McKillops Bridge on the Snowy River (Snowy River National Park). Toilets listed in the national rest-area data.",
   "checked_date": "2026-10-18"
@@ -15959,7 +15959,7 @@
   "fee_type": "free",
   "needs_review": true,
   "heavy_vehicles": "no",
-  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+  "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
   "source_note": "Matched to a Kinnabulla formal rest area 431 m away (same locality, Sunraysia Highway).",
   "description": "Formal roadside rest area on the Sunraysia Highway at Kinnabulla (southbound). Listed facilities: water, table or chair, shade, bbq, bin; no toilet. Overnight stays are not stated in the government data; follow signs on site.",
   "checked_date": "2026-10-19"

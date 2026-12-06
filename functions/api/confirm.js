@@ -1,11 +1,13 @@
 // Double opt-in, step 2. Creates the Resend contact only after the signed link is clicked.
 // Returns 503 "Sign-ups open soon" unless RESEND_API_KEY, CONFIRM_SECRET, FROM_EMAIL, SITE_URL and RESEND_SEGMENT_ID are all set.
 // Contact API (segments, not the old audiences API):
-//   POST  /contacts                          { email, unsubscribed: false, properties, topics? }
+//   POST  /contacts                          { email, unsubscribed: false, topics? }
+// The unsubscribe HMAC is not stored on the contact: that property is not defined in Resend
+// (POST with it 422s) and nothing reads it. Links are signed with CONFIRM_SECRET at send time.
 //   PATCH /contacts/{email}/topics           bare array [{ id, subscription: "opt_in" }] for the chosen states only
 //   POST  /contacts/{email}/segments/{id}    no body (ALL segment, plus legacy state segments while SIGNUP_WRITE_LEGACY_SEGMENTS=1)
 // A sending-only key can send the confirmation email but cannot create contacts (401 restricted_api_key).
-import { readToken, signupsReady, makeUnsubscribeToken, chosenStates, heldSignupStates, statePhrase, oneListMode, legacySegmentWrite, topicPlan, topicId, allSegmentId, legacySegmentId, STATE_ORDER } from "../_lib/token.js";
+import { readToken, signupsReady, chosenStates, heldSignupStates, statePhrase, oneListMode, legacySegmentWrite, topicPlan, topicId, allSegmentId, legacySegmentId, STATE_ORDER } from "../_lib/token.js";
 import { sitePage as page, buttonPage } from "../_lib/page.js";
 import { confirmShareExtras } from "../_lib/share-click.js";
 
@@ -243,17 +245,9 @@ async function confirmLegacy(env, email, doFetch, states, recordStates) {
   const plan = segmentPlan(env, states, recordStates);
   if (plan.refuse === "not_open") return notOpen();
   const want = plan.enrol;
-  const token = env.CONFIRM_SECRET ? await makeUnsubscribeToken(email, env.CONFIRM_SECRET) : "";
   const contact = { email, unsubscribed: false };
-  if (token) contact.properties = { unsubscribe_token: token };
-  let created = await resend(env, "/contacts", "POST", contact, doFetch);
-  if (!created.ok && created.status === 422 && token) {
-    created = await resend(env, "/contacts", "POST", { email, unsubscribed: false }, doFetch);
-  }
+  const created = await resend(env, "/contacts", "POST", contact, doFetch);
   if (!created.ok && created.status !== 409) return created;
-  if (created.status === 409 && token) {
-    await resend(env, `/contacts/${encodeURIComponent(email)}`, "PATCH", { properties: { unsubscribe_token: token } }, doFetch);
-  }
   if (recordStates) await syncStates(env, email, doFetch, want, created);
   const topics = chosenTopicOptIns(env, want);
   const opted = await patchTopics(env, email, doFetch, topics);
@@ -287,20 +281,10 @@ async function confirmOneList(env, email, doFetch, states, recordStates) {
     return { ok: false, status: 503, data: { name: "one_list_not_configured", message: "State topics are not configured." } };
   }
   const topicPayload = optInTopics(planned.topics);
-  const token = env.CONFIRM_SECRET ? await makeUnsubscribeToken(email, env.CONFIRM_SECRET) : "";
   const contact = { email, unsubscribed: false, topics: topicPayload };
   if (allId) contact.segments = [{ id: allId }];
-  if (token) contact.properties = { unsubscribe_token: token };
-  let created = await resend(env, "/contacts", "POST", contact, doFetch);
-  if (!created.ok && created.status === 422 && token) {
-    const retry = { email, unsubscribed: false, topics: topicPayload };
-    if (allId) retry.segments = [{ id: allId }];
-    created = await resend(env, "/contacts", "POST", retry, doFetch);
-  }
+  const created = await resend(env, "/contacts", "POST", contact, doFetch);
   if (!created.ok && created.status !== 409) return created;
-  if (created.status === 409 && token) {
-    await resend(env, `/contacts/${encodeURIComponent(email)}`, "PATCH", { properties: { unsubscribe_token: token } }, doFetch);
-  }
   if (recordStates) await syncStates(env, email, doFetch, want, created);
   if (created.status === 409) {
     const opted = await patchTopics(env, email, doFetch, topicPayload);

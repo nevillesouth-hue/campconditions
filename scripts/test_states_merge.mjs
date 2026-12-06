@@ -33,8 +33,8 @@ const env = {
 // { property, opted: [slugs], propertyShape: "string" | "object" | "none" } for an existing one.
 // Resend's POST /contacts is an upsert: for an existing email it answers 201 with the existing id,
 // not 409 (seen in the Resend API log on 6 Dec 2026). That is the default here. opts.create409 keeps
-// the older 409 answer so both shapes stay covered. The properties in a create body are never applied
-// by the fake, as with Resend: only the PATCH writes `states`.
+// the older 409 answer so both shapes stay covered. The create body never carries `states` or
+// `unsubscribe_token`. Only the later PATCH writes `states`.
 function fakeResend(existing, opts = {}) {
   const calls = [];
   let getCount = 0;
@@ -183,27 +183,23 @@ for (const mode of [{}, { create409: true }]) {
   check(r.stored === null && r.result.ok, "failed lookup writes no states, signup still ok" + tag);
 }
 
-// 12. No create body ever carries `states`, so the upsert cannot overwrite it with the new value.
+// 12. No create body ever carries `states` or `unsubscribe_token`.
 {
   for (const existing of [null, { property: "vic,nsw", opted: ["vic", "nsw"] }]) {
-    for (const mode of [{}, { create422First: true }]) {
-      const r = await confirm(existing, ["wa"], mode);
-      const creates = r.calls.filter((call) => call.method === "POST" && call.url.endsWith("/contacts"));
-      check(creates.length >= 1, "a create call is made");
-      check(creates.every((call) => !String(call.body || "").includes("states")), "create body has no states property" + (existing ? " (existing)" : " (new)"));
-      if (mode.create422First) check(creates.length === 2, "422 on the first create is retried once (got " + creates.length + ")");
-    }
+    const r = await confirm(existing, ["wa"]);
+    const creates = r.calls.filter((call) => call.method === "POST" && call.url.endsWith("/contacts"));
+    check(creates.length === 1, "one create, no 422 retry" + (existing ? " (existing)" : " (new)") + " (got " + creates.length + ")");
+    check(creates.every((call) => !String(call.body || "").includes("states") && !String(call.body || "").includes("unsubscribe_token") && !String(call.body || "").includes('"properties"')), "create body has no states and no unsubscribe_token" + (existing ? " (existing)" : " (new)"));
   }
 }
 
-// 13. Per-confirm call count, so the extra reads stay inside Resend's rate limit. The first create
-// is a 422 in production (the unsubscribe_token property does not exist), so that case is counted too.
+// 13. Per-confirm call count, after dropping the unused unsubscribe_token create (which 422'd and retried).
 {
-  const wa = await confirm({ property: "vic,nsw", opted: ["vic", "nsw"] }, ["wa"], { create422First: true });
-  const nsw = await confirm({ property: "vic", opted: ["vic"] }, ["nsw"], { create422First: true });
-  const fresh = await confirm(null, ["wa"], { create422First: true });
+  const wa = await confirm({ property: "vic,nsw", opted: ["vic", "nsw"] }, ["wa"]);
+  const nsw = await confirm({ property: "vic", opted: ["vic"] }, ["nsw"]);
+  const fresh = await confirm(null, ["wa"]);
   console.log("calls per confirm: existing+wa " + wa.calls.length + ", existing+nsw " + nsw.calls.length + ", new+wa " + fresh.calls.length);
-  check(wa.calls.length <= 8 && nsw.calls.length <= 8 && fresh.calls.length <= 8, "a confirm makes at most 8 Resend calls");
+  check(wa.calls.length <= 7 && nsw.calls.length <= 7 && fresh.calls.length <= 7, "a confirm makes at most 7 Resend calls (got " + [wa.calls.length, nsw.calls.length, fresh.calls.length].join(",") + ")");
   const reads = (r) => r.calls.filter((call) => call.method === "GET").length;
   check(reads(wa) === 2 && reads(fresh) === 1, "reads: 2 for an existing contact (contact, topics), 1 for a new one (got " + reads(wa) + " and " + reads(fresh) + ")");
 }

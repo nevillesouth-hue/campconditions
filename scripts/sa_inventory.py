@@ -12,6 +12,7 @@ import json
 import math
 import os
 import re
+import sys
 
 import act_sa_notices
 
@@ -928,7 +929,14 @@ def load_camps(seen=None, moment=None, live_notices=None):
         if camp["status"] == "open" or camp["open_inferred"]:
             raise SystemExit("SA inventory inferred open for %s" % camp["name"])
     load_camps.before_park_decisions = _tally(camps)
-    return _apply_park_decisions(camps)
+    published = _apply_park_decisions(camps)
+    # Operator and official closures that the Parks SA feed does not cover.
+    import sa_closures
+    applied, skipped, unmatched = sa_closures.apply(published, moment)
+    load_camps.manual_closures = {"applied": applied, "skipped": skipped, "unmatched": unmatched}
+    for camp_id in unmatched:
+        print("WARN sa-closures.csv row matches no published SA camp: %s" % camp_id, file=sys.stderr)
+    return published
 
 
 def summary(camps):

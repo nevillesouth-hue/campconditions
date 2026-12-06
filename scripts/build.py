@@ -1434,7 +1434,10 @@ FRESH_JS = r"""<script>
     var parts = [];
     var cl = c.closure || null;
     var up = c.upcoming || null;
-    if (cl) {
+    if (cl && cl.manual) {
+      var src = cl.source_url ? '<a href="' + esc(cl.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(cl.source_name || cl.source_url) + "</a>" : esc(cl.source_name || "");
+      parts.push('<div class="warn"><strong>Closed until ' + esc(cl.until_label) + "</strong> (source: " + src + ", checked " + esc(cl.checked) + ")</div>");
+    } else if (cl) {
       var label = cl.desc || cl.reason || "Full closure";
       var reopen = cl.reopen ? " · Reopens " + esc(spokenDay(cl.reopen, cl.reopen_time)) : " ";
       parts.push('<div class="warn"><strong>Closed:</strong> ' + esc(label) + reopen + "</div>");
@@ -3965,7 +3968,13 @@ def emit_state(state, camps, include_home):
             notice_url = str(c.get("notice_url") or "")
             link = f' <a href="{e(notice_url)}">Parks SA notice</a>' if notice_url.startswith("https://www.parks.sa.gov.au/") else ""
             box = "warn" if c.get("status") == "closed" else "box"
-            bits = [closure_div(c, f'<strong>{e(label)}.</strong> {e(summary)}{link}', box)]
+            if c.get("manual_closure"):
+                # Operator or official closure from data/sa/sa-closures.csv. The same wording as the list row.
+                mc = c.get("closure") or {}
+                src = (f'<a href="{e(mc.get("source_url"))}" target="_blank" rel="noopener noreferrer">{e(mc.get("source_name"))}</a>')
+                bits = [closure_div(c, f'<strong>Closed until {e(mc.get("until_label"))}</strong> (source: {src}, checked {e(mc.get("checked"))})', box)]
+            else:
+                bits = [closure_div(c, f'<strong>{e(label)}.</strong> {e(summary)}{link}', box)]
             if c.get("needs_review"):
                 bits.append('<p class="warn"><strong>Needs a check.</strong> This camp was not confirmed by the spot-check.</p>')
             if c.get("managed_by"):

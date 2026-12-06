@@ -3,6 +3,9 @@
 //   RESEND_API_KEY (secret), CONFIRM_SECRET (secret, long random string),
 //   FROM_EMAIL = "CampConditions.au <digest@mail.campconditions.au>", SITE_URL e.g. https://campconditions.au,
 //   RESEND_SEGMENT_ID
+// Optional, off by default: CONFIRM_REPLY_TO (a valid email). When set, confirmation
+// emails include a Reply-To header. Leave it unset in Pages until Nev approves the
+// sender wording. If approved, the address to use is campconditions@outlook.com.
 import { makeToken, makeUnsubscribeToken, EMAIL_RE, signupsReady, unsubscribeLink, listUnsubscribeHeaders, chosenStates, heldSignupStates, statePhrase, stateOpen, oneListMode, topicPlan, allSegmentId } from "../_lib/token.js";
 import { verifyTurnstile, tokenFromForm, tokenFromJson, BOT_CHECK_TITLE, BOT_CHECK_MESSAGE } from "../_lib/turnstile.js";
 import { sitePage as page } from "../_lib/page.js";
@@ -61,6 +64,20 @@ export function signupChoice(rawStates, choosing, env) {
   if (!picked.length && held.length) return { ok: false, status: 400, states: [], enrol: [], reason: "not_open" };
   if (!picked.length) return { ok: false, status: 400, states: [], enrol: [], reason: "pick_state" };
   return { ok: true, states: picked, explicit: true, enrol: picked, reason: "" };
+}
+
+// Reply-To is omitted unless CONFIRM_REPLY_TO is a valid email. This is a toggle so
+// the header can be dropped without changing the message copy.
+export function confirmReplyTo(env) {
+  const raw = String((env && env.CONFIRM_REPLY_TO) || "").trim();
+  return EMAIL_RE.test(raw) ? raw : "";
+}
+
+export function confirmationSendBody({ from, to, subject, html, text, headers, replyTo }) {
+  const body = { from, to, subject, html, text, headers };
+  const reply = String(replyTo || "").trim();
+  if (reply) body.reply_to = reply;
+  return body;
 }
 
 export function confirmationMessage(site, link, unsubscribeUrl, states = ["vic"], email = "", env) {
@@ -160,14 +177,15 @@ export async function onRequestPost({ request, env }) {
       "content-type": "application/json",
       "idempotency-key": confirmIdempotencyKey(email),
     },
-    body: JSON.stringify({
+    body: JSON.stringify(confirmationSendBody({
       from: env.FROM_EMAIL,
       to: [email],
       subject: "Confirm your CampConditions.au digest",
       html: message.html,
       text: message.text,
       headers: message.headers,
-    }),
+      replyTo: confirmReplyTo(env),
+    })),
   });
   if (!res.ok) {
     // The idempotency key is per address and 10-minute bucket, so Resend answers 409 when the

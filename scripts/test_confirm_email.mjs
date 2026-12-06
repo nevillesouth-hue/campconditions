@@ -67,3 +67,62 @@ if (textConfirms > 2 || htmlConfirms > 2) {
 const noEmail = confirmationMessage("https://campconditions.au", link, unsub, ["vic"], "");
 if (!noEmail.text.includes("Someone, hopefully you, asked for the weekly CampConditions digest for Victoria.")) fail("no-email opener");
 if (noEmail.text.includes("sent to")) fail("no-email must omit sent to");
+
+import { confirmReplyTo, confirmationSendBody, onRequestPost } from "../functions/api/subscribe.js";
+
+if (confirmReplyTo() !== "" || confirmReplyTo({}) !== "" || confirmReplyTo({ CONFIRM_REPLY_TO: "" }) !== "") fail("reply-to off when unset");
+if (confirmReplyTo({ CONFIRM_REPLY_TO: "not-an-email" }) !== "") fail("reply-to off when invalid");
+if (confirmReplyTo({ CONFIRM_REPLY_TO: "campconditions@outlook.com" }) !== "campconditions@outlook.com") fail("reply-to on when valid");
+
+const baseSend = {
+  from: "CampConditions.au <digest@mail.campconditions.au>",
+  to: ["reader@example.com"],
+  subject: "Confirm your CampConditions.au digest",
+  html: m.html,
+  text: m.text,
+  headers: m.headers,
+};
+const offBody = confirmationSendBody({ ...baseSend, replyTo: confirmReplyTo({}) });
+if ("reply_to" in offBody) fail("payload must omit reply_to when the toggle is off");
+if (offBody.from !== baseSend.from || offBody.subject !== baseSend.subject) fail("from and subject must stay the same");
+if (offBody.headers["List-Unsubscribe"] !== m.headers["List-Unsubscribe"]) fail("headers must stay the same");
+const onBody = confirmationSendBody({ ...baseSend, replyTo: confirmReplyTo({ CONFIRM_REPLY_TO: "campconditions@outlook.com" }) });
+if (onBody.reply_to !== "campconditions@outlook.com") fail("payload reply_to when toggle is on");
+if (onBody.from !== baseSend.from || onBody.subject !== baseSend.subject) fail("from and subject must stay the same with reply-to");
+
+const sendEnv = {
+  RESEND_API_KEY: "test",
+  CONFIRM_SECRET: "secret-secret-secret",
+  FROM_EMAIL: "CampConditions.au <digest@mail.campconditions.au>",
+  SITE_URL: "https://campconditions.au",
+  RESEND_SEGMENT_ID: "seg",
+  SIGNUP_OPEN_WA: "1",
+  RESEND_TOPIC_WA_ID: "wa-topic",
+};
+
+async function postedPayload(env) {
+  const payloads = [];
+  globalThis.fetch = async (_url, init) => {
+    payloads.push(JSON.parse(init.body));
+    return new Response(JSON.stringify({ id: "e1" }), { status: 200 });
+  };
+  const res = await onRequestPost({
+    request: new Request("https://campconditions.au/api/subscribe", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: "reader@example.com", states: ["wa"], choose_states: "1" }),
+    }),
+    env,
+  });
+  if (res.status !== 200) fail("subscribe status " + res.status);
+  return payloads[0];
+}
+
+const without = await postedPayload(sendEnv);
+if (!without || "reply_to" in without) fail("send omits reply_to when CONFIRM_REPLY_TO is unset");
+if (without.from !== sendEnv.FROM_EMAIL || without.subject !== "Confirm your CampConditions.au digest") fail("from/subject unchanged without reply-to");
+if (!without.headers || without.headers["List-Unsubscribe-Post"] !== "List-Unsubscribe=One-Click") fail("List-Unsubscribe headers still sent");
+
+const withReply = await postedPayload({ ...sendEnv, CONFIRM_REPLY_TO: "campconditions@outlook.com" });
+if (!withReply || withReply.reply_to !== "campconditions@outlook.com") fail("send includes reply_to when toggle is on");
+if (withReply.from !== sendEnv.FROM_EMAIL || withReply.subject !== "Confirm your CampConditions.au digest") fail("from/subject unchanged with reply-to");

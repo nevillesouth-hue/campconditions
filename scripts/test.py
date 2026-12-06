@@ -487,30 +487,7 @@ else:
     foot_at = blob.find("Not an official warning service")
     if not (0 <= report_at < tip_at < foot_at): bad.append((label, "tip placement"))
   tip_presentation("digest", tip_html, tip_txt, bad)
-confirm = subprocess.run(["node", "--input-type=module", "-e", """
-import { confirmationMessage } from "./functions/api/subscribe.js";
-const unsub = "https://campconditions.au/api/unsubscribe?e=reader%40example.com&t=abc";
-const link = "https://campconditions.au/api/confirm?token=abc";
-const m = confirmationMessage("https://campconditions.au", link, unsub, ["vic"], "reader@example.com");
-const need = ["CampConditions.au", "https://campconditions.au/privacy/", "Unsubscribe"];
-const ask = "Please confirm you'd like updates sent to reader@example.com.";
-for (const blob of [m.html, m.text]) {
-  for (const bit of need) if (!blob.includes(bit)) { console.error("missing " + bit); process.exit(1); }
-  if (blob.includes("mailto:campconditions@outlook.com?subject=Unsubscribe")) process.exit(1);
-  if (blob.includes("Victoria digest")) process.exit(1);
-}
-if (!m.text.includes(ask) || !m.html.includes(ask.replace(/'/g, "&#39;"))) process.exit(1);
-if (!m.text.includes(unsub) || !m.html.includes(unsub.replace(/&/g, "&amp;"))) process.exit(1);
-if (!m.html.includes("digest for Victoria") || !m.text.includes("digest for Victoria")) process.exit(1);
-if (!m.html.includes("background:#2f5d3a") || !m.html.includes(">Confirm my subscription</a>")) process.exit(1);
-if (m.html.split("api/confirm?token=abc").length < 4) process.exit(1);
-if (!m.text.includes("Confirm my subscription:\\n" + link)) process.exit(1);
-const both = confirmationMessage("https://campconditions.au", link, unsub, ["nsw", "vic"], "reader@example.com");
-if (!both.html.includes("digest for Victoria and New South Wales") || both.text.includes("Victoria digest")) process.exit(1);
-if (m.html.includes("api.resend.com")) process.exit(1);
-if (m.headers["List-Unsubscribe"] !== "<" + unsub + ">") process.exit(1);
-if (m.headers["List-Unsubscribe-Post"] !== "List-Unsubscribe=One-Click") process.exit(1);
-"""], cwd=root, capture_output=True, text=True)
+confirm = subprocess.run(["node", os.path.join(root, "scripts", "test_confirm_email.mjs")], cwd=root, capture_output=True, text=True)
 if confirm.returncode != 0:
   bad.append(("confirm email", (confirm.stderr or confirm.stdout)[-240:]))
 subscribe_retry = subprocess.run(["node", "--input-type=module", "-e", """

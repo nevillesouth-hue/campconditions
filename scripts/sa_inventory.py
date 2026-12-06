@@ -54,6 +54,8 @@ DISPLAY_NAME = {
     "way/75460499": "Discovery Parks – West Beach Parks",
     "way/671003129": "Echo Holiday Parks – Waikerie",
     "way/943231647": "BIG4 Kingston SE Foreshore Holiday Park",
+    # Operator site (nuttbush.com.au) consistently spells it Nuttbush. OSM has Nutbush.
+    "node/7768632385": "Nuttbush Retreat",
 }
 # Name and operator are confirmed. The OSM point is outside the official area.
 HELD_FROM_PREVIEW = {

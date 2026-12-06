@@ -54,11 +54,11 @@ def raises(path):
     return False
 
 
-# The committed file: well-formed, https sources, Nutbush Retreat present.
+# The committed file: well-formed, https sources, Nuttbush Retreat present.
 rows = sc.load_rows()
 expect(len(rows) >= 1, "committed rows")
 expect(all(row["source_url"].startswith("https://") for row in rows), "https sources")
-nut = [row for row in rows if row["camp_name"] == "Nutbush Retreat"]
+nut = [row for row in rows if row["camp_name"] == "Nuttbush Retreat"]
 expect(len(nut) == 1 and nut[0]["until_label"] == "April 2027" and nut[0]["ends"] == dt.date(2027, 5, 1), "nutbush row")
 expect(sc.wording(nut[0]) == "Closed until April 2027 (source: Nuttbush Retreat website, checked 6 Dec 2026)", "wording " + sc.wording(nut[0]))
 

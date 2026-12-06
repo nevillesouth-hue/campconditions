@@ -4404,6 +4404,15 @@ for _row in _sac.active_rows(_sac.load_rows()):
   _m = re.search(r'<tr data-slug="%s"[^>]*data-status="closed".*?</tr>' % re.escape(_c["slug"]), _list, re.S)
   if not _m or html.escape(_sac.wording(_row)) not in _m.group(0):
     bad.append(("sa manual closure", _row["camp_id"], "list row"))
+  # The camp name on the page and in the list matches the operator's own spelling.
+  if _c.get("name") != _row["camp_name"]:
+    bad.append(("sa manual closure", _row["camp_id"], "display name"))
+  if "<h1>%s" % html.escape(_row["camp_name"]) not in _page:
+    bad.append(("sa manual closure", _row["camp_id"], "camp page heading"))
+  if "<title>%s," % html.escape(_row["camp_name"]) not in _page and "<title>%s " % html.escape(_row["camp_name"]) not in _page:
+    bad.append(("sa manual closure", _row["camp_id"], "camp page title"))
+  if html.escape(_row["camp_name"]) not in _m.group(0):
+    bad.append(("sa manual closure", _row["camp_id"], "list name"))
 CAMP_WARN_LIMIT = 25
 _camp_keys = {c.get("slug") for c in feed["camps"] if c.get("slug")} | {c.get("name") for c in feed["camps"] if c.get("name")}
 _camp_bad = [b for b in bad if isinstance(b, tuple) and b and isinstance(b[0], str) and b[0] in _camp_keys]

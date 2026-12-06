@@ -104,7 +104,9 @@ function withoutTopics(extra = {}) {
   const topics = created.topics.map((topic) => topic.id + ":" + topic.subscription).join(",");
   assert(topics === TOPICS.vic + ":opt_in," + TOPICS.nsw + ":opt_in", "new contact opts into the chosen topics");
   assert(calls.every((call) => !String(call.body || "").includes("opt_out")), "confirm never opts out");
-  assert(!calls.some((call) => call.url.includes("/topics")), "create carries the topics, no follow-up patch");
+  // The create call carries the topics, so there is no follow-up topic PATCH. Reading the contact's topics (a GET) is how
+  // states is merged now, because POST /contacts answers 201 for an existing email instead of 409.
+  assert(!calls.some((call) => call.url.includes("/topics") && call.method !== "GET"), "create carries the topics, no follow-up patch");
   assert(!calls.some((call) => call.url.includes("/segments/nsw-segment") || call.url.includes("/segments/" + vicSegment)), "legacy segments stay off");
   assert(!calls.some((call) => call.url.includes("sa-segment") || call.url.includes("act-segment") || call.url.includes("topic-sa")), "no SA or ACT enrolment");
 }

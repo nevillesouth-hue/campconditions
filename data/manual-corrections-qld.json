@@ -63,7 +63,8 @@
   "description": "Year-round camping, maximum 7 nights, except during major events and blockout dates (e.g. no camping 3-9 and 19-24 Nov 2026). No bookings for individuals: fill in the registration form at the camping office on arrival.",
   "source_url": "https://www.malenyshowsociety.org.au/showgrounds/camping",
   "needs_review": false,
-  "checked_date": "2026-11-03"
+  "checked_date": "2026-11-03",
+  "website": "https://www.malenyshowsociety.org.au/showgrounds/camping"
  },
  "w1414588490": {
   "name": "Eumundi Showgrounds Stopover",
@@ -75,7 +76,8 @@
   "description": "Designated camping area / RV stopover at the Eumundi Show, Sports & Camp Ground on the western edge of town, maximum three days, with a camp kitchen and amenities. No booking or check-in: find a spot on arrival.",
   "source_url": "https://www.experienceeumundi.com.au/places-to-stay/eumundi-showgrounds/",
   "needs_review": false,
-  "checked_date": "2026-11-03"
+  "checked_date": "2026-11-03",
+  "website": "https://www.sunshinecoast.qld.gov.au/living-and-community/community-support/community-groups-directory/eumundishowgrounds"
  },
  "n1811180208": {
   "name": "Kenilworth Showgrounds",
@@ -236,7 +238,8 @@
   "description": "Council park where camping is allowed for 24 hours. Dump point at Apex Park, Allora.",
   "source_url": "https://www.sdrc.qld.gov.au/living-here/parks-sports-recreation/camping/caravan-camping-information",
   "needs_review": false,
-  "checked_date": "2026-11-03"
+  "checked_date": "2026-11-03",
+  "website": "https://www.sdrc.qld.gov.au/living-here/parks-sports-recreation/caravan-camping-information"
  },
  "w1376900615": {
   "name": "Leyburn Sports Grounds",
@@ -247,7 +250,8 @@
   "description": "Council park camping at Leyburn Sports Grounds, Tummaville Rd, 72 hours maximum; dump point.",
   "source_url": "https://www.sdrc.qld.gov.au/living-here/parks-sports-recreation/camping/caravan-camping-information",
   "needs_review": false,
-  "checked_date": "2026-11-03"
+  "checked_date": "2026-11-03",
+  "website": "https://www.sdrc.qld.gov.au/living-here/parks-sports-recreation/caravan-camping-information"
  },
  "n1811179388": {
   "name": "Jim Mitchell Park, Dalveen",
@@ -259,7 +263,8 @@
   "description": "24-hour caravan stopover with toilet, picnic tables, shelters and dump point.",
   "source_url": "https://www.sdrc.qld.gov.au/our-region/parks---open-spaces/regional-parks",
   "needs_review": false,
-  "checked_date": "2026-11-03"
+  "checked_date": "2026-11-03",
+  "website": "https://www.sdrc.qld.gov.au/living-here/parks-sports-recreation/caravan-camping-information"
  },
  "n316607779": {
   "name": "Washpool Reserve Camping Area, Leslie Dam",
@@ -273,7 +278,8 @@
   "description": "34 powered and 46 unpowered sites incl. drive-through sites at Leslie Dam; max 7 nights. Book with the caretaker, 12pm-5pm.",
   "source_url": "https://www.sdrc.qld.gov.au/living-here/parks-sports-recreation/caravan-camping-information/washpool-reserve-camping-area",
   "needs_review": false,
-  "checked_date": "2026-11-03"
+  "checked_date": "2026-11-03",
+  "website": "https://www.sdrc.qld.gov.au/living-here/parks-sports-recreation/caravan-camping-information/washpool-reserve-camping-area"
  },
  "n11932150843": {
   "name": "Allora Showgrounds",
@@ -1906,7 +1912,8 @@
   "description": "Council designated Category 1 short-term camping (up to 7 days), Stone Crescent, Goovigen.",
   "source_url": "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/banana-shire-council-planning-scheme-2021/schedule_6_short_term_camping.pdf",
   "needs_review": false,
-  "checked_date": "2026-11-04"
+  "checked_date": "2026-11-04",
+  "website": "https://sandstonewonders.com/stay/caravan-camping-and-holiday-parks/camp-at-goovigen-recreation-grounds/"
  },
  "n1811164120": {
   "name": "Chain Lagoons",
@@ -3146,7 +3153,8 @@
   "description": "Fully self-contained vehicles only (no tents, cars, camper trailers or small campervans). Registration valid 72 hours. 2 Frazer Rd, Tolga.",
   "source_url": "https://www.trc.qld.gov.au/explore/caravan-parks-rest-areas/",
   "needs_review": false,
-  "checked_date": "2026-11-04"
+  "checked_date": "2026-11-04",
+  "website": "https://www.trc.qld.gov.au/explore/rocky-creek-war-memorial/"
  },
  "n1811175725": {
   "category": "rest_area",
@@ -4362,5 +4370,17 @@
   "lat": -27.12272,
   "lon": 152.551248,
   "new": true
+ },
+ "w187997563": {
+  "checked_date": "2026-12-06",
+  "website": "https://www.lockyervalley.qld.gov.au/our-region/facilities/showgrounds"
+ },
+ "w204787966": {
+  "checked_date": "2026-12-06",
+  "website": "https://www.goldcoast.qld.gov.au/Things-to-do/Parks-gardens-reserves/Park-Finder/Mudgeeraba-Showgrounds"
+ },
+ "w1020440018": {
+  "checked_date": "2026-12-06",
+  "website": "https://www.sunshinecoast.qld.gov.au/living-and-community/community-support/community-groups-directory/eumundishowgrounds"
  }
 }

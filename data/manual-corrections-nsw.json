@@ -547,7 +547,8 @@
   "source_url": "https://richmondvalley.nsw.gov.au/business/casino-showground-and-racecourse/faqs/",
   "source_note": "Council page lists the booking email as 'toursim@richmondvalley.nsw.gov.au' (apparent typo), so it's omitted. Max stay not stated on the council page.",
   "needs_review": false,
-  "checked_date": "2026-10-29"
+  "checked_date": "2026-10-29",
+  "website": "https://richmondvalley.nsw.gov.au/business/casino-showground-and-racecourse/plan-your-stay/"
  },
  "w1238734160": {
   "exclude": true,
@@ -1274,7 +1275,8 @@
   "description": "Caravan and motorhome sites at Muswellbrook Showground, Rutherford Road, run by Upper Hunter Show Inc. Fees paid weekly with a two-week refundable bond; no tents or swags; no fires. Campers must vacate during the annual show and other events.",
   "source_url": "https://upperhuntershow.com.au/camping",
   "needs_review": false,
-  "checked_date": "2026-10-30"
+  "checked_date": "2026-10-30",
+  "website": "https://www.muswellbrook.nsw.gov.au/venue/muswellbrook-showground/"
  },
  "w450324255": {
   "exclude": true,
@@ -2597,9 +2599,10 @@
   "phone": "02 6830 5100",
   "description": "Free camping beside the Goodooga artesian baths, no booking. Open March to November. Hot showers, accessible bathrooms, dump point and BBQ.",
   "source_url": "https://brewarrina.nsw.gov.au/community/goodooga-artesian-bore-baths/",
-  "source_url2": "https://visitbrewarrina.com.au/goodooga-artesian-baths-camping/",
+  "source_url2": "https://visitbrewarrina.com.au/towns/goodooga",
   "needs_review": false,
-  "checked_date": "2026-11-01"
+  "checked_date": "2026-11-01",
+  "website": "https://brewarrina.nsw.gov.au/community/goodooga-artesian-bore-baths/"
  },
  "n1811163376": {
   "name": "Barwon Bridge Campground",
@@ -4193,7 +4196,8 @@
   "description": "Council caravan park at 163 Green St beside Brookong Creek: drive-through sites, four cabins, camp kitchen, laundry, BBQ, dump point, EV charging, open fireplace, free wifi. Pets on sites only (enquire). No long-term residents.",
   "source_url": "https://lockhart.nsw.gov.au/business-investment/lockhart-caravan-park/",
   "needs_review": false,
-  "checked_date": "2026-11-01"
+  "checked_date": "2026-11-01",
+  "website": "https://lockhart.nsw.gov.au/business-investment/lockhart-caravan-park/"
  },
  "n4333617456": {
   "category": "council_park",
@@ -4307,7 +4311,8 @@
   "description": "Caravan-friendly camping at Boorowa Caravan Park, listed by Hilltops Council among its economical, well-serviced parks; fees apply.",
   "source_url": "https://www.hilltops.nsw.gov.au/community/caravan-parks/",
   "needs_review": false,
-  "checked_date": "2026-11-01"
+  "checked_date": "2026-11-01",
+  "website": "https://www.hilltops.nsw.gov.au/community/caravan-parks/"
  },
  "n11280575492": {
   "category": "rest_area",
@@ -4434,7 +4439,8 @@
   "description": "Shaded overnight camping under historic plane trees; powered and unpowered sites available to book.",
   "source_url": "https://visitsnowyvalleys.au/explore-snowy-valleys/tumbarumba-surrounds/jingellic/",
   "needs_review": false,
-  "checked_date": "2026-11-01"
+  "checked_date": "2026-11-01",
+  "website": "https://www.jingellic.org.au/visit-stay"
  },
  "w1054684124": {
   "operator": "Forestry Corporation of NSW",
@@ -5230,5 +5236,21 @@
   "lat": -33.569271,
   "lon": 148.664882,
   "new": true
+ },
+ "w96528352": {
+  "checked_date": "2026-12-06",
+  "website": "https://www.kyogle.nsw.gov.au/community/community-facilities/kyogle-parks/woodenbong-camp-ground"
+ },
+ "w39360740": {
+  "checked_date": "2026-12-06",
+  "website": "https://www.bmcc.nsw.gov.au/sportsgrounds/katoomba-showground"
+ },
+ "w352770523": {
+  "checked_date": "2026-12-06",
+  "website": "https://narromine.nsw.gov.au/community/showground-hall"
+ },
+ "w258591982": {
+  "checked_date": "2026-12-06",
+  "website": "https://narromine.nsw.gov.au/community/showground-hall"
  }
 }

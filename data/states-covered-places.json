@@ -1,0 +1,535 @@
+{
+ "_comment": "Every place that lists the covered states. Read by scripts/test_states_covered.py. Explained in docs/states-covered-checklist.md. kind: dist (built page under dist/), source (repo file), pdf (text read with pdftotext), manual (not text-checkable). match: how a state is recognised in the region the pattern captures (names, abbrevs, slugs, links, locs, form_values, filename_slugs, exists, config_fields). pattern: regex with one capture group, searched with DOTALL; join joins all matches into one region; min_occurrences defaults to 1. states_from: signup uses states.signup_states(), default is states.enabled(). Live states are never listed here: they come from config/states.",
+ "places": [
+  {
+   "kind": "dist",
+   "id": "nav-state-menu",
+   "what": "State menu in the top nav (home, 404, About, Trip Check, privacy, fire season)",
+   "file": "index.html",
+   "pattern": "<div class=\"state-menu\">(.*?)</div>",
+   "match": "links",
+   "also_files": [
+    "404.html",
+    "about/index.html",
+    "trip-check/index.html",
+    "privacy/index.html",
+    "fire-season/index.html"
+   ],
+   "how_to_check": "Open the home page, click All in the nav. Every live state is listed. Built from config/states by build.py."
+  },
+  {
+   "kind": "dist",
+   "id": "home-signup-checkboxes",
+   "what": "State tick boxes on the home page digest form",
+   "file": "index.html",
+   "pattern": "(<fieldset(?:(?!</fieldset>).)*?<legend[^>]*>States</legend>.*?</fieldset>)",
+   "match": "form_values",
+   "states_from": "signup",
+   "how_to_check": "Home page, Free digest form: one tick box per state that has signup open (states.signup_states())."
+  },
+  {
+   "kind": "dist",
+   "id": "home-browse-by-state",
+   "what": "Browse by state list on the home page",
+   "file": "index.html",
+   "pattern": "(<section class=\"browse-by-state\".*?</section>)",
+   "match": "links",
+   "how_to_check": "Home page, Browse by state: one line per live state."
+  },
+  {
+   "kind": "dist",
+   "id": "home-meta-description",
+   "what": "Home page meta description (also og and twitter)",
+   "file": "index.html",
+   "pattern": "content=\"Closures and camp conditions for [0-9,]+ campgrounds in (.*?)\\.\"",
+   "match": "names",
+   "how_to_check": "View source of the home page and search for 'Closures and camp conditions for'."
+  },
+  {
+   "kind": "dist",
+   "id": "home-jsonld-descriptions",
+   "what": "Home page JSON-LD descriptions (WebSite and dataset)",
+   "file": "index.html",
+   "pattern": "\"description\": \"(?:Camp and campground conditions for [0-9,]+ sites in|Machine-readable campground status for) (.*?)(?:\\.|:)",
+   "match": "names",
+   "min_occurrences": 2,
+   "how_to_check": "View source of the home page and search for 'ld+json'. Both descriptions list every live state."
+  },
+  {
+   "kind": "dist",
+   "id": "home-map-aria-label",
+   "what": "Home page map label (screen readers)",
+   "file": "index.html",
+   "pattern": "aria-label=\"Map of (.*?) campgrounds\"",
+   "match": "names",
+   "how_to_check": "View source of the home page, search for 'Map of'."
+  },
+  {
+   "kind": "dist",
+   "id": "map-state-name-tables",
+   "what": "State name tables inside every map script (popup state label)",
+   "file": "map-home.js",
+   "pattern": "var stateName = \\{(.*?)\\};",
+   "match": "names",
+   "also_files": [
+    "map.js",
+    "map-nsw.js",
+    "map-nt.js",
+    "map-qld.js",
+    "map-sa.js",
+    "map-tas.js",
+    "map-wa.js"
+   ],
+   "how_to_check": "Open the map on any state page and click a camp from another state on the home map. The popup names the state. Source: scripts/build.py (stateName)."
+  },
+  {
+   "kind": "dist",
+   "id": "home-og-image-file",
+   "what": "Social preview (og:image) file name must list every live state",
+   "file": "index.html",
+   "pattern": "og:image\" content=\"[^\"]*/assets/brand/og-image-([a-z-]+)\\.png",
+   "match": "filename_slugs",
+   "how_to_check": "View source of the home page, find og:image. The file name is og-image-<slugs>.png. Also do the manual image check below."
+  },
+  {
+   "kind": "dist",
+   "id": "home-og-image-alt",
+   "what": "Social preview alt text lists every live state",
+   "file": "index.html",
+   "pattern": "og:image:alt\" content=\"([^\"]*)\"",
+   "match": "abbrevs",
+   "how_to_check": "View source of the home page, find og:image:alt."
+  },
+  {
+   "kind": "dist",
+   "id": "about-lead-meta",
+   "what": "About page title, meta description, og and twitter text",
+   "file": "about/index.html",
+   "pattern": "(?:<title>|content=\")CampConditions.au is a free digest of campground conditions in (.*?)(?:</title>|\")",
+   "match": "names",
+   "min_occurrences": 5,
+   "how_to_check": "View source of /about/ and search for 'free digest of campground conditions'."
+  },
+  {
+   "kind": "dist",
+   "id": "about-lead-h1",
+   "what": "About page heading sentence (visible)",
+   "file": "about/index.html",
+   "pattern": "<h1>CampConditions.au is a free digest of campground conditions in (.*?)</h1>",
+   "match": "names",
+   "how_to_check": "Open /about/. The heading sentence lists every live state."
+  },
+  {
+   "kind": "dist",
+   "id": "about-data-sections",
+   "what": "About page source sections and JSON-LD description",
+   "file": "about/index.html",
+   "pattern": "\"description\": \"Machine-readable campground status for (.*?)\\.",
+   "match": "names",
+   "how_to_check": "View source of /about/ and search for 'Machine-readable campground status'."
+  },
+  {
+   "kind": "dist",
+   "id": "about-the-data-meta",
+   "what": "About the data meta description (also og and twitter)",
+   "file": "about-the-data/index.html",
+   "pattern": "Sources, update times and coverage for (.*?) campground conditions",
+   "match": "names",
+   "min_occurrences": 3,
+   "how_to_check": "View source of /about-the-data/."
+  },
+  {
+   "kind": "dist",
+   "id": "about-the-data-intro",
+   "what": "About the data intro sentence",
+   "file": "about-the-data/index.html",
+   "pattern": "campground details and closures in (.*?), with extra campgrounds",
+   "match": "names",
+   "how_to_check": "Open /about-the-data/. The first paragraph lists every live state."
+  },
+  {
+   "kind": "dist",
+   "id": "about-the-data-table",
+   "what": "About the data coverage table (one row per state)",
+   "file": "about-the-data/index.html",
+   "pattern": "(<th scope=\"row\"><a href=\"/[a-z]+/\">[^<]*</a></th>)",
+   "join": true,
+   "match": "links",
+   "how_to_check": "Open /about-the-data/. The coverage table has a row for every live state."
+  },
+  {
+   "kind": "dist",
+   "id": "about-the-data-source-sections",
+   "what": "About the data per-state source sections",
+   "file": "about-the-data/index.html",
+   "pattern": "<h2 id=\"([a-z]+)\">",
+   "join": true,
+   "match": "slugs",
+   "how_to_check": "Open /about-the-data/. Each live state has its own source section (anchor id is the state slug)."
+  },
+  {
+   "kind": "dist",
+   "id": "about-the-data-jsonld-coverage",
+   "what": "About the data JSON-LD dataset coverage and description",
+   "file": "about-the-data/index.html",
+   "pattern": "status and closures for (.*?), Australia, from official sources",
+   "match": "names",
+   "how_to_check": "View source of /about-the-data/ and search for 'status and closures for'."
+  },
+  {
+   "kind": "dist",
+   "id": "faq-what-is-it",
+   "what": "FAQ answer: what is CampConditions.au",
+   "file": "faq/index.html",
+   "pattern": "shows campground conditions and closures for (.*?), built for",
+   "match": "names",
+   "min_occurrences": 2,
+   "how_to_check": "Open /faq/, first question."
+  },
+  {
+   "kind": "dist",
+   "id": "faq-sources",
+   "what": "FAQ answer: where does the information come from (a Name: line per state)",
+   "file": "faq/index.html",
+   "pattern": "<h2>Where does the information come from\\?</h2>(.*?)<h2>",
+   "match": "names",
+   "how_to_check": "Open /faq/, 'Where does the information come from?'. Each live state has a line."
+  },
+  {
+   "kind": "dist",
+   "id": "faq-warnings",
+   "what": "FAQ answer: which official warning source to check in each state",
+   "file": "faq/index.html",
+   "pattern": "(Check VicEmergency in Victoria.*?before you travel)",
+   "match": "names",
+   "how_to_check": "Open /faq/, 'Does CampConditions.au show bushfire, flood or other emergency warnings?'."
+  },
+  {
+   "kind": "dist",
+   "id": "privacy-who",
+   "what": "Privacy page: who we are and which digests we publish",
+   "file": "privacy/index.html",
+   "pattern": "weekly digest of campground conditions for (.*?)\\. Contact us",
+   "match": "names",
+   "how_to_check": "Open /privacy/, first section. Wording changes here need Nev's approval (privacy)."
+  },
+  {
+   "kind": "dist",
+   "id": "closures-weekend-description",
+   "what": "Closures this weekend meta/og/twitter description",
+   "file": "closures-this-weekend/index.html",
+   "pattern": "Campgrounds closed in (.*?) this weekend",
+   "match": "names",
+   "min_occurrences": 3,
+   "how_to_check": "View source of /closures-this-weekend/."
+  },
+  {
+   "kind": "dist",
+   "id": "trip-check-coverage",
+   "what": "Trip Check waitlist: states it would cover",
+   "file": "trip-check/index.html",
+   "pattern": "Trip Check would cover camps in (.*?)\\.</p>",
+   "match": "names",
+   "how_to_check": "Open /trip-check/. The coverage sentence lists every live state."
+  },
+  {
+   "kind": "dist",
+   "id": "trip-check-checkboxes",
+   "what": "Trip Check waitlist state tick boxes",
+   "file": "trip-check/index.html",
+   "pattern": "(<fieldset(?:(?!</fieldset>).)*?name=\"states\".*?</fieldset>)",
+   "match": "form_values",
+   "how_to_check": "Open /trip-check/. One tick box per live state. Source: scripts/build.py and TRIP_STATES in functions/_lib/trip-check.js."
+  },
+  {
+   "kind": "dist",
+   "id": "summer-header",
+   "what": "Summer Camp Check Kit page: state line under the title",
+   "file": "summer/index.html",
+   "pattern": "<p class=\"sub\">(.*?)</p>",
+   "match": "names",
+   "how_to_check": "Open /summer/. The line under the title lists every live state."
+  },
+  {
+   "kind": "dist",
+   "id": "summer-email-line",
+   "what": "Summer Camp Check Kit page: which states the Thursday email covers",
+   "file": "summer/index.html",
+   "pattern": "\\(The email covers ([A-Z, ]+ and [A-Z]+)\\.\\)",
+   "match": "abbrevs",
+   "how_to_check": "Open /summer/, bottom box. build.py rewrites this line from the enabled states."
+  },
+  {
+   "kind": "dist",
+   "id": "summer-campcheck-abbrevs",
+   "what": "Summer Camp Check Kit page: 'across VIC, NSW...' line",
+   "file": "summer/index.html",
+   "pattern": "campgrounds across ([A-Z, ]+ and [A-Z]+)\\.",
+   "match": "abbrevs",
+   "how_to_check": "Open /summer/, bottom box. Static text in assets/summer/index.html."
+  },
+  {
+   "kind": "dist",
+   "id": "fire-season-meta-description",
+   "what": "Fire season page meta description",
+   "file": "fire-season/index.html",
+   "pattern": "content=\"How fire danger ratings and Total Fire Bans affect camping in (.*?)\\. Links to",
+   "match": "names",
+   "how_to_check": "View source of /fire-season/. Source: fire_season_page() in scripts/build.py."
+  },
+  {
+   "kind": "dist",
+   "id": "fire-season-intro",
+   "what": "Fire season page intro sentence",
+   "file": "fire-season/index.html",
+   "pattern": "This page is for campers in (.*?)\\. It explains",
+   "match": "names",
+   "how_to_check": "Open /fire-season/, first paragraph."
+  },
+  {
+   "kind": "dist",
+   "id": "fire-season-state-sections",
+   "what": "Fire season page per-state sections (h3 headings)",
+   "file": "fire-season/index.html",
+   "pattern": "<h3>((?:Victoria|New South Wales|Queensland|South Australia|Tasmania|Northern Territory|Western Australia|Australian Capital Territory))</h3>",
+   "join": true,
+   "match": "names",
+   "how_to_check": "Open /fire-season/, 'Total Fire Bans and camping'. One heading per live state."
+  },
+  {
+   "kind": "dist",
+   "id": "llms-intro",
+   "what": "llms.txt intro line",
+   "file": "llms.txt",
+   "pattern": "Campground conditions and closures for (.*?), Australia,",
+   "match": "names",
+   "how_to_check": "Open /llms.txt."
+  },
+  {
+   "kind": "dist",
+   "id": "llms-key-pages",
+   "what": "llms.txt key pages list (one link per state)",
+   "file": "llms.txt",
+   "pattern": "## Key pages(.*?)- \\[Closures this weekend",
+   "match": "links",
+   "how_to_check": "Open /llms.txt, Key pages."
+  },
+  {
+   "kind": "dist",
+   "id": "status-json-region",
+   "what": "status.json region field",
+   "file": "status.json",
+   "pattern": "\"region\": \"(Victoria[^\"]*)\"",
+   "match": "names",
+   "how_to_check": "Open /status.json, field region."
+  },
+  {
+   "kind": "dist",
+   "id": "sitemap-state-hubs",
+   "what": "Sitemap: a /<state>/ hub URL for every live state",
+   "file": "sitemap.xml",
+   "match": "locs",
+   "how_to_check": "Open /sitemap.xml and search for each state hub, for example https://campconditions.au/wa/."
+  },
+  {
+   "kind": "dist",
+   "id": "state-hub-pages-exist",
+   "what": "Every live state has a built hub page",
+   "file": "{slug}/index.html",
+   "match": "exists",
+   "per_state": true,
+   "how_to_check": "Open /<slug>/ for each live state. It must return 200 and not be empty."
+  },
+  {
+   "kind": "source",
+   "id": "signup-slugs-states-py",
+   "what": "SIGNUP_SLUGS: states that can be offered on the digest form",
+   "file": "scripts/states.py",
+   "pattern": "SIGNUP_SLUGS = \\((.*?)\\)",
+   "match": "slugs",
+   "how_to_check": "scripts/states.py SIGNUP_SLUGS includes every state that is live."
+  },
+  {
+   "kind": "source",
+   "id": "token-state-order",
+   "what": "STATE_ORDER in the signup/confirm token code",
+   "file": "functions/_lib/token.js",
+   "pattern": "export const STATE_ORDER = \\[(.*?)\\]",
+   "match": "slugs",
+   "how_to_check": "functions/_lib/token.js STATE_ORDER lists every live state slug."
+  },
+  {
+   "kind": "source",
+   "id": "token-state-labels",
+   "what": "STATE_LABELS (names used in the confirmation email and confirm page)",
+   "file": "functions/_lib/token.js",
+   "pattern": "const STATE_LABELS = \\{(.*?)\\}",
+   "match": "names",
+   "how_to_check": "functions/_lib/token.js STATE_LABELS has a name for every live state."
+  },
+  {
+   "kind": "source",
+   "id": "token-topic-env",
+   "what": "TOPIC_ENV: Resend topic id variable per state (token.js)",
+   "file": "functions/_lib/token.js",
+   "pattern": "export const TOPIC_ENV = \\{(.*?)\\}",
+   "match": "slugs",
+   "how_to_check": "functions/_lib/token.js TOPIC_ENV has a RESEND_TOPIC_<STATE>_ID name for every live state. The Resend topics and Cloudflare variables themselves are set outside the repo (manual item below)."
+  },
+  {
+   "kind": "source",
+   "id": "broadcast-topic-env",
+   "what": "TOPIC_ENV in the digest broadcast planner",
+   "file": "scripts/broadcast_plan.py",
+   "pattern": "TOPIC_ENV = \\{(.*?)\\}",
+   "match": "slugs",
+   "how_to_check": "scripts/broadcast_plan.py TOPIC_ENV has every live state."
+  },
+  {
+   "kind": "source",
+   "id": "subscribe-pick-state-message",
+   "what": "Sign-up error text that tells people which states to choose",
+   "file": "functions/api/subscribe.js",
+   "pattern": "(function basePickStateMessage.*?export function pickStateMessage.*?\\n\\})",
+   "match": "names",
+   "how_to_check": "functions/api/subscribe.js basePickStateMessage and pickStateMessage name every live state in their longest message."
+  },
+  {
+   "kind": "source",
+   "id": "trip-check-states",
+   "what": "TRIP_STATES in the Trip Check waitlist code",
+   "file": "functions/_lib/trip-check.js",
+   "pattern": "export const TRIP_STATES = \\[(.*?)\\]",
+   "match": "slugs",
+   "how_to_check": "functions/_lib/trip-check.js TRIP_STATES lists every live state."
+  },
+  {
+   "kind": "source",
+   "id": "confirm-page-summer-line",
+   "what": "Confirm page link to the Summer Camp Check Kit (lists state abbreviations)",
+   "file": "functions/api/confirm.js",
+   "pattern": "official links for ([A-Z, ]+ and [A-Z]+)\\.",
+   "match": "abbrevs",
+   "how_to_check": "functions/api/confirm.js, search for 'official links for'. Shown after someone confirms their email."
+  },
+  {
+   "kind": "source",
+   "id": "build-state-name-dict",
+   "what": "State name dictionary used for map points",
+   "file": "scripts/build.py",
+   "pattern": "pt\\[\"stateName\"\\] = \\{(.*?)\\}\\.get",
+   "match": "names",
+   "how_to_check": "scripts/build.py, search for 'pt[\"stateName\"]'."
+  },
+  {
+   "kind": "source",
+   "id": "state-config-files",
+   "what": "State config file exists and carries the fields every page needs",
+   "file": "config/states/{slug}.json",
+   "match": "config_fields",
+   "per_state": true,
+   "fields": [
+    "slug",
+    "name",
+    "abbrev",
+    "adjective",
+    "credit",
+    "safety_html",
+    "copy"
+   ],
+   "how_to_check": "config/states/<slug>.json has name, abbrev, adjective, credit, safety_html and copy. Digest copy is checked in the state's own test (test_wa.py, test_nt.py and so on)."
+  },
+  {
+   "kind": "pdf",
+   "id": "summer-kit-pdf-title",
+   "what": "Summer Camp Check Kit PDF: state line on page 1",
+   "file": "assets/summer-camp-check-kit.pdf",
+   "pattern": "(Victoria · .*? Western Australia)",
+   "match": "names",
+   "how_to_check": "Open /summer-camp-check-kit.pdf. The state line under the title lists every live state."
+  },
+  {
+   "kind": "pdf",
+   "id": "summer-kit-pdf-across-line",
+   "what": "Summer Camp Check Kit PDF: 'across VIC, NSW...' line",
+   "file": "assets/summer-camp-check-kit.pdf",
+   "pattern": "campgrounds across ([A-Z, ]+ and [A-Z]+)\\.",
+   "match": "abbrevs",
+   "how_to_check": "Open the PDF, bottom box."
+  },
+  {
+   "kind": "pdf",
+   "id": "summer-kit-pdf-email-line",
+   "what": "Summer Camp Check Kit PDF: which states the Thursday email covers",
+   "file": "assets/summer-camp-check-kit.pdf",
+   "pattern": "\\(The email covers ([A-Z, ]+ and [A-Z]+)(?: for now)?\\.\\)",
+   "match": "abbrevs",
+   "how_to_check": "Open the PDF, bottom box: '(The email covers ...)'."
+  },
+  {
+   "kind": "pdf",
+   "id": "summer-kit-pdf-official-sources",
+   "what": "Summer Camp Check Kit PDF: official sources by state (whole document)",
+   "file": "assets/summer-camp-check-kit.pdf",
+   "match": "names",
+   "how_to_check": "Open the PDF, section 2. Every live state has a block of official links."
+  },
+  {
+   "kind": "pdf",
+   "id": "supporter-pack-official-sources",
+   "what": "Supporter Pack PDF: official sources by state (whole document)",
+   "file": "functions/_lib/supporter-pack.bin",
+   "match": "names",
+   "how_to_check": "Download the Supporter Pack (or open functions/_lib/supporter-pack.bin as a PDF). Every live state has a block of official links."
+  },
+  {
+   "kind": "manual",
+   "id": "og-image-pixels",
+   "what": "Social preview picture itself (assets/brand/og-image-<slugs>.png)",
+   "file": "assets/brand/",
+   "how_to_check": "Open the PNG named by home-og-image-file. The picture must show every live state. Text inside the picture cannot be read by the test. Facebook, X and LinkedIn cache preview cards, so bump the ?v= value in scripts/build.py when the image changes."
+  },
+  {
+   "kind": "manual",
+   "id": "pdf-images-and-layout",
+   "what": "PDF look (summer-camp-check-kit.pdf and supporter-pack.bin)",
+   "file": "assets/summer-camp-check-kit.pdf",
+   "how_to_check": "Text is checked above. Layout, logos and any state picture or map inside the PDFs need a human look."
+  },
+  {
+   "kind": "manual",
+   "id": "resend-topics-and-segments",
+   "what": "Resend topics and segments, one per state (outside the repo)",
+   "file": "Resend dashboard",
+   "how_to_check": "Resend: each live state has a topic, and the RESEND_TOPIC_<STATE>_ID variable is set in Cloudflare Pages. Needs Nev's approval to change."
+  },
+  {
+   "kind": "manual",
+   "id": "cloudflare-signup-flags",
+   "what": "Cloudflare Pages variables SIGNUP_OPEN_<STATE> (outside the repo)",
+   "file": "Cloudflare Pages",
+   "how_to_check": "Cloudflare Pages: SIGNUP_OPEN_<STATE> is on for each state whose digest is live. Needs Nev's approval to change."
+  },
+  {
+   "kind": "manual",
+   "id": "social-profiles-and-templates",
+   "what": "Social profile bios and post templates (outside the repo, plus docs/tfb-day-post-template.md)",
+   "file": "docs/tfb-day-post-template.md",
+   "how_to_check": "Facebook Page and X bios and pinned posts, YouTube channel description, and docs/tfb-day-post-template.md ({state} list is the states that use the term Total Fire Ban, not the covered list)."
+  },
+  {
+   "kind": "manual",
+   "id": "search-console-and-sitemaps",
+   "what": "Search Console properties and sitemap submissions (read only)",
+   "file": "Google Search Console",
+   "how_to_check": "Sitemap lists every live state hub (checked above). Search Console is read only for us."
+  },
+  {
+   "kind": "manual",
+   "id": "osm-refresh-workflow",
+   "what": "Weekly OpenStreetMap refresh covers VIC, NSW and QLD only",
+   "file": ".github/workflows/refresh-osm.yml",
+   "how_to_check": "Not a covered-states list. WA, NT, SA and TAS camps come from their own inventories, not this refresh. Revisit only if a new state uses OpenStreetMap camps."
+  }
+ ]
+}

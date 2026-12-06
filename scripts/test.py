@@ -849,6 +849,8 @@ nt_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_n
 if nt_check.returncode != 0: bad.append(("nt foundations", "test_nt.py failed"))
 wa_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_wa.py")], cwd=root)
 if wa_check.returncode != 0: bad.append(("wa foundations", "test_wa.py failed"))
+states_covered = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_states_covered.py")], cwd=root)
+if states_covered.returncode != 0: bad.append(("states covered", "test_states_covered.py failed"))
 one_list = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_one_list.py")], cwd=root)
 if one_list.returncode != 0: bad.append(("one-list", "test_one_list.py failed"))
 consent_ret = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_consent_retention.py")], cwd=root)

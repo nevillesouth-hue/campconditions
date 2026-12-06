@@ -61,9 +61,11 @@ def main():
     camps = wa.load_camps()
     rows = wa._read_inventory()
     eligible = [r for r in rows if r.get("decision") == "eligible"]
-    expect(len(eligible) == 88 and len(camps) == 86, "86 camps from 88 eligible rows")
+    # Ranges and invariants, not pinned counts: each shire batch adds camps (36, then 12 more in Dec 2026).
+    expect(len(camps) >= 50 and len(eligible) >= len(camps) and len(eligible) - len(camps) <= 10, "camps come from eligible rows (%d camps, %d eligible)" % (len(camps), len(eligible)))
+    expect(len({c["id"] for c in camps}) == len(camps) and len({c["slug"] for c in camps}) == len(camps), "camp ids and slugs are unique")
     station = [c for c in camps if c["wa_station_managed"]]
-    expect([c["name"] for c in station] == ["Gladstone Campground"], "only Gladstone is station-managed")
+    expect(len(station) >= 1 and "Gladstone Campground" in {c["name"] for c in station}, "Gladstone is station-managed")
     expect(all(c["wa_council_checked"] != c["wa_station_managed"] for c in camps), "every camp is council checked or station-managed, never both")
     for c in station:
         text = html.unescape(wa.html_block(c) + wa.description(c) + wa.list_note(c)).lower()
@@ -73,14 +75,14 @@ def main():
         if c["wa_council_checked"]:
             expect("check with operator" not in html.unescape(wa.html_block(c)).lower(), "council camp not labelled station-managed")
     leased = [c for c in camps if c.get("wa_product") == wa.LEASED_PRODUCT]
-    expect([c["name"] for c in leased] == ["Parry Beach Campground"], "only Parry Beach is council park (leased)")
+    expect("Parry Beach Campground" in {c["name"] for c in leased}, "Parry Beach is council park (leased)")
     for c in leased:
         expect(c["category"] == "Council park (leased)" and c["wa_type_line"] == "Council park (leased)" and c["wa_council_checked"], "leased park uses the Council park (leased) label")
         expect("Type: Council park (leased)" in html.unescape(wa.html_block(c)), "leased park page shows Type: Council park (leased)")
     expect(all(c["category"] == "Council park" for c in camps if c["wa_council_checked"] and c.get("wa_product") != wa.LEASED_PRODUCT), "other council camps stay Council park")
     new = [r for r in eligible if r.get("booking_page_checked_at_melbourne")]
-    expect(len(new) == 74, "74 new rows carry an official check date")
-    expect(all(r["booking_page_checked_at_melbourne"] in ("2026-12-02", "2026-12-06") and r["official_url"].startswith("https://") for r in new), "new rows record evidence URL and check date")
+    expect(len(new) >= 50, "new rows carry an official check date (%d)" % len(new))
+    expect(all(re.fullmatch(r"20\d\d-\d\d-\d\d", r["booking_page_checked_at_melbourne"]) and r["booking_page_checked_at_melbourne"] >= "2026-12-02" and r["official_url"].startswith("https://") for r in new), "new rows record evidence URL and check date")
     from math import radians, sin, cos, asin, sqrt
     def km(a, b):
         p1, p2 = radians(a["lat"]), radians(b["lat"])
@@ -96,7 +98,7 @@ def main():
     expect(all("No Rating" not in (c.get("status_label") or "") for c in camps), "never No Rating")
 
     rest = wa.load_rest_areas()
-    expect(len(rest) == 35, "35 rest areas")
+    expect(len(rest) >= 20 and len({c["slug"] for c in rest}) == len(rest), "rest areas are present and unique (%d)" % len(rest))
     expect(all(c["wa_rest"]["type"] != "Roadhouse" for c in rest), "no roadhouses")
     expect(all(c["region"] == wa.REST_REGION and c["category"] == "Rest area" for c in rest), "rest areas in their own layer")
     expect(all(c.get("ld_type") == "Place" for c in rest), "rest areas are not Campground in JSON-LD")

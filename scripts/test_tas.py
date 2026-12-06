@@ -268,14 +268,14 @@ def main():
         expect(not camp.get("phone"), "pws phone field stays empty " + camp["name"])
         with_button += 1
     expect(len(council_sites) == 11 and len(pws_sites) == 167, "11 council camps and 167 PWS camps")
-    expect(with_website == 7, "7 council or Hydro websites")
+    expect(with_website == 9, "9 council or Hydro websites")
     pws_websites = [camp for camp in pws_sites if camp.get("website")]
     expect(len(pws_websites) == 120, "120 PWS camps have a checked parks.tas.gov.au Website button (got %d)" % len(pws_websites))
     for camp in pws_websites:
         page = tas_alerts.html_block(camp)
         expect(camp["website"].startswith("https://parks.tas.gov.au/explore-our-parks/"), "PWS website is an official park page " + camp["name"])
         expect('class="btn" href="%s">Website</a>' % camp["website"] in page and contacts.PWS_LABEL in page, "PWS website button keeps the info line " + camp["name"])
-    expect(with_button == 174, "174 Tasmania pages show a contact button")
+    expect(with_button == 176, "176 Tasmania pages show a contact button")
     expect(tas_inventory.load_pws_links(os.path.join(ROOT, "missing-tas-pws-links.csv")) == {}, "a missing PWS link file adds nothing")
     link_file = tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8")
     link_file.write("camp_id,url\n")

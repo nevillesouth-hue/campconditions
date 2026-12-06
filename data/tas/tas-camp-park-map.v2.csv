@@ -8,7 +8,7 @@ TAS-LIST-CS-31344,Bechervaise Plateau,Bechervaise Plateau Campsite,Southwest Nat
 TAS-LIST-CA-23789,Beginners Bay Campground,Beginners Bay|Penstock Lagoon,,,,none,low,https://www.hydro.com.au/things-to-do/visitor-information-and-safety,check with the council before you travel
 TAS-LIST-CA-18818,Ben Lomond Campground,Ben Lomond,Ben Lomond National Park,Ben Lomond National Park,PWS,polygon plus exact,high,,
 TAS-LIST-CS-28661,Bert Nichols Hut,Windy Ridge Group|Windy Ridge Group Campsite,Walls of Jerusalem National Park,Walls of Jerusalem National Park,PWS,polygon plus exact,high,,
-TAS-LIST-CA-18892,Bethune Park,,,,,none,low,unknown,check with the council before you travel; CHC camping page and policy PDF still HTTP 500 after one Chuck-allowed retry
+TAS-LIST-CA-18892,Bethune Park,,,,,none,low,https://centralhighlands.tas.gov.au/caravan-camping-sites,check with the council before you travel; Central Highlands camping page lists Bethune Park (HTTP 200 on 6 Dec 2026)
 TAS-LIST-CA-18858,Big Waterhouse Lake Campground,Big Waterhouse Lake|Big Waterhouse Lake Camping Area - Waterhouse Cons Area,Waterhouse Conservation Area,Waterhouse Conservation Area,PWS,polygon plus exact,high,,
 TAS-LIST-CA-15682,BIG4 Buttons Creek Summer Campground,BIG4 Buttons Creek Summer,Seagull Islet Conservation Area,Seagull Islet Conservation Area,PWS,polygon plus exact,high,,
 TAS-LIST-CA-18859,Bivouac Bay Campground,Bivouac Bay,Tasman National Park,Tasman National Park,PWS,polygon plus exact,high,,
@@ -35,7 +35,7 @@ TAS-LIST-CA-10702,Cosy Corner South Campground,Cosy Corner South|Cosy Corner Sou
 TAS-LIST-CS-31381,Cracroft Crossing Campsite ,Cracroft Crossing|Cracroft Crossing Campsite,Southwest National Park,Southwest National Park,PWS,polygon plus exact,high,,
 TAS-LIST-CA-18877,Crocketts Bay Campground,Crocketts Bay,Freycinet National Park,Freycinet National Park,PWS,polygon plus exact,high,,
 TAS-LIST-CS-31280,Crossing River Campsites,Crossing River|Crossing River Campground (West side),Southwest National Park,Southwest National Park,PWS,polygon plus exact,high,,
-TAS-LIST-CA-18793,Dago Point Campground,Dago Point,,,,none,low,unknown,check with the council before you travel; CHC camping page still HTTP 500 after one Chuck-allowed retry (Dago Point listed there; PWS field centre contact noted on that page in third-party indexes only)
+TAS-LIST-CA-18793,Dago Point Campground,Dago Point,,,,none,low,unknown,"check with the council before you travel; Central Highlands camping page (HTTP 200 on 6 Dec 2026) does not list Dago Point, so no council link"
 TAS-LIST-CA-18908,Darlington Campground,Darlington|Darlington Campsite,Maria Island National Park,Maria Island National Park,PWS,polygon plus exact,high,,
 TAS-LIST-CA-23344,Darwin Dam Campground,Darwin Dam|Lake Burbury South Boat Ramp,Franklin-Gordon Wild Rivers National Park,Franklin-Gordon Wild Rivers National Park,PWS,polygon plus exact,high,,
 TAS-LIST-CA-18798,Deep Creek Campground,Deep Creek|Deep Creek Campground - Mt William NP,Mount William National Park,Mount William National Park,PWS,polygon plus exact,high,,
@@ -61,7 +61,7 @@ TAS-LIST-CS-31361,Granite Beach campsite,Granite Beach|Granite Beach (east)|Gran
 TAS-LIST-CA-10711,Grants Lagoon Campground,Grants Lagoon|Grants Lagoon - Bay of Fires Cons Area,Mount Pearson State Reserve,Mount Pearson State Reserve,PWS,polygon plus exact,high,,
 TAS-LIST-CA-18887,Green Point Campground,Green Point,Slaves Bay Conservation Area,Slaves Bay Conservation Area,PWS,polygon plus exact,high,,
 TAS-OSM-way396490482,Greenes Creek PWS Camping Area,Greenes Creek Camping Area|Greenes Creek PWS,Arthur-Pieman Conservation Area,Arthur-Pieman Conservation Area,PWS,polygon plus exact,high,,
-TAS-LIST-CA-24311,Hamilton Camping Ground,Hamilton|Hamilton Common,,,,none,low,unknown,check with the council before you travel; CHC camping page and Hamilton tourism page still HTTP 500 after one Chuck-allowed retry
+TAS-LIST-CA-24311,Hamilton Camping Ground,Hamilton|Hamilton Common,,,,none,low,https://centralhighlands.tas.gov.au/caravan-camping-sites,check with the council before you travel; Central Highlands camping page lists Hamilton Camping Ground (HTTP 200 on 6 Dec 2026)
 TAS-LIST-CS-31343,Hanging Lake,Hanging Lake Campsite,Southwest National Park,Southwest National Park,PWS,polygon plus exact,high,,
 TAS-LIST-CS-30621,Haven Lake Campsite,Haven Lake,Southwest National Park,Southwest National Park,PWS,polygon plus exact,high,,
 TAS-LIST-CA-18855,Hazards Beach Campground,Hazards Beach|Promise Bay Overnight Walker|Promise Bay Overnight Walker Campsite,Freycinet National Park,Freycinet National Park,PWS,polygon plus exact,high,,
@@ -94,7 +94,7 @@ TAS-LIST-CA-19087,Lake St Clair Tourist Park,Lake St Clair Lodge,Franklin-Gordon
 TAS-LIST-CS-30441,Lake Tahune Campsites,Lake Tahune,Franklin-Gordon Wild Rivers National Park,Franklin-Gordon Wild Rivers National Park,PWS,polygon plus exact,high,,
 TAS-LIST-CS-63187,Lake Vesta Campsite,Lake Vesta,Southwest National Park,Southwest National Park,PWS,polygon plus exact,high,,
 TAS-LIST-CA-26024,Liffey Falls Campground,Liffey Falls|Lower Liffey Reserve,Liffey Falls State Reserve,Liffey Falls State Reserve,PWS,polygon plus exact,high,,
-TAS-LIST-CA-14849,Lilydale Falls Campground,Lilydale Falls|Lilydale Falls Camping Area,,,,none,low,unknown,"check with the council before you travel; Launceston Lilydale-Falls-Reserve URL not retried (prior 403); alternate Parks-and-Gardens, News and homepage also HTTP 403 — left unknown"
+TAS-LIST-CA-14849,Lilydale Falls Campground,Lilydale Falls|Lilydale Falls Camping Area,,,,none,low,unknown,"check with the council before you travel; Launceston site blocks plain requests (HTTP 403 on 6 Dec 2026), not bypassed, left unknown"
 TAS-LIST-CA-18810,Lime Bay Campground,Lime Bay,Lime Bay State Reserve,Lime Bay State Reserve,PWS,polygon plus exact,high,,
 TAS-LIST-CS-31357,Little Deadmans Bay Campsites,Little Deadmans Bay|Little Deadmans Bay Campsite,Southwest National Park,Southwest National Park,PWS,polygon plus exact,high,,
 TAS-LIST-CA-18889,Little Musselroe Bay Campground,Little Musselroe Bay,Musselroe Bay Conservation Area,Musselroe Bay Conservation Area,PWS,polygon plus exact,high,,

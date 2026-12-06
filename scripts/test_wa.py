@@ -61,7 +61,7 @@ def main():
     camps = wa.load_camps()
     rows = wa._read_inventory()
     eligible = [r for r in rows if r.get("decision") == "eligible"]
-    expect(len(eligible) == 40 and len(camps) == 38, "38 camps from 40 eligible rows")
+    expect(len(eligible) == 76 and len(camps) == 74, "74 camps from 76 eligible rows")
     station = [c for c in camps if c["wa_station_managed"]]
     expect([c["name"] for c in station] == ["Gladstone Campground"], "only Gladstone is station-managed")
     expect(all(c["wa_council_checked"] != c["wa_station_managed"] for c in camps), "every camp is council checked or station-managed, never both")
@@ -73,8 +73,8 @@ def main():
         if c["wa_council_checked"]:
             expect("check with operator" not in html.unescape(wa.html_block(c)).lower(), "council camp not labelled station-managed")
     new = [r for r in eligible if r.get("booking_page_checked_at_melbourne")]
-    expect(len(new) == 26, "26 new rows carry an official check date")
-    expect(all(r["booking_page_checked_at_melbourne"] == "2026-12-02" and r["official_url"].startswith("https://") for r in new), "new rows record evidence URL and check date")
+    expect(len(new) == 62, "62 new rows carry an official check date")
+    expect(all(r["booking_page_checked_at_melbourne"] in ("2026-12-02", "2026-12-06") and r["official_url"].startswith("https://") for r in new), "new rows record evidence URL and check date")
     from math import radians, sin, cos, asin, sqrt
     def km(a, b):
         p1, p2 = radians(a["lat"]), radians(b["lat"])

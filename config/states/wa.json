@@ -212,7 +212,7 @@
         "id": "inventory_audit",
         "ok": true,
         "blocks_public": true,
-        "detail": "40 eligible OpenStreetMap rows, Cosy Corner East and Alexander Bay Campsites each collapsed to one camp: 38 camps (37 council-confirmed, 1 station-managed). 953 held and 300 excluded rows stay out."
+        "detail": "76 eligible OpenStreetMap rows, Cosy Corner East and Alexander Bay Campsites each collapsed to one camp: 74 camps (73 council-confirmed, 1 station-managed). The held and excluded rows stay out."
       },
       {
         "id": "rest_area_wording",

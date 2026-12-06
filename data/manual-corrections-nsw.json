@@ -2599,9 +2599,10 @@
   "phone": "02 6830 5100",
   "description": "Free camping beside the Goodooga artesian baths, no booking. Open March to November. Hot showers, accessible bathrooms, dump point and BBQ.",
   "source_url": "https://brewarrina.nsw.gov.au/community/goodooga-artesian-bore-baths/",
-  "source_url2": "https://visitbrewarrina.com.au/goodooga-artesian-baths-camping/",
+  "source_url2": "https://visitbrewarrina.com.au/towns/goodooga",
   "needs_review": false,
-  "checked_date": "2026-11-01"
+  "checked_date": "2026-11-01",
+  "website": "https://brewarrina.nsw.gov.au/community/goodooga-artesian-bore-baths/"
  },
  "n1811163376": {
   "name": "Barwon Bridge Campground",
@@ -4438,7 +4439,8 @@
   "description": "Shaded overnight camping under historic plane trees; powered and unpowered sites available to book.",
   "source_url": "https://visitsnowyvalleys.au/explore-snowy-valleys/tumbarumba-surrounds/jingellic/",
   "needs_review": false,
-  "checked_date": "2026-11-01"
+  "checked_date": "2026-11-01",
+  "website": "https://www.jingellic.org.au/visit-stay"
  },
  "w1054684124": {
   "operator": "Forestry Corporation of NSW",
@@ -5238,5 +5240,17 @@
  "w96528352": {
   "checked_date": "2026-12-06",
   "website": "https://www.kyogle.nsw.gov.au/community/community-facilities/kyogle-parks/woodenbong-camp-ground"
+ },
+ "w39360740": {
+  "checked_date": "2026-12-06",
+  "website": "https://www.bmcc.nsw.gov.au/sportsgrounds/katoomba-showground"
+ },
+ "w352770523": {
+  "checked_date": "2026-12-06",
+  "website": "https://narromine.nsw.gov.au/community/showground-hall"
+ },
+ "w258591982": {
+  "checked_date": "2026-12-06",
+  "website": "https://narromine.nsw.gov.au/community/showground-hall"
  }
 }

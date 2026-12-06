@@ -151,20 +151,16 @@ function withoutTopics(extra = {}) {
   assert(jsonBody(both.calls[0]).segments[0].id === ALL, "dual-write still joins the all segment");
 }
 
-// A 422 on the token property retries without it and keeps the topics.
+// The unsubscribe HMAC is signed at send time and is not stored on the contact.
+// That property is not defined in Resend, so a create that sent it used to 422 and retry.
 {
-  let posts = 0;
-  const { calls, fetch } = recorder((call) => {
-    if (call.url.endsWith("/contacts") && call.method === "POST") {
-      posts += 1;
-      if (posts === 1) return new Response(JSON.stringify({ name: "validation_error" }), { status: 422 });
-    }
-    return okResponse();
-  });
+  const { calls, fetch } = recorder(() => okResponse());
   const result = await confirmSubscription(base({ ONE_LIST_MODE: "true" }), email, fetch, ["vic"], true);
-  assert(result.ok && posts === 2, "token validation retries");
-  assert(jsonBody(calls[0]).properties.unsubscribe_token, "first create stores the token");
-  assert(!jsonBody(calls[1]).properties && jsonBody(calls[1]).topics[0].id === TOPICS.vic, "retry keeps the topic");
+  const creates = calls.filter((call) => call.url.endsWith("/contacts") && call.method === "POST");
+  assert(result.ok && creates.length === 1, "one create, no 422 retry");
+  const body = jsonBody(creates[0]);
+  assert(!body.properties && !JSON.stringify(body).includes("unsubscribe_token"), "create body has no unsubscribe_token");
+  assert(body.topics[0].id === TOPICS.vic && body.topics[0].subscription === "opt_in", "create still carries the topic");
 }
 
 // One-list mode without topic ids does not create a contact.

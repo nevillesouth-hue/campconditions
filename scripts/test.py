@@ -843,6 +843,8 @@ tas_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_
 if tas_check.returncode != 0: bad.append(("tas foundations", "test_tas.py failed"))
 parks_sa_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_parks_sa.py")], cwd=root)
 if parks_sa_check.returncode != 0: bad.append(("parks sa closures", "test_parks_sa.py failed"))
+sa_closures_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_sa_closures.py")], cwd=root)
+if sa_closures_check.returncode != 0: bad.append(("sa manual closures", "test_sa_closures.py failed"))
 nt_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_nt.py")], cwd=root)
 if nt_check.returncode != 0: bad.append(("nt foundations", "test_nt.py failed"))
 wa_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_wa.py")], cwd=root)
@@ -4380,6 +4382,37 @@ else:
     print(f"Fact summaries: {len(_summary_pages)}")
 
 
+# SA manual closures (data/sa/sa-closures.csv): each active row shows on the camp page, the list row and the status feed.
+sys.path.insert(0, os.path.join(root, "scripts"))
+import sa_closures as _sac
+for _row in _sac.active_rows(_sac.load_rows()):
+  _hits = [c for c in feed["camps"] if c.get("name") == _row["camp_name"] and "/sa/camp/" in str(c.get("url"))]
+  if len(_hits) != 1:
+    bad.append(("sa manual closure", _row["camp_id"], "camp not in status feed"))
+    continue
+  _c = _hits[0]
+  _cl = _c.get("closure") or {}
+  if _c.get("status") != "closed" or not _cl.get("manual") or _cl.get("desc") != _sac.wording(_row) or _cl.get("source_url") != _row["source_url"]:
+    bad.append(("sa manual closure", _row["camp_id"], "feed record"))
+  _page = open(os.path.join(D, "sa", "camp", _c["slug"], "index.html"), encoding="utf-8").read()
+  _want = '<strong>Closed until %s</strong> (source: <a href="%s"' % (_row["until_label"], html.escape(_row["source_url"], quote=True))
+  if _want not in _page or "checked %s)" % _sac.shown_day(_row["checked"]) not in _page:
+    bad.append(("sa manual closure", _row["camp_id"], "camp page notice"))
+  if ">No current notice<" in _page or "No current closure notice applies" in _page:
+    bad.append(("sa manual closure", _row["camp_id"], "page still says no current notice"))
+  _list = open(os.path.join(D, "sa", _c["region"], "index.html"), encoding="utf-8").read()
+  _m = re.search(r'<tr data-slug="%s"[^>]*data-status="closed".*?</tr>' % re.escape(_c["slug"]), _list, re.S)
+  if not _m or html.escape(_sac.wording(_row)) not in _m.group(0):
+    bad.append(("sa manual closure", _row["camp_id"], "list row"))
+  # The camp name on the page and in the list matches the operator's own spelling.
+  if _c.get("name") != _row["camp_name"]:
+    bad.append(("sa manual closure", _row["camp_id"], "display name"))
+  if "<h1>%s" % html.escape(_row["camp_name"]) not in _page:
+    bad.append(("sa manual closure", _row["camp_id"], "camp page heading"))
+  if "<title>%s," % html.escape(_row["camp_name"]) not in _page and "<title>%s " % html.escape(_row["camp_name"]) not in _page:
+    bad.append(("sa manual closure", _row["camp_id"], "camp page title"))
+  if html.escape(_row["camp_name"]) not in _m.group(0):
+    bad.append(("sa manual closure", _row["camp_id"], "list name"))
 CAMP_WARN_LIMIT = 25
 _camp_keys = {c.get("slug") for c in feed["camps"] if c.get("slug")} | {c.get("name") for c in feed["camps"] if c.get("name")}
 _camp_bad = [b for b in bad if isinstance(b, tuple) and b and isinstance(b[0], str) and b[0] in _camp_keys]

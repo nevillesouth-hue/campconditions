@@ -1,7 +1,7 @@
 {
  "attribution": "© OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright)",
- "count": 1329,
- "generated": "2026-12-01T08:48:14Z",
+ "count": 1337,
+ "generated": "2026-12-08T06:16:04Z",
  "sites": [
   {
    "name": "1 Wild Cherry Camp",
@@ -798,7 +798,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -1283,7 +1283,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -1321,7 +1321,7 @@
    "water_tap": "yes",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Wimmera Highway near Gre Gre South (southbound). Listed facilities: water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -1923,7 +1923,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -2512,7 +2512,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -2739,7 +2739,7 @@
    "water_tap": "yes",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Sunraysia Highway near Tempy (northbound). Listed facilities: toilets, water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -3352,7 +3352,7 @@
    "heavy_vehicles": "yes",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Princes Highway East near Maramingo Creek (eastbound). Listed facilities: water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -3546,7 +3546,7 @@
    "osm_id": "n1808391736",
    "fee_type": "free",
    "description": "Southern Grampians Shire says Branxholme offers a free campsite for caravan and RV travellers. Exact spot to confirm.",
-   "source_url": "https://visitgreaterhamilton.com.au/wp-content/uploads/2024/05/Southern-Grampians-Caravan-and-Camping-Guide.pdf",
+   "source_url": "https://www.visitsoutherngrampians.com.au/wp-content/uploads/2026/07/Southern-Grampians-Caravan-Camping-Guide.pdf",
    "checked_date": "2026-10-17"
   },
   {
@@ -3640,7 +3640,7 @@
    "water_tap": "no",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -4750,7 +4750,7 @@
    "osm_id": "n1808391749",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Princes Highway East near Toorloo Arm (westbound). Listed facilities: table or chair, shade, bbq. Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -4901,7 +4901,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -5858,8 +5858,8 @@
    "max_nights": "",
    "dogs": "unknown",
    "dump_point": "unknown",
-   "showers": "unknown",
-   "toilets": "yes",
+   "showers": "no",
+   "toilets": "yes (non-flushing)",
    "phone": "13 1963",
    "email": "",
    "website": "https://www.parks.vic.gov.au/where-to-stay",
@@ -5871,10 +5871,13 @@
    "osm_id": "n1808391759",
    "fee_type": "paid",
    "source_url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/about-us/fees-and-charges-schedule-2025-26-to-2026-27pdf.pdf",
-   "checked_date": "2026-10-17",
+   "checked_date": "2026-12-02",
    "booking": "required (Parks Victoria)",
-   "description": "Parks Victoria campground listed as \"Candlebark Campground\" in the high fee category: a booked, paid site with better facilities (mostly flush toilets, showers at some sites) and marked pitches.",
-   "fee_note": "book_ahead"
+   "description": "Parks Victoria campground at Lake Eildon National Park, listed as \"Candlebark Campground\" in the high fee category: booked, paid sites. After the 2026 facility upgrade it has a new non-flushing (dry-vault) toilet block; showers, water and flush toilets are no longer provided, so bring drinking water.",
+   "fee_note": "book_ahead",
+   "potable_water": "no (bring your own)",
+   "source_url2": "https://www.parks.vic.gov.au/places-to-see/sites/mountaineer-creek-camping-area",
+   "source_note": "2026-12-02 monthly recheck: Parks Victoria Lake Eildon notice says showers, water and flushing toilets are no longer available at Candlebark, Lakeside and Devil Cove; new non-flushing toilet blocks installed."
   },
   {
    "name": "Candlebark Farm",
@@ -5919,7 +5922,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -5929,11 +5932,11 @@
    "category": "council_park",
    "phone": "03 5153 9500",
    "email": "feedback@egipps.vic.gov.au",
-   "website": "https://www.eastgippsland.vic.gov.au/business-tourism-and-agriculture/caravan-parks-and-campgrounds",
+   "website": "https://www.eastgippsland.vic.gov.au/facilities/cann-river-rainforest-caravan-park",
    "dogs": "yes (leashed/contained)",
    "suits": "tent|caravan|motorhome",
    "description": "Council-owned stopover park at 7536 Princes Hwy, Cann River; first come, first served, cold water only, no power. Short-stay limit to confirm.",
-   "source_url": "https://www.eastgippsland.vic.gov.au/business-tourism-and-agriculture/caravan-parks-and-campgrounds",
+   "source_url": "https://www.eastgippsland.vic.gov.au/facilities/cann-river-rainforest-caravan-park",
    "needs_review": true,
    "checked_date": "2026-10-16",
    "osm_id": "new:cann-river-rainforest-caravan-park"
@@ -6495,7 +6498,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -7363,7 +7366,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -7520,7 +7523,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -7751,7 +7754,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -7868,8 +7871,8 @@
    "max_nights": "",
    "dogs": "unknown",
    "dump_point": "unknown",
-   "showers": "unknown",
-   "toilets": "yes",
+   "showers": "no",
+   "toilets": "yes (non-flushing)",
    "phone": "13 1963",
    "email": "",
    "website": "https://www.parks.vic.gov.au/where-to-stay",
@@ -7881,10 +7884,13 @@
    "osm_id": "n3507702732",
    "fee_type": "paid",
    "source_url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/about-us/fees-and-charges-schedule-2025-26-to-2026-27pdf.pdf",
-   "checked_date": "2026-10-17",
+   "checked_date": "2026-12-02",
    "booking": "required (Parks Victoria)",
-   "description": "Parks Victoria campground listed as \"Devil Cove Campground\" in the high fee category: a booked, paid site with better facilities (mostly flush toilets, showers at some sites) and marked pitches.",
-   "fee_note": "book_ahead"
+   "description": "Parks Victoria campground at Lake Eildon National Park, listed as \"Devil Cove Campground\" in the high fee category: booked, paid sites. After the 2026 facility upgrade it has a new non-flushing (dry-vault) toilet block; showers, water and flush toilets are no longer provided, so bring drinking water.",
+   "fee_note": "book_ahead",
+   "potable_water": "no (bring your own)",
+   "source_url2": "https://www.parks.vic.gov.au/places-to-see/sites/mountaineer-creek-camping-area",
+   "source_note": "2026-12-02 monthly recheck: Parks Victoria Lake Eildon notice says showers, water and flushing toilets are no longer available at Candlebark, Lakeside and Devil Cove; new non-flushing toilet blocks installed."
   },
   {
    "name": "Devils Elbow",
@@ -8276,7 +8282,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -8645,7 +8651,7 @@
    "water_tap": "yes",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Murray Valley Highway near Ebden (eastbound). Listed facilities: toilets, water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -8815,7 +8821,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -8967,28 +8973,18 @@
    "checked_date": "2026-10-16"
   },
   {
-   "name": "Erica caravan park",
    "category": "council_park",
-   "suits": "unknown",
-   "self_contained_only": "unknown",
-   "max_nights": "",
-   "dogs": "unknown",
-   "dump_point": "unknown",
-   "showers": "unknown",
-   "toilets": "unknown",
-   "phone": "",
-   "email": "",
-   "website": "https://www.bawbawshire.vic.gov.au/Local-Directory/Erica-Caravan-Park",
-   "operator": "",
-   "label": "check with operator",
-   "needs_review": true,
-   "lat": -37.97897,
-   "lon": 146.373304,
-   "osm_id": "n10855673205",
    "fee_type": "paid",
+   "website": "https://www.bawbawshire.vic.gov.au/Local-Directory/Erica-Caravan-Park",
    "description": "Small caravan park at Erica near Walhalla with powered and unpowered sites, listed in Baw Baw Shire's directory; management type to confirm.",
    "source_url": "https://www.bawbawshire.vic.gov.au/Local-Directory/Erica-Caravan-Park",
-   "checked_date": "2026-10-16"
+   "needs_review": true,
+   "checked_date": "2026-12-02",
+   "name": "Erica Caravan Park",
+   "lat": -37.978721,
+   "lon": 146.373634,
+   "source_note": "Replaces OSM n10855673205: node deleted 3 Nov 2026 by wombatmaper, changeset 191420497 \"Fixed duplicate camp sites\"; area w167307383 \"Erica Caravan Park\" is 34 m away. Flagged new so the build shows it from this record (OSM tags on the new id are filtered out by the camp rules, e.g. fee=yes without a council operator).",
+   "osm_id": "w167307383"
   },
   {
    "name": "Ess Lagoon, Casterton",
@@ -9404,7 +9400,7 @@
    "water_tap": "yes",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Princes Highway West near Tyrendarra (westbound). Listed facilities: water, shade, bin. Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -9552,7 +9548,7 @@
    "heavy_vehicles": "yes",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Princes Highway West near Pirron Yallock (eastbound). Listed facilities: shade. Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -9831,8 +9827,8 @@
   },
   {
    "name": "Four Mile Beach Campground, Lake Hindmarsh",
-   "lat": -36.07,
-   "lon": 141.93,
+   "lat": -36.132311,
+   "lon": 141.927766,
    "category": "donation",
    "fee_type": "donation",
    "showers": "yes (20c coin)",
@@ -9841,10 +9837,11 @@
    "phone": "03 5391 4444",
    "email": "info@hindmarsh.vic.gov.au",
    "website": "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Explore-our-Great-Outdoors/Camping",
-   "description": "Lakeside camping on Lake Hindmarsh 5 minutes from Jeparit; no bookings, honesty payment, coin showers and a camp kitchen.",
+   "description": "Lakeside camping on Lake Hindmarsh, about 5 minutes from Jeparit. No bookings needed; showers take 20c coins.",
    "source_url": "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Explore-our-Great-Outdoors/Camping",
    "needs_review": true,
-   "checked_date": "2026-10-16",
+   "checked_date": "2026-12-02",
+   "source_note": "Pin moved on 2026-12-01 from approximate -36.07,141.93 to the OpenStreetMap feature w36843934. 2026-12-02: council camping page re-read (plain request now works). It no longer mentions an honesty payment or a camp kitchen, so both were taken out of the description; fee status not stated by the council (OSM says fee=no), so needs_review stays.",
    "osm_id": "new:four-mile-beach-campground-lake-hindmarsh"
   },
   {
@@ -10169,7 +10166,7 @@
    "toilets": "unknown",
    "phone": "03 5153 9500",
    "email": "feedback@egipps.vic.gov.au",
-   "website": "https://www.eastgippsland.vic.gov.au/business-tourism-and-agriculture/caravan-parks-and-campgrounds",
+   "website": "https://www.eastgippsland.vic.gov.au/facilities/genoa-caravan-park",
    "operator": "East Gippsland Shire Council",
    "label": "check with operator",
    "needs_review": true,
@@ -10177,7 +10174,7 @@
    "lon": 149.590992,
    "osm_id": "n1808391846",
    "description": "Council-owned stopover campground at Genoa off the Princes Hwy; first come, first served, cold water only, no power. Short-stay limit (48–72 hours) to confirm.",
-   "source_url": "https://www.eastgippsland.vic.gov.au/business-tourism-and-agriculture/caravan-parks-and-campgrounds",
+   "source_url": "https://www.eastgippsland.vic.gov.au/facilities/genoa-caravan-park",
    "checked_date": "2026-10-16"
   },
   {
@@ -10524,28 +10521,22 @@
    "osm_id": "new:goose-neck-rocks-camping-area-murray-sunset-national-park"
   },
   {
-   "name": "Gordon Park Camping Ground",
    "category": "council_park",
-   "suits": "tent|caravan",
-   "self_contained_only": "unknown",
-   "max_nights": "",
-   "dogs": "yes (pet friendly)",
-   "dump_point": "unknown",
-   "showers": "no",
-   "toilets": "yes",
+   "operator": "Charlton Caravan Park",
    "phone": "0448 276 631",
    "email": "charltoncaravanpark@gmail.com",
    "website": "https://charltoncaravanpark.com.au/",
-   "operator": "Charlton Caravan Park",
-   "label": "check with operator",
+   "dogs": "yes (pet friendly)",
+   "toilets": "yes",
+   "source_url2": "https://www.visitbuloke.com.au/places-to-stay/charlton-caravan-park",
    "needs_review": true,
+   "source_note": "DataVic PLM25: point is inside \"Gordon Park (Charlton Caravan Park)\" reserve, council committee of management. Visit Buloke (council tourism): Charlton Caravan Park on the Avoca River; north side has grassed powered and non-powered sites, camp kitchen, laundry, toilets and showers; south side ensuites, cabins and an RV park; pet friendly. OSM tags shower=no conflict with the park listing - check. 2026-12-02: OSM node renamed \"Travelers Rest North Caravan Park\" with fee=yes on 29 Nov 2026 (bob3bob3, changeset 192605895), so the camp rules now filter it out; same place (north side of the Charlton Caravan Park in Gordon Park). Kept from this record (flagged new with its pin) so it no longer shows as a missing OSM id.",
+   "description": "Gordon Park on the Avoca River in Charlton, home of the Charlton Caravan Park: grassed powered and unpowered sites, camp kitchen, laundry and toilets, an RV area, close to the main street. Pet friendly. Contact the park to book.",
+   "checked_date": "2026-12-02",
    "lat": -36.26639,
    "lon": 143.35028,
-   "osm_id": "n1808393381",
-   "source_url2": "https://www.visitbuloke.com.au/places-to-stay/charlton-caravan-park",
-   "source_note": "DataVic PLM25: point is inside \"Gordon Park (Charlton Caravan Park)\" reserve, council committee of management. Visit Buloke (council tourism): Charlton Caravan Park on the Avoca River; north side has grassed powered and non-powered sites, camp kitchen, laundry, toilets and showers; south side ensuites, cabins and an RV park; pet friendly. OSM tags shower=no conflict with the park listing - check.",
-   "description": "Gordon Park on the Avoca River in Charlton, home of the Charlton Caravan Park: grassed powered and unpowered sites, camp kitchen, laundry and toilets, an RV area, close to the main street. Pet friendly. Contact the park to book.",
-   "checked_date": "2026-10-20"
+   "name": "Gordon Park Camping Ground",
+   "osm_id": "n1808393381"
   },
   {
    "name": "Gormandale Recreation Reserve",
@@ -10590,7 +10581,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -10849,7 +10840,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -11380,8 +11371,8 @@
   },
   {
    "name": "Hard Hill Tourist Reserve, Wedderburn",
-   "lat": -36.411,
-   "lon": 143.622,
+   "lat": -36.412085,
+   "lon": 143.604508,
    "category": "donation",
    "fee_type": "donation",
    "max_nights": "28",
@@ -11395,6 +11386,7 @@
    "source_url": "https://www.bendigoregion.com.au/visit-loddon-valley/loddons-rv-friendly-towns",
    "needs_review": false,
    "checked_date": "2026-10-17",
+   "source_note": "Pin moved on 2026-12-01 from approximate -36.411,143.622 to the OpenStreetMap feature w1576573214.",
    "osm_id": "new:hard-hill-tourist-reserve-wedderburn"
   },
   {
@@ -11458,7 +11450,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -11985,7 +11977,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -12225,7 +12217,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -12251,6 +12243,33 @@
    "source_note": "Glenelg Shire Caravan and Camping guide 2018: \"Hotspur, Smokey Crawford River\" on the Portland-Casterton Road, large grassy area, limited shade, fishing. Crown frontage (DEECA per PLM25) - other details browser-only.",
    "description": "Grassy riverside camping area beside the Crawford River at Hotspur, on the Portland-Casterton Road; limited shade, good for fishing (council guide, 2018).",
    "checked_date": "2026-10-20"
+  },
+  {
+   "name": "Howitt Hut Camping Area",
+   "category": "free",
+   "suits": "tent",
+   "self_contained_only": "unknown",
+   "max_nights": "",
+   "dogs": "no",
+   "dump_point": "unknown",
+   "showers": "unknown",
+   "toilets": "yes (pit toilet)",
+   "phone": "",
+   "email": "",
+   "website": "https://www.parks.vic.gov.au/places-to-see/sites/howitt-hut-and-camping-area",
+   "operator": "Parks Victoria",
+   "label": "check with operator",
+   "needs_review": false,
+   "lat": -37.2316,
+   "lon": 146.6986,
+   "osm_id": "n6696950050",
+   "fee_type": "free",
+   "booking": "no",
+   "source_url": "https://www.parks.vic.gov.au/places-to-see/sites/howitt-hut-and-camping-area",
+   "source_url2": "https://www.parks.vic.gov.au/places-to-see/parks/alpine-national-park/where-to-stay/dispersed-camping-in-alpine-national-park",
+   "description": "Remote camping area beside historic Howitt Hut on the Wonnangatta drive in the Alpine National Park. Pit toilet and horse yards; no dogs or generators. The access road closes over winter, so check Parks Victoria before you go.",
+   "checked_date": "2026-12-02",
+   "source_note": "Accepted from pending-osm (n6696950050) in the Dec 2026 recheck. Parks Victoria site page lists it as a camping area (vehicle access via Howitt Road, seasonally closed). Fee and bookings follow the Parks Victoria dispersed-camping page for the Alpine National Park (fees only on the Falls to Hotham crossing)."
   },
   {
    "name": "Hughes Bend Camping Area (LOWER GOULBURN NATIONAL PARK, Goulburn River Heritage River, Lower Goulburn National Park)",
@@ -12384,7 +12403,7 @@
    "water_tap": "yes",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Rokewood-Skipton Road near Pitfield (westbound). Listed facilities: water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -12624,7 +12643,7 @@
    "osm_id": "n1808393498",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Midland Highway near Campbells Creek (northbound). Listed facilities: table or chair, shade, bbq. Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -13408,7 +13427,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -13453,7 +13472,7 @@
    "water_tap": "yes",
    "fee_type": "free",
    "heavy_vehicles": "no",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "source_note": "Matched to a Kinnabulla formal rest area 431 m away (same locality, Sunraysia Highway).",
    "description": "Formal roadside rest area on the Sunraysia Highway at Kinnabulla (southbound). Listed facilities: water, table or chair, shade, bbq, bin; no toilet. Overnight stays are not stated in the government data; follow signs on site.",
    "checked_date": "2026-10-19"
@@ -13498,7 +13517,7 @@
    "water_tap": "no",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -14158,6 +14177,50 @@
    "checked_date": "2026-10-16"
   },
   {
+   "name": "Lake Meran (Bush Camp)",
+   "category": "camping_area",
+   "suits": "tent|caravan",
+   "self_contained_only": "unknown",
+   "max_nights": "",
+   "dogs": "unknown",
+   "dump_point": "unknown",
+   "showers": "unknown",
+   "toilets": "unknown",
+   "phone": "",
+   "email": "",
+   "website": "",
+   "operator": "",
+   "label": "check with operator",
+   "needs_review": true,
+   "lat": -35.873,
+   "lon": 143.7996,
+   "osm_id": "n14432338171",
+   "checked_date": "2026-12-02",
+   "source_note": "Accepted from pending-osm in the Dec 2026 recheck: OSM-only lakeside camp at Lake Meran (north of Boort); no council or Parks Victoria page found for this exact spot. OSM: camp_site=basic, donation box and amenities at the picnic area to the north."
+  },
+  {
+   "name": "Lake Meran (with amenities)",
+   "category": "camping_area",
+   "suits": "tent|caravan",
+   "self_contained_only": "unknown",
+   "max_nights": "",
+   "dogs": "unknown",
+   "dump_point": "unknown",
+   "showers": "unknown",
+   "toilets": "unknown",
+   "phone": "",
+   "email": "",
+   "website": "",
+   "operator": "",
+   "label": "check with operator",
+   "needs_review": true,
+   "lat": -35.8685,
+   "lon": 143.8033,
+   "osm_id": "w1586127188",
+   "checked_date": "2026-12-02",
+   "source_note": "Accepted from pending-osm in the Dec 2026 recheck: OSM-only lakeside camp at Lake Meran (north of Boort); no council or Parks Victoria page found for this exact spot. OSM: camp_site=standard, fee=yes; local tourism lists showers, toilets, playground and BBQs at Lake Meran."
+  },
+  {
    "name": "Lake Mombeong Campsite",
    "category": "park_campground",
    "suits": "unknown",
@@ -14338,8 +14401,8 @@
    "max_nights": "",
    "dogs": "unknown",
    "dump_point": "unknown",
-   "showers": "unknown",
-   "toilets": "yes",
+   "showers": "no",
+   "toilets": "yes (non-flushing)",
    "phone": "13 1963",
    "email": "",
    "website": "https://www.parks.vic.gov.au/where-to-stay",
@@ -14351,37 +14414,34 @@
    "osm_id": "n1808391956",
    "fee_type": "paid",
    "source_url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/about-us/fees-and-charges-schedule-2025-26-to-2026-27pdf.pdf",
-   "checked_date": "2026-10-17",
+   "checked_date": "2026-12-02",
    "booking": "required (Parks Victoria)",
-   "description": "Parks Victoria campground listed as \"Lakeside Campground\" in the high fee category: a booked, paid site with better facilities (mostly flush toilets, showers at some sites) and marked pitches.",
-   "fee_note": "book_ahead"
+   "description": "Parks Victoria campground at Lake Eildon National Park, listed as \"Lakeside Campground\" in the high fee category: booked, paid sites. After the 2026 facility upgrade it has a new non-flushing (dry-vault) toilet block; showers, water and flush toilets are no longer provided, so bring drinking water.",
+   "fee_note": "book_ahead",
+   "potable_water": "no (bring your own)",
+   "source_url2": "https://www.parks.vic.gov.au/places-to-see/sites/mountaineer-creek-camping-area",
+   "source_note": "2026-12-02 monthly recheck: Parks Victoria Lake Eildon notice says showers, water and flushing toilets are no longer available at Candlebark, Lakeside and Devil Cove; new non-flushing toilet blocks installed."
   },
   {
    "name": "Landsborough Caravan Park",
-   "category": "council_park",
-   "suits": "caravan",
-   "self_contained_only": "unknown",
-   "max_nights": "",
-   "dogs": "no",
-   "dump_point": "unknown",
-   "showers": "unknown",
-   "toilets": "yes",
    "phone": "0408 503 149",
-   "email": "",
-   "website": "",
-   "operator": "Pyrenees Shire Council",
-   "label": "check with operator",
-   "needs_review": false,
-   "lat": -37.00833,
-   "lon": 143.13639,
-   "osm_id": "n1808391958",
    "fee_type": "paid",
+   "dogs": "no",
+   "toilets": "yes",
+   "suits": "caravan",
+   "needs_review": false,
    "source_url": "https://visitpyrenees.com.au/accommodation/landsborough-caravan-park-2/",
    "also_source_url": "https://www.pyrenees.vic.gov.au/Residents/Completed-Projects/Better-Caravan-Parks",
    "description": "Small caravan park on the main street of Landsborough, next to the summer pool, with powered and unpowered sites, a toilet block, laundry and playground. A paid caravan park; no pets.",
-   "checked_date": "2026-10-18",
+   "checked_date": "2026-12-02",
+   "category": "council_park",
+   "operator": "Pyrenees Shire Council",
    "ownership_note": "Council-owned: Pyrenees Shire Council budget lists caravan parks as a council service and its Better Caravan Parks project upgraded Landsborough Caravan Park; the council playground page calls the site part of the caravan park. Day-to-day operating model (direct or managed) not stated.",
-   "ownership_source": "https://www.pyrenees.vic.gov.au/Residents/Completed-Projects/Better-Caravan-Parks"
+   "ownership_source": "https://www.pyrenees.vic.gov.au/Residents/Completed-Projects/Better-Caravan-Parks",
+   "lat": -37.008431,
+   "lon": 143.134842,
+   "source_note": "Replaces OSM n1808391958: node deleted 27 Nov 2026 by bob3bob3, changeset 192531815 (drive survey); area w914522733 \"Landsborough Caravan Park\" at 35 King Street is 135 m away. Flagged new so the build shows it from this record (OSM tags on the new id are filtered out by the camp rules, e.g. fee=yes without a council operator).",
+   "osm_id": "w914522733"
   },
   {
    "name": "Lang Lang Caravan & Camping Park",
@@ -14561,7 +14621,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -14718,7 +14778,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -15269,7 +15329,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -15978,7 +16038,7 @@
    "water_tap": "no",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -16167,7 +16227,7 @@
    "lat": -37.091636,
    "lon": 148.41191,
    "osm_id": "w200144091",
-   "source_url2": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url2": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "description": "Camping ground at McKillops Bridge on the Snowy River (Snowy River National Park). Toilets listed in the national rest-area data.",
    "checked_date": "2026-10-18"
   },
@@ -16600,8 +16660,30 @@
    "water_tap": "yes",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
+  },
+  {
+   "name": "Mia Mia Recreation Reserve",
+   "category": "camping_area",
+   "suits": "caravan",
+   "self_contained_only": "unknown",
+   "max_nights": "",
+   "dogs": "unknown",
+   "dump_point": "unknown",
+   "showers": "unknown",
+   "toilets": "unknown",
+   "phone": "",
+   "email": "",
+   "website": "",
+   "operator": "",
+   "label": "check with operator",
+   "needs_review": true,
+   "lat": -36.996681,
+   "lon": 144.572593,
+   "osm_id": "n14404953574",
+   "checked_date": "2026-12-02",
+   "source_note": "Accepted from pending-osm in the Dec 2026 recheck: OSM-only (access=yes, camp_site=standard, caravans=yes); recreation reserve camp, not commercial. No official page found."
   },
   {
    "name": "Middle Creek Campground",
@@ -16870,15 +16952,15 @@
    "operator": "Parks Victoria",
    "label": "check with operator",
    "needs_review": false,
-   "lat": -37.30299,
-   "lon": 146.353843,
-   "osm_id": "n13425548085",
+   "lat": -37.300245,
+   "lon": 146.361702,
+   "osm_id": "n14405087464",
    "fee_type": "free",
    "booking": "no",
    "potable_water": "no (bring your own)",
    "source_url2": "https://www.parks.vic.gov.au/places-to-see/parks/howqua-hills-historic-area/things-to-do/camping-in-howqua-hills",
    "description": "Mitchells Flat Camping Area: bush camping area in the Alpine National Park. Free, no bookings. Facilities are basic or absent, so come fully self-sufficient, including drinking water. No dogs in the national park.",
-   "source_note": "Location inside Alpine National Park per DataVic Public Land Management (PLM25) layer. Parks Victoria \"Dispersed camping in Alpine National Park\": bookings and fees apply only to the Falls to Hotham Alpine Crossing; campers must be fully self-sufficient with food and water. PV Howqua Hills camping page: dogs are not allowed in Alpine National Park.",
+   "source_note": "Location inside Alpine National Park per DataVic Public Land Management (PLM25) layer. Parks Victoria \"Dispersed camping in Alpine National Park\": bookings and fees apply only to the Falls to Hotham Alpine Crossing; campers must be fully self-sufficient with food and water. PV Howqua Hills camping page: dogs are not allowed in Alpine National Park. Moved from OSM n13425548085 on 2026-12-01: old node retagged as Mitchell Flat Picnic Area on 22 Nov 2026 by rennicm, changeset 192296372 \"amended camp site to picnic site in accordance with Vicnames. Added campsite ... at north east end of clearing\"; camp now n14405087464. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate).",
    "checked_date": "2026-10-19"
   },
   {
@@ -17001,6 +17083,33 @@
    "source_url2": "https://www.parks.vic.gov.au/places-to-see/parks/murray-river/attractions/south-australia-border-to-piangil",
    "source_note": "Parks Victoria Murray River reach pages: all riverside campsites are free, no bookings required.",
    "osm_id": "new:moodemere-bend-camping-area-river-murray-reserve"
+  },
+  {
+   "name": "Moonambel Recreation Reserve",
+   "category": "council_park",
+   "suits": "tent|caravan|motorhome",
+   "self_contained_only": "no",
+   "max_nights": "",
+   "dogs": "yes",
+   "dump_point": "unknown",
+   "showers": "yes",
+   "toilets": "yes",
+   "phone": "03 5467 2204",
+   "email": "moonambelrec@gmail.com",
+   "website": "https://visitpyrenees.com.au/seeanddo/moonambel-common/",
+   "operator": "",
+   "label": "check with operator",
+   "needs_review": false,
+   "lat": -36.991652,
+   "lon": 143.336272,
+   "osm_id": "n2135501909",
+   "fee_type": "paid",
+   "booking": "ring to book",
+   "fires": "yes (in the fire pit)",
+   "source_url": "https://visitpyrenees.com.au/seeanddo/moonambel-common/",
+   "description": "Roomy recreation reserve campground just outside Moonambel, a handy base for the Pyrenees cellar doors. 16 powered sites, plenty of unpowered space and toilets. Dogs allowed; fires only in the fire pit. Ring to book.",
+   "checked_date": "2026-12-02",
+   "source_note": "Accepted from pending-osm in the Dec 2026 recheck; facts from Visit Pyrenees (Pyrenees Shire tourism)."
   },
   {
    "name": "Moora Henham Bush Camp (Grampians (Gariwerd) National Park)",
@@ -17403,7 +17512,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -17787,7 +17896,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -17898,7 +18007,7 @@
    "water_tap": "no",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -18340,7 +18449,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -18465,7 +18574,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -18537,7 +18646,7 @@
    "water_tap": "no",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -18959,7 +19068,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -19201,15 +19310,16 @@
    "operator": "",
    "label": "check with operator",
    "needs_review": false,
-   "lat": -38.19417,
-   "lon": 147.42222,
-   "osm_id": "n1808392044",
+   "lat": -38.194148,
+   "lon": 147.422373,
+   "osm_id": "w1099468647",
    "fee_type": "paid",
    "source_url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/about-us/fees-and-charges-schedule-2025-26-to-2026-27pdf.pdf",
    "checked_date": "2026-10-17",
    "booking": "required (Parks Victoria)",
    "description": "Parks Victoria campground listed as \"Paradise Beach Campground\" in the mid fee category: a booked, paid site with basic facilities (pit or composting toilets, no showers) and mostly unmarked pitches.",
-   "fee_note": "book_ahead"
+   "fee_note": "book_ahead",
+   "source_note": "Moved from OSM n1808392044 on 2026-12-01: node deleted 11 Nov 2026 by wombatmaper, changeset 191798032 \"Fixed duplicate camp sites\"; area w1099468647 is 14 m away. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate)."
   },
   {
    "name": "Paradise Beach Camping Area (Murray River)",
@@ -19369,6 +19479,30 @@
    "source_note": "Parks Victoria Murray River reach page (SA border to Piangil): all riverside campsites are free, no bookings required."
   },
   {
+   "name": "Patchewollock Pub",
+   "category": "pub_stay",
+   "suits": "tent|caravan",
+   "self_contained_only": "unknown",
+   "max_nights": "",
+   "dogs": "unknown",
+   "dump_point": "unknown",
+   "showers": "unknown",
+   "toilets": "unknown",
+   "phone": "03 5084 1280",
+   "email": "",
+   "website": "https://visitwimmeramallee.com.au/business-listing/patchewollock-hotel/",
+   "operator": "",
+   "label": "check with operator",
+   "needs_review": true,
+   "lat": -35.382833,
+   "lon": 142.188762,
+   "osm_id": "n14360110855",
+   "source_url": "https://visitwimmeramallee.com.au/business-listing/patchewollock-hotel/",
+   "description": "Country pub in Patchewollock, a short walk from the silo art. OpenStreetMap (mapped from a sign) shows camping for customers; the pub's tourism listing does not mention camping, so ring first.",
+   "checked_date": "2026-12-02",
+   "source_note": "Accepted from pending-osm in the Dec 2026 recheck (pubs allowed). OSM: access=customers, tents and caravans, source=sign."
+  },
+  {
    "name": "Pattison Rest Area",
    "category": "free",
    "suits": "unknown",
@@ -19496,7 +19630,7 @@
    "osm_id": "n1808392048",
    "fee_type": "paid",
    "description": "Small park in Cox Street, Penshurst, beside the Botanic Wetland Gardens and pool, with eight powered sites. Bookings are essential, through the Penshurst Post Office.",
-   "source_url": "https://www.visitsoutherngrampians.com.au/sites-settings-the-ultimate-caravan-camping-guidefor-the-southern-grampians/",
+   "source_url": "https://www.visitsoutherngrampians.com.au/accommodation/penshurst-caravan-park/",
    "checked_date": "2026-10-17"
   },
   {
@@ -19539,7 +19673,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -19624,7 +19758,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -19670,7 +19804,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -19838,7 +19972,7 @@
    "osm_id": "n316597221",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Omeo Highway near Tallangatta South (southbound). Listed facilities: toilets, table or chair, shade, bbq. Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -20048,7 +20182,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -20228,7 +20362,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -20483,7 +20617,7 @@
    "water_tap": "yes",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Princes Highway East near Munro (westbound). Listed facilities: toilets, water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -20684,13 +20818,14 @@
    "operator": "",
    "label": "check with operator",
    "needs_review": true,
-   "lat": -36.05528,
-   "lon": 144.125,
-   "osm_id": "n1808392075",
+   "lat": -36.055665,
+   "lon": 144.125292,
+   "osm_id": "w1359084743",
    "fee_type": "paid",
    "description": "Pet-friendly park in Victoria Street, Pyramid Hill, walking distance to town, with 18 powered and 12 unpowered sites and laundry. Free public dump point.",
    "source_url": "https://www.bendigoregion.com.au/visit-loddon-valley/loddons-rv-friendly-towns",
-   "checked_date": "2026-10-17"
+   "checked_date": "2026-10-17",
+   "source_note": "Moved from OSM n1808392075 on 2026-12-01: node deleted 3 Nov 2026 by Alan Thomas, changeset 191412801; area w1359084743 is 50 m away. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate)."
   },
   {
    "name": "Quart Pot Flat Camping Area",
@@ -20812,6 +20947,31 @@
    "description": "Shire-run holiday park at Rainbow in Mallee bush with powered and unpowered sites, cabins and modern amenities.",
    "source_url": "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Caravan-Parks",
    "checked_date": "2026-10-16"
+  },
+  {
+   "name": "Rainbow Lake",
+   "category": "council_park",
+   "suits": "tent|caravan",
+   "self_contained_only": "no",
+   "max_nights": "",
+   "dogs": "unknown",
+   "dump_point": "unknown",
+   "showers": "no",
+   "toilets": "yes",
+   "phone": "03 5391 4444",
+   "email": "info@hindmarsh.vic.gov.au",
+   "website": "",
+   "operator": "Hindmarsh Shire Council",
+   "label": "check with operator",
+   "needs_review": true,
+   "lat": -35.917077,
+   "lon": 141.99824,
+   "osm_id": "n11569682042",
+   "description": "Small man-made swimming lake about 2 km south of Rainbow off the Rainbow-Dimboola Road, opened in 2022. The council lists non-powered camping areas, toilets and a BBQ and picnic area around the lake.",
+   "source_url": "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Explore-our-Great-Outdoors/Lakes-and-Rivers",
+   "source_url2": "https://www.visitgrampians.com.au/products/rainbow-lake",
+   "source_note": "Fee and bookings not stated by the council. OSM says a donation box; not confirmed.",
+   "checked_date": "2026-12-01"
   },
   {
    "name": "Raspberry Hill Campground",
@@ -21036,8 +21196,8 @@
   },
   {
    "name": "Redda's Park, Brim",
-   "lat": -36.07,
-   "lon": 142.515,
+   "lat": -36.076594,
+   "lon": 142.405594,
    "category": "council_park",
    "fee_type": "paid",
    "toilets": "yes",
@@ -21048,12 +21208,13 @@
    "description": "Camping ground on the Brim weir pool foreshore with powered sites, toilets, showers, BBQs and shelters.",
    "needs_review": false,
    "checked_date": "2026-10-16",
+   "source_note": "Pin moved on 2026-12-01 from approximate -36.07,142.515 to the OpenStreetMap feature w1580275255.",
    "osm_id": "new:redda-s-park-brim"
   },
   {
    "name": "Redesdale Hotel",
-   "lat": -37.019,
-   "lon": 144.537,
+   "lat": -37.022479,
+   "lon": 144.531981,
    "category": "pub_stay",
    "fee_type": "free",
    "phone": "03 4405 0601",
@@ -21062,6 +21223,7 @@
    "source_url": "https://theredesdalehotel.com.au/",
    "needs_review": true,
    "checked_date": "2026-10-17",
+   "source_note": "Pin moved on 2026-12-01 from approximate -37.019,144.537 to the OpenStreetMap feature n14410530487.",
    "osm_id": "new:redesdale-hotel"
   },
   {
@@ -21163,7 +21325,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -21189,7 +21351,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -21255,7 +21417,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -21489,7 +21651,7 @@
    "water_tap": "no",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -21810,7 +21972,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -21870,7 +22032,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -21894,7 +22056,7 @@
    "osm_id": "n1808392091",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Northern Highway near Runnymede (northbound). Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -22006,7 +22168,7 @@
    "water_tap": "no",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -22152,7 +22314,7 @@
    "osm_id": "n1808394530",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Tyers Road near Tyers (northbound). Listed facilities: shade. Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -22363,28 +22525,18 @@
    "osm_id": "new:sawpit-track-camping-area-river-murray-reserve"
   },
   {
-   "name": "Schulzes Beach Camping Area",
-   "category": "free",
-   "suits": "tent",
-   "self_contained_only": "unknown",
-   "max_nights": "",
-   "dogs": "unknown",
-   "dump_point": "unknown",
-   "showers": "unknown",
-   "toilets": "yes",
-   "phone": "",
-   "email": "",
-   "website": "",
-   "operator": "Parks Victoria",
-   "label": "check with operator",
-   "needs_review": true,
-   "lat": -36.04563,
-   "lon": 141.857541,
-   "osm_id": "n14050367327",
    "fee_type": "free",
+   "toilets": "yes",
+   "suits": "tent",
    "description": "Free camping at Schulzes Beach on Lake Hindmarsh with toilets and a boat ramp.",
    "source_url": "https://wimmeramalleetourism.com.au/images/WMTFreeCamping.pdf",
-   "checked_date": "2026-10-16"
+   "needs_review": true,
+   "checked_date": "2026-12-02",
+   "lat": -36.04563,
+   "lon": 141.857541,
+   "name": "Schulzes Beach Camping Area",
+   "source_note": "2026-12-02: OSM node retagged 9 Nov 2026 (bob3bob3, changeset 191714420) with operator=Parks Victoria and fee=yes, so the camp rules now filter it out. Our record says free from the regional free-camping guide; the OSM fee tag conflicts, so needs_review stays. Kept from this record (flagged new with its pin) so it no longer shows as a missing OSM id.",
+   "osm_id": "n14050367327"
   },
   {
    "name": "Scotts Beach",
@@ -22511,13 +22663,14 @@
    "operator": "",
    "label": "check with operator",
    "needs_review": true,
-   "lat": -35.503169,
-   "lon": 142.846109,
-   "osm_id": "n1808392100",
+   "lat": -35.503055,
+   "lon": 142.847315,
+   "osm_id": "w220415142",
    "fee_type": "paid",
    "description": "Sea Lake caravan and camping park, listed by Buloke Shire.",
    "source_url": "https://www.buloke.vic.gov.au/contract-no-c129-2024/25",
-   "checked_date": "2026-10-16"
+   "checked_date": "2026-10-16",
+   "source_note": "Moved from OSM n1808392100 on 2026-12-01: node deleted 17 Nov 2026 by bob3bob3, changeset 192057438 (drive survey); area w220415142 is 110 m away. Flagged new so the build shows it before the weekly OSM refresh picks up this id; the flag can stay (applying twice does not duplicate)."
   },
   {
    "name": "Sebastopol camping Area (Chiltern-Mt Pilot National Park)",
@@ -23603,7 +23756,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -23746,7 +23899,7 @@
    "water_tap": "no",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -23864,7 +24017,7 @@
    "water_tap": "yes",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Bass Highway near Koo Wee Rup (eastbound). Listed facilities: water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -23977,6 +24130,29 @@
    "osm_id": "new:swifts-creek-track-camping-area-murray-sunset-national-park"
   },
   {
+   "name": "Talbot Recreation Reserve",
+   "category": "council_park",
+   "suits": "caravan",
+   "self_contained_only": "unknown",
+   "max_nights": "",
+   "dogs": "unknown",
+   "dump_point": "unknown",
+   "showers": "yes",
+   "toilets": "yes",
+   "phone": "+61 458 532 828",
+   "email": "",
+   "website": "",
+   "operator": "",
+   "label": "check with operator",
+   "needs_review": true,
+   "lat": -37.168823,
+   "lon": 143.694149,
+   "osm_id": "n1080408439",
+   "description": "Small caravan and camping area at the Talbot recreation reserve (football ground). OpenStreetMap shows power, showers, toilets and a laundry. No official page found, so check with the reserve before you go.",
+   "checked_date": "2026-12-02",
+   "source_note": "Accepted from pending-osm in the Dec 2026 recheck: OSM-only community reserve camping (tourism=caravan_site); no council or official page found. Phone numbers differ between OSM and other listings, so none is shown."
+  },
+  {
    "name": "Talbotville Historic Township Camping Area (Grant Historic Area)",
    "category": "free",
    "suits": "unknown",
@@ -24022,7 +24198,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -24048,7 +24224,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -24134,7 +24310,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -24160,7 +24336,7 @@
    "source_url": "https://www.mountalexander.vic.gov.au/Explore-the-shire/Parks-reserves-and-playgrounds/Taradale-Mineral-Springs-Reserve",
    "checked_date": "2026-10-18",
    "fee_type": "free",
-   "source_url2": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)"
+   "source_url2": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1"
   },
   {
    "name": "Tarra River Rest Area",
@@ -24185,7 +24361,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -25227,7 +25403,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -25469,7 +25645,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -25495,7 +25671,7 @@
    "water_tap": "no",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -25607,7 +25783,7 @@
    "heavy_vehicles": "yes",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Calder Highway near Culgoa (northbound). Listed facilities: water, shade, bin. Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -25727,7 +25903,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -26156,32 +26332,6 @@
    "fee_note": "book_ahead"
   },
   {
-   "name": "Upper Yarra Reservoir Park",
-   "category": "park_campground",
-   "suits": "unknown",
-   "self_contained_only": "unknown",
-   "max_nights": "",
-   "dogs": "unknown",
-   "dump_point": "unknown",
-   "showers": "no",
-   "toilets": "yes",
-   "phone": "13 1963",
-   "email": "",
-   "website": "https://www.parks.vic.gov.au/where-to-stay",
-   "operator": "",
-   "label": "check with operator",
-   "needs_review": false,
-   "lat": -37.66944,
-   "lon": 145.89028,
-   "osm_id": "n1808394728",
-   "fee_type": "paid",
-   "source_url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/about-us/fees-and-charges-schedule-2025-26-to-2026-27pdf.pdf",
-   "checked_date": "2026-10-17",
-   "booking": "required (Parks Victoria)",
-   "description": "Parks Victoria campground listed as \"Upper Yarra Reservoir Park\" in the mid fee category: a booked, paid site with basic facilities (pit or composting toilets, no showers) and mostly unmarked pitches.",
-   "fee_note": "book_ahead"
-  },
-  {
    "name": "Vaughan Springs Reserve - Castlemaine Diggings National Heritage Park",
    "category": "free",
    "suits": "unknown",
@@ -26439,6 +26589,28 @@
    "checked_date": "2026-10-16"
   },
   {
+   "name": "Wando Vale Memorial Hall",
+   "category": "camping_area",
+   "suits": "tent|caravan",
+   "self_contained_only": "unknown",
+   "max_nights": "",
+   "dogs": "unknown",
+   "dump_point": "unknown",
+   "showers": "unknown",
+   "toilets": "unknown",
+   "phone": "+61 3 7046 4407",
+   "email": "",
+   "website": "",
+   "operator": "",
+   "label": "check with operator",
+   "needs_review": true,
+   "lat": -37.51177,
+   "lon": 141.4449,
+   "osm_id": "n14364475107",
+   "checked_date": "2026-12-02",
+   "source_note": "Accepted from pending-osm in the Dec 2026 recheck: OSM-only community hall camping (access=yes, tents and caravans). No official page found."
+  },
+  {
    "name": "Wangaratta Showgrounds",
    "category": "showground",
    "suits": "tent|caravan|motorhome",
@@ -26496,7 +26668,7 @@
    "toilets": "unknown",
    "phone": "1800 807 056",
    "email": "tourism@sthgrampians.vic.gov.au",
-   "website": "https://www.visitsoutherngrampians.com.au/sites-settings-the-ultimate-caravan-camping-guidefor-the-southern-grampians/",
+   "website": "https://www.visitsoutherngrampians.com.au/wannon-falls/",
    "operator": "",
    "label": "check with operator",
    "needs_review": false,
@@ -26803,7 +26975,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -26935,7 +27107,7 @@
    "water_tap": "no",
    "heavy_vehicles": "yes",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -27270,7 +27442,7 @@
    "water_tap": "yes",
    "fee_type": "free",
    "description": "Formal roadside rest area on the Princes Highway East near Rosedale (eastbound). Listed facilities: toilets, water, table or chair, shade, bbq, bin. Overnight stays are not stated in the government data; follow signs on site.",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-18"
   },
   {
@@ -27469,7 +27641,7 @@
    "water_tap": "yes",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -27510,7 +27682,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {
@@ -27958,7 +28130,7 @@
    "water_tap": "no",
    "heavy_vehicles": "no",
    "fee_type": "free",
-   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1 (National Formal Rest Area dataset, VIC state data)",
+   "source_url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/RADAR_Curated_Prod_restareas/FeatureServer/1",
    "checked_date": "2026-10-17"
   },
   {

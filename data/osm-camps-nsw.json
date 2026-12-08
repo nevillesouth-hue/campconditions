@@ -2,8 +2,8 @@
  "attribution": "© OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright)",
  "boundary": "Natural Earth 1:10m admin-1, New South Wales (AU-NSW), excluding the Australian Capital Territory. Points inside the Geoscape Victoria boundary are left out.",
  "fee_note": "fee_type is set only from an OpenStreetMap fee or donation tag. A missing fee is category Camp, not Free.",
- "count": 1307,
- "generated": "2026-12-01T09:06:27Z",
+ "count": 1301,
+ "generated": "2026-12-08T06:25:51Z",
  "sites": [
   {
    "name": "150 Meridian Rest Area",
@@ -3563,26 +3563,6 @@
    "osm_id": "n11225912494"
   },
   {
-   "name": "Browns Creek Campsite",
-   "category": "osm_camp",
-   "suits": "unknown",
-   "self_contained_only": "unknown",
-   "max_nights": "",
-   "dogs": "unknown",
-   "dump_point": "unknown",
-   "showers": "unknown",
-   "toilets": "unknown",
-   "phone": "",
-   "email": "",
-   "website": "",
-   "operator": "",
-   "label": "check with operator",
-   "needs_review": true,
-   "lat": -35.451171,
-   "lon": 148.241391,
-   "osm_id": "w972973778"
-  },
-  {
    "name": "Bruinbun Reserve",
    "category": "osm_camp",
    "suits": "tent",
@@ -5282,26 +5262,6 @@
    "lat": -35.275929,
    "lon": 150.114279,
    "osm_id": "n1516204801"
-  },
-  {
-   "name": "Canowindra Caravan Park",
-   "category": "osm_camp",
-   "suits": "unknown",
-   "self_contained_only": "unknown",
-   "max_nights": "",
-   "dogs": "unknown",
-   "dump_point": "unknown",
-   "showers": "unknown",
-   "toilets": "unknown",
-   "phone": "",
-   "email": "",
-   "website": "",
-   "operator": "",
-   "label": "check with operator",
-   "needs_review": true,
-   "lat": -33.56889,
-   "lon": 148.66389,
-   "osm_id": "n1811163879"
   },
   {
    "name": "Canowindra Rest Area",
@@ -9535,7 +9495,7 @@
   {
    "name": "Five Mile Reserve",
    "category": "osm_camp",
-   "suits": "unknown",
+   "suits": "caravan",
    "self_contained_only": "unknown",
    "max_nights": "",
    "dogs": "unknown",
@@ -10997,7 +10957,7 @@
   },
   {
    "name": "Greens Point",
-   "category": "osm_camp",
+   "category": "free",
    "suits": "unknown",
    "self_contained_only": "unknown",
    "max_nights": "",
@@ -11010,10 +10970,11 @@
    "website": "",
    "operator": "",
    "label": "check with operator",
-   "needs_review": true,
-   "lat": -33.095555,
-   "lon": 149.732462,
-   "osm_id": "n1811177515"
+   "needs_review": false,
+   "fee_type": "free",
+   "lat": -33.095585,
+   "lon": 149.732432,
+   "osm_id": "w636532541"
   },
   {
    "name": "Grenfell Caravan Park",
@@ -13580,9 +13541,9 @@
    "operator": "",
    "label": "check with operator",
    "needs_review": true,
-   "lat": -32.352611,
-   "lon": 150.995688,
-   "osm_id": "n1811181752"
+   "lat": -32.353445,
+   "lon": 150.995671,
+   "osm_id": "w650415352"
   },
   {
    "name": "Lake Macquarie Outdoor Recreation Centre",
@@ -13603,26 +13564,6 @@
    "lat": -33.096203,
    "lon": 151.544659,
    "osm_id": "n3958857045"
-  },
-  {
-   "name": "Lake Mannus",
-   "category": "osm_camp",
-   "suits": "tent",
-   "self_contained_only": "unknown",
-   "max_nights": "",
-   "dogs": "unknown",
-   "dump_point": "unknown",
-   "showers": "unknown",
-   "toilets": "unknown",
-   "phone": "",
-   "email": "",
-   "website": "",
-   "operator": "Manus State Forest",
-   "label": "check with operator",
-   "needs_review": true,
-   "lat": -35.81215,
-   "lon": 147.979906,
-   "osm_id": "n1811181833"
   },
   {
    "name": "Lake Mannus Campground",
@@ -14495,26 +14436,6 @@
    "osm_id": "w893877137"
   },
   {
-   "name": "Long Plain Hut Camping Area",
-   "category": "osm_camp",
-   "suits": "unknown",
-   "self_contained_only": "unknown",
-   "max_nights": "",
-   "dogs": "unknown",
-   "dump_point": "unknown",
-   "showers": "unknown",
-   "toilets": "unknown",
-   "phone": "",
-   "email": "",
-   "website": "",
-   "operator": "",
-   "label": "check with operator",
-   "needs_review": true,
-   "lat": -35.696891,
-   "lon": 148.538046,
-   "osm_id": "w893877136"
-  },
-  {
    "name": "Long Point Camping Area",
    "category": "osm_camp",
    "suits": "unknown",
@@ -15348,26 +15269,6 @@
    "lat": -33.079299,
    "lon": 149.400351,
    "osm_id": "w1121940603"
-  },
-  {
-   "name": "Maude Caravan Park",
-   "category": "osm_camp",
-   "suits": "unknown",
-   "self_contained_only": "unknown",
-   "max_nights": "",
-   "dogs": "unknown",
-   "dump_point": "unknown",
-   "showers": "unknown",
-   "toilets": "unknown",
-   "phone": "",
-   "email": "",
-   "website": "",
-   "operator": "",
-   "label": "check with operator",
-   "needs_review": true,
-   "lat": -34.47356,
-   "lon": 144.30167,
-   "osm_id": "n1811186375"
   },
   {
    "name": "Max Cameron Campground",
@@ -16356,13 +16257,13 @@
    "phone": "",
    "email": "",
    "website": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/mount-werong-campground",
-   "operator": "",
+   "operator": "National Parks and Wildlife",
    "label": "check with operator",
    "needs_review": false,
    "fee_type": "free",
-   "lat": -34.079734,
-   "lon": 149.927111,
-   "osm_id": "n4797405128"
+   "lat": -34.078291,
+   "lon": 149.926605,
+   "osm_id": "w444245457"
   },
   {
    "name": "Mountain Creek Rest Area",
@@ -22721,26 +22622,6 @@
    "osm_id": "n9574633779"
   },
   {
-   "name": "The Shanty Reserve",
-   "category": "osm_camp",
-   "suits": "unknown",
-   "self_contained_only": "unknown",
-   "max_nights": "",
-   "dogs": "unknown",
-   "dump_point": "unknown",
-   "showers": "unknown",
-   "toilets": "unknown",
-   "phone": "",
-   "email": "",
-   "website": "",
-   "operator": "",
-   "label": "check with operator",
-   "needs_review": true,
-   "lat": -35.1125,
-   "lon": 147.52083,
-   "osm_id": "n1811197702"
-  },
-  {
    "name": "The Sink campground",
    "category": "osm_camp",
    "suits": "unknown",
@@ -25923,13 +25804,13 @@
    "phone": "",
    "email": "",
    "website": "",
-   "operator": "Tamworth Regiional Council",
+   "operator": "Tamworth Regional Council",
    "label": "check with operator",
    "needs_review": false,
    "fee_type": "free",
-   "lat": -31.303884,
-   "lon": 151.147286,
-   "osm_id": "n8320322785"
+   "lat": -31.30383,
+   "lon": 151.1475,
+   "osm_id": "w699154001"
   },
   {
    "name": "Wooloondool Camp Ground",

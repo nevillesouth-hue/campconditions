@@ -1,130 +1,31 @@
 {
  "note": "OpenStreetMap camps left off the map. A new id is published only after it has a record in manual-corrections-nsw.json.",
- "generated": "2026-12-01T09:06:27Z",
- "count": 9,
+ "generated": "2026-12-08T06:25:51Z",
+ "count": 2,
  "sites": [
   {
-   "id": "n14363496501",
-   "name": "Stealth site",
-   "lat": -28.331242,
-   "lon": 153.570603,
+   "id": "n14441432301",
+   "name": "Crookwell Showground camp and caravan",
+   "lat": -34.464823,
+   "lon": 149.477082,
    "tags": {
-    "name": "Stealth site",
+    "addr:street": "East Street",
+    "name": "Crookwell Showground camp and caravan",
+    "tourism": "camp_site"
+   },
+   "duplicate": "likely duplicate of w171005300 Showground Lane, 97 m"
+  },
+  {
+   "id": "n14454529001",
+   "name": "Gooloogong Country Club Camp\\caravan",
+   "lat": -33.619494,
+   "lon": 148.433828,
+   "tags": {
+    "addr:street": "Nelligan Lane",
+    "contact:facebook": "gooloogongcountryclub",
+    "name": "Gooloogong Country Club Camp\\caravan",
     "tourism": "camp_site"
    }
-  },
-  {
-   "id": "n14363499201",
-   "name": "Great stealth spot",
-   "lat": -28.331246,
-   "lon": 153.57061,
-   "tags": {
-    "name": "Great stealth spot",
-    "tourism": "camp_site"
-   }
-  },
-  {
-   "id": "w1573916285",
-   "name": "Alstonville Country Cottages",
-   "lat": -28.85605,
-   "lon": 153.456045,
-   "tags": {
-    "bar": "no",
-    "cabins": "no",
-    "camp_site": "serviced",
-    "capacity": "4",
-    "capacity:caravans": "4",
-    "caravans": "yes",
-    "food": "no",
-    "internet_access": "wlan",
-    "internet_access:fee": "no",
-    "name": "Alstonville Country Cottages",
-    "sanitary_dump_station": "no",
-    "static_caravans": "no",
-    "surface": "grass",
-    "swimming_pool": "outdoor",
-    "tourism": "camp_site",
-    "wheelchair": "yes"
-   }
-  },
-  {
-   "id": "w444245457",
-   "name": "Mount Werong Campground",
-   "lat": -34.078291,
-   "lon": 149.926605,
-   "tags": {
-    "caravans": "no",
-    "drinking_water": "no",
-    "fee": "no",
-    "internet_access": "no",
-    "name": "Mount Werong Campground",
-    "operator": "National Parks and Wildlife",
-    "tents": "yes",
-    "toilets": "yes",
-    "tourism": "camp_site",
-    "website": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/mount-werong-campground"
-   }
-  },
-  {
-   "id": "w636532541",
-   "name": "Greens Point",
-   "lat": -33.095585,
-   "lon": 149.732432,
-   "tags": {
-    "fee": "no",
-    "internet_access": "no",
-    "internet_access:fee": "no",
-    "name": "Greens Point",
-    "tourism": "camp_site"
-   }
-  },
-  {
-   "id": "w650415352",
-   "name": "Lake Liddell Recreation Area",
-   "lat": -32.353445,
-   "lon": 150.995671,
-   "tags": {
-    "name": "Lake Liddell Recreation Area",
-    "tourism": "camp_site"
-   }
-  },
-  {
-   "id": "w699154001",
-   "name": "Woolomin Reserve",
-   "lat": -31.30383,
-   "lon": 151.1475,
-   "tags": {
-    "access": "yes",
-    "camp_site": "standard",
-    "caravans": "yes",
-    "fee": "no",
-    "leisure": "park",
-    "name": "Woolomin Reserve",
-    "note": "Power box key and pay at local general store. Unpowered camping is free",
-    "operator": "Tamworth Regional Council",
-    "power_supply": "yes",
-    "shower": "no",
-    "static_caravans": "no",
-    "tents": "yes",
-    "toilets": "yes",
-    "tourism": "camp_site"
-   }
-  },
-  {
-   "id": "n1811163879",
-   "name": "Canowindra Caravan Park",
-   "lat": -33.56889,
-   "lon": 148.66389,
-   "tags": {},
-   "note": "missing id, needs remap"
-  },
-  {
-   "id": "n1811186375",
-   "name": "Maude Caravan Park",
-   "lat": -34.47356,
-   "lon": 144.30167,
-   "tags": {},
-   "note": "missing id, needs remap"
   }
  ]
 }

@@ -851,6 +851,8 @@ wa_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_w
 if wa_check.returncode != 0: bad.append(("wa foundations", "test_wa.py failed"))
 states_covered = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_states_covered.py")], cwd=root)
 if states_covered.returncode != 0: bad.append(("states covered", "test_states_covered.py failed"))
+quarantine_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_quarantine.py")], cwd=root)
+if quarantine_check.returncode != 0: bad.append(("quarantine", "test_quarantine.py failed"))
 one_list = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_one_list.py")], cwd=root)
 if one_list.returncode != 0: bad.append(("one-list", "test_one_list.py failed"))
 consent_ret = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_consent_retention.py")], cwd=root)
@@ -1275,13 +1277,19 @@ corrections_doc = build_osm.load_corrections(corr_path)
 corrected_ids = set(corrections_doc) if isinstance(corrections_doc, dict) else set()
 # The Monday refresh writes the extract after corrections, so hand-checked
 # park camps and pub stays are already in the file. Guard the uncorrected rows.
-fresh = [s for s in curated_sites if s.get("osm_id") not in corrected_ids]
+# Rows the build quarantined (see scripts/quarantine.py) are logged per camp instead of
+# failing every page: a published one kept its last good category, a pending one is off the site.
+_quarantine = (feed.get("quarantine") or {}).get("camps") or []
+_q_vic_ids = {q.get("id") for q in _quarantine if q.get("state") == "vic"}
+_q_vic_pending = {q.get("id") for q in _quarantine if q.get("state") == "vic" and q.get("status") == "pending"}
+fresh = [s for s in curated_sites if s.get("osm_id") not in corrected_ids and s.get("osm_id") not in _q_vic_ids]
 if set(s.get("category") for s in fresh) - allowed: bad.append(("osm data", "category outside the six"))
 merged = build_osm.apply_corrections(curated_sites, corrections_doc)
 named = [s for s in merged if re.search(r"[A-Za-z0-9]", (s.get("name") or ""))]
 border_dupes = {"hinches-beach-campsite", "paradise-beach-campsite", "sandy-beach-campsite", "top-end-beach-campsite", "willis-campground-w198711455"}
 if border_dupes & {c.get("slug") for c in osm}: bad.append(("osm", "border duplicate kept"))
-if len(named) - len(osm) != len(border_dupes): bad.append(("osm", f"built {len(osm)} overlay {len(named)}"))
+_named_live = [c for c in named if c.get("osm_id") not in _q_vic_pending]
+if len(_named_live) - len(osm) != len(border_dupes): bad.append(("osm", f"built {len(osm)} overlay {len(_named_live)}"))
 # Victorian OSM category baselines as of the 24 Nov 2026 refresh (162ad73 / PR #90).
 # Earlier exact-count updates, each data drift rather than a code change:
 # Free 1096 -> 1095: weekly OSM refresh 862df30 (10 Nov 2026) dropped one free VIC camp.
@@ -4215,7 +4223,8 @@ if _crumb_n < 100:
 check_npws_reserves_budget(bad)
 # A problem with one camp (for example an override that clashes with the feed) is a warning:
 # that camp should not hold back every other update. Site-wide problems still block, and so do
-# camp problems on more than CAMP_WARN_LIMIT camps, which point to a broken source or template.
+# camp problems past the quarantine threshold (see the end of this file), which point to a
+# broken source or template.
 
 # Camp <title> shape: "{Name}, near {Town} ST" or "{Name}, {Region} ST", clipped, unique.
 _TITLE_BRAND = " | CampConditions.au"
@@ -4431,15 +4440,34 @@ for _row in _sac.active_rows(_sac.load_rows()):
     bad.append(("sa manual closure", _row["camp_id"], "camp page title"))
   if html.escape(_row["camp_name"]) not in _m.group(0):
     bad.append(("sa manual closure", _row["camp_id"], "list name"))
-CAMP_WARN_LIMIT = 25
-_camp_keys = {c.get("slug") for c in feed["camps"] if c.get("slug")} | {c.get("name") for c in feed["camps"] if c.get("name")}
+# Quarantine threshold (scripts/quarantine.py), applied to the camps the build quarantined
+# and, separately, to the camps with a per-camp test problem (about 20 standing warnings are
+# normal, so the two are not added together). More than 25 camps, or more than 5% of one
+# state's camps (at least 3), points to a broken source or template and blocks the deploy.
+import quarantine as _qmod
+_state_of = {}
+_state_totals = {}
+for _c in feed["camps"]:
+  _m = re.search(r"campconditions\.au/([a-z]+)/", _c.get("url") or "")
+  _st = _m.group(1) if _m else ""
+  _state_totals[_st] = _state_totals.get(_st, 0) + 1
+  for _k in (_c.get("slug"), _c.get("name")):
+    if _k: _state_of.setdefault(_k, _st)
+_camp_keys = set(_state_of)
 _camp_bad = [b for b in bad if isinstance(b, tuple) and b and isinstance(b[0], str) and b[0] in _camp_keys]
-_camps_hit = {b[0] for b in _camp_bad}
+_blocked = _qmod.blocking(_quarantine, _state_totals)
+_blocked += ["per-camp test problems: " + _r for _r in
+             _qmod.blocking([{"state": _state_of.get(b[0], ""), "slug": b[0]} for b in _camp_bad], _state_totals)]
 if len(feed["camps"]) < 1000:
   bad.append(("status.json", f"only {len(feed['camps'])} camps"))
-elif _camp_bad and len(_camps_hit) <= CAMP_WARN_LIMIT:
+elif _blocked:
+  bad.extend(("quarantine", _r) for _r in _blocked)
+elif _camp_bad:
   bad = [b for b in bad if b not in _camp_bad]
   warnings.extend(("camp",) + tuple(b) for b in _camp_bad)
+for _q in _quarantine:
+  warnings.append(("quarantine", _q.get("state"), _q.get("id"), _q.get("name"), _q.get("status"), _q.get("reason")))
+_qmod.write_summary(_qmod.summary_markdown(_quarantine, _camp_bad, _blocked))
 print(f"{n} pages, {ldn} JSON-LD blocks valid, {len(sm)} sitemap URLs, {len(home_pts)} map points, {len(bad)} broken, {len(warnings)} warnings")
 for item in warnings: print("WARN", item)
 for item in bad[:20]: print(item)

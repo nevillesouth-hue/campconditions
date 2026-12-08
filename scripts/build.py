@@ -34,6 +34,9 @@ LABELS, LINKS, COPY, REGIONS = {}, {}, {}, {}
 WFS = MS = ""
 # NSW alerts freshness per state slug: {"updated": ISO or "", "feed": url}.
 ALERTS_UPDATED = {}
+# Per-record problems found while loading data (see scripts/quarantine.py). One bad
+# record is logged and handled here instead of failing the whole build.
+QUARANTINE = []
 ALERTS_STALE_DAYS = 2
 # Filled while each state is emitted. Sitemap and llms.txt read it afterwards.
 TOWN_PAGES = []
@@ -659,7 +662,19 @@ def load_osm(seen):
         if quoted:
             name = quoted.group(1).strip()
         raw_cat = (row.get("category") or "").strip()
-        if not name or not re.search(r"[A-Za-z0-9]", name) or raw_cat not in allowed: continue
+        if not name or not re.search(r"[A-Za-z0-9]", name): continue
+        logged = None
+        if raw_cat not in allowed:
+            # Never guess a category. Keep the last one this camp had in git history,
+            # or leave the camp off the site when it never had one. Either way it is logged.
+            import quarantine
+            rels = [os.path.relpath(p, ROOT) for p in (path, corr_path) if p]
+            kept, logged = quarantine.resolve_field(ROOT, rels, SLUG, row, "category",
+                                                    lambda v: v in allowed, NOW.date().isoformat())
+            QUARANTINE.append(logged)
+            print(f"QUARANTINE {SLUG} {row.get('osm_id')} {name}: {logged['reason']}", file=sys.stderr)
+            if kept is None: continue
+            raw_cat = kept
         s = slug(name)
         if s in seen:
             tail = slug(str(row.get("osm_id") or "osm")) or "osm"
@@ -689,6 +704,8 @@ def load_osm(seen):
             camp["former_name"] = camp["name"]
             camp["name"] = shown
         extra.append(camp)
+        if logged:
+            logged["slug"] = s
     print(f"Closure overrides applied: {overrides}")
     return extra
 camps, seen, closures = [], set(), []
@@ -4407,6 +4424,11 @@ feed = {"name": "CampConditions.au status feed", "region": feed_region, "generat
 if ALERTS_UPDATED:
     # When each state's park alerts were last updated by the agency.
     feed["alerts_updated"] = {slug: info.get("updated") or None for slug, info in ALERTS_UPDATED.items()}
+import quarantine
+# Camps handled by quarantine in this build. scripts/test.py decides whether there are
+# too many to deploy and lists them in the job summary.
+quarantine.write_log(os.path.join(ROOT, "data", "quarantine.json"), QUARANTINE, NOW.isoformat())
+feed["quarantine"] = quarantine.feed_block(QUARANTINE)
 json.dump(feed, open(os.path.join(OUT, "status.json"), "w"), ensure_ascii=False, indent=1)
 # --- Shared info pages: FAQ, About the data, Closures this weekend ---
 # Text here restates the state configs and the build workflow. No values are invented:

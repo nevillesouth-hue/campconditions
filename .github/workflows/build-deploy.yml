@@ -32,6 +32,10 @@ jobs:
       SA_FIRE_MODE: linkout
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: a camp whose value goes missing keeps its last good committed
+          # value (scripts/quarantine.py reads it with git log and git show).
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -101,4 +105,16 @@ jobs:
             exit 0
           fi
           # Pinned: an unpinned wrangler@3 would run whatever 3.x is published next.
-          npx --yes wrangler@3.114.17 pages deploy dist --project-name=campconditions --branch=main
+          # One retry after a short wait: a Cloudflare API 503 or an internal publish error
+          # (3 and 5 Dec 2026) cleared on the next run without any change.
+          for attempt in 1 2; do
+            if npx --yes wrangler@3.114.17 pages deploy dist --project-name=campconditions --branch=main; then
+              exit 0
+            fi
+            if [ "$attempt" = 1 ]; then
+              echo "Deploy attempt 1 failed; retrying once in 60 seconds."
+              sleep 60
+            fi
+          done
+          echo "Deploy failed twice."
+          exit 1

@@ -9,6 +9,8 @@ __pycache__/
 .env
 *.osm.pbf
 data/.last-good/
+# Rebuilt on every build by scripts/quarantine.py; listed in status.json and the job summary.
+data/quarantine.json
 # One-list migration reports. They can list subscriber addresses.
 out/
 

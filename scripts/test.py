@@ -487,6 +487,15 @@ else:
     foot_at = blob.find("Not an official warning service")
     if not (0 <= report_at < tip_at < foot_at): bad.append((label, "tip placement"))
   tip_presentation("digest", tip_html, tip_txt, bad)
+  # "Tell a mate" share email names all seven states (Nev approved, 10 Dec 2026).
+  _share_new = "across Victoria, NSW, Queensland, SA, Tasmania, WA and NT, plus an optional weekly email."
+  _share_hrefs = re.findall(r'href="(mailto:\?subject=[^"]*)"', tip_html)
+  if not _share_hrefs or any(_share_new not in urllib.parse.unquote(html.unescape(_h)) for _h in _share_hrefs):
+    bad.append(("digest.html", "tell a mate share email missing seven-state wording"))
+  if "coming soon" in urllib.parse.unquote(html.unescape(" ".join(_share_hrefs))).lower():
+    bad.append(("digest.html", "tell a mate share email still says coming soon"))
+  if _share_new not in tip_txt or "?subject=" in tip_txt or "%20" in tip_txt:
+    bad.append(("digest.txt", "tell a mate plain-text share line not readable"))
 confirm = subprocess.run(["node", os.path.join(root, "scripts", "test_confirm_email.mjs")], cwd=root, capture_output=True, text=True)
 if confirm.returncode != 0:
   bad.append(("confirm email", (confirm.stderr or confirm.stdout)[-240:]))

@@ -47,7 +47,7 @@ def is_transient(exc):
     return isinstance(exc, json.JSONDecodeError)
 
 
-def call_with_retry(func, attempts=1, backoff=DEFAULT_BACKOFF, sleep=time.sleep, label="source"):
+def call_with_retry(func, attempts=1, backoff=DEFAULT_BACKOFF, sleep=None, label="source"):
     """Run func(); retry transient failures. Returns (result, retries_used). Raises the last error."""
     attempts = max(1, int(attempts))
     for index in range(attempts):
@@ -59,16 +59,19 @@ def call_with_retry(func, attempts=1, backoff=DEFAULT_BACKOFF, sleep=time.sleep,
                 raise
             wait = backoff[min(index, len(backoff) - 1)] if backoff else 0
             print(f"WARN {label} {str(exc)[:120]}; retry {index + 1} of {attempts - 1} in {wait}s", file=sys.stderr)
-            sleep(wait)
+            (sleep or time.sleep)(wait)
 
 
 def fetch_json(name, url, timeout, *, read, src, stamp, last_good=False, use_copy=None, save=None, load=None,
-               attempts=1, backoff=DEFAULT_BACKOFF, sleep=time.sleep):
+               attempts=1, backoff=DEFAULT_BACKOFF, sleep=None, valid=None):
     """Fetch and parse JSON. Records the outcome in src[name] and returns the document or None.
 
     read(url, timeout) returns bytes. With last_good true, an error body is a failure and each
     good response is saved with save(url, doc). When every attempt fails, load(url) ->
     (doc, fetched) supplies the saved copy if use_copy is true (it defaults to last_good).
+    valid(url, doc), when given, must return true for a usable response. An HTTP 200 that is
+    not usable (for example a layer answering with no features) is treated like a 503: it is
+    retried, never saved as a good copy, and falls back to the saved copy.
     """
     if use_copy is None:
         use_copy = last_good
@@ -78,6 +81,8 @@ def fetch_json(name, url, timeout, *, read, src, stamp, last_good=False, use_cop
             err = doc.get("error")
             code = err.get("code") if isinstance(err, dict) else None
             raise ServiceError(f"service error: {str(err)[:150]}", code)
+        if valid is not None and not valid(url, doc):
+            raise ServiceError("empty or unusable response")
         return doc
 
     try:
@@ -100,4 +105,5 @@ def fetch_json(name, url, timeout, *, read, src, stamp, last_good=False, use_cop
                 src[name]["fallback"] = "last good boundary copy fetched " + fetched
                 print(f"WARN {name}: using last good boundary copy fetched {fetched}", file=sys.stderr)
                 return doc
+            print(f"WARN {name}: no last good copy to fall back on", file=sys.stderr)
         return None

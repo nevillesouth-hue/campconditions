@@ -170,13 +170,26 @@ def _last_good_load(url):
 # are retried but never use an old copy: closures are always read live.
 RETRY_ATTEMPTS = {"npws_visitor_areas": 3, "npws_alerts_api": 3, "npws_alerts_rss": 3}
 
+def _has_features(url, doc):
+    """A layer query that returns no features at all is a failure, not an empty state.
+
+    Only the first page is checked: a later page can be legitimately short.
+    """
+    if "resultOffset=0" not in url:
+        return True
+    return isinstance(doc, dict) and bool(doc.get("features"))
+
+# Sources whose HTTP 200 answer must pass a check before it counts as a success.
+RESPONSE_CHECKS = {"npws_visitor_areas": _has_features}
+
 def fetch(name, url, timeout=90):
     # npws_reserves last-good is the complete layer, applied by nsw_conditions
     # after a time budget or a 503/timeout, not a per-page retry.
     return source_fetch.fetch_json(
         name, url, timeout, read=lambda u, t: _read_response(u, timeout=t), src=SRC, stamp=NOW.isoformat(),
         last_good=name in LAST_GOOD_SOURCES, use_copy=name in LAST_GOOD_SOURCES and name != "npws_reserves",
-        save=_last_good_save, load=_last_good_load, attempts=RETRY_ATTEMPTS.get(name, 1))
+        save=_last_good_save, load=_last_good_load, attempts=RETRY_ATTEMPTS.get(name, 1),
+        valid=RESPONSE_CHECKS.get(name))
 
 def fetch_text(name, url, headers=None):
     """Bytes of a non-JSON feed. A failure is recorded and returns nothing."""

@@ -230,6 +230,78 @@ if workflow.count("data/.last-good") < 2 or "restore-keys: source-pages-" not in
 save_step = workflow[workflow.index("Save Parks Victoria page cache and last good"):]
 if "if: always()" not in save_step.split("- name:")[0]: bad.append(("workflow saves the cache on failure",))
 
+# 14. The committed seed copy, on the CI path: a fresh checkout with an empty or missing Actions cache.
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+nsw_cfg = json.load(open(os.path.join(ROOT_DIR, "config", "states", "nsw.json"), encoding="utf-8"))["sources"]["npws_visitor_areas"]
+SEED_URL = sf.npws_visitor_areas_url(nsw_cfg["url"], nsw_cfg["camping_subtype"], 0)
+seed_name = hashlib.sha256(SEED_URL.encode("utf-8")).hexdigest() + ".json"
+seed_path = os.path.join(ROOT_DIR, "data", "last-good-seed", seed_name)
+if not os.path.exists(seed_path):
+    bad.append(("seed file for the live request URL is missing", seed_name))
+else:
+    seed_row = json.load(open(seed_path, encoding="utf-8"))
+    seed_features = seed_row["doc"]["features"]
+    ids = [f["attributes"]["OBJECTID"] for f in seed_features]
+    if seed_row["url"] != SEED_URL: bad.append(("seed url matches the request", seed_row["url"]))
+    if len(seed_features) < 700 or len(set(ids)) != len(ids): bad.append(("seed size and unique ids", len(seed_features), len(set(ids))))
+    if any(not f["attributes"].get("AssetName") or not f["attributes"].get("SAPFLID") for f in seed_features): bad.append(("seed names and asset ids",))
+    if any(not (140 < f["geometry"]["x"] < 155 and -38 < f["geometry"]["y"] < -27) for f in seed_features): bad.append(("seed points inside NSW",))
+    if any(f["attributes"].get("SubtypeCD") != nsw_cfg["camping_subtype"] for f in seed_features): bad.append(("seed subtype",))
+    sf.time.sleep = lambda s: None
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            def checkout(with_cache_copy=None, now=t0):
+                """A fresh checkout holding the committed seed, plus an optional restored cache copy."""
+                root = os.path.join(tmp, f"co{len(os.listdir(tmp))}")
+                os.makedirs(os.path.join(root, "data", "last-good-seed")); os.makedirs(os.path.join(root, "data", ".last-good"))
+                shutil.copy(seed_path, os.path.join(root, "data", "last-good-seed", seed_name))
+                if with_cache_copy is not None:
+                    with open(os.path.join(root, "data", ".last-good", seed_name), "w") as handle:
+                        json.dump(with_cache_copy, handle)
+                return build_namespace(root, now, Layer(http_error(503)))
+            # No cache, committed seed, layer down: the seed is used and the count is above 0.
+            ns = checkout()
+            with redirect_stderr(io.StringIO()) as log:
+                got = ns["fetch"]("npws_visitor_areas", SEED_URL)
+            entry = ns["SRC"]["npws_visitor_areas"]
+            if got is None or len(got["features"]) < 700: bad.append(("CI: seed used when no cache", got and len(got["features"])))
+            if entry["ok"] or "committed seed" not in entry.get("fallback", "") or entry.get("retries") != 2: bad.append(("CI: seed reported in sources", entry))
+            if "using last good boundary copy" not in log.getvalue(): bad.append(("CI: seed warning logged", log.getvalue()))
+            # Layer returns HTTP 200 with no features and there is no cache: the seed is used too.
+            ns = checkout(); ns["_read_response"] = Layer(empty200)
+            with redirect_stderr(io.StringIO()):
+                got = ns["fetch"]("npws_visitor_areas", SEED_URL)
+            if got is None or len(got["features"]) < 700: bad.append(("CI: seed used for an empty 200", got and len(got["features"])))
+            # A fresh cached copy wins over the seed.
+            fresh = {"url": SEED_URL, "fetched": t0.isoformat(), "doc": {"features": seed_features[:5]}}
+            ns = checkout(fresh)
+            with redirect_stderr(io.StringIO()):
+                got = ns["fetch"]("npws_visitor_areas", SEED_URL)
+            if got is None or len(got["features"]) != 5 or "seed" in ns["SRC"]["npws_visitor_areas"].get("fallback", ""): bad.append(("CI: cache preferred over seed",))
+            # A cached copy older than 30 days falls through to the seed.
+            stale = {"url": SEED_URL, "fetched": (t0 - dt.timedelta(days=40)).isoformat(), "doc": {"features": seed_features[:5]}}
+            ns = checkout(stale)
+            with redirect_stderr(io.StringIO()):
+                got = ns["fetch"]("npws_visitor_areas", SEED_URL)
+            if got is None or len(got["features"]) < 700: bad.append(("CI: expired cache falls to seed", got and len(got["features"])))
+            # A live success never writes the seed, and refreshes the cached copy.
+            ns = checkout(); ns["_read_response"] = Layer(good730)
+            before = open(os.path.join(ns["ROOT"] if "ROOT" in ns else "", "data", "last-good-seed", seed_name), "rb").read()
+            got = ns["fetch"]("npws_visitor_areas", SEED_URL)
+            cached = json.load(open(ns["_last_good_path"](SEED_URL)))
+            if len(got["features"]) != 730 or cached["fetched"] != t0.isoformat() or len(cached["doc"]["features"]) != 730: bad.append(("CI: success refreshes the cached copy",))
+            if before != open(seed_path, "rb").read() or open(os.path.join(ns["ROOT"], "data", "last-good-seed", seed_name), "rb").read() != before: bad.append(("CI: seed untouched by a success",))
+            # A seed whose url does not match the request is ignored.
+            ns = checkout()
+            with redirect_stderr(io.StringIO()):
+                got = ns["fetch"]("npws_visitor_areas", SEED_URL.replace("resultOffset=0", "resultOffset=0&x=1"))
+            if got is not None: bad.append(("CI: seed for a different url is ignored",))
+    finally:
+        sf.time.sleep = real_sleep
+
+# build.py asks for the layer through the same URL helper the seed is named after.
+if "source_fetch.npws_visitor_areas_url(base, subtype, offset)" not in build: bad.append(("build.py uses the shared visitor areas URL",))
+
 for item in bad:
     print(item)
 print("source fetch checks passed" if not bad else f"source fetch checks failed: {len(bad)}")

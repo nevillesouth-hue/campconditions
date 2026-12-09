@@ -853,6 +853,8 @@ states_covered = subprocess.run([sys.executable, os.path.join(root, "scripts", "
 if states_covered.returncode != 0: bad.append(("states covered", "test_states_covered.py failed"))
 quarantine_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_quarantine.py")], cwd=root)
 if quarantine_check.returncode != 0: bad.append(("quarantine", "test_quarantine.py failed"))
+source_fetch_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_source_fetch.py")], cwd=root)
+if source_fetch_check.returncode != 0: bad.append(("source fetch", "test_source_fetch.py failed"))
 one_list = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_one_list.py")], cwd=root)
 if one_list.returncode != 0: bad.append(("one-list", "test_one_list.py failed"))
 consent_ret = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_consent_retention.py")], cwd=root)

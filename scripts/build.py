@@ -8,6 +8,7 @@ the primary state: /map.js, the about page and the top-level digest draft.
 import hashlib, importlib, io, json, math, os, re, html, shutil, sys, urllib.parse, urllib.request, gzip, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import contacts
+import source_fetch
 import facts
 import notice_phase
 import seo
@@ -134,7 +135,7 @@ def _read_response(url, headers=None, timeout=90):
 # good copy (kept between builds by the Actions cache) is used with a warning,
 # so a slow boundary server cannot fail the build. Closure and fire danger
 # feeds are never in this list: they are always read live.
-LAST_GOOD_SOURCES = {"cfa_tfb_districts", "npws_reserves", "rfs_fire_areas"}
+LAST_GOOD_SOURCES = {"cfa_tfb_districts", "npws_reserves", "npws_visitor_areas", "rfs_fire_areas"}
 LAST_GOOD_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", ".last-good")
 LAST_GOOD_MAX_AGE = dt.timedelta(days=30)
 
@@ -162,32 +163,27 @@ def _last_good_load(url):
         return None, ""
     return row.get("doc"), row["fetched"]
 
+# Sources that get a few retries on a transient failure (5xx, timeout, dropped
+# connection) before they count as failed: {source name: total attempts}. The NPWS
+# visitor areas layer is also in LAST_GOOD_SOURCES, so a layer that stays down falls
+# back to the copy the Actions cache kept from an earlier build. The NPWS alerts feeds
+# are retried but never use an old copy: closures are always read live.
+RETRY_ATTEMPTS = {"npws_visitor_areas": 3, "npws_alerts_api": 3, "npws_alerts_rss": 3}
+
 def fetch(name, url, timeout=90):
-    try:
-        d = json.loads(_read_response(url, timeout=timeout))
-        if name in LAST_GOOD_SOURCES:
-            if isinstance(d, dict) and d.get("error"):
-                raise ValueError(f"service error: {str(d.get('error'))[:150]}")
-            _last_good_save(url, d)
-        SRC[name] = {"ok": True, "url": url, "fetched": NOW.isoformat()}
-        return d
-    except Exception as e:
-        SRC[name] = {"ok": False, "url": url, "error": str(e)[:200]}; print("WARN", name, e, file=sys.stderr)
-        # npws_reserves last-good is the complete layer, applied by nsw_conditions
-        # after a time budget or a 503/timeout, not a per-page retry.
-        if name in LAST_GOOD_SOURCES and name != "npws_reserves":
-            doc, fetched = _last_good_load(url)
-            if doc is not None:
-                SRC[name]["fallback"] = "last good boundary copy fetched " + fetched
-                print(f"WARN {name}: using last good boundary copy fetched {fetched}", file=sys.stderr)
-                return doc
-        return None
+    # npws_reserves last-good is the complete layer, applied by nsw_conditions
+    # after a time budget or a 503/timeout, not a per-page retry.
+    return source_fetch.fetch_json(
+        name, url, timeout, read=lambda u, t: _read_response(u, timeout=t), src=SRC, stamp=NOW.isoformat(),
+        last_good=name in LAST_GOOD_SOURCES, use_copy=name in LAST_GOOD_SOURCES and name != "npws_reserves",
+        save=_last_good_save, load=_last_good_load, attempts=RETRY_ATTEMPTS.get(name, 1))
 
 def fetch_text(name, url, headers=None):
     """Bytes of a non-JSON feed. A failure is recorded and returns nothing."""
     try:
-        body = _read_response(url, headers)
+        body, retries = source_fetch.call_with_retry(lambda: _read_response(url, headers), RETRY_ATTEMPTS.get(name, 1), label=name)
         SRC[name] = {"ok": True, "url": url, "fetched": NOW.isoformat()}
+        if retries: SRC[name]["retries"] = retries
         return body
     except Exception as e:
         SRC[name] = {"ok": False, "url": url, "error": str(e)[:200]}; print("WARN", name, e, file=sys.stderr); return None

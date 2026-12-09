@@ -137,6 +137,99 @@ if any(n.startswith(("npws_alerts", "qpws_alerts", "cfa_fdr", "rfs_fdr")) for n 
 retry = re.search(r"^RETRY_ATTEMPTS = \{([^}]*)\}", build, re.M)
 if not retry or '"npws_visitor_areas": 3' not in retry.group(1): bad.append(("visitor areas retries", retry and retry.group(1)))
 
+# 12. The exact CI path, using build.py's own fetch(), save and load code with the Actions cache
+#     simulated by copying data/.last-good between "runs" (each run is a fresh checkout).
+import datetime as dt
+import hashlib
+import shutil
+import tempfile
+
+def build_namespace(cache_dir, now, reader):
+    text = build
+    block = text[text.index("def _read_response"):text.index("def coords(g):")]
+    block = block.replace('os.path.dirname(os.path.dirname(os.path.abspath(__file__)))', 'ROOT')
+    ns = {"os": os, "sys": sys, "json": json, "dt": dt, "hashlib": hashlib, "urllib": urllib, "SRC": {},
+          "NOW": now, "ROOT": cache_dir, "source_fetch": sf, "gzip": __import__("gzip")}
+    exec(block, ns)
+    ns["_read_response"] = reader
+    return ns
+
+class Layer:
+    """A fake ArcGIS layer: serves queued answers, one per request."""
+    def __init__(self, *answers):
+        self.answers, self.calls = list(answers), 0
+    def __call__(self, url, headers=None, timeout=90):
+        item = self.answers[min(self.calls, len(self.answers) - 1)]
+        self.calls += 1
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+PAGE = "https://example.invalid/arcgis/FeatureServer/24/query?where=SubtypeCD%3D5001&resultOffset=0&resultRecordCount=5000"
+good730 = json.dumps({"features": [{"attributes": {"AssetName": f"C{i}"}} for i in range(730)]}).encode()
+empty200 = json.dumps({"features": []}).encode()
+t0 = dt.datetime(2026, 12, 10, 2, 45, tzinfo=dt.timezone.utc)
+real_sleep = sf.time.sleep
+sf.time.sleep = lambda s: None
+try:
+    with tempfile.TemporaryDirectory() as tmp:
+        old_cache = os.path.join(tmp, "cache-from-before-the-fix")   # restored cache with no visitor copy
+        os.makedirs(os.path.join(old_cache, "data", ".last-good"))
+        # Run A: cache has no visitor-areas copy, layer down: nothing to fall back on, blocks as before.
+        ns = build_namespace(old_cache, t0, Layer(http_error(503)))
+        with redirect_stderr(io.StringIO()) as log:
+            got = ns["fetch"]("npws_visitor_areas", PAGE)
+        if got is not None or "fallback" in ns["SRC"]["npws_visitor_areas"]: bad.append(("CI: no copy blocks", got))
+        if "no last good copy to fall back on" not in log.getvalue(): bad.append(("CI: no copy is logged", log.getvalue()))
+        # Run B: layer up: good data, copy saved into data/.last-good.
+        run_b = os.path.join(tmp, "run-b"); shutil.copytree(old_cache, run_b)
+        ns = build_namespace(run_b, t0, Layer(good730))
+        got = ns["fetch"]("npws_visitor_areas", PAGE)
+        saved = os.listdir(os.path.join(run_b, "data", ".last-good"))
+        if len(got["features"]) != 730 or len(saved) != 1: bad.append(("CI: good run saves a copy", saved))
+        # Run C: new checkout, cache restored from run B, layer 503 every time: fallback, count kept.
+        run_c = os.path.join(tmp, "run-c"); shutil.copytree(run_b, run_c)
+        layer = Layer(http_error(503))
+        ns = build_namespace(run_c, t0 + dt.timedelta(hours=3), layer)
+        with redirect_stderr(io.StringIO()):
+            got = ns["fetch"]("npws_visitor_areas", PAGE)
+        entry = ns["SRC"]["npws_visitor_areas"]
+        if got is None or len(got["features"]) != 730 or layer.calls != 3: bad.append(("CI: 503 falls back", got and len(got["features"]), layer.calls))
+        if entry["ok"] or "fallback" not in entry or entry.get("retries") != 2: bad.append(("CI: fallback reported", entry))
+        # Run D: HTTP 200 with zero features is a failure: retried, falls back, and is not saved over the good copy.
+        run_d = os.path.join(tmp, "run-d"); shutil.copytree(run_b, run_d)
+        layer = Layer(empty200)
+        ns = build_namespace(run_d, t0 + dt.timedelta(hours=6), layer)
+        with redirect_stderr(io.StringIO()):
+            got = ns["fetch"]("npws_visitor_areas", PAGE)
+        if got is None or len(got["features"]) != 730 or layer.calls != 3 or "fallback" not in ns["SRC"]["npws_visitor_areas"]:
+            bad.append(("CI: empty 200 falls back", got and len(got["features"]), layer.calls))
+        again = build_namespace(run_d, t0 + dt.timedelta(hours=6), Layer(http_error(503)))["_last_good_load"](PAGE)
+        if len(again[0]["features"]) != 730: bad.append(("CI: empty 200 not saved", again[0]))
+        # Run E: empty 200 and no copy at all: blocks (None), not a silent zero.
+        ns = build_namespace(old_cache, t0, Layer(empty200))
+        with redirect_stderr(io.StringIO()):
+            got = ns["fetch"]("npws_visitor_areas", PAGE)
+        if got is not None or ns["SRC"]["npws_visitor_areas"]["ok"]: bad.append(("CI: empty 200 without copy", got))
+        # Run F: a later page that is empty is fine (only the first page is checked).
+        ns = build_namespace(old_cache, t0, Layer(empty200))
+        later = PAGE.replace("resultOffset=0", "resultOffset=5000")
+        got = ns["fetch"]("npws_visitor_areas", later)
+        if got != {"features": []} or not ns["SRC"]["npws_visitor_areas"]["ok"]: bad.append(("CI: empty later page ok", got))
+        # Run G: a copy older than 30 days is not used.
+        ns = build_namespace(run_b, t0 + dt.timedelta(days=31), Layer(http_error(503)))
+        with redirect_stderr(io.StringIO()):
+            got = ns["fetch"]("npws_visitor_areas", PAGE)
+        if got is not None: bad.append(("CI: expired copy used", got and len(got["features"])))
+finally:
+    sf.time.sleep = real_sleep
+
+# 13. The workflow keeps data/.last-good between runs: restored by prefix and saved even when the job fails.
+workflow = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".github", "workflows", "build-deploy.yml"), encoding="utf-8").read()
+if workflow.count("data/.last-good") < 2 or "restore-keys: source-pages-" not in workflow: bad.append(("workflow caches last good copies",))
+save_step = workflow[workflow.index("Save Parks Victoria page cache and last good"):]
+if "if: always()" not in save_step.split("- name:")[0]: bad.append(("workflow saves the cache on failure",))
+
 for item in bad:
     print(item)
 print("source fetch checks passed" if not bad else f"source fetch checks failed: {len(bad)}")

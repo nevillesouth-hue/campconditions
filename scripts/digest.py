@@ -102,7 +102,13 @@ def write_digest(state, rows, prev_rows, generated, generated_text, dest, alerts
     body_rows = [para(f"{copy['digest_intro'].format(date=e(date))}<br>"
                  f"<strong>{len(closed)}</strong> of {len(rows)} campgrounds are closed.")]
     quiet = "font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#666666;padding-top:8px;"
-    share = "mailto:?subject=CampConditions.au%20-%20free%20campground%20updates&body=Thought%20this%20might%20be%20useful%20if%20you%27re%20heading%20bush.%20CampConditions%20is%20a%20free%20site%20with%20closures%20and%20conditions%20for%20campgrounds%20across%20Victoria%2C%20NSW%2C%20Queensland%2C%20SA%20and%20Tasmania%2C%20with%20the%20rest%20of%20Australia%20coming%20soon%2C%20plus%20an%20optional%20weekly%20email.%0A%0Ahttps%3A%2F%2Fcampconditions.au%2F"
+    # "Tell a mate" pre-filled share email, seven-state wording (Nev approved, 10 Dec 2026).
+    share_body = (
+        "Thought this might be useful if you're heading bush. CampConditions is a free site "
+        "with closures and conditions for campgrounds across Victoria, NSW, Queensland, SA, "
+        "Tasmania, WA and NT, plus an optional weekly email.\n\nhttps://campconditions.au/"
+    )
+    share = "mailto:?subject=CampConditions.au%20-%20free%20campground%20updates&body=Thought%20this%20might%20be%20useful%20if%20you%27re%20heading%20bush.%20CampConditions%20is%20a%20free%20site%20with%20closures%20and%20conditions%20for%20campgrounds%20across%20Victoria%2C%20NSW%2C%20Queensland%2C%20SA%2C%20Tasmania%2C%20WA%20and%20NT%2C%20plus%20an%20optional%20weekly%20email.%0A%0Ahttps%3A%2F%2Fcampconditions.au%2F"
     body_rows.append(f'<tr><td style="{quiet}">{digest_layout.top_line_html(share)}</td></tr>')
     summary = [
         f"Weather: see the snapshot below.",
@@ -147,7 +153,15 @@ def write_digest(state, rows, prev_rows, generated, generated_text, dest, alerts
 <tr><td style="padding-top:16px;"><img src="https://campconditions.au/assets/brand/logo-160.png" width="77" height="77" alt="CampConditions.au" style="display:block;border:0;"></td></tr>
 <tr><td style="{style}font-size:22px;line-height:28px;font-weight:bold;color:#2f5d3a;padding-top:8px;">CampConditions.au</td></tr>
 {body}</table></td></tr></table></body></html>"""
-    txt = re.sub(r"<br>", "\n", doc[doc.index("<body"):]); txt = re.sub(r'<a href="mailto:[^"]*"[^>]*>(.*?)</a>', r"\1", txt); txt = re.sub(r'<a href="https://campconditions.au/support/?"[^>]*>(.*?)</a>', r"\1", txt); txt = re.sub(r'<a href="([^"]*)"[^>]*>(.*?)</a>', r"\2 (\1)", txt)
+    txt = re.sub(r"<br>", "\n", doc[doc.index("<body"):]); txt = re.sub(r'<a\s[^>]*href="mailto:[^"]*"[^>]*>(.*?)</a>', r"\1", txt, flags=re.S); txt = re.sub(r'<a href="https://campconditions.au/support/?"[^>]*>(.*?)</a>', r"\1", txt); txt = re.sub(r'<a href="([^"]*)"[^>]*>(.*?)</a>', r"\2 (\1)", txt)
+    # Plain text: show the share email as a readable line instead of dropping it or
+    # leaving the raw mailto code (?subject=...&body=...).
+    share_plain = "Tell a mate about CampConditions: " + " ".join(share_body.split())
+    # The top-line full stop stays after the link text only when no share text follows.
+    if "Tell a mate about CampConditions." in txt:
+        txt = txt.replace("Tell a mate about CampConditions.", share_plain, 1)
+    else:
+        txt = txt.replace("Tell a mate about CampConditions", share_plain, 1)
     txt = re.sub(r"</tr>", "\n", txt); txt = html.unescape(re.sub(r"<[^>]+>", "", txt)); txt = re.sub(r"\n\s*\n+", "\n\n", txt).strip()
     os.makedirs(dest, exist_ok=True)
     open(os.path.join(dest, "digest.html"), "w", encoding="utf-8").write(doc)

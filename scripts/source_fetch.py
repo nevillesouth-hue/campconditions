@@ -21,6 +21,28 @@ import sys
 import time
 import urllib.error
 
+import urllib.parse
+
+
+def npws_visitor_areas_url(base, subtype, offset=0):
+    """The query URL for one page of the NPWS Visitor Area camping layer.
+
+    build.py requests this URL, and the committed seed copy is looked up by it, so both
+    use this one function. Changing a parameter here changes the seed's file name: refresh
+    the seed (see data/last-good-seed/README.md) in the same change.
+    """
+    query = urllib.parse.urlencode({
+        "where": f"SubtypeCD={int(subtype)}",
+        "outFields": "OBJECTID,SubtypeCD,SAPEquipID,SAPFLID,AssetName,AssetType,AssetStyle",
+        "returnGeometry": "true",
+        "outSR": "4326",
+        "f": "json",
+        "resultOffset": str(offset),
+        "resultRecordCount": "5000",
+    })
+    return base.rstrip("/") + "/query?" + query
+
+
 # Wait before each retry, in seconds: a short pause, then a longer one.
 DEFAULT_BACKOFF = (5, 15)
 

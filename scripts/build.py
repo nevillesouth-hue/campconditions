@@ -152,15 +152,32 @@ def _last_good_save(url, doc):
     except OSError as e:
         print("WARN last good copy not saved", e, file=sys.stderr)
 
+# A copy committed to the repo, used only when the Actions cache has no usable copy
+# (a fresh cache, an evicted one, or a layer that never succeeded since the cache began).
+# Same file format and name as the cached copy; see data/last-good-seed/README.md.
+SEED_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "last-good-seed")
+
+def _seed_load(url):
+    try:
+        with open(os.path.join(SEED_DIR, hashlib.sha256(url.encode("utf-8")).hexdigest() + ".json"), encoding="utf-8") as handle:
+            row = json.load(handle)
+        fetched = str(row["fetched"])
+        dt.datetime.fromisoformat(fetched)
+    except (OSError, ValueError, KeyError, TypeError):
+        return None, ""
+    if row.get("url") != url or not isinstance(row.get("doc"), dict):
+        return None, ""
+    return row["doc"], fetched + " (committed seed copy, no cached copy was available)"
+
 def _last_good_load(url):
     try:
         with open(_last_good_path(url), encoding="utf-8") as handle:
             row = json.load(handle)
         fetched = dt.datetime.fromisoformat(row["fetched"])
     except (OSError, ValueError, KeyError, TypeError):
-        return None, ""
+        return _seed_load(url)
     if NOW - fetched > LAST_GOOD_MAX_AGE:
-        return None, ""
+        return _seed_load(url)
     return row.get("doc"), row["fetched"]
 
 # Sources that get a few retries on a transient failure (5xx, timeout, dropped
@@ -440,16 +457,7 @@ def load_npws(seen):
     source_id = src.get("source_id") or "npws"
     category_fallback = LABELS.get("park_category") or ""
     while True:
-        query = urllib.parse.urlencode({
-            "where": f"SubtypeCD={int(subtype)}",
-            "outFields": "OBJECTID,SubtypeCD,SAPEquipID,SAPFLID,AssetName,AssetType,AssetStyle",
-            "returnGeometry": "true",
-            "outSR": "4326",
-            "f": "json",
-            "resultOffset": str(offset),
-            "resultRecordCount": "5000",
-        })
-        doc = fetch(key, base.rstrip("/") + "/query?" + query)
+        doc = fetch(key, source_fetch.npws_visitor_areas_url(base, subtype, offset))
         features = (doc or {}).get("features") or []
         for feature in features:
             attrs = feature.get("attributes") or {}

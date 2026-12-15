@@ -3,7 +3,7 @@
  "boundary": "Natural Earth 1:10m admin-1, New South Wales (AU-NSW), excluding the Australian Capital Territory. Points inside the Geoscape Victoria boundary are left out.",
  "fee_note": "fee_type is set only from an OpenStreetMap fee or donation tag. A missing fee is category Camp, not Free.",
  "count": 1301,
- "generated": "2026-12-08T06:25:51Z",
+ "generated": "2026-12-15T14:34:23Z",
  "sites": [
   {
    "name": "150 Meridian Rest Area",
@@ -12233,7 +12233,7 @@
   {
    "name": "Humbug Creek RA",
    "category": "osm_camp",
-   "suits": "unknown",
+   "suits": "caravan",
    "self_contained_only": "unknown",
    "max_nights": "",
    "dogs": "unknown",
@@ -23840,7 +23840,7 @@
   {
    "name": "Ungarie Showground Camping",
    "category": "showground",
-   "suits": "tent|caravan|motorhome",
+   "suits": "tent|caravan",
    "self_contained_only": "no",
    "max_nights": "",
    "dogs": "unknown",
@@ -23853,6 +23853,7 @@
    "operator": "",
    "label": "call first",
    "needs_review": false,
+   "fee_type": "paid",
    "lat": -33.636063,
    "lon": 146.978919,
    "osm_id": "n8417101499"
@@ -24348,22 +24349,23 @@
   },
   {
    "name": "Wallaroi Creek Rest Area",
-   "category": "osm_camp",
-   "suits": "unknown",
+   "category": "free",
+   "suits": "caravan",
    "self_contained_only": "unknown",
    "max_nights": "",
    "dogs": "unknown",
    "dump_point": "unknown",
    "showers": "unknown",
-   "toilets": "unknown",
+   "toilets": "no",
    "phone": "",
    "email": "",
    "website": "",
    "operator": "",
    "label": "check with operator",
-   "needs_review": true,
-   "lat": -33.209054,
-   "lon": 147.103172,
+   "needs_review": false,
+   "fee_type": "free",
+   "lat": -33.208856,
+   "lon": 147.103396,
    "osm_id": "n1811201661"
   },
   {

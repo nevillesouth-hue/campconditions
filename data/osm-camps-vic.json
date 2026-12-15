@@ -1,7 +1,7 @@
 {
  "attribution": "© OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright)",
  "count": 1337,
- "generated": "2026-12-08T06:16:04Z",
+ "generated": "2026-12-15T14:20:18Z",
  "sites": [
   {
    "name": "1 Wild Cherry Camp",
@@ -12444,19 +12444,19 @@
   {
    "name": "Jackass Fern Gully Campground",
    "category": "free",
-   "suits": "unknown",
-   "self_contained_only": "unknown",
+   "suits": "tent|caravan",
+   "self_contained_only": "no",
    "max_nights": "",
    "dogs": "unknown",
-   "dump_point": "unknown",
-   "showers": "unknown",
-   "toilets": "unknown",
+   "dump_point": "no",
+   "showers": "no",
+   "toilets": "yes",
    "phone": "",
    "email": "",
    "website": "https://www.parks.vic.gov.au/places-to-see/parks/lower-glenelg-national-park/where-to-stay/great-south-west-walk",
    "operator": "Parks Victoria",
    "label": "check with operator",
-   "needs_review": true,
+   "needs_review": false,
    "lat": -38.074815,
    "lon": 141.42564,
    "osm_id": "n316599378",
@@ -22525,6 +22525,7 @@
    "osm_id": "new:sawpit-track-camping-area-river-murray-reserve"
   },
   {
+   "category": "free",
    "fee_type": "free",
    "toilets": "yes",
    "suits": "tent",

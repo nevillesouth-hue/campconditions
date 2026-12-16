@@ -37,9 +37,16 @@ def check_state(state, html_doc, txt, status, subject, date, holidays):
             add(f"footer link '{m.group(2)}' is under 14px or has no tap padding")
     sec = sections(txt)
     # 4 / 11 empty sections
-    nones = [h for h in ("NEWLY CLOSED", "REOPENED", "CLOSED BY REGION") if h in sec and sec[h].startswith("None")]
-    if len(nones) == 3 or (len(nones) >= 2 and "CLOSED BY REGION" not in sec and "NEWLY CLOSED" in sec):
+    # an empty section is one whose body is only "None this week." / "None." / "None confirmed this week."
+    empty_body = re.compile(r"None(?: confirmed)?(?: this week)?\.?", re.I)
+    nones = [h for h in ("NEWLY CLOSED", "REOPENED", "CLOSED BY REGION") if h in sec and empty_body.fullmatch(sec[h].strip())]
+    present = [h for h in ("NEWLY CLOSED", "REOPENED", "CLOSED BY REGION") if h in sec]
+    loose = [h for h in ("NEWLY CLOSED", "REOPENED", "CLOSED BY REGION") if h in sec and sec[h].startswith("None")]
+    if len(loose) == 3 or (len(loose) >= 2 and "CLOSED BY REGION" not in sec and "NEWLY CLOSED" in sec):
         add("empty Newly closed / Reopened / Closed by region sections: use one quiet-week line")
+    elif nones:
+        for h in nones:
+            add(f"empty '{h.title()}' section ('{sec[h].strip()}'): leave that section out")
     if "If no road closure is listed here" in txt:
         add("'If no road closure is listed here' caveat without a road list")
     if re.search(r"None (confirmed )?closed in: (the rest|Northern Territory|Western Australia)", txt):
@@ -115,7 +122,50 @@ def check_state(state, html_doc, txt, status, subject, date, holidays):
             slug = re.sub(r"[^a-z0-9]+", "-", r.lower()).strip("-")
             if any(slug and (slug == (lr or "") or (lr or "").startswith(slug + "-")) for lr in listed_regions):
                 add(f"region '{r}' has closed camps on the site")
+    # rest line: "No closure notice for N of the T ..." N must be T minus the closures the email lists
+    for m in re.finditer(r"No closure notice for (?:the other )?(\d+)\b([^\n]*)", txt):
+        if not m.group(2).lstrip().startswith("of the"):
+            add(f"rest line says 'the other {m.group(1)}', which reads as other than the closures listed above; "
+                f"use 'N of the T ... on our list' with N based on the closures the email lists")
+            continue
+        n = int(m.group(1))
+        t = re.match(r"of the (\d+)\b", m.group(2).lstrip())
+        total = int(t.group(1)) if t else None
+        if total is not None and total != counts["total"]:
+            add(f"rest line total {total} does not match status.json ({counts['total']} {state.upper()} places)")
+        listed = listed_closures(txt)
+        if listed is not None and total is not None and n != total - listed:
+            add(f"rest line says {n} of the {total}, but the email lists {listed} closure(s), so it should be {total - listed}")
+    # WA subject vs road list: mention road closures only when the email lists a road closure
+    if state == "wa" and subject is not None:
+        says = bool(WA_SUBJECT_ROADS.search(subject))
+        lists = wa_lists_road_closure(txt, sec)
+        if says and not lists:
+            add(f"WA subject mentions road closures but the email lists none: {subject}")
+        if lists and not says:
+            add(f"WA email lists a road closure but the subject doesn't mention it: {subject}")
     return probs
+
+
+WA_SUBJECT_ROADS = re.compile(r"\broads?\s+(?:is\s+|are\s+)?clos(?:ed|ures?)\b|\bclos(?:ed|ures?)\s+(?:of\s+)?roads?\b", re.I)
+
+
+def listed_closures(txt):
+    """Closures the email lists: the glance line ('N confirmed [camp] closure(s)'), else '(N)' after 'Confirmed closures'."""
+    m = re.search(r"Closures:\s*(\d+)\s+confirmed\s+(?:camp\s+)?closures?\b", txt)
+    if m:
+        return int(m.group(1))
+    m = re.search(r"Confirmed closures in place this weekend \((\d+)\)", txt)
+    return int(m.group(1)) if m else None
+
+
+def wa_lists_road_closure(txt, sec):
+    """True when the email lists at least one closed road (Main Roads section item ending ': closed.')."""
+    body = sec.get("MAIN ROADS CLOSURES AND RESTRICTIONS", "")
+    if any(re.search(r":\s*closed\b", l) for l in body.splitlines() if l.strip().startswith("-")):
+        return True
+    m = re.search(r"Main Roads lists (\d+) roads? closed", txt)
+    return bool(m and int(m.group(1)) > 0)
 
 
 def main(argv=None):

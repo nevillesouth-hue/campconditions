@@ -11,11 +11,12 @@ python3 scripts/digest_lint.py /workspace/cc/digest-MMDD/out --status /workspace
 | Review item | Kit helper | Lint check |
 | --- | --- | --- |
 | Counts (WA "0 of 73") | `state_counts(status, state)` | count vs status.json |
-| WA road closures in subject and body | `wa_road_items`, `dedupe_road_events` | subject vs list |
+| WA road closures in subject and body | `wa_road_items`, `dedupe_road_events` | WA subject vs road list: the subject mentions road closures only when the email lists a closed road (a Main Roads item ending ": closed"), and must mention them when it does; fails otherwise |
 | Duplicate Main Roads rows (site and email) | `wa_inventory.dedupe_events` | test_wa / test_digest_kit |
-| Three "None" sections, road caveat | `closures_block(..., quiet_line=)` | empty sections, caveat |
+| Three "None" sections, road caveat | `closures_block(..., quiet_line=)` | empty sections (all three), caveat |
+| A single empty Newly closed / Reopened / Closed by region section ("None this week.") | `closures_block` leaves out any section with no content | single empty section |
 | Same-name camps (The Gums) | `CampIndex.find(name, park=)`, `same_name_audit` | shared-name link without its park |
-| Park groups wording | `group_by_park`, `rest_line` | "None closed in: the rest" |
+| Park groups wording | `group_by_park`, `rest_line(state, total, listed_closed, url, link)`: "No closure notice for N of the T ... on our list", N = T minus the closures the email lists | "None closed in: the rest"; old "the other N" rest line; rest line N not equal to T minus the listed closures; rest line total vs status.json |
 | News-page links | `safe_link` (base.a wraps it) | news links |
 | Camp names, passed end dates | `CampIndex.name(slug)`, `until_text` | spelling vs page, passed "until" |
 | Extreme fire danger in subject | `parse_cfa_ratings`, `fire_subject` | Extreme in body but not subject |

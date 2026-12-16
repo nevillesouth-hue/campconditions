@@ -120,6 +120,68 @@ def main():
     probs = L.check_state("nsw", "", nsw_txt, STATUS, None, dt.date(2026, 12, 17), {"states": {}})
     expect(any("Hunter" in p for p in probs) and any("Snowy" in p for p in probs), "lint catches regions with long-term closures")
 
+    # review 17 Dec, round 2: rest line counts against the closures the email lists
+    ident = lambda u, t: t
+    sa_rest = K.rest_line("sa", 163, 3, "https://campconditions.au/sa/", ident)
+    expect(sa_rest.startswith("No closure notice for 160 of the 163 South Australian campgrounds on our list."), "SA rest line: 163 minus the 3 listed closures = 160")
+    expect("the other" not in sa_rest, "rest line no longer says 'the other N'")
+    expect(K.rest_line("tas", 178, 1, "x", ident).startswith("No closure notice for 177 of the 178 Tasmanian"), "TAS rest line: 178 minus 1 listed = 177")
+    try:
+        K.rest_line("sa", 163, 200, "x", ident); bad_rest = False
+    except ValueError:
+        bad_rest = True
+    expect(bad_rest, "rest line refuses more listed closures than camps on the list")
+    # the fixture has 2 SA camps; the email lists 1 closure, so the rest line should say 1 of the 2
+    sa_txt = ("THIS WEEKEND AT A GLANCE\n- Closures: 1 confirmed camp closure for Friday 18 to Sunday 20 December: The Gums.\n\n"
+              "CLOSED BY REGION\n\nNgarkat Conservation Park\n\nNo closure notice for the other 1 South Australian campgrounds on our list.\n")
+    probs = L.check_state("sa", "", sa_txt, STATUS, None, dt.date(2026, 12, 17), {"states": {}})
+    expect(any("the other 1" in p for p in probs), "lint rejects the old 'the other N' rest line")
+    probs = L.check_state("sa", "", sa_txt.replace("the other 1", "0 of the 2"), STATUS, None, dt.date(2026, 12, 17), {"states": {}})
+    expect(any("should be 1" in p for p in probs), "lint rejects a rest line not based on the listed closures")
+    probs = L.check_state("sa", "", sa_txt.replace("the other 1", "1 of the 2"), STATUS, None, dt.date(2026, 12, 17), {"states": {}})
+    expect(not any("rest line" in p for p in probs), "lint accepts a rest line based on the listed closures")
+    probs = L.check_state("sa", "", sa_txt.replace("the other 1", "162 of the 163"), STATUS, None, dt.date(2026, 12, 17), {"states": {}})
+    expect(any("rest line total 163" in p for p in probs), "lint checks the rest line total against status.json")
+
+    # review 17 Dec, round 2: a single empty section is left out
+    H, P = (lambda t: "H:" + t), (lambda t: "P:" + t)
+    expect(K.closures_block(H, P, newly_html="A closed.", closed_rows=["P:B"]) == ["H:Newly closed", "P:A closed.", "H:Closed by region", "P:B"],
+           "empty Reopened section left out on its own (SA)")
+    expect(K.closures_block(H, P, reopened_html="C reopened.", closed_rows=["P:B"]) == ["H:Reopened", "P:C reopened.", "H:Closed by region", "P:B"],
+           "empty Newly closed section left out on its own (TAS)")
+    expect(K.closures_block(H, P, newly_html="A closed.", reopened_html="C reopened.") == ["H:Newly closed", "P:A closed.", "H:Reopened", "P:C reopened."],
+           "empty Closed by region section left out on its own")
+    expect(K.closures_block(H, P, quiet_line="No closures.") == ["H:Closures", "P:No closures."], "all three empty still collapses to one quiet-week line")
+    sa_empty = "NEWLY CLOSED\n\nNone in the confirmed count. Nuttbush Retreat is closed.\n\nREOPENED\n\nNone this week.\n\nCLOSED BY REGION\n\nNgarkat\n"
+    probs = L.check_state("sa", "", sa_empty, STATUS, None, dt.date(2026, 12, 17), {"states": {}})
+    expect(any("empty 'Reopened' section" in p for p in probs), "lint catches a single empty Reopened section")
+    tas_empty = "NEWLY CLOSED\n\nNone this week.\n\nREOPENED\n\nStumpys Bay reopened.\n\nCLOSED BY REGION\n\nSouthwest\n"
+    probs = L.check_state("tas", "", tas_empty, STATUS, None, dt.date(2026, 12, 17), {"states": {}})
+    expect(any("empty 'Newly Closed' section" in p for p in probs), "lint catches a single empty Newly closed section")
+    vic_ok = "NEWLY CLOSED\n\nA closed.\n\nREOPENED\n\nNone confirmed this week. Parkers Pines is due to reopen Friday.\n\nCLOSED BY REGION\n\nHigh Country\n"
+    probs = L.check_state("vic", "", vic_ok, STATUS, None, dt.date(2026, 12, 17), {"states": {}})
+    expect(not any("empty" in p for p in probs), "a 'None confirmed' section with more detail is not empty")
+
+    # review 17 Dec, round 2: WA subject vs road list
+    wa_roads = ("THIS WEEKEND AT A GLANCE\n- Roads: Main Roads lists 1 road closed and 4 open with caution (below).\n\n"
+                "MAIN ROADS CLOSURES AND RESTRICTIONS\n- Laverton Bypass, Laverton (truck fire): closed.\n- Gibb River Rd (water over road): open with caution.\n")
+    wa_caution = ("THIS WEEKEND AT A GLANCE\n- Roads: Main Roads lists 0 roads closed and 2 open with caution (below).\n\n"
+                  "MAIN ROADS CLOSURES AND RESTRICTIONS\n- Gibb River Rd (water over road): open with caution.\n")
+    wa_none = "CLOSURES\n\nNothing newly closed or reopened.\n"
+    d = dt.date(2026, 12, 17); nh = {"states": {}}
+    road_prob = lambda ps: any("WA subject" in p or "WA email lists" in p for p in ps)
+    expect(not road_prob(L.check_state("wa", "", wa_roads, STATUS, "WA this weekend: 1 road closed, check before you go", d, nh)),
+           "WA subject may mention the road closure the email lists")
+    expect(road_prob(L.check_state("wa", "", wa_caution, STATUS, "WA this weekend: 2 road closures, check before you go", d, nh)),
+           "WA subject mentions road closures but only cautions are listed: fail")
+    expect(road_prob(L.check_state("wa", "", wa_none, STATUS, "WA this weekend: road closures, check before you go", d, nh)),
+           "WA subject mentions road closures but no road list: fail")
+    expect(not road_prob(L.check_state("wa", "", wa_caution, STATUS, "WA this weekend: road warnings and rest areas, check before you go", d, nh)),
+           "WA 'road warnings' subject is fine when no road is closed")
+    expect(road_prob(L.check_state("wa", "", wa_roads, STATUS, "WA this weekend: camps and rest areas, check before you go", d, nh)),
+           "WA email lists a road closure but the subject leaves it out: fail")
+    expect(not road_prob(L.check_state("nt", "", wa_none, STATUS, "NT road closures", d, nh)), "road subject check applies to WA only")
+
     print(f"{CHECKS - len(FAILURES)}/{CHECKS} digest kit checks passed")
     return 1 if FAILURES else 0
 

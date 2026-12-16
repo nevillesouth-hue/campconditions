@@ -6,7 +6,8 @@ The weekly build scripts (build_vnq.py, build_sat.py, build_wn.py in the week's
 17 Dec 2026 review hold every week instead of living in hand-copied text:
 
 - counts come from status.json, never a number copied from last week
-- one quiet-week line instead of three "None" sections
+- one quiet-week line instead of three "None" sections; a single empty section is left out
+- the rest line counts against the closures the email lists ("N of the T ... on our list")
 - camp links need the park as well as the name when a name is shared
 - camp link text uses the camp page's own name
 - passed "until" dates turn into "still closed, no new reopening date"
@@ -442,15 +443,21 @@ def closures_block(h2, p, newly_html="", reopened_html="", closed_rows=None, qui
     """Rows for the closures part of a digest.
 
     Nothing newly closed, reopened or closed: one 'Closures' heading and one line (quiet_line).
-    Otherwise the usual Newly closed / Reopened / Closed by region sections."""
+    Otherwise only the Newly closed / Reopened / Closed by region sections that have content:
+    a section that is empty on its own is left out, not printed as "None this week."."""
     closed_rows = closed_rows or []
     if not newly_html and not reopened_html and not closed_rows:
         if not quiet_line:
             return []
         return [h2("Closures"), p(quiet_line)]
-    return [h2("Newly closed"), p(newly_html or "None this week."),
-            h2("Reopened"), p(reopened_html or "None this week."),
-            h2("Closed by region")] + closed_rows
+    out = []
+    if newly_html:
+        out += [h2("Newly closed"), p(newly_html)]
+    if reopened_html:
+        out += [h2("Reopened"), p(reopened_html)]
+    if closed_rows:
+        out += [h2("Closed by region")] + list(closed_rows)
+    return out
 
 
 def region_slug(name):
@@ -469,7 +476,15 @@ def none_closed_regions(all_regions, regions_with_listed_closures, status=None, 
     return [r for r in all_regions if not closed(r)]
 
 
-def rest_line(state, other_count, full_list_url, link):
+def rest_line(state, total, listed_closed, full_list_url, link):
+    """'No closure notice for N of the T ...' where N = T minus the closures the email lists.
+
+    total: places on our list for the state (from status.json via state_counts).
+    listed_closed: how many camps the email itself lists as closed, not the site's closed count,
+    so N reads correctly straight after the listed closures. Raises if listed_closed > total."""
+    total, listed_closed = int(total), int(listed_closed)
+    if listed_closed < 0 or listed_closed > total:
+        raise ValueError(f"listed_closed {listed_closed} is not between 0 and total {total}")
     label = STATE_LABELS.get(state, state.upper())
-    return (f"No closure notice for the other {other_count} {label} campgrounds on our list. "
+    return (f"No closure notice for {total - listed_closed} of the {total} {label} campgrounds on our list. "
             f"{link(full_list_url, 'Full list on the site')}.")

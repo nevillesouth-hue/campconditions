@@ -1085,6 +1085,58 @@ def _apply_window(item, timed, now=None):
     return timed
 
 
+_CLOSED_LIST_LEAD = re.compile(
+    r"\bthe following camping areas are (?:temporarily )?closed\b[^:\n]*:\s*$", re.I)
+_CLOSED_LIST_END = re.compile(
+    r"\b(?:camping permits|all permits|please|note|visitors|commercial tour|this closure does not apply)\b", re.I)
+_LIST_HEADING = re.compile(r"\bsites\s*$|:\s*$", re.I)
+
+
+def closed_list_names(page_body):
+    """Camp names under 'the following camping areas are temporarily closed ...:'.
+
+    Alert 27286 (Lamington) lists them one per line, with 'Bush camping—on-track
+    sites' style headings and '; and' after some names. The list ends at the
+    first sentence after it ('Camping permits for all closed areas ...').
+    """
+    names = []
+    in_list = False
+    for raw in (page_body or "").splitlines():
+        line = re.sub(r"\s+", " ", raw).strip()
+        if not line:
+            continue
+        if not in_list:
+            if _CLOSED_LIST_LEAD.search(line):
+                in_list = True
+            continue
+        if _CLOSED_LIST_END.search(line) or len(line) > 90:
+            break
+        if _LIST_HEADING.search(line):
+            continue
+        name = re.sub(r"\s*;?\s*(?:and)?\s*[.;]?$", "", line).strip()
+        if name and name not in names:
+            names.append(name)
+    return names
+
+
+def listed_closed_camp(item, camp, estates_for_camp):
+    """The listed name that closes this camp, or ''.
+
+    Only camps already on our list are considered, and only when the camp sits
+    in a park the alert names, so a same-name camp in another park is not matched.
+    """
+    names = closed_list_names(item.get("page_body") or "")
+    if not names:
+        return ""
+    if not any(item_in_park(item, estate) for estate in estates_for_camp):
+        return ""
+    camp_name = camp.get("name") or ""
+    for name in names:
+        if camps_same(camp_name, name):
+            return name
+    return ""
+
+
 def closure_candidates(camp, items, estates_for_camp, now=None):
     """Whole-park and named-camp closures for one camp, each with its timing."""
     found = []
@@ -1113,11 +1165,25 @@ def closure_candidates(camp, items, estates_for_camp, now=None):
                 text = whole_park_sentence(item, estate)
                 if text:
                     break
+        listed = ""
         if not text:
             text = named_camp_text(item, camp_name)
         if not text:
+            listed = listed_closed_camp(item, camp, parks)
+            if listed:
+                # The list itself carries no dates; the sentence before it does.
+                text = listed
+        if not text:
             continue
         timed = timing(text, now)
+        if listed and timed["kind"] == "current" and not timed.get("start") and not timed.get("reopen"):
+            page = timing(_page_date_text(item), now)
+            if page.get("start") or page.get("reopen"):
+                timed = page
+            else:
+                rss = timing(item.get("desc") or "", now)
+                if rss.get("start") or rss.get("reopen"):
+                    timed = rss
         if timed["kind"] == "current" and not timed.get("start"):
             # Dates elsewhere in the alert (a separate sentence) still count.
             whole = timing(scan["desc"], now)

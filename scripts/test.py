@@ -3599,6 +3599,65 @@ if _q_t["kind"] != "expired":
 _q_t = qldc._apply_window({"applies": "21 December 2026 to 9 December 2027"}, {"kind": "current", "start": None, "reopen": None}, _q_dec17)
 if _q_t["kind"] != "upcoming":
     bad.append(("qld", "applies window not started", _q_t))
+# 17 Dec 2026: Lamington annual closure list on the alert page (QPWS 27286).
+_q_lam_items = qldc.parse_rss(_q_rss([
+    ("Annual closure period for all Lamington bush camping areas",
+     "Due to the annual closure period, all remote bush camping sites are closed from 1 December 2026 to 31 January 2027, "
+     "to enable natural regeneration of the sites.",
+     "Gold Coast Hinterland Great Walk; Lamington National Park"),
+]))
+_q_lam_body = (
+    "<p>Closure status:</p><p>A facility or feature within the park is closed</p><p>Category:</p><p>Park or facility closure</p>"
+    "<p>Applies:</p><p>26 November 2026 to 31 January 2027</p><p>Published:</p><p>26 November 2026 9:45am</p><p>ID: 27286</p>"
+    "<p>This alert applies to the following parks:</p><p>Lamington National Park Brisbane; Gold Coast</p>"
+    "<p>Due to the annual closure period, all remote bush camping sites are closed from 1 December 2026 to 31 January 2027, "
+    "to enable natural regeneration of the sites.</p>"
+    "<p>As a result, the following camping areas are temporarily closed for the duration of the annual closure period:</p>"
+    "<p>Bush camping—on-track sites</p><p>Mount Bithongabel bush camp site</p><p>Echo Point bush camp site; and</p><p>Illinbah bush camp site</p>"
+    "<p>Bush camping—off-track remote sites</p><p>Point lookout remote bush camp site</p><p>Rat-a-Tat remote bush camp site</p>"
+    "<p>Stinson remote bush camp site</p><p>Lost World—Creek remote bush camp site</p><p>Lost World—Saddle remote bush camp site</p>"
+    "<p>Running Creek remote bush camp site; and</p><p>Darlington remote bush camp site</p>"
+    "<p>Camping permits for all closed areas are not available for the duration of the closure.</p>"
+    "<p>Please note this closure does not apply to the Binna Burra Lodge and O'Reilly's Campgrounds and they continue to operate as normal.</p>"
+    "<p>Important information about maps</p>")
+_q_pages[_q_lam_items[0]["link"]] = _q_lam_body
+qldc.enrich_alert_pages(_q_lam_items, _q_page_fetch)
+_q_lam_names = qldc.closed_list_names(_q_lam_items[0].get("page_body") or "")
+if len(_q_lam_names) != 10 or _q_lam_names[0] != "Mount Bithongabel bush camp site" or _q_lam_names[-1] != "Darlington remote bush camp site":
+    bad.append(("qld", "lamington list names", _q_lam_names))
+_q_lam_estates = qldc.estate_records({"estates": [
+    {"name": "Lamington National Park", "type": "National Park", "rings": _sq(153.1, -28.3)},
+    {"name": "Other Range National Park", "type": "National Park", "rings": _sq(150.0, -26.0)},
+]})
+_q_lam_camps = [
+    {"name": "Mount Bithongabel bush camp", "lat": -28.25, "lon": 153.15, "status": "check", "source": "qpws"},
+    {"name": "Echo Point bush camp", "lat": -28.25, "lon": 153.16, "status": "check", "source": "qpws"},
+    {"name": "Illinbah bush camp", "lat": -28.25, "lon": 153.17, "status": "check", "source": "qpws"},
+    {"name": "Point Lookout remote bush camp", "lat": -28.26, "lon": 153.15, "status": "check", "source": "qpws"},
+    {"name": "Rat-a-tat remote bush camp", "lat": -28.26, "lon": 153.16, "status": "check", "source": "qpws"},
+    {"name": "Stinson remote bush camp", "lat": -28.26, "lon": 153.17, "status": "check", "source": "qpws"},
+    {"name": "Lost World—Creek remote bush camp", "lat": -28.27, "lon": 153.15, "status": "check", "source": "qpws"},
+    {"name": "Lost World—Saddle remote bush camp", "lat": -28.27, "lon": 153.16, "status": "check", "source": "qpws"},
+    {"name": "Running Creek remote bush camp", "lat": -28.27, "lon": 153.17, "status": "check", "source": "qpws"},
+    {"name": "Darlington remote bush camp", "lat": -28.24, "lon": 153.15, "status": "check", "source": "qpws"},
+    {"name": "Green Mountains Camping Area", "lat": -28.24, "lon": 153.16, "status": "check", "source": "qpws"},
+    # Same name in another park, and a same-name OSM camp outside any park.
+    {"name": "Darlington remote bush camp", "lat": -25.95, "lon": 150.05, "status": "check", "source": "qpws"},
+    {"name": "Running Creek Beach Camping", "lat": -28.10, "lon": 153.45, "status": "check", "source": "osm"},
+]
+qldc.apply_alert_items(_q_lam_camps, _q_lam_estates, _q_lam_items, _q_dec17)
+for _c in _q_lam_camps[:10]:
+    _cl = _c.get("closure") or {}
+    if _c["status"] != "closed" or _cl.get("start") != "2026-12-01" or _cl.get("reopen") != "2027-02-01":
+        bad.append(("qld", "lamington listed camp not closed", _c["name"], _c["status"], _cl.get("start"), _cl.get("reopen")))
+for _c in _q_lam_camps[10:]:
+    if _c["status"] != "check" or _c.get("closure"):
+        bad.append(("qld", "lamington closure spread", _c["name"], _c["status"]))
+# After 31 January 2027 the listed closure has ended.
+_q_lam_after = [{"name": "Darlington remote bush camp", "lat": -28.24, "lon": 153.15, "status": "check", "source": "qpws"}]
+qldc.apply_alert_items(_q_lam_after, _q_lam_estates, [dict(_q_lam_items[0])], _qdt.datetime(2027, 2, 1, 9, 0, tzinfo=qldc.BRISBANE))
+if _q_lam_after[0]["status"] != "check":
+    bad.append(("qld", "lamington closure ended", _q_lam_after[0]["status"]))
 # Permit-only council areas are excluded by default and kept only by the flag.
 _q_state = {"permit_only_areas": {"include_permit_only_areas": False, "lgas": ["Testshire Aboriginal Shire"]}}
 _q_lga = {"regions": [{"name": "Testshire Aboriginal Shire", "rings": _sq(142.0, -12.0)}, {"name": "Open Regional", "rings": _sq(150.0, -25.0)}]}

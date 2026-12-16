@@ -391,6 +391,12 @@ def parse_events(doc, kind):
     return events
 
 
+def dedupe_events(events):
+    """One row per road event. The closures layer wins over the incidents layer."""
+    import digest_kit
+    return digest_kit.dedupe_road_events(events)
+
+
 def load_road_events(fetch):
     """Live read of both Main Roads layers. A failed read returns ok False and no events."""
     fixture = (os.environ.get("CAMPCONDITIONS_WA_ROAD_FIXTURE") or "").strip()
@@ -399,14 +405,17 @@ def load_road_events(fetch):
             raise SystemExit("CAMPCONDITIONS_WA_ROAD_FIXTURE is for local previews only")
         with open(fixture, encoding="utf-8") as handle:
             doc = json.load(handle)
-        events = parse_events(doc, "closure")
+        events = dedupe_events(parse_events(doc, "closure"))
         return {"ok": True, "fixture": os.path.basename(fixture), "events": events, "closures": len(events), "incidents": 0}
     closures_doc = fetch("mrwa_road_closures", CLOSURES_LAYER + QUERY)
     incidents_doc = fetch("mrwa_road_incidents", INCIDENTS_LAYER + QUERY)
     ok = isinstance(closures_doc, dict) and not closures_doc.get("error")
     closures = parse_events(closures_doc, "closure") if ok else []
     incidents = parse_events(incidents_doc, "incident") if isinstance(incidents_doc, dict) and not incidents_doc.get("error") else []
-    return {"ok": ok, "fixture": "", "events": closures + incidents, "closures": len(closures), "incidents": len(incidents)}
+    # Main Roads publishes most closures in both layers; list each road event once.
+    events = dedupe_events(closures + incidents)
+    return {"ok": ok, "fixture": "", "events": events, "closures": len(closures), "incidents": len(incidents),
+            "duplicates": len(closures) + len(incidents) - len(events)}
 
 
 def apply_road_events(camps, events, radius_km=ROAD_RADIUS_KM):

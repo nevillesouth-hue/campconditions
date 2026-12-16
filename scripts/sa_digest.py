@@ -125,8 +125,8 @@ def render(camps, generated, previous=None):
         para(digest_layout.tip_block_html()),
     ]
     foot = (copy.get("digest_footer") or "") + (
-        'CampConditions.au · <a href="https://campconditions.au/privacy/" style="color:#666666;">Privacy</a> · '
-        + ('<a href="%s" style="color:#666666;">Unsubscribe from this digest</a>' % digest_layout.unsubscribe_href())
+        'CampConditions.au · <a href="https://campconditions.au/privacy/" style="color:#444444;text-decoration:underline;font-size:15px;line-height:24px;display:inline-block;padding-top:6px;padding-bottom:6px;padding-left:2px;padding-right:2px;">Privacy</a> · '
+        + ('<a href="%s" style="color:#444444;text-decoration:underline;font-size:15px;line-height:24px;display:inline-block;padding-top:6px;padding-bottom:6px;padding-left:2px;padding-right:2px;">Unsubscribe from this digest</a>' % digest_layout.unsubscribe_href())
         + '<br>Sent by Camp Conditions (ABN 35 589 319 392), the registered business behind CampConditions.au.'
     )
     body = "".join(rows) + '<tr><td style="%sfont-size:12px;line-height:18px;color:#666666;padding-top:24px;">%s</td></tr>' % (style, foot)

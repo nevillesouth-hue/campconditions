@@ -609,6 +609,8 @@ def names_camp(text, camp_name):
                 return True
     if _numbered_camping_area(text, camp_name):
         return True
+    if _shared_suffix_list(text, camp_name) or _island_camp_name(text, camp_name):
+        return True
     # Same keys after waterhole/lagoon/lake and wetland/wetlands folding.
     hay_soft = " " + _soft_stem(text) + " "
     for key in _key_words(camp_name):
@@ -629,19 +631,194 @@ def names_camp(text, camp_name):
     return False
 
 
+_FACILITY_ONLY = re.compile(r"\bfacility or feature\b", re.I)
+_LIST_END = re.compile(
+    r"\b(?:please|enquiries|visitors|refunds?|monitor|contact|for your safety|note)\b|[.!?]$", re.I)
+_PAGE_LIST_LEAD = re.compile(
+    r"\b(?:following|note the following)\b[^:.\n]*(?:closed|closures?)[^:.\n]*[:.]\s*$", re.I)
+
+
+def _page_lines(text):
+    """Sentences and list lines of an alert page body."""
+    out = []
+    for line in (text or "").splitlines():
+        line = re.sub(r"^\s*[•\-*]\s*", "", line).strip()
+        if line:
+            out.extend(_sentences(line))
+    return out
+
+
+def facility_only_alert(item):
+    """True when QPWS marks the alert 'A facility or feature within the park is closed'."""
+    return bool(_FACILITY_ONLY.search(item.get("page_status") or ""))
+
+
+def facility_page_closure(item, camp_name):
+    """For a facility-only alert, the page line that closes this camp, or ''.
+
+    The page has to say the camping area itself is closed, either in a sentence
+    ('Beach camping zone 9 (Diray and Carree) is temporarily closed until 29
+    January 2027.'). A list of areas with no tap water is not a closure. Camps
+    closed only through the RSS title, such as Carter Creek, keep matching on
+    the RSS text.
+    """
+    lines = _page_lines(item.get("page_body") or "")
+    for line in lines:
+        if names_camp(line, camp_name) and re.search(r"\bclosed\b|\bclosure\b|\bwill close\b", line, re.I) and \
+                not _NOT_CAMP_CLOSURE.search(line) and not _FACILITY_ONLY.search(line):
+            return line
+    return ""
+
+
+_SHARED_SUFFIXES = ("remote bush", "bush")
+_LIST_LEAD_WORDS = {"closure", "closures", "closed", "the", "at", "of", "for", "and", "or", "seasonal",
+                    "temporary", "to", "in", "close", "closing"}
+
+
+def _shared_suffix_list(text, camp_name):
+    """'Rum Jungle and Old Hut Site remote bush camps' names Rum Jungle remote bush camp.
+
+    QPWS lists camps that share an ending once, with the ending after the last
+    name. Every listed name, plus the shared ending, must be a whole camp name,
+    so 'Old Hut' alone is not named by 'Old Hut Site remote bush camps'.
+    """
+    key = nc.camp_key(camp_name)
+    hay = " " + nc.norm(text) + " "
+    for suffix in _SHARED_SUFFIXES:
+        tail = " " + suffix
+        if not key.endswith(tail):
+            continue
+        head = key[: -len(tail)].strip()
+        if len(head) < 4:
+            continue
+        for match in re.finditer(r"(?<= )" + re.escape(suffix) + r" camps?\b", hay):
+            before = hay[:match.start()].strip()
+            # Walk back over 'A, B and C' / 'A and B' lists.
+            parts = re.split(r"\s*,\s*|\s+(?:and|or)\s+", before)
+            names = []
+            for part in reversed(parts):
+                words = part.split()
+                if not words:
+                    break
+                names.append(words)
+                if len(names) >= 4:
+                    break
+            # The listed names are the tail words of each part; the first part
+            # may start with other sentence words, so try its word endings.
+            listed = []
+            for index, words in enumerate(names):
+                if index == len(names) - 1:
+                    listed.append([" ".join(words[i:]) for i in range(len(words))])
+                else:
+                    listed.append([" ".join(words)])
+            if len(listed) < 2:
+                continue
+            for group in listed:
+                for cand in group:
+                    if head != cand:
+                        continue
+                    # 'jungle' inside 'rum jungle' is not the camp 'Jungle'.
+                    at = before.find(cand)
+                    prev = before[:at].split() if at > 0 else []
+                    if prev and prev[-1] not in _LIST_LEAD_WORDS:
+                        continue
+                    return True
+    return False
+
+
+def _island_place_camp(text, camp_name):
+    """The sentence names the camp's place with a camp word ('Sandy Bay Campground')."""
+    parts = _island_parts(camp_name)
+    if not parts:
+        return False
+    place, _island = parts
+    hay = " " + nc.norm(text) + " "
+    return bool(re.search(r"(?<= )" + re.escape(" ".join(place)) + r" (?:campsites? |camp sites? )?(?:" + _CAMP_AFTER + r")", hay))
+
+
+def _island_parts(camp_name):
+    words = nc.norm(camp_name).split()
+    if len(words) < 3 or words[-1] not in ("island", "islands"):
+        return None
+    island_words = words[-2:]
+    if len(words) >= 4 and words[-3] not in ("bay", "beach", "point", "cove"):
+        island_words = words[-3:]
+    place = words[: len(words) - len(island_words)]
+    place = [w for w in place if w not in ("camping", "area", "campground", "camp")]
+    if not place or len(" ".join(place)) < 4:
+        return None
+    return place, island_words
+
+
+def _island_camp_name(text, camp_name):
+    """'Sandy Bay Campground ... South Molle Island' names Sandy Bay South Molle Island.
+
+    QPWS camp records add the island to the camp name. The alert must name the
+    camp with a camp word and name the same island, so Sandy Bay, Long Island
+    is not matched by a South Molle Island alert.
+    """
+    words = nc.norm(camp_name).split()
+    if len(words) < 3 or words[-1] not in ("island", "islands"):
+        return False
+    island = None
+    for size in (4, 3, 2):
+        if len(words) > size and words[-size] in ("island", "islands"):
+            continue
+    # Island phrase: the last words from the island's own name, e.g. 'south molle island'.
+    island_words = words[-2:]
+    if len(words) >= 4 and words[-3] not in ("bay", "beach", "point", "cove"):
+        island_words = words[-3:]
+    place = words[: len(words) - len(island_words)]
+    place = [w for w in place if w not in ("camping", "area", "campground", "camp")]
+    if not place or len(" ".join(place)) < 4:
+        return False
+    hay = " " + nc.norm(text) + " "
+    if f" {' '.join(island_words)} " not in hay:
+        return False
+    return bool(re.search(r"(?<= )" + re.escape(" ".join(place)) + r" (?:" + _CAMP_AFTER + r")", hay))
+
+
 def named_camp_text(item, camp_name):
     """The title or sentence that closes this named camping area, or ''."""
+    desc = item.get("desc") or ""
+    if facility_only_alert(item):
+        # QPWS marks the alert 'A facility or feature within the park is closed'.
+        # Only the page body counts, and only where it closes this camping area.
+        # The RSS text is still read when the listed-camps fetch did not replace it.
+        found = facility_page_closure(item, camp_name)
+        if found or desc.lstrip().startswith("Closure status:"):
+            return found
+    elif desc.lstrip().startswith("Closure status:"):
+        desc = split_page_header(desc)[2]
+    found = _named_camp_text_in(item, desc, camp_name)
+    if found or facility_only_alert(item) or not item.get("page_body") or item.get("page_body") == item.get("desc"):
+        return found
+    # The RSS text can stop at 'partially closed'; the official page says
+    # whether the camping area itself is closed ('Sandy Bay Campground is
+    # closed to visitors.').
+    return _named_camp_text_in(item, item["page_body"], camp_name)
+
+
+def _named_camp_text_in(item, desc, camp_name):
     title = item["title"]
     if names_camp(title, camp_name) and _CLOSE_WORD.search(title) and not _NOT_CAMP_CLOSURE.search(title):
         # The dates are in the description; prefer the sentence that names the camp.
-        for sentence in _sentences(item["desc"]):
+        for sentence in _sentences(desc):
             if names_camp(sentence, camp_name) and not _NOT_CAMP_CLOSURE.search(sentence):
                 return sentence
-        return item["desc"] or title
-    for sentence in _sentences(item["desc"]):
+        return desc or title
+    for sentence in _sentences(desc):
         if names_camp(sentence, camp_name) and \
                 re.search(r"\bclosed\b|\bclosure\b|\bwill close\b", sentence, re.I) and not _NOT_CAMP_CLOSURE.search(sentence):
             return sentence
+    # 'Sandy Bay Campground is closed to visitors.' names the camp without its
+    # island; the island ('South Molle Island') is named elsewhere in the alert.
+    whole = f"{title} {desc}"
+    if _island_camp_name(whole, camp_name):
+        for sentence in _sentences(desc):
+            if _island_place_camp(sentence, camp_name) and \
+                    re.search(r"\bclosed\b|\bclosure\b|\bwill close\b", sentence, re.I) and not _NOT_CAMP_CLOSURE.search(sentence):
+                return sentence
     return ""
 
 
@@ -743,6 +920,42 @@ def alert_page_text(html):
     return text.strip()
 
 
+_PAGE_HEADER = re.compile(
+    r"^\s*Closure status:\s*(?P<status>.*?)\s*Category:.*?"
+    r"(?:Applies:\s*(?P<applies>.*?)\s*)?Published:.*?\bID:\s*\d+\s*",
+    re.I | re.S)
+
+
+def split_page_header(text):
+    """(closure status, Applies dates, body) of an official QPWS alert page text.
+
+    Pages for a facility closure start with a metadata block, for example
+    'Closure status: A facility or feature within the park is closed Category:
+    Park or facility closure Applies: 24 February 2026 to 31 January 2027
+    Published: ... ID: 26236'. The block is not alert wording: its 'closed'
+    describes a facility, and its line breaks glue it to the body.
+    """
+    match = _PAGE_HEADER.match(text or "")
+    if not match:
+        return "", "", text or ""
+    status = re.sub(r"\s+", " ", match.group("status") or "").strip()
+    applies = re.sub(r"\s+", " ", match.group("applies") or "").strip()
+    return status, applies, (text or "")[match.end():].strip()
+
+
+def alert_needs_dates_page(item):
+    """True for a closure alert whose RSS text may leave the dates on the alert page.
+
+    'Temporary closure ... Kauri Creek camping area' has only the burn day in the
+    RSS; the page says the camping area reopens at 11am the next day.
+    """
+    if item.get("page_enriched"):
+        return False
+    title = item.get("title") or ""
+    blob = f"{title} {item.get('desc') or ''}"
+    return bool(_CLOSE_WORD.search(title) and (_CAMP_WORDS.search(blob) or re.search(r"\bpark\b", title, re.I)))
+
+
 def enrich_alert_pages(items, fetch_text, cap=ALERT_PAGE_CAP):
     """Fill in RSS items whose description omits the listed camping areas.
 
@@ -753,18 +966,27 @@ def enrich_alert_pages(items, fetch_text, cap=ALERT_PAGE_CAP):
     if not fetch_text:
         return 0
     fetched = 0
-    for item in items:
-        if fetched >= cap or not alert_needs_page(item):
-            continue
+    # Listed-camp alerts first, so the extra date pages never use up their cap.
+    order = [item for item in items if alert_needs_page(item)]
+    order += [item for item in items if not alert_needs_page(item) and alert_needs_dates_page(item)]
+    for item in order:
+        if fetched >= cap:
+            break
         link = item.get("link") or ""
         if not link.startswith("https://parks.qld.gov.au/"):
             continue
         payload = fetch_text("qpws_alert_page", link, BROWSER_HEADERS)
-        body = alert_page_text(payload)
-        if body:
-            item["desc"] = body
-            item["page_enriched"] = True
         fetched += 1
+        body = alert_page_text(payload)
+        if not body:
+            continue
+        status, applies, rest = split_page_header(body)
+        item["page_status"] = status
+        item["applies"] = applies
+        item["page_body"] = rest
+        item["page_enriched"] = True
+        if alert_needs_page(item) or not item.get("desc"):
+            item["desc"] = body
     return fetched
 
 
@@ -781,6 +1003,12 @@ def qld_now(now=None):
     return moment.astimezone(BRISBANE).replace(tzinfo=facts.MELBOURNE)
 
 
+_REOPEN_AT = re.compile(
+    r"\b(?:will\s+|is\s+anticipated\s+to\s+|anticipated\s+to\s+)?re-?opens?\s+(?:at\s+)?"
+    r"(?P<time>\d{1,2}(?::\d{2})?\s*[ap]m)\s+(?:on\s+)?",
+    re.I)
+
+
 def timing(text, now=None):
     """nsw_conditions.closure_timing on QPWS wording, in Queensland time.
 
@@ -790,6 +1018,9 @@ def timing(text, now=None):
     text = re.sub(r"\b(\d{1,2})(?:st|nd|rd|th)(?: of)?\s+(?=[A-Z][a-z]+)", r"\1 ", text or "")
     inclusive = bool(_UP_TO.search(text))
     fixed = _UP_TO.sub("until", text)
+    # 'will reopen at 11am on Thursday 17 December 2026' ends the closure then.
+    # Done before _CLOSE_ON, which would otherwise turn that 'on' into 'from'.
+    fixed = _REOPEN_AT.sub(lambda m: f"until {m.group('time')} ", fixed)
     fixed = _CLOSE_ON.sub(lambda m: f"{m.group(1)}{m.group(2)}from", fixed)
     result = nc.closure_timing(fixed, qld_now(now))
     if inclusive and result.get("reopen") and not result.get("reopen_time"):
@@ -800,6 +1031,60 @@ def timing(text, now=None):
     return result
 
 
+def _page_date_text(item):
+    """Dated sentences from the official alert page, or ''."""
+    return re.sub(r"\s+", " ", item.get("page_body") or "")
+
+
+_APPLIES_DASH = re.compile(
+    r"^\s*(\d{1,2})\s*[\u2014\u2013-]\s*(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})\s*$")
+_APPLIES_SHARED_MONTH = re.compile(
+    r"^\s*(\d{1,2}\s+[A-Za-z]+)\s+to\s+(\d{1,2}\s+[A-Za-z]+\s+\d{4})\s*$")
+
+
+def _applies_phrase(applies):
+    """Applies dates as a 'from ... to ...' phrase that timing() reads.
+
+    '14—18 December 2026' and '29 September to 18 December 2026' both become
+    'from <start> to <end>'.
+    """
+    text = re.sub(r"\s+", " ", applies or "").strip()
+    dash = _APPLIES_DASH.match(text)
+    if dash:
+        first, last, month, year = dash.groups()
+        return f"from {first} {month} {year} to {last} {month} {year}"
+    text = text.replace("\u2014", " to ").replace("\u2013", " to ")
+    return text if text.lower().startswith("from ") else "from " + text
+
+
+def _apply_window(item, timed, now=None):
+    """Respect the alert page's Applies dates and a reopen time on the page.
+
+    An Applies range that has not started makes the closure upcoming; one that
+    has ended makes it expired. A page sentence such as 'will reopen at 11am on
+    Thursday 17 December 2026' ends a closure that the matched text leaves open.
+    """
+    applies = item.get("applies") or ""
+    if applies and not timed.get("start") and not timed.get("reopen"):
+        window = timing(_applies_phrase(applies), now)
+        if window.get("start") or window.get("reopen"):
+            if window["kind"] in ("upcoming", "expired"):
+                timed = {**timed, **window}
+            else:
+                timed = {**timed, "start": window.get("start"), "reopen": window.get("reopen")}
+    if timed["kind"] == "current" and not timed.get("reopen"):
+        page = _page_date_text(item)
+        if page and _REOPEN_AT.search(page):
+            for sentence in _sentences(page):
+                if _REOPEN_AT.search(sentence):
+                    other = timing(sentence, now)
+                    if other.get("reopen"):
+                        timed = {**timed, "kind": other["kind"] if other["kind"] == "expired" else timed["kind"],
+                                 "reopen": other.get("reopen"), "reopen_time": other.get("reopen_time")}
+                        break
+    return timed
+
+
 def closure_candidates(camp, items, estates_for_camp, now=None):
     """Whole-park and named-camp closures for one camp, each with its timing."""
     found = []
@@ -807,7 +1092,11 @@ def closure_candidates(camp, items, estates_for_camp, now=None):
         parks = [estate for estate in estates_for_camp if item_in_park(item, estate)]
         if not parks:
             continue
-        closed_names, open_names = listed_camp_block(item.get("desc") or "")
+        scan = item
+        if facility_only_alert(item):
+            # Match on the page body, not the 'facility or feature ... closed' header.
+            scan = {**item, "desc": item.get("page_body") or item.get("desc") or ""}
+        closed_names, open_names = listed_camp_block(scan.get("desc") or "")
         camp_name = camp.get("name") or ""
         if any(camps_same(camp_name, name) for name in open_names):
             # "The following camping areas will remain open" beats the listed closure.
@@ -831,10 +1120,17 @@ def closure_candidates(camp, items, estates_for_camp, now=None):
         timed = timing(text, now)
         if timed["kind"] == "current" and not timed.get("start"):
             # Dates elsewhere in the alert (a separate sentence) still count.
-            whole = timing(item["desc"], now)
+            whole = timing(scan["desc"], now)
             if whole["kind"] in ("upcoming", "expired") or whole.get("reopen"):
                 timed = whole
-        found.append({"item": item, "text": text, **timed})
+        if timed["kind"] == "current" and not timed.get("start") and not timed.get("reopen") and \
+                item.get("page_body") and item.get("page_body") != scan.get("desc"):
+            # The RSS text can omit the dates that the official alert page gives.
+            page = timing(_page_date_text(item), now)
+            if page["kind"] in ("upcoming", "expired") or page.get("reopen") or page.get("start"):
+                timed = page
+        timed = _apply_window(item, timed, now)
+        found.append({"item": item, "text": text, **{k: v for k, v in timed.items() if k != "item"}})
     return found
 
 

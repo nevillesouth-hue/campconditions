@@ -132,9 +132,9 @@
   "reef-caravan-park": "qld",
   "riverdale-caravan-park": "qld",
   "rubyvale-caravan-park": "qld"
- }
-,
+ },
  "duplicates": {
-  "carter-creek-camping-area-n8084810873": "carter-creek-camping-area"
+  "carter-creek-camping-area-n8084810873": "carter-creek-camping-area",
+  "hann-river-crossing-n9936584049": "hann-river-crossing"
  }
 }

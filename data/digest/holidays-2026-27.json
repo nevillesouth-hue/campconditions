@@ -1,0 +1,181 @@
+{
+ "note": "Christmas and New Year 2026/27 public holidays, checked 17 Dec 2026 against each state's official page (source_url). Part-day holidays carry their hours. Add the next season's dates before December 2027.",
+ "checked": "2026-12-17",
+ "states": {
+  "vic": {
+   "source_label": "business.vic.gov.au",
+   "source_url": "https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026",
+   "holidays": [
+    {
+     "date": "2026-12-25",
+     "name": "Christmas Day"
+    },
+    {
+     "date": "2026-12-26",
+     "name": "Boxing Day"
+    },
+    {
+     "date": "2026-12-28",
+     "name": "additional public holiday"
+    },
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day"
+    }
+   ]
+  },
+  "nsw": {
+   "source_label": "nsw.gov.au",
+   "source_url": "https://www.nsw.gov.au/about-nsw/public-holidays",
+   "holidays": [
+    {
+     "date": "2026-12-25",
+     "name": "Christmas Day"
+    },
+    {
+     "date": "2026-12-26",
+     "name": "Boxing Day"
+    },
+    {
+     "date": "2026-12-28",
+     "name": "additional public holiday"
+    },
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day"
+    }
+   ]
+  },
+  "qld": {
+   "source_label": "qld.gov.au",
+   "source_url": "https://www.qld.gov.au/recreation/travel/holidays/public",
+   "holidays": [
+    {
+     "date": "2026-12-24",
+     "name": "Christmas Eve",
+     "part_day": "part-day, 6pm to midnight"
+    },
+    {
+     "date": "2026-12-25",
+     "name": "Christmas Day"
+    },
+    {
+     "date": "2026-12-26",
+     "name": "Boxing Day"
+    },
+    {
+     "date": "2026-12-28",
+     "name": "additional public holiday"
+    },
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day"
+    }
+   ]
+  },
+  "sa": {
+   "source_label": "SafeWork SA",
+   "source_url": "https://www.safework.sa.gov.au/resources/public-holidays",
+   "holidays": [
+    {
+     "date": "2026-12-24",
+     "name": "Christmas Eve",
+     "part_day": "part-day, 7pm to midnight"
+    },
+    {
+     "date": "2026-12-25",
+     "name": "Christmas Day"
+    },
+    {
+     "date": "2026-12-26",
+     "name": "Proclamation Day holiday"
+    },
+    {
+     "date": "2026-12-28",
+     "name": "additional public holiday"
+    },
+    {
+     "date": "2026-12-31",
+     "name": "New Year's Eve",
+     "part_day": "part-day, 7pm to midnight"
+    },
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day"
+    }
+   ]
+  },
+  "tas": {
+   "source_label": "WorkSafe Tasmania",
+   "source_url": "https://worksafe.tas.gov.au/topics/laws-and-compliance/public-holidays",
+   "holidays": [
+    {
+     "date": "2026-12-25",
+     "name": "Christmas Day"
+    },
+    {
+     "date": "2026-12-28",
+     "name": "Boxing Day holiday"
+    },
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day"
+    }
+   ]
+  },
+  "wa": {
+   "source_label": "wa.gov.au",
+   "source_url": "https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia",
+   "holidays": [
+    {
+     "date": "2026-12-25",
+     "name": "Christmas Day"
+    },
+    {
+     "date": "2026-12-26",
+     "name": "Boxing Day"
+    },
+    {
+     "date": "2026-12-28",
+     "name": "additional public holiday"
+    },
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day"
+    }
+   ]
+  },
+  "nt": {
+   "source_label": "NT.GOV.AU",
+   "source_url": "https://nt.gov.au/nt-public-holidays",
+   "holidays": [
+    {
+     "date": "2026-12-24",
+     "name": "Christmas Eve",
+     "part_day": "part-day, 7pm to midnight"
+    },
+    {
+     "date": "2026-12-25",
+     "name": "Christmas Day"
+    },
+    {
+     "date": "2026-12-26",
+     "name": "Boxing Day"
+    },
+    {
+     "date": "2026-12-28",
+     "name": "Boxing Day Monday"
+    },
+    {
+     "date": "2026-12-31",
+     "name": "New Year's Eve",
+     "part_day": "part-day, 7pm to midnight"
+    },
+    {
+     "date": "2027-01-01",
+     "name": "New Year's Day"
+    }
+   ]
+  }
+ }
+}

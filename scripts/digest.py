@@ -142,8 +142,8 @@ def write_digest(state, rows, prev_rows, generated, generated_text, dest, alerts
     body_rows.append(para(digest_layout.tip_block_html()))
     unsub = digest_layout.unsubscribe_href()
     foot = (copy["digest_footer"]
-            + f'CampConditions.au · <a href="https://campconditions.au/privacy/" style="color:#666666;">Privacy</a> · '
-            + f'<a href="{unsub}" style="color:#666666;">Unsubscribe from this digest</a>'
+            + f'CampConditions.au · <a href="https://campconditions.au/privacy/" style="color:#444444;text-decoration:underline;font-size:15px;line-height:24px;display:inline-block;padding-top:6px;padding-bottom:6px;padding-left:2px;padding-right:2px;">Privacy</a> · '
+            + f'<a href="{unsub}" style="color:#444444;text-decoration:underline;font-size:15px;line-height:24px;display:inline-block;padding-top:6px;padding-bottom:6px;padding-left:2px;padding-right:2px;">Unsubscribe from this digest</a>'
             + '<br>Sent by Camp Conditions (ABN 35 589 319 392), the registered business behind CampConditions.au.')
     body = "".join(body_rows) + f'<tr><td style="{style}font-size:12px;line-height:18px;color:#666666;padding-top:24px;">{foot}</td></tr>'
     doc = f"""<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><title>{e(subject)}</title></head>

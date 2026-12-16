@@ -849,6 +849,8 @@ if [state["slug"] for state in states.enabled()] != ["vic", "nsw", "nt", "qld", 
 act_sa = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_act_sa.py")], cwd=root)
 if act_sa.returncode != 0: bad.append(("act-sa foundations", "test_act_sa.py failed"))
 tas_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_tas.py")], cwd=root)
+digest_kit_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_digest_kit.py")], cwd=root)
+if digest_kit_check.returncode != 0: bad.append(("digest kit", "test_digest_kit.py failed"))
 if tas_check.returncode != 0: bad.append(("tas foundations", "test_tas.py failed"))
 parks_sa_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_parks_sa.py")], cwd=root)
 if parks_sa_check.returncode != 0: bad.append(("parks sa closures", "test_parks_sa.py failed"))

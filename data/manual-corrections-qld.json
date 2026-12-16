@@ -4382,5 +4382,10 @@
  "w1020440018": {
   "checked_date": "2026-12-06",
   "website": "https://www.sunshinecoast.qld.gov.au/living-and-community/community-support/community-groups-directory/eumundishowgrounds"
+ },
+ "n9936584049": {
+  "exclude": true,
+  "exclude_reason": "OpenStreetMap duplicate of Hann River Crossing (hann-river-crossing, OSM n9936581253). Both nodes are named 'Hann River Crossing', tourism=camp_site, mapped 2 seconds apart on 7 Aug 2022, about 520 m apart in Rinyirru (Lakefield) National Park. Keep hann-river-crossing and 301 the duplicate slug so the closed camp is counted once.",
+  "checked_date": "2026-12-17"
  }
 }

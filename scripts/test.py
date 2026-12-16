@@ -3414,6 +3414,191 @@ def _q_fetch(name, url, headers=None):
 qldc.enrich_alert_pages([_q_short], _q_fetch)
 if not _q_short.get("page_enriched") or "Welcome Waterhole camping area" not in _q_short["desc"]:
     bad.append(("qld", "enrich did not fill listed camps"))
+# 17 Dec 2026 QLD closure matching: facility-only alerts, reopen times, shared
+# camp names, island camp names, and a closure that is current today.
+def _q_page(body, status="", applies=""):
+    head = ""
+    if status:
+        head = (f"<p>Closure status:</p><p>{status}</p><p>Category:</p><p>Park or facility closure</p>"
+                f"<p>Applies:</p><p>{applies}</p><p>Published:</p><p>24 February 2026 1:58pm</p><p>ID: 1</p>")
+    return f"<html><body>{head}{body}<p>Important information about maps</p></body></html>"
+_q_dec17 = _qdt.datetime(2026, 12, 17, 7, 0, tzinfo=qldc.BRISBANE)
+_q_pages = {}
+def _q_page_fetch(name, url, headers=None):
+    _q_pages.setdefault("urls", []).append(url)
+    return _q_pages.get(url, "")
+
+# Goldsborough Valley: 'A facility or feature within the park is closed' is about tap water.
+_q_gold_url = "https://parks.qld.gov.au/park-alerts/0"
+_q_pages[_q_gold_url] = _q_page(
+    "<p>This alert applies to the following parks:</p><p>Goldsborough Valley, Wooroonooran National Park</p>"
+    "<p>Visitors are advised that there is currently no access to tap water in the following areas in Goldsborough Valley:</p>"
+    "<p>Goldsborough Valley day-use area</p><p>Goldsborough Valley camping area</p><p>Goldsborough Valley Bora Ground camping area.</p>"
+    "<p>The toilet facility located at the Bora Ground camping area remains open.</p>",
+    "A facility or feature within the park is closed", "24 February 2026 to 31 January 2027")
+_q_gold_items = qldc.parse_rss(_q_rss([
+    ("No access to tap water: Goldsborough Valley, Wooroonooran National Park (update 15 Oct)",
+     "Visitors are advised that there is currently no access to tap water in the following areas in Goldsborough Valley:",
+     "Goldsborough Valley, Wooroonooran National Park"),
+]))
+qldc.enrich_alert_pages(_q_gold_items, _q_page_fetch)
+_q_gold_estates = qldc.estate_records({"estates": [
+    {"name": "Wooroonooran National Park", "type": "National Park", "rings": _sq(145.7, -17.3)},
+]})
+_q_gold_camps = [
+    {"name": "Goldsborough Valley Camping Area", "lat": -17.25, "lon": 145.75, "status": "check", "source": "qpws"},
+    {"name": "Goldsborough Valley Bora Ground Camping Area", "lat": -17.25, "lon": 145.75, "status": "check", "source": "qpws"},
+]
+qldc.apply_alert_items(_q_gold_camps, _q_gold_estates, _q_gold_items, _q_dec17)
+for _c in _q_gold_camps:
+    if _c["status"] != "check" or _c.get("closure"):
+        bad.append(("qld", "facility-only tap water alert closed camp", _c["name"], _c.get("status")))
+    if not any(a.get("url") == _q_gold_url for a in _c.get("alerts") or []):
+        bad.append(("qld", "facility-only alert not kept as a notice", _c["name"], _c.get("alerts")))
+
+# Carter Creek: facility-only status, but the RSS title names the camping areas as closed.
+_q_cart_items = qldc.parse_rss(_q_rss([
+    ("Temporary closures: southern section of Koolmoon Creek track, including Elizabeth Grant Falls; and part of "
+     "Cannabullen Creek track, including Carter Creek and Cochable Creek camping areas",
+     "Cassowary Coast Regional Council have closed the access road (H-Road) to Cochable Creek camping and day-use areas.",
+     "Tully Gorge National Park"),
+]))
+_q_cart_items[0]["page_status"] = "A facility or feature within the park is closed"
+_q_cart_items[0]["page_body"] = "For your safety, please note the following closures due to access issues:\nCarter Creek camping area."
+_q_cart_items[0]["page_enriched"] = True
+_q_cart_estates = qldc.estate_records({"estates": [
+    {"name": "Tully Gorge National Park", "type": "National Park", "rings": _sq(145.6, -17.8)},
+]})
+_q_cart_camps = [{"name": "Carter Creek Camping Area", "lat": -17.75, "lon": 145.65, "status": "check", "source": "qpws"}]
+qldc.apply_alert_items(_q_cart_camps, _q_cart_estates, _q_cart_items, _q_dec17)
+if _q_cart_camps[0]["status"] != "closed":
+    bad.append(("qld", "carter creek facility-status closure lost", _q_cart_camps[0].get("status")))
+
+# Kauri Creek: closed from 2pm 16 Dec, reopens 11am 17 Dec (Queensland time).
+_q_kauri_items = qldc.parse_rss(_q_rss([
+    ("Temporary closure for HQ plantations planned burning: Kauri Creek camping area, Danbulla State Forest",
+     "HQ Plantations will be conducting planned burning operations (weather permitting) on Wednesday 16 December 2026 "
+     "within the section of Danbulla State Forest known as Ridings Hill, in close proximity to the Kauri Creek camping area.",
+     "Danbulla National Park and State Forest"),
+]))
+_q_kauri_url = _q_kauri_items[0]["link"]
+_q_pages[_q_kauri_url] = _q_page(
+    "<p>This alert applies to the following park:</p><p>Danbulla National Park and State Forest</p>"
+    "<p>HQ Plantations will be conducting planned burning operations (weather permitting) on Wednesday 16 December 2026 "
+    "within the section of Danbulla State Forest known as Ridings Hill, in close proximity to the Kauri Creek camping area.</p>"
+    "<p>Due to the expected impacts from smoke, the Kauri Creek camping area will be closed to the public while the burn is in progress. "
+    "The camping area will be closed from 2pm Wednesday 16 December and will reopen at 11am on Thursday 17 December 2026.</p>")
+qldc.enrich_alert_pages(_q_kauri_items, _q_page_fetch)
+if not _q_kauri_items[0].get("page_body"):
+    bad.append(("qld", "kauri alert page not read for its dates"))
+_q_dan_estates = qldc.estate_records({"estates": [
+    {"name": "Danbulla State Forest", "type": "State Forest", "rings": _sq(145.6, -17.2)},
+]})
+for _when, _want in ((_qdt.datetime(2026, 12, 16, 15, 0, tzinfo=qldc.BRISBANE), "closed"),
+                     (_qdt.datetime(2026, 12, 17, 7, 0, tzinfo=qldc.BRISBANE), "closed"),
+                     (_qdt.datetime(2026, 12, 17, 10, 59, tzinfo=qldc.BRISBANE), "closed"),
+                     (_qdt.datetime(2026, 12, 17, 11, 0, tzinfo=qldc.BRISBANE), "check"),
+                     (_qdt.datetime(2026, 12, 17, 14, 0, tzinfo=qldc.BRISBANE), "check")):
+    _c = [{"name": "Kauri Creek Camping Area", "lat": -17.15, "lon": 145.65, "status": "check", "source": "qpws"}]
+    qldc.apply_alert_items(_c, _q_dan_estates, [dict(_q_kauri_items[0])], _when)
+    if _c[0]["status"] != _want:
+        bad.append(("qld", "kauri creek reopen 11am", _when.isoformat(), _c[0]["status"]))
+
+# Little Boomerang: Welford National Park closed until Friday 18 December inclusive, so closed on 17 Dec.
+_q_welf_items = qldc.parse_rss(_q_rss([
+    ("Temporary closure : Welford National Park",
+     "Welford National Park is temporarily closed due to wet conditions until Friday 18 December 2026 inclusive when conditions will be reviewed.",
+     "Welford National Park"),
+]))
+_q_welf_estates = qldc.estate_records({"estates": [
+    {"name": "Welford National Park", "type": "National Park", "rings": _sq(143.1, -25.2)},
+]})
+_q_welf = [{"name": "Little Boomerang Waterhole Camping Area", "lat": -25.15, "lon": 143.15, "status": "check", "source": "qpws"}]
+qldc.apply_alert_items(_q_welf, _q_welf_estates, _q_welf_items, _q_dec17)
+if _q_welf[0]["status"] != "closed":
+    bad.append(("qld", "little boomerang closed today", _q_welf[0]["status"]))
+
+# Rum Jungle: one alert names two camps that share 'remote bush camps'.
+_q_rum_items = qldc.parse_rss(_q_rss([
+    ("Seasonal Closure – Rum Jungle and Old Hut Site remote bush camps.",
+     "Seasonal Closure – Rum Jungle and Old Hut Site remote bush camps.",
+     "Mount Barney National Park"),
+]))
+_q_rum_url = _q_rum_items[0]["link"]
+_q_pages[_q_rum_url] = _q_page(
+    "<p>This alert applies to the following park:</p><p>Mount Barney National Park</p>"
+    "<p>Seasonal Closure – Rum Jungle and Old Hut Site remote bush camps.</p>"
+    "<p>Rum Jungle and Old Hut Site remote bush camps will be seasonally closed from 1 December 2026 to 31 January 2027.</p>")
+qldc.enrich_alert_pages(_q_rum_items, _q_page_fetch)
+_q_barney_estates = qldc.estate_records({"estates": [
+    {"name": "Mount Barney National Park", "type": "National Park", "rings": _sq(152.6, -28.3)},
+]})
+_q_rum_camps = [
+    {"name": "Rum Jungle remote bush camp", "lat": -28.25, "lon": 152.65, "status": "check", "source": "qpws"},
+    {"name": "Old Hut Site remote bush camp", "lat": -28.25, "lon": 152.66, "status": "check", "source": "qpws"},
+    {"name": "Jungle remote bush camp", "lat": -28.25, "lon": 152.67, "status": "check", "source": "qpws"},
+]
+qldc.apply_alert_items(_q_rum_camps, _q_barney_estates, _q_rum_items, _q_dec17)
+for _c in _q_rum_camps[:2]:
+    if _c["status"] != "closed":
+        bad.append(("qld", "shared-name seasonal closure missed", _c["name"], _c["status"]))
+if _q_rum_camps[2]["status"] != "check":
+    bad.append(("qld", "shared-name closure matched a different camp", _q_rum_camps[2]["status"]))
+
+# Sandy Bay: 'partially closed' alert; the page says the campground is closed to visitors.
+_q_sandy_items = qldc.parse_rss(_q_rss([
+    ("Park Alert: Partial Closure - Sandy Bay Campground and Public Toilet",
+     "Visitors are advised that Sandy Bay Campground and the public toilet at Sandy Bay, South Molle Island, "
+     "are partially closed until 31 January 2027 due to maintenance and upgrade works.",
+     "Molle Islands National Park"),
+]))
+_q_pages[_q_sandy_items[0]["link"]] = _q_page(
+    "<p>This alert applies to the following park:</p><p>Molle Islands National Park</p>"
+    "<p>Visitors are advised that Sandy Bay Campground and the public toilet at Sandy Bay, South Molle Island, "
+    "are partially closed until 31 January 2027 due to maintenance and upgrade works.</p>"
+    "<p>During this period:</p><p>Sandy Bay Campground is closed to visitors.</p>"
+    "<p>The public toilet facility at Sandy Bay is unavailable.</p>"
+    "<p>Sandy Bay day use area remains open with the closest toilet facilities at Paddle Bay.</p>"
+    "<p>Closure period: 09 December 2026 until 31 January 2027 (inclusive)</p>")
+qldc.enrich_alert_pages(_q_sandy_items, _q_page_fetch)
+_q_molle_estates = qldc.estate_records({"estates": [
+    {"name": "Molle Islands National Park", "type": "National Park", "rings": _sq(148.8, -20.3)},
+]})
+_q_sandy_camps = [
+    {"name": "Sandy Bay South Molle Island", "lat": -20.25, "lon": 148.85, "status": "check", "source": "qpws"},
+    {"name": "Sandy Bay, Long Island", "lat": -20.25, "lon": 148.86, "status": "check", "source": "qpws"},
+    {"name": "Paddle Bay South Molle Island", "lat": -20.25, "lon": 148.87, "status": "check", "source": "qpws"},
+]
+qldc.apply_alert_items(_q_sandy_camps, _q_molle_estates, _q_sandy_items, _q_dec17)
+if _q_sandy_camps[0]["status"] != "closed":
+    bad.append(("qld", "sandy bay south molle not closed", _q_sandy_camps[0]["status"]))
+for _c in _q_sandy_camps[1:]:
+    if _c["status"] != "check" or _c.get("closure"):
+        bad.append(("qld", "sandy bay closure spread to another camp", _c["name"], _c["status"]))
+
+# Noah Beach starts 18 Dec, so on 17 Dec it is an upcoming notice, not closed.
+_q_noah_items = qldc.parse_rss(_q_rss([
+    ("Wet season closure: Noah Beach camping area, Cape Tribulation, Daintree National Park (CYPAL)",
+     "Noah Beach camping area will close for the wet season on Friday 18 December 2026. It is anticipated to reopen Friday 26 March 2027.",
+     "Daintree National Park (CYPAL)"),
+]))
+_q_dain_estates = qldc.estate_records({"estates": [
+    {"name": "Daintree National Park (CYPAL)", "type": "National Park", "rings": _sq(145.4, -16.2)},
+]})
+_q_noah = [{"name": "Noah Beach Camping Area", "lat": -16.15, "lon": 145.45, "status": "check", "source": "qpws"}]
+qldc.apply_alert_items(_q_noah, _q_dain_estates, _q_noah_items, _q_dec17)
+if _q_noah[0]["status"] != "check" or (_q_noah[0].get("upcoming_closure") or {}).get("start") != "2026-12-18":
+    bad.append(("qld", "noah beach upcoming", _q_noah[0]["status"], _q_noah[0].get("upcoming_closure")))
+
+# Applies dates on the alert page bound the closure.
+_q_applies = {"applies": "14—18 December 2026"}
+_q_t = qldc._apply_window(_q_applies, {"kind": "current", "start": None, "reopen": None},
+                          _qdt.datetime(2026, 12, 20, 9, 0, tzinfo=qldc.BRISBANE))
+if _q_t["kind"] != "expired":
+    bad.append(("qld", "applies window ended", _q_t))
+_q_t = qldc._apply_window({"applies": "21 December 2026 to 9 December 2027"}, {"kind": "current", "start": None, "reopen": None}, _q_dec17)
+if _q_t["kind"] != "upcoming":
+    bad.append(("qld", "applies window not started", _q_t))
 # Permit-only council areas are excluded by default and kept only by the flag.
 _q_state = {"permit_only_areas": {"include_permit_only_areas": False, "lgas": ["Testshire Aboriginal Shire"]}}
 _q_lga = {"regions": [{"name": "Testshire Aboriginal Shire", "rings": _sq(142.0, -12.0)}, {"name": "Open Regional", "rings": _sq(150.0, -25.0)}]}

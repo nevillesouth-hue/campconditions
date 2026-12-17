@@ -643,6 +643,14 @@ def apply_closed_override(camp, row):
     if not check_parksvic.wording_closes_camp(wording, camp.get("name") or ""):
         print(f"Closure override is not this campground: {camp.get('name')}")
         return False
+    if "parks.vic.gov.au" in source_url.lower():
+        # Parks Victoria took the notice down: clear the closure only when the
+        # page was read successfully and shows no closure for this camp.
+        gone, why = check_parksvic.override_notice_gone(
+            check_parksvic.override_page(source_url, NOW), camp.get("name") or "", wording)
+        if gone:
+            print(f"Closure override cleared, notice gone from Parks Victoria: {camp.get('name')} ({source_url})")
+            return False
     camp["status"] = "closed"
     camp["closure"] = {
         "status": LABELS.get("closure_status") or "",

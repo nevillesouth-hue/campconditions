@@ -355,52 +355,78 @@ else:
   for bit in ("one-click unsubscribe link", 'for="unsub-email"', "Your email", 'action="/api/unsubscribe-request"', "Email me an unsubscribe link", "scrollIntoView", "min-height:48px", 'href="/privacy/"'):
     if bit not in unsub: bad.append(("/unsubscribe/", bit))
   if "color:#0000ee" in unsub.lower() or "color:blue" in unsub.lower(): bad.append(("/unsubscribe/", "default blue"))
-trip_path = os.path.join(D, "trip-check", "index.html")
-if not os.path.isfile(trip_path):
-  bad.append(("/trip-check/", "missing"))
+# Trip Check switch (config/trip-check.json). Shelved: the page, its sitemap entry and its
+# back-link name are gone, /trip-check/ redirects to /, and no page links to it.
+try:
+  TRIP_CHECK_ON = json.load(open(os.path.join(os.path.dirname(D), "config", "trip-check.json"), encoding="utf-8")).get("enabled") is True
+except (OSError, ValueError):
+  TRIP_CHECK_ON = False
+if TRIP_CHECK_ON:
+  trip_path = os.path.join(D, "trip-check", "index.html")
+  if not os.path.isfile(trip_path):
+    bad.append(("/trip-check/", "missing"))
+  else:
+    trip = open(trip_path, encoding="utf-8").read()
+    trip_main = trip.split("<main>", 1)[-1].split("</main>", 1)[0]
+    for bit in (
+      "<h1>Trip Check waitlist</h1>",
+      "Trip Check is a planned add-on for CampConditions.au. You would enter the camps or towns you plan to stay at, and the dates, and we would check each night against the same closure data we already publish. You would get a printable trip pack, and an email if a camp on your dates changes status before or during the trip. You can edit the trip with a private link if your dates or stops change.",
+      "This page is a waitlist only. Nobody is charged, and joining does not create a booking or a subscription.",
+      "The weekly digest stays free.",
+      "Trip Check would cover camps in Victoria, New South Wales, Queensland, South Australia, Tasmania, Western Australia and the Northern Territory.",
+      "Planned prices (these are planned, not a charge):",
+      "Single trip: A$4.99 per trip",
+      "Season pass: A$24.99 a year",
+      "Founding offer for everyone on this waitlist and current digest subscribers: A$14.99 for the first year",
+      "Which states are you interested in?",
+      "(interest only, this does not sign you up to the digest)",
+      "> VIC<", "> NSW<", "> QLD<", "> SA<", "> TAS<", "> WA<", "> NT<",
+      "I understand this is a waitlist, not a purchase. CampConditions.au can email me at this address about Trip Check. I can ask to be removed at any time.",
+      ">Join the waitlist<",
+      'action="/api/trip-check-waitlist"',
+      'name="email"', 'name="first_name"', 'name="company"', 'name="consent"', 'name="states"',
+      'value="vic"', 'value="nsw"', 'value="qld"', 'value="sa"', 'value="tas"', 'value="wa"', 'value="nt"',
+      'for="trip-email"', ">Email<", ">First name<",
+    ):
+      if bit not in trip:
+        bad.append(("/trip-check/", bit))
+    if "<title>Trip Check waitlist | CampConditions.au</title>" not in trip: bad.append(("/trip-check/", "title"))
+    if '"@type": "WebPage"' not in trip or '"name": "Trip Check waitlist"' not in trip or '"url": "https://campconditions.au/trip-check/"' not in trip:
+      bad.append(("/trip-check/", "webpage json-ld"))
+    if 'action="/api/subscribe"' in trip_main or "stripe" in trip_main.lower() or 'name="card"' in trip_main: bad.append(("/trip-check/", "payment or digest form"))
+    if 'href="/privacy/"' not in trip: bad.append(("/trip-check/", "privacy link"))
+    for r, _, fs in os.walk(D):
+      if draft_dir(r): continue
+      for f in fs:
+        if not f.endswith(".html"): continue
+        p = os.path.join(r, f)
+        if os.path.abspath(p) == os.path.abspath(trip_path): continue
+        if "/trip-check" in open(p, encoding="utf-8").read():
+          bad.append((p[len(D):] or "/", "links to trip-check"))
+          break
+    if "<loc>https://campconditions.au/trip-check/</loc>" not in open(os.path.join(D, "sitemap.xml"), encoding="utf-8").read():
+      bad.append(("sitemap.xml", "missing trip-check"))
+    if "/trip-check" in open(os.path.join(D, "llms.txt"), encoding="utf-8").read():
+      bad.append(("llms.txt", "trip-check"))
 else:
-  trip = open(trip_path, encoding="utf-8").read()
-  trip_main = trip.split("<main>", 1)[-1].split("</main>", 1)[0]
-  for bit in (
-    "<h1>Trip Check waitlist</h1>",
-    "Trip Check is a planned add-on for CampConditions.au. You would enter the camps or towns you plan to stay at, and the dates, and we would check each night against the same closure data we already publish. You would get a printable trip pack, and an email if a camp on your dates changes status before or during the trip. You can edit the trip with a private link if your dates or stops change.",
-    "This page is a waitlist only. Nobody is charged, and joining does not create a booking or a subscription.",
-    "The weekly digest stays free.",
-    "Trip Check would cover camps in Victoria, New South Wales, Queensland, South Australia, Tasmania, Western Australia and the Northern Territory.",
-    "Planned prices (these are planned, not a charge):",
-    "Single trip: A$4.99 per trip",
-    "Season pass: A$24.99 a year",
-    "Founding offer for everyone on this waitlist and current digest subscribers: A$14.99 for the first year",
-    "Which states are you interested in?",
-    "(interest only, this does not sign you up to the digest)",
-    "> VIC<", "> NSW<", "> QLD<", "> SA<", "> TAS<", "> WA<", "> NT<",
-    "I understand this is a waitlist, not a purchase. CampConditions.au can email me at this address about Trip Check. I can ask to be removed at any time.",
-    ">Join the waitlist<",
-    'action="/api/trip-check-waitlist"',
-    'name="email"', 'name="first_name"', 'name="company"', 'name="consent"', 'name="states"',
-    'value="vic"', 'value="nsw"', 'value="qld"', 'value="sa"', 'value="tas"', 'value="wa"', 'value="nt"',
-    'for="trip-email"', ">Email<", ">First name<",
-  ):
-    if bit not in trip:
-      bad.append(("/trip-check/", bit))
-  if "<title>Trip Check waitlist | CampConditions.au</title>" not in trip: bad.append(("/trip-check/", "title"))
-  if '"@type": "WebPage"' not in trip or '"name": "Trip Check waitlist"' not in trip or '"url": "https://campconditions.au/trip-check/"' not in trip:
-    bad.append(("/trip-check/", "webpage json-ld"))
-  if 'action="/api/subscribe"' in trip_main or "stripe" in trip_main.lower() or 'name="card"' in trip_main: bad.append(("/trip-check/", "payment or digest form"))
-  if 'href="/privacy/"' not in trip: bad.append(("/trip-check/", "privacy link"))
+  if os.path.exists(os.path.join(D, "trip-check")):
+    bad.append(("/trip-check/", "published while Trip Check is shelved"))
   for r, _, fs in os.walk(D):
     if draft_dir(r): continue
     for f in fs:
-      if not f.endswith(".html"): continue
+      if not f.endswith((".html", ".txt", ".xml", ".json", ".js")): continue
       p = os.path.join(r, f)
-      if os.path.abspath(p) == os.path.abspath(trip_path): continue
-      if "/trip-check" in open(p, encoding="utf-8").read():
-        bad.append((p[len(D):] or "/", "links to trip-check"))
-        break
-  if "<loc>https://campconditions.au/trip-check/</loc>" not in open(os.path.join(D, "sitemap.xml"), encoding="utf-8").read():
-    bad.append(("sitemap.xml", "missing trip-check"))
-  if "/trip-check" in open(os.path.join(D, "llms.txt"), encoding="utf-8").read():
-    bad.append(("llms.txt", "trip-check"))
+      rel = p[len(D):] or "/"
+      if rel == "/privacy/index.html": continue  # privacy wording about waitlist data stays
+      t = open(p, encoding="utf-8", errors="replace").read()
+      if re.search(r"trip[ -]?check", t, re.I):
+        bad.append((rel, "mentions trip-check while shelved"))
+  _redir = open(os.path.join(D, "_redirects"), encoding="utf-8").read().splitlines()
+  for _rule in ("/trip-check / 302", "/trip-check/ / 302"):
+    if _rule not in _redir: bad.append(("_redirects", "missing " + _rule))
+  if "/trip-check/" in json.load(open(os.path.join(D, "back-names.json"), encoding="utf-8")):
+    bad.append(("back-names.json", "trip-check while shelved"))
+
 # The site no longer promises "the rest of Australia coming soon".
 for r, _, fs in os.walk(D):
   if draft_dir(r): continue
@@ -912,7 +938,8 @@ else:
     bad.append(("back link", "state names"))
   if _back_names.get("/vic/grampians-south-west/") != "Grampians & South West":
     bad.append(("back link", "region name"))
-  if _back_names.get("/closures-this-weekend/") != "Closures this weekend" or _back_names.get("/trip-check/") != "Trip Check":
+  _trip_back_ok = _back_names.get("/trip-check/") == "Trip Check" if TRIP_CHECK_ON else "/trip-check/" not in _back_names
+  if _back_names.get("/closures-this-weekend/") != "Closures this weekend" or not _trip_back_ok:
     bad.append(("back link", "named pages"))
   if f'/back-names.json?v={_names_v}' not in _back_script or "__BACK_NAMES_URL__" in _back_script:
     bad.append(("back link", "names url"))
@@ -3247,7 +3274,7 @@ for _c in feed["camps"]:
 import datetime as _dtm
 try:
   _gen = _dtm.datetime.fromisoformat(feed["generated"])
-except Exception:
+except (OSError, ValueError):
   _gen = _dtm.datetime.now(_dtm.timezone(_dtm.timedelta(hours=11)))
 _today = _gen.date()
 _sat = _today - _dtm.timedelta(days=_today.weekday() - 5) if _today.weekday() >= 5 else _today + _dtm.timedelta(days=5 - _today.weekday())

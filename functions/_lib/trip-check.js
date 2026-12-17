@@ -3,6 +3,25 @@
 // This file does not import the digest token helpers, and it does not read the one-list flag.
 // Mail is sent only by functions/api/trip-check-waitlist.js, and only to the transactional send API.
 
+// Shelved or live. The switch is config/trip-check.json ("enabled"), the same file scripts/build.py reads.
+// Keep this value the same as "enabled" in that file. scripts/test.py fails if the two differ.
+export const TRIP_CHECK_ENABLED = false;
+// Tests of the kept sign-up flow switch it on in their own process. Pages never changes it.
+let tripCheckOn = TRIP_CHECK_ENABLED;
+export function tripCheckEnabled() {
+  return tripCheckOn;
+}
+export function setTripCheckEnabledForTests(on) {
+  tripCheckOn = on === true;
+}
+export const TRIP_CHECK_PAUSED_TITLE = "Trip Check sign-ups are paused";
+export const TRIP_CHECK_PAUSED_MESSAGE = 'Trip Check sign-ups are paused for now. Nobody has been signed up or charged. The free weekly digest is still available at <a href="/">campconditions.au</a>.';
+
+// 410 Gone, with the site's usual response page.
+export function tripCheckPaused(page) {
+  return page(TRIP_CHECK_PAUSED_TITLE, TRIP_CHECK_PAUSED_MESSAGE, 410);
+}
+
 export const EMAIL_RE = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
 export const TRIP_STATES = ["vic", "nsw", "qld", "sa", "tas", "wa", "nt"];
 export const ADMIN_HEADER = "x-tripcheck-key";

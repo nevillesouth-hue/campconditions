@@ -1,0 +1,4 @@
+{
+  "_comment": "Trip Check waitlist on/off switch. false: /trip-check/ is not built and 302-redirects to /, the sitemap, back-link names and page scripts leave it out, and POST /api/trip-check-waitlist plus GET/POST /api/trip-check-confirm answer 'Trip Check sign-ups are paused' (410). GET /api/trip-check-count keeps working with the admin key. The code, the TRIPCHECK_KV binding and all waitlist data are kept. To bring Trip Check back, set \"enabled\": true and deploy. Read by scripts/build.py, scripts/test.py and functions/_lib/trip-check.js.",
+  "enabled": false
+}

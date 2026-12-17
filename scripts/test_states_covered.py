@@ -205,8 +205,31 @@ def self_test(places, live, signup):
     return ["self-test: a pretend state was not caught by %s" % pid for pid in missed]
 
 
+def trip_check_on():
+    """Trip Check switch, config/trip-check.json. Missing or unreadable means shelved."""
+    try:
+        with open(os.path.join(ROOT, "config", "trip-check.json"), encoding="utf-8") as handle:
+            return json.load(handle).get("enabled") is True
+    except (OSError, ValueError):
+        return False
+
+
+def without_shelved_trip_check(places):
+    """While Trip Check is shelved its page is not published, so its page checks are skipped."""
+    if trip_check_on():
+        return places
+    out = []
+    for place in places:
+        if place.get("file") == "trip-check/index.html":
+            continue
+        if "trip-check/index.html" in place.get("also_files", []):
+            place = dict(place, also_files=[f for f in place["also_files"] if f != "trip-check/index.html"])
+        out.append(place)
+    return out
+
+
 def main():
-    places = load_places()
+    places = without_shelved_trip_check(load_places())
     live = states.enabled()
     signup = states.signup_states()
     slugs = [s["slug"] for s in live]

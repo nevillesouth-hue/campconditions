@@ -11,6 +11,7 @@ import { sitePage as page } from "../_lib/page.js";
 import {
   EMAIL_RE, checkEmailText, cleanName, cleanStates, clientIp, confirmationMessage, kvReady, mailReady,
   normalEmail, rateLimited, readWaitlist, signTripCheck, siteOrigin, tripSecret,
+  tripCheckEnabled, tripCheckPaused,
 } from "../_lib/trip-check.js";
 import { verifyTurnstile, BOT_CHECK_TITLE, BOT_CHECK_MESSAGE } from "../_lib/turnstile.js";
 
@@ -18,7 +19,13 @@ function unavailable() {
   return page("Waitlist unavailable", 'The waitlist isn\'t available just now. Email <a href="mailto:campconditions@outlook.com">campconditions@outlook.com</a> and we\'ll note your interest. Nobody has been charged.', 503);
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+  // Shelved (config/trip-check.json): no email is sent and nothing is read or stored.
+  if (!tripCheckEnabled()) return tripCheckPaused(page);
+  return handleWaitlistPost(context);
+}
+
+async function handleWaitlistPost({ request, env }) {
   try {
     const signup = await readWaitlist(request);
     if (rateLimited(clientIp(request))) {

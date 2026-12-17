@@ -2334,6 +2334,64 @@ except Exception as _pv_exc:
   bad.append(("check_parksvic", "hang test raised " + repr(_pv_exc)))
 finally:
   check_parksvic.CACHE_DIR, _pv_req.urlopen = _pv_cache_dir, _pv_urlopen
+# Parks Victoria manual closures: clear only when the page was read successfully
+# and the notice is gone; keep the closure on any failed, blocked, empty or broken read.
+def _pv_page(title, body):
+  filler = "<p>Visitor information about the park and its walking tracks, picnic areas and facilities.</p>" * 80
+  return ("<!DOCTYPE html><html><head><title>" + title + "</title></head><body>"
+          "<div class=\"hero-banner__quick-reference container\"></div><main>" + filler + body + "</main></body></html>")
+_pv_kiata_wording = "There are still some areas within the park which remain closed for recovery works such as: Kiata Campground"
+_pv_open_body = ("<div class=\"change-of-conditions intro\"><h3 class=\"change-of-conditions__title-text\">Wet Tracks</h3>"
+  "<div class=\"change-of-conditions__content\"><p>Some tracks remain wet.</p><p>What's open:</p>"
+  "<ul><li>Horseshoe Visitor Area</li><li>Kiata Campground and Keith Hately Nature Walk</li></ul></div></div>")
+_pv_closed_body = ("<div class=\"change-of-conditions intro\"><h3 class=\"change-of-conditions__title-text\">Recovery works</h3>"
+  "<div class=\"change-of-conditions__content\"><p>There are still some areas within the park which remain closed for recovery works such as:</p>"
+  "<ul><li>Kiata Campground</li></ul></div></div>")
+_pv_open_page = _pv_page("Kiata Camping Area (Little Desert National Park)", _pv_open_body)
+_pv_closed_page = _pv_page("Kiata Camping Area (Little Desert National Park)", _pv_closed_body)
+if check_parksvic.override_notice_gone({"status": 200, "html": _pv_open_page}, "Kiata Campground", _pv_kiata_wording)[0] is not True:
+  bad.append(("parksvic override", "notice gone from a good page not cleared", check_parksvic.override_notice_gone({"status": 200, "html": _pv_open_page}, "Kiata Campground", _pv_kiata_wording)))
+if check_parksvic.override_notice_gone({"status": 200, "html": _pv_closed_page}, "Kiata Campground", _pv_kiata_wording)[0]:
+  bad.append(("parksvic override", "notice still on page cleared"))
+for _label, _row in (
+  ("fetch error", {"status": None, "error": "timed out", "html": ""}),
+  ("http 403", {"status": 403, "error": "403", "html": _pv_open_page}),
+  ("http 503", {"status": 503, "html": _pv_open_page}),
+  ("empty", {"status": 200, "html": ""}),
+  ("truncated", {"status": 200, "html": _pv_open_page.replace("</html>", "")}),
+  ("not a place page", {"status": 200, "html": "<html><head><title>Parks Victoria</title></head><body>" + "x" * 6000 + "</body></html>"}),
+  ("blocked", {"status": 200, "html": _pv_page("Access denied", "")}),
+):
+  if check_parksvic.override_notice_gone(_row, "Kiata Campground", _pv_kiata_wording)[0]:
+    bad.append(("parksvic override", _label + " cleared the closure"))
+_pv_track_body = ("<div class=\"change-of-conditions intro\"><div class=\"change-of-conditions__content\"><p>Due to flooding of the Ovens River, the following tracks are temporarily closed within the park.</p>"
+  "<div>Loop Track and McQuade's Bend Track.</div></div></div>")
+if check_parksvic.override_notice_gone({"status": 200, "html": _pv_page("Camping", _pv_track_body)}, "Mcquades Bend (Warby-Ovens National Park)", "Mcquades Bend: areas temporarily closed due to flood damage.")[0]:
+  bad.append(("parksvic override", "track closure list cleared"))
+if "override_notice_gone" not in build_src or "Closure override cleared, notice gone from Parks Victoria" not in build_src:
+  bad.append(("parksvic override", "build does not re-check override pages"))
+
+# NPWS campground closure filed under a park name that is not an NPWS reserve:
+# place it in the reserve that contains the campground point (Doon Goonge).
+def _sq(lon, lat, d=0.05):
+  return {"rings": [[[lon - d, lat - d], [lon + d, lat - d], [lon + d, lat + d], [lon - d, lat + d], [lon - d, lat - d]]]}
+_dg_api = json.dumps({"AlertsMeta": {"LocationAlerts": [{"ContentDataFeedItemId": "cg-dg", "ParentName": "Jilandi National Park"}]}, "Alerts": [{
+  "AlertId": "dg", "Type": "Closure", "AlertStatus": "Active", "Title": "Closure due to safety risk",
+  "Description": "Doon Goonge campground is closed for public safety.", "LocationDetail": "**Where:** All parts of Doon Goonge campground.",
+  "LastModifiedDate": "2026-11-15T22:12:01",
+  "Locations": [{"Name": "Doon Goonge campground", "Type": "Campground", "EntireArea": True,
+    "LocationImpact": "**Impact on Doon Goonge campground:** All parts are closed.", "ContentDataFeedItemId": "cg-dg",
+    "PointData": {"Lat": -29.90865, "Lng": 152.51003}}]}]})
+_dg_items, _dg_newest = nswcond.parse_api(_dg_api)
+_dg_chaelundi = dict(_reserve("Chaelundi National Park", "NP"), prep=nswcond._prepare(_sq(152.51003, -29.90865)["rings"]))
+_dg_other = dict(_reserve("Other National Park", "NP"), prep=nswcond._prepare(_sq(150.0, -33.0)["rings"]))
+_dg_found = nswcond.lookup_closure(nswcond.index_closures(_dg_items, [_dg_chaelundi, _dg_other]), _dg_chaelundi, "Doon Goonge camp")
+if not _dg_found or _dg_found.get("kind") != "current":
+  bad.append(("alerts api", "campground closure under a non-reserve park name not matched", _dg_found))
+if nswcond.lookup_closure(nswcond.index_closures(_dg_items, [_dg_chaelundi, _dg_other]), _dg_other, "Doon Goonge camp"):
+  bad.append(("alerts api", "campground closure spread to a reserve away from its point"))
+if nswcond.lookup_closure(nswcond.index_closures(_dg_items, [_dg_chaelundi, _dg_other]), _dg_chaelundi, "Dalmorton campground"):
+  bad.append(("alerts api", "campground closure spread to another camp in the reserve"))
 if "20 18 * * 1" not in refresh: bad.append(("refresh-osm.yml", "weekly schedule"))
 if "feature/more-sites" in wf or "17 */3 * * *" not in wf: bad.append(("build-deploy.yml", "production schedule"))
 if "CAMPCONDITIONS_ENABLE" in wf: bad.append(("build-deploy.yml", "preview enable"))

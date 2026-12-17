@@ -437,7 +437,8 @@ def parse_api(payload):
             if (kind.lower() == "closure" and loc.get("Type") == "Campground" and loc.get("EntireArea")
                     and _ALL_CLOSED.search(str(loc.get("LocationImpact") or "")) and owner
                     and not _open_part_for(name, description)):
-                camps.append((owner, name))
+                point = loc.get("PointData") or {}
+                camps.append((owner, name, point.get("Lat"), point.get("Lng")))
         for park, entire in parks.items():
             item = item_for(park)
             if kind.lower() == "closure":
@@ -455,13 +456,18 @@ def parse_api(payload):
                 # Keyed by the whole section: two alerts in one park can share
                 # a title (Kosciuszko has two "facilities maintenance" closures).
                 item["windows"][(heading, body_text)] = lead
-            for owner, camp in camps:
+            for owner, camp, lat, lon in camps:
                 if owner == park:
-                    item["closed_places"].append({
+                    place = {
                         "piece": camp,
                         "desc": clip(". ".join(part for part in (title, " ".join(_sentences(description)[:2])) if part)),
                         "section": (lead + "\n" if lead else "") + heading + "\n" + body_text,
-                    })
+                    }
+                    if isinstance(lat, (int, float)) and isinstance(lon, (int, float)):
+                        # Where NPWS puts the campground, so it can be placed in the
+                        # reserve that holds it when NPWS files it under another park.
+                        place["lat"], place["lon"] = lat, lon
+                    item["closed_places"].append(place)
             if modified and (item["published"] is None or modified > item["published"]):
                 item["published"] = modified
     out = []
@@ -1023,6 +1029,7 @@ def index_closures(items, reserves):
     for reserve in reserves:
         by_norm.setdefault(reserve["title_norm"], reserve)
     title_norms = sorted(by_norm, key=len, reverse=True)
+    grid = _index([reserve for reserve in reserves if reserve.get("prep")])
     whole = {}
     whole_all = {}
     listed = {}
@@ -1136,6 +1143,16 @@ def index_closures(items, reserves):
         # NPWS records the campground itself as "All parts are closed".
         for place in item.get("closed_places") or []:
             add_named(scope, place["piece"], place["desc"], item["link"], place["section"])
+            if scope or place.get("lat") is None or place.get("lon") is None:
+                continue
+            # NPWS files this campground under a park name that is not an NPWS
+            # reserve (Doon Goonge campground under "Jilandi National Park",
+            # while the camp sits in Chaelundi National Park). Place it in the
+            # reserve that contains the campground's own NPWS point instead.
+            for record in reserves_at(grid, place["lon"], place["lat"]):
+                if _camp_piece(place["piece"]):
+                    named.setdefault(record["title_norm"], []).append({
+                        "piece": place["piece"], "desc": place["desc"], "url": item["link"], "section": place["section"]})
     return {"whole": whole, "whole_all": whole_all, "listed": listed, "named": named, "exempt": exempt}
 
 

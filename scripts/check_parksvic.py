@@ -693,3 +693,193 @@ def write_flags(camps, dest, fetcher=None, sleeper=None, now=None, overall_secon
         json.dump(doc, handle, ensure_ascii=False, indent=1)
         handle.write("\n")
     return len(flags)
+
+
+# ---------- clearing a manual closure whose Parks Victoria notice is gone ----------
+#
+# A closed_override in data/manual-corrections.json is a note copied from a Parks
+# Victoria page. Nothing refreshed it, so a camp stayed closed after Parks
+# Victoria took the notice down (Kiata, Cubby's Camp and Reedy Arm No. 2 in
+# December 2026). The build now re-reads the override's own page and drops the
+# closure only when that page was read successfully and no longer shows a
+# closure for the camp. Anything short of that keeps the closure.
+
+LINE_BLOCK_TAGS = {"p", "div", "li", "h1", "h2", "h3", "h4", "h5", "h6", "br", "tr", "section", "ul", "ol"}
+NOTICE_CLOSE_RE = re.compile(
+    r"\bclosed\b|\bclosures?\b|camping\s+(?:\w+\s+)?not\s+permitted|overnight\s+stays?\s+not\s+permitted|no\s+access",
+    re.I,
+)
+NOTICE_NOT_CLOSURE_RE = re.compile(
+    r"\bmay\s+be\s+closed\b|catastrophic\s+fire\s+danger|\bclosed\s+at\s+(?:night|dusk)\b|\bwill\s+be\s+closed\s+on\s+days\b",
+    re.I,
+)
+OPEN_INTRO_RE = re.compile(r"what'?s\s+open|\bre-?opened\b|\bre-?opening\b|\bnow\s+open\b|\bhas\s+opened\b", re.I)
+MIN_PAGE_CHARS = 5000
+
+
+class _Lines(HTMLParser):
+    """Visible page text as lines, one line per block or list item."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.out = []
+        self.title = []
+        self.in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "title":
+            self.in_title = True
+        if tag in VOID_TAGS:
+            if tag in LINE_BLOCK_TAGS:
+                self.out.append("\n")
+            return
+        classes = ""
+        for key, value in attrs:
+            if key == "class" and value:
+                classes = value
+        self.stack.append((tag, tag in SKIP_TAGS, "quick-reference" in classes))
+        if tag in LINE_BLOCK_TAGS:
+            self.out.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+        if tag in VOID_TAGS:
+            return
+        idx = next((i for i in range(len(self.stack) - 1, -1, -1) if self.stack[i][0] == tag), None)
+        if idx is None:
+            return
+        del self.stack[idx:]
+        if tag in LINE_BLOCK_TAGS:
+            self.out.append("\n")
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title.append(data)
+        if any(skip or quick for _tag, skip, quick in self.stack):
+            return
+        self.out.append(data.replace("\r", " ").replace("\n", " "))
+
+    def lines(self):
+        text = html.unescape("".join(self.out)).replace("\xa0", " ")
+        return [re.sub(r"\s+", " ", line).strip() for line in text.split("\n") if line.strip()]
+
+
+def page_lines(page):
+    parser = _Lines()
+    parser.feed(page or "")
+    parser.close()
+    return parser.lines(), re.sub(r"\s+", " ", html.unescape("".join(parser.title))).strip()
+
+
+def page_read_problem(status, page):
+    """Why this response is not a successfully read Parks Victoria place page, or ''."""
+    if status != 200:
+        return f"HTTP {status}"
+    if not page or len(page) < MIN_PAGE_CHARS:
+        return "empty or tiny page"
+    low = page.lower()
+    if "</html>" not in low:
+        return "truncated page"
+    if "hero-banner__quick-reference" not in low or "<main" not in low:
+        return "not a Parks Victoria place page"
+    try:
+        _lines, title = page_lines(page)
+    except Exception:
+        return "unparseable page"
+    if not title or title.strip().lower() == "parks victoria":
+        return "no place title"
+    if re.search(r"captcha|access denied|attention required|service unavailable", title, re.I):
+        return "blocked page"
+    return ""
+
+
+def camp_notice_keys(camp_name):
+    """The camp's site phrase, plus its first distinctive word for reworded notices."""
+    keys = []
+    phrase = site_phrase(camp_name)
+    if phrase:
+        keys.append(phrase)
+    head = (camp_name or "").split("(")[0].split(" - ")[0]
+    words = [w for w in _fold(head).split() if len(w) >= 5 and w not in NAME_STOP and w not in ("state", "range")]
+    if words:
+        keys.append(words[0])
+    return list(dict.fromkeys(keys))
+
+
+def _names_camp(keys, text):
+    return any(_phrase_in(key, text) for key in keys)
+
+
+def _closure_line(line):
+    return bool(NOTICE_CLOSE_RE.search(line)) and not NOTICE_NOT_CLOSURE_RE.search(line) and not OPEN_INTRO_RE.search(line)
+
+
+def notice_evidence(page, camp_name, wording):
+    """Text showing the page still closes this camp, or '' when none is found.
+
+    Found when the stored wording is still on the page, when a line names the
+    camp and says closed, or when a line naming the camp follows a closure line
+    (a list of closed tracks, as for McQuades Bend). A camp listed under
+    "What's open" is not evidence.
+    """
+    lines, _title = page_lines(page)
+    keys = camp_notice_keys(camp_name)
+    stored = _fold(wording)
+    if stored and stored in _fold(" ".join(lines)):
+        return "stored wording still on page"
+    open_section = False
+    for index, line in enumerate(lines):
+        if OPEN_INTRO_RE.search(line):
+            open_section = True
+        elif _closure_line(line):
+            open_section = False
+        if not _names_camp(keys, line):
+            continue
+        if _closure_line(line):
+            return "line names the camp and a closure: " + line[:160]
+        if open_section:
+            continue
+        # A list of closed tracks sits on the lines after the closure sentence.
+        for back in range(index - 1, max(-1, index - 4), -1):
+            earlier = lines[back]
+            if OPEN_INTRO_RE.search(earlier):
+                break
+            if _closure_line(earlier):
+                return "listed under a closure line: " + earlier[:120] + " / " + line[:120]
+    return ""
+
+
+def override_notice_gone(page_row, camp_name, wording):
+    """(gone, reason). gone is True only for a successfully read page with no notice for the camp."""
+    if not isinstance(page_row, dict):
+        return False, "no page"
+    if page_row.get("error"):
+        return False, "fetch failed: " + str(page_row.get("error"))[:80]
+    problem = page_read_problem(page_row.get("status"), page_row.get("html") or "")
+    if problem:
+        return False, problem
+    try:
+        evidence = notice_evidence(page_row.get("html") or "", camp_name, wording)
+    except Exception as exc:
+        return False, "unparseable page: " + str(exc)[:80]
+    if evidence:
+        return False, evidence
+    return True, "notice not on the page"
+
+
+_OVERRIDE_PAGES = {}
+
+
+def override_page(url, now=None, fetcher=None):
+    """The override's Parks Victoria page, fetched at most once per build (shared cache with the flags check)."""
+    if url in _OVERRIDE_PAGES:
+        return _OVERRIDE_PAGES[url]
+    now = now or datetime.now(MELBOURNE)
+    try:
+        row = (fetcher or (lambda u: fetch_page(u, now)))(url)
+    except Exception as exc:
+        row = {"error": str(exc)[:200] or "fetch failed", "html": "", "status": None}
+    _OVERRIDE_PAGES[url] = row
+    return row

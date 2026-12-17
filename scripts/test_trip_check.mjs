@@ -5,6 +5,9 @@ import {
   CONFIRM_BODY, adminKeyOk, checkEmailText, clearRateLimits, confirmationMessage, countConfirmed,
   readTripCheck, signTripCheck, thanksText, tripSecret,
 } from "../functions/_lib/trip-check.js";
+import {
+  TRIP_CHECK_ENABLED, TRIP_CHECK_PAUSED_TITLE, setTripCheckEnabledForTests, tripCheckEnabled,
+} from "../functions/_lib/trip-check.js";
 import { onRequestPost } from "../functions/api/trip-check-waitlist.js";
 import { onRequestGet as confirmGet, onRequestPost as confirmPostRaw } from "../functions/api/trip-check-confirm.js";
 const confirmPost = ({ request, env }) => confirmPostRaw({ request: new Request(request.url, { method: "POST" }), env });
@@ -113,6 +116,49 @@ async function postForm(env, fields, ip) {
 installFetch();
 const kv = memoryKv();
 const env = baseEnv(kv);
+
+// Shelved: the switch in config/trip-check.json and the copy in functions/_lib/trip-check.js must agree.
+const tripConfig = JSON.parse(readFileSync(new URL("../config/trip-check.json", import.meta.url), "utf8"));
+check(tripConfig.enabled === TRIP_CHECK_ENABLED, "config/trip-check.json enabled matches TRIP_CHECK_ENABLED");
+check(tripCheckEnabled() === TRIP_CHECK_ENABLED, "functions start from the configured switch");
+
+// While shelved: sign-up and confirm answer "paused" (410), send no email and store nothing.
+// The admin count still works.
+{
+  setTripCheckEnabledForTests(false);
+  const pausedKv = memoryKv();
+  pausedKv.store.set("kept@example.com", JSON.stringify({ email: "kept@example.com" }));
+  const pausedEnv = baseEnv(pausedKv);
+  const pausedCalls = [];
+  globalThis.fetch = async (url) => { pausedCalls.push(String(url)); throw new Error("paused must not call out"); };
+  clearRateLimits();
+  const form = new FormData();
+  form.set("email", email);
+  form.set("consent", "yes");
+  const pausedPost = await onRequestPost({
+    request: new Request("https://campconditions.au/api/trip-check-waitlist", {
+      method: "POST", body: form, headers: { "cf-connecting-ip": "198.51.100.77" },
+    }),
+    env: pausedEnv,
+  });
+  const pausedPostHtml = await pausedPost.text();
+  check(pausedPost.status === 410 && pausedPostHtml.includes(TRIP_CHECK_PAUSED_TITLE), "paused waitlist POST");
+  const pausedToken = await signTripCheck({ email, first_name: "Ada", states: ["vic"] }, secret);
+  const pausedGet = await confirmGet({ request: new Request("https://campconditions.au/api/trip-check-confirm?token=" + encodeURIComponent(pausedToken)), env: pausedEnv });
+  check(pausedGet.status === 410 && (await pausedGet.text()).includes(TRIP_CHECK_PAUSED_TITLE), "paused confirm GET");
+  const pausedConfirm = await confirmPost({ request: new Request("https://campconditions.au/api/trip-check-confirm?token=" + encodeURIComponent(pausedToken)), env: pausedEnv });
+  check(pausedConfirm.status === 410 && (await pausedConfirm.text()).includes(TRIP_CHECK_PAUSED_TITLE), "paused confirm POST");
+  check(pausedCalls.length === 0, "paused sent no email");
+  check(pausedKv.store.size === 1 && pausedKv.store.has("kept@example.com"), "paused stored nothing and kept existing data");
+  const pausedCount = await countGet({ request: new Request("https://campconditions.au/api/trip-check-count", { headers: { "x-tripcheck-key": "admin-test-key" } }), env: pausedEnv });
+  check(pausedCount.status === 200 && (await pausedCount.text()) === '{"confirmed":1}', "count still works while paused");
+  const pausedCountDenied = await countGet({ request: new Request("https://campconditions.au/api/trip-check-count"), env: pausedEnv });
+  check(pausedCountDenied.status === 401, "count still needs the admin key while paused");
+}
+
+// The kept sign-up flow, switched on for this test only, so it still works when Trip Check comes back.
+setTripCheckEnabledForTests(true);
+installFetch();
 
 clearRateLimits();
 const honey = await postForm(env, { email: "bot@example.com", consent: "yes", company: "Acme", states: ["vic"] }, "198.51.100.8");

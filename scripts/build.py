@@ -15,6 +15,15 @@ import seo
 import states as statecfg
 import town_pages
 SITE = "https://campconditions.au"
+# Trip Check waitlist switch (config/trip-check.json, shared with functions/_lib/trip-check.js).
+# false: the page is not built, /trip-check/ redirects to /, and nothing links to it.
+def _trip_check_enabled():
+    try:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "trip-check.json"), encoding="utf-8") as fh:
+            return json.load(fh).get("enabled") is True
+    except (OSError, ValueError):
+        return False
+TRIP_CHECK_ENABLED = _trip_check_enabled()
 ORG_SAME_AS = (
     "https://www.youtube.com/@OptimumQuestforBigThings",
     "https://x.com/CampConditions",
@@ -2819,7 +2828,7 @@ TURNSTILE_JS = """<script>
     form.addEventListener("focusin", warm, { once: true });
     form.addEventListener("pointerdown", warm, { once: true });
     if (form.getAttribute("data-js-submit") === "1") return;
-    // Plain-post forms (Trip Check): wait for the bot check, then submit.
+    // Plain-post forms: wait for the bot check, then submit.
     form.addEventListener("submit", function (ev) {
       if (form._ccReady) return;
       ev.preventDefault();
@@ -4245,6 +4254,9 @@ page("/trip-check/", "Trip Check waitlist | CampConditions.au",
 .trip-form .consent input{margin:.35rem 0 0;flex:0 0 auto}
 .trip-form button{font-weight:700;min-height:48px;padding:.85rem 1.25rem}
 </style>""")
+if not TRIP_CHECK_ENABLED:
+    # Shelved: the page above is built as before, then left out of the published site.
+    shutil.rmtree(os.path.join(OUT, "trip-check"), ignore_errors=True)
 REPORT_PAGE_JS = r"""<script>
 (function () {
   var params = new URLSearchParams(location.search);
@@ -4860,7 +4872,7 @@ def headers_text():
     parts += ["/", "  Cache-Control: no-cache", "", "/index.html", "  Cache-Control: no-cache", "", "/404.html", "  Cache-Control: no-cache", ""]
     for state in statecfg.page_states():
         parts += [f"/{state['slug']}/*", "  Cache-Control: no-cache", ""]
-    parts += ["/about/*", "  Cache-Control: no-cache", "", "/faq/*", "  Cache-Control: no-cache", "", "/about-the-data/*", "  Cache-Control: no-cache", "", "/closures-this-weekend/*", "  Cache-Control: no-cache", "", "/privacy/*", "  Cache-Control: no-cache", "", "/terms/*", "  Cache-Control: no-cache", "", "/report/*", "  Cache-Control: no-cache", "", "/summer/*", "  Cache-Control: no-cache", "", "/fire-season/*", "  Cache-Control: no-cache", "", "/summer-camp-check-kit.pdf", "  Cache-Control: no-cache", "", "/unsubscribe/*", "  Cache-Control: no-cache", "", "/trip-check/*", "  Cache-Control: no-cache", "", "/status.json", "  Cache-Control: no-cache", ""]
+    parts += ["/about/*", "  Cache-Control: no-cache", "", "/faq/*", "  Cache-Control: no-cache", "", "/about-the-data/*", "  Cache-Control: no-cache", "", "/closures-this-weekend/*", "  Cache-Control: no-cache", "", "/privacy/*", "  Cache-Control: no-cache", "", "/terms/*", "  Cache-Control: no-cache", "", "/report/*", "  Cache-Control: no-cache", "", "/summer/*", "  Cache-Control: no-cache", "", "/fire-season/*", "  Cache-Control: no-cache", "", "/summer-camp-check-kit.pdf", "  Cache-Control: no-cache", "", "/unsubscribe/*", "  Cache-Control: no-cache", ""] + (["/trip-check/*", "  Cache-Control: no-cache", ""] if TRIP_CHECK_ENABLED else []) + ["/status.json", "  Cache-Control: no-cache", ""]
     for state in statecfg.enabled():
         flag = statecfg.public_file(state, "flags")
         if flag:
@@ -4880,7 +4892,7 @@ def back_name_map():
     names = {
         "/": "the map",
         "/closures-this-weekend/": "Closures this weekend",
-        "/trip-check/": "Trip Check",
+        **({"/trip-check/": "Trip Check"} if TRIP_CHECK_ENABLED else {}),
         "/faq/": "FAQ",
         "/about/": "About",
         "/about-the-data/": "About the data",
@@ -5009,8 +5021,8 @@ open(os.path.join(OUT, "_redirects"), "w", encoding="utf-8").write("""/contact /
 /summer-camp-check-kit/ /summer/ 301
 /nsw/nsw /nsw/ 301
 /nsw/nsw/ /nsw/ 301
-""" + "".join(line + "\n" for line in slug_redirect_lines()))
-urls = ["/", f"/{SLUG}/", "/report/", "/about/", "/faq/", "/about-the-data/", "/closures-this-weekend/", "/privacy/", "/terms/", "/unsubscribe/", "/support/", "/summer/", "/fire-season/", "/trip-check/", "/llms.txt"] + [f"/{SLUG}/{k}/" for k in REGIONS] + [camp_url(c) for c in home_camps]
+""" + ("" if TRIP_CHECK_ENABLED else "# Trip Check is shelved: the old waitlist address goes to the home page.\n/trip-check / 302\n/trip-check/ / 302\n/trip-check/* / 302\n") + "".join(line + "\n" for line in slug_redirect_lines()))
+urls = ["/", f"/{SLUG}/", "/report/", "/about/", "/faq/", "/about-the-data/", "/closures-this-weekend/", "/privacy/", "/terms/", "/unsubscribe/", "/support/", "/summer/", "/fire-season/"] + (["/trip-check/"] if TRIP_CHECK_ENABLED else []) + ["/llms.txt"] + [f"/{SLUG}/{k}/" for k in REGIONS] + [camp_url(c) for c in home_camps]
 if len(statecfg.enabled()) > 1:
     for state in statecfg.enabled():
         if state["slug"] == primary["slug"]:

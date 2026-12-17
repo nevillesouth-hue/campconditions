@@ -3,7 +3,7 @@ import { verifyTurnstile, SITEVERIFY_URL, turnstileEnabled } from "../functions/
 import { onRequestPost as subscribe } from "../functions/api/subscribe.js";
 import { onRequestPost as unsubRequest } from "../functions/api/unsubscribe-request.js";
 import { onRequestPost as waitlist } from "../functions/api/trip-check-waitlist.js";
-import { clearRateLimits } from "../functions/_lib/trip-check.js";
+import { clearRateLimits, setTripCheckEnabledForTests } from "../functions/_lib/trip-check.js";
 
 let failed = 0;
 const check = (cond, msg) => { if (!cond) { failed++; console.error("FAIL", msg); } };
@@ -31,6 +31,16 @@ check(!turnstileEnabled({}), "disabled without secret");
 check((await verifyTurnstile({}, "", null)).skipped === true, "skipped without secret");
 check(!(await verifyTurnstile({ TURNSTILE_SECRET_KEY: SECRET }, "", null)).ok, "missing token rejected");
 
+// While Trip Check is shelved its form answers 410 and sends nothing, whatever the bot check says.
+for (const extra of [{}, { "cf-turnstile-response": "good" }]) {
+  setTripCheckEnabledForTests(false);
+  clearRateLimits();
+  calls = [];
+  const res = await waitlist({ request: req("/api/trip-check-waitlist", { email: "reader@example.com", consent: "yes", states: "vic", ...extra }), env: { RESEND_API_KEY: "test", FROM_EMAIL: "x <x@mail.campconditions.au>", SITE_URL: "https://campconditions.au", TRIPCHECK_SECRET: "trip-secret-trip", TRIPCHECK_KV: kv, TURNSTILE_SECRET_KEY: SECRET } });
+  check(res.status === 410 && sentMail() === 0 && kv.store.size === 0, "trip-check paused: status " + res.status + ", " + sentMail() + " emails sent");
+}
+// The kept flow, switched on for this test only.
+setTripCheckEnabledForTests(true);
 const cases = [
   ["subscribe", subscribe, "/api/subscribe", { ...base, TURNSTILE_SECRET_KEY: SECRET }, { email: "reader@example.com" }],
   ["unsubscribe-request", unsubRequest, "/api/unsubscribe-request", { ...base, TURNSTILE_SECRET_KEY: SECRET }, { email: "reader@example.com" }],

@@ -142,9 +142,12 @@ def _read_response(url, headers=None, timeout=90):
 
 # Boundary polygons change rarely. When one of these feeds times out, the last
 # good copy (kept between builds by the Actions cache) is used with a warning,
-# so a slow boundary server cannot fail the build. Closure and fire danger
-# feeds are never in this list: they are always read live.
-LAST_GOOD_SOURCES = {"cfa_tfb_districts", "npws_reserves", "npws_visitor_areas", "rfs_fire_areas"}
+# so a slow boundary server cannot fail the build. Fire danger feeds stay off
+# this list and are always read live. Parks Victoria MapShare layer 4
+# (Seasonal Road Closure - Current) is included because that layer
+# intermittently returns HTTP 500; without a last good copy those seasonal
+# road closures drop off camp pages until the next successful fetch.
+LAST_GOOD_SOURCES = {"cfa_tfb_districts", "npws_reserves", "npws_visitor_areas", "parksvic_mapshare_layer_4", "rfs_fire_areas"}
 LAST_GOOD_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", ".last-good")
 LAST_GOOD_MAX_AGE = dt.timedelta(days=30)
 

@@ -128,14 +128,20 @@ try:
 except urllib.error.HTTPError:
     if len(calls) != 3: bad.append(("three attempts", len(calls)))
 
-# 11. Wiring in build.py: the visitor areas layer has retries and a saved copy; closures never do.
+# 11. Wiring in build.py: the visitor areas layer has retries and a saved copy.
+#     Parks Victoria MapShare layer 4 is the seasonal-road closure source that
+#     keeps a last good copy; other MapShare closure layers stay live-only.
 build = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "build.py"), encoding="utf-8").read()
 match = re.search(r"^LAST_GOOD_SOURCES = \{([^}]*)\}", build, re.M)
-names = set(re.findall(r'"([a-z_]+)"', match.group(1))) if match else set()
+names = set(re.findall(r'"([a-z0-9_]+)"', match.group(1))) if match else set()
 if "npws_visitor_areas" not in names: bad.append(("visitor areas not in LAST_GOOD_SOURCES", names))
+if "parksvic_mapshare_layer_4" not in names: bad.append(("seasonal road closures not in LAST_GOOD_SOURCES", names))
+if any(n in names for n in ("parksvic_mapshare_layer_1", "parksvic_mapshare_layer_2", "parksvic_mapshare_layer_6")):
+    bad.append(("other MapShare layers given a last good copy", names))
 if any(n.startswith(("npws_alerts", "qpws_alerts", "cfa_fdr", "rfs_fdr")) for n in names): bad.append(("closure feed given a last good copy", names))
 retry = re.search(r"^RETRY_ATTEMPTS = \{([^}]*)\}", build, re.M)
 if not retry or '"npws_visitor_areas": 3' not in retry.group(1): bad.append(("visitor areas retries", retry and retry.group(1)))
+if retry and "parksvic_mapshare_layer_4" in retry.group(1): bad.append(("seasonal road closures retries", retry.group(1)))
 
 # 12. The exact CI path, using build.py's own fetch(), save and load code with the Actions cache
 #     simulated by copying data/.last-good between "runs" (each run is a fresh checkout).
@@ -301,6 +307,53 @@ else:
 
 # build.py asks for the layer through the same URL helper the seed is named after.
 if "source_fetch.npws_visitor_areas_url(base, subtype, offset)" not in build: bad.append(("build.py uses the shared visitor areas URL",))
+
+# 15. Parks Victoria MapShare layer 4 uses the same last-good cache path as the
+#     other LAST_GOOD_SOURCES: a successful fetch is saved, and an HTTP 500 on a
+#     later build reuses that copy, logs the fallback, and records it on the source
+#     row that status.json publishes. Other MapShare layers stay live-only.
+vic_cfg = json.load(open(os.path.join(ROOT_DIR, "config", "states", "vic.json"), encoding="utf-8"))
+layer4 = next(layer for layer in vic_cfg["sources"]["closures"]["layers"] if layer["key"] == "parksvic_mapshare_layer_4")
+LAYER4_URL = vic_cfg["sources"]["closures"]["url_template"].format(layer4["id"])
+layer1 = next(layer for layer in vic_cfg["sources"]["closures"]["layers"] if layer["key"] == "parksvic_mapshare_layer_1")
+LAYER1_URL = vic_cfg["sources"]["closures"]["url_template"].format(layer1["id"])
+seasonal = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "Seasonal track"}, "geometry": {"type": "LineString", "coordinates": [[146.0, -37.0], [146.1, -37.1]]}}]}
+seasonal_bytes = json.dumps(seasonal).encode()
+layer4_500 = urllib.error.HTTPError(LAYER4_URL, 500, "Internal Server Error", {}, None)
+layer1_500 = urllib.error.HTTPError(LAYER1_URL, 500, "Internal Server Error", {}, None)
+with tempfile.TemporaryDirectory() as tmp:
+    empty = os.path.join(tmp, "empty")
+    os.makedirs(os.path.join(empty, "data", ".last-good"))
+    ns = build_namespace(empty, t0, Layer(layer4_500))
+    with redirect_stderr(io.StringIO()) as log:
+        got = ns["fetch"]("parksvic_mapshare_layer_4", LAYER4_URL)
+    if got is not None or "fallback" in ns["SRC"]["parksvic_mapshare_layer_4"]:
+        bad.append(("CI: layer 4 without copy", got, ns["SRC"]["parksvic_mapshare_layer_4"]))
+    if "no last good copy to fall back on" not in log.getvalue():
+        bad.append(("CI: layer 4 missing copy is logged", log.getvalue()))
+    run_ok = os.path.join(tmp, "layer4-ok"); shutil.copytree(empty, run_ok)
+    ns = build_namespace(run_ok, t0, Layer(seasonal_bytes))
+    got = ns["fetch"]("parksvic_mapshare_layer_4", LAYER4_URL)
+    saved = os.listdir(os.path.join(run_ok, "data", ".last-good"))
+    if got != seasonal or len(saved) != 1 or not ns["SRC"]["parksvic_mapshare_layer_4"]["ok"]:
+        bad.append(("CI: layer 4 success saves a copy", saved, ns["SRC"]["parksvic_mapshare_layer_4"]))
+    run_fail = os.path.join(tmp, "layer4-500"); shutil.copytree(run_ok, run_fail)
+    ns = build_namespace(run_fail, t0 + dt.timedelta(hours=3), Layer(layer4_500))
+    with redirect_stderr(io.StringIO()) as log:
+        got = ns["fetch"]("parksvic_mapshare_layer_4", LAYER4_URL)
+    entry = ns["SRC"]["parksvic_mapshare_layer_4"]
+    if got != seasonal: bad.append(("CI: layer 4 500 falls back", got))
+    if entry.get("ok") is not False or "last good boundary copy fetched" not in entry.get("fallback", "") or "HTTP Error 500" not in entry.get("error", ""):
+        bad.append(("CI: layer 4 fallback reported", entry))
+    if "using last good boundary copy" not in log.getvalue():
+        bad.append(("CI: layer 4 fallback warning", log.getvalue()))
+    ns = build_namespace(run_ok, t0, Layer(seasonal_bytes))
+    ns["fetch"]("parksvic_mapshare_layer_1", LAYER1_URL)
+    ns = build_namespace(run_ok, t0 + dt.timedelta(hours=3), Layer(layer1_500))
+    with redirect_stderr(io.StringIO()):
+        got = ns["fetch"]("parksvic_mapshare_layer_1", LAYER1_URL)
+    if got is not None or "fallback" in ns["SRC"]["parksvic_mapshare_layer_1"]:
+        bad.append(("CI: layer 1 stays live-only", got, ns["SRC"]["parksvic_mapshare_layer_1"]))
 
 for item in bad:
     print(item)

@@ -1,6 +1,24 @@
 {
  "note": "Published OpenStreetMap camps that the latest pull no longer has. They stay on the map until someone has checked them. Remove one only by adding an exclude record in manual-corrections.json.",
- "generated": "2026-11-29T01:12:38Z",
- "count": 0,
- "sites": []
+ "generated": "2026-12-22T00:57:32Z",
+ "count": 1,
+ "sites": [
+  {
+   "id": "w141323427",
+   "name": "Carisbrook Showgrounds",
+   "lat": -37.038187,
+   "lon": 143.795299,
+   "category": "showground",
+   "first_missed": "2026-12-22",
+   "last_checked": "2026-12-22",
+   "runs_missed": 1,
+   "reason": "tag changed: no longer tagged as a camp site, caravan site, rest area or showground",
+   "tags_now": {
+    "leisure": "sports_centre",
+    "name": "Maryborough Harness Racing Complex",
+    "old_name": "Carisbrook Showgrounds",
+    "sport": "horse_racing"
+   }
+  }
+ ]
 }

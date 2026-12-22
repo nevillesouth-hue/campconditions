@@ -1,6 +1,6 @@
 {
  "note": "Published OpenStreetMap camps that the latest pull no longer has. They stay on the map until someone has checked them. Remove one only by adding an exclude record in manual-corrections-qld.json.",
- "generated": "2026-12-15T14:45:12Z",
+ "generated": "2026-12-22T01:16:57Z",
  "count": 1,
  "sites": [
   {
@@ -10,8 +10,8 @@
    "lon": 149.764049,
    "category": "osm_camp",
    "first_missed": "2026-12-08",
-   "last_checked": "2026-12-15",
-   "runs_missed": 2,
+   "last_checked": "2026-12-22",
+   "runs_missed": 3,
    "reason": "tag changed: no longer tagged as a camp site, caravan site, rest area or showground",
    "tags_now": {}
   }

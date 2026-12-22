@@ -1,7 +1,7 @@
 {
  "note": "OpenStreetMap camps left off the map. A new id is published only after it has a record in manual-corrections-nsw.json.",
- "generated": "2026-12-15T14:34:23Z",
- "count": 3,
+ "generated": "2026-12-22T01:08:50Z",
+ "count": 4,
  "sites": [
   {
    "id": "n14441432301",
@@ -42,6 +42,16 @@
     "wheelchair": "yes"
    },
    "duplicate": "likely duplicate of n8318041573 Tullamore Showgrounds Camping, 165 m"
+  },
+  {
+   "id": "n14493633001",
+   "name": "Archers Campsite",
+   "lat": -33.261278,
+   "lon": 151.26498,
+   "tags": {
+    "name": "Archers Campsite",
+    "tourism": "camp_site"
+   }
   }
  ]
 }

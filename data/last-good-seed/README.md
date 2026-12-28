@@ -5,7 +5,7 @@ The build uses it only when the live fetch fails after its retries and the Actio
 (`data/.last-good`) has no usable copy. It is named after the SHA-256 of the exact request URL,
 holds `{"url", "fetched", "doc"}`, and is ignored if its `url` does not match the request.
 
-`<sha256>.json` here is the NPWS Visitor Area camping layer (730 camping areas, 10 Dec 2026).
+`<sha256>.json` here is the NPWS Visitor Area camping layer (730 camping areas, 29 Dec 2026).
 
 To refresh it: after a successful build, copy `data/.last-good/<sha256>.json` over the file here
 (same name). It is safe to leave it as is; a stale seed is only ever used when both the live

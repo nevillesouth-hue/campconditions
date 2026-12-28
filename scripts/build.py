@@ -740,6 +740,11 @@ def load_osm(seen):
             # Slug stays on the original name so the old URL keeps working.
             camp["former_name"] = camp["name"]
             camp["name"] = shown
+        # OSM has "Goveners Waterhole". QPWS spells it Governors Waterhole.
+        # Keep the published slug so /qld/camp/goveners-waterhole/ stays the page URL.
+        if SLUG == "qld" and (camp.get("osm_id") or "") == "n9465649215" and camp["name"] != "Governors Waterhole":
+            camp.setdefault("former_name", camp["name"])
+            camp["name"] = "Governors Waterhole"
         extra.append(camp)
         if logged:
             logged["slug"] = s
@@ -4043,7 +4048,6 @@ def emit_state(state, camps, include_home):
             source_url = str(c.get("source_url") or "")
             if source_url.startswith("https://"):
                 bits.append(f'<p>Camp record: <a href="{e(source_url)}">{e(source_url)}</a></p>')
-            bits.append(f'<p class="muted">{e(c.get("attribution") or "")}</p>')
             condition = "".join(bits)
             title = f"{page_name} — {label} | CampConditions.au"
             desc = seo.with_disclaimer(c["name"], "South Australia", summary)

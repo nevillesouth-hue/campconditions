@@ -1,7 +1,7 @@
 {
  "note": "OpenStreetMap camps left off the map. A new id is published only after it has a record in manual-corrections.json.",
- "generated": "2026-12-22T00:57:32Z",
- "count": 6,
+ "generated": "2026-12-29T02:07:59Z",
+ "count": 7,
  "sites": [
   {
    "id": "n10576279495",
@@ -54,6 +54,16 @@
    "tags": {
     "name": "Riggals Hut camp site",
     "note": "Spelling of name is shown in accordance with the sign post and not in accordance with Vicnames.",
+    "tourism": "camp_site"
+   }
+  },
+  {
+   "id": "n14522825301",
+   "name": "River campground",
+   "lat": -36.517274,
+   "lon": 145.322657,
+   "tags": {
+    "name": "River campground",
     "tourism": "camp_site"
    }
   },

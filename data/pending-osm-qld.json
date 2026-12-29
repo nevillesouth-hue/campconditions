@@ -1,6 +1,19 @@
 {
  "note": "OpenStreetMap camps left off the map. A new id is published only after it has a record in manual-corrections-qld.json.",
- "generated": "2026-12-22T01:16:57Z",
- "count": 0,
- "sites": []
+ "generated": "2026-12-29T02:24:26Z",
+ "count": 1,
+ "sites": [
+  {
+   "id": "w1596770044",
+   "name": "River Gum Tourist Park",
+   "lat": -28.044037,
+   "lon": 148.569794,
+   "tags": {
+    "addr:housenumber": "221-229",
+    "addr:street": "Victoria Street",
+    "name": "River Gum Tourist Park",
+    "tourism": "camp_site"
+   }
+  }
+ ]
 }

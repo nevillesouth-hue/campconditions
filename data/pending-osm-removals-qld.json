@@ -1,7 +1,7 @@
 {
  "note": "Published OpenStreetMap camps that the latest pull no longer has. They stay on the map until someone has checked them. Remove one only by adding an exclude record in manual-corrections-qld.json.",
- "generated": "2026-12-22T01:16:57Z",
- "count": 1,
+ "generated": "2026-12-29T02:24:26Z",
+ "count": 2,
  "sites": [
   {
    "id": "n1811172616",
@@ -10,8 +10,20 @@
    "lon": 149.764049,
    "category": "osm_camp",
    "first_missed": "2026-12-08",
-   "last_checked": "2026-12-22",
-   "runs_missed": 3,
+   "last_checked": "2026-12-29",
+   "runs_missed": 4,
+   "reason": "tag changed: no longer tagged as a camp site, caravan site, rest area or showground",
+   "tags_now": {}
+  },
+  {
+   "id": "n1811196369",
+   "name": "River Gum Tourist Park",
+   "lat": -28.04417,
+   "lon": 148.57028,
+   "category": "osm_camp",
+   "first_missed": "2026-12-29",
+   "last_checked": "2026-12-29",
+   "runs_missed": 1,
    "reason": "tag changed: no longer tagged as a camp site, caravan site, rest area or showground",
    "tags_now": {}
   }

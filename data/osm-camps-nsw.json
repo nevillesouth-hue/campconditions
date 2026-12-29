@@ -3,7 +3,7 @@
  "boundary": "Natural Earth 1:10m admin-1, New South Wales (AU-NSW), excluding the Australian Capital Territory. Points inside the Geoscape Victoria boundary are left out.",
  "fee_note": "fee_type is set only from an OpenStreetMap fee or donation tag. A missing fee is category Camp, not Free.",
  "count": 1301,
- "generated": "2026-12-22T01:08:50Z",
+ "generated": "2026-12-29T02:17:38Z",
  "sites": [
   {
    "name": "150 Meridian Rest Area",
@@ -18683,7 +18683,7 @@
    "toilets": "unknown",
    "phone": "",
    "email": "",
-   "website": "",
+   "website": "https://www.tweedholidayparks.com.au/location/pottsville-south",
    "operator": "",
    "label": "check with operator",
    "needs_review": true,

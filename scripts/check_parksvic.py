@@ -546,15 +546,16 @@ def _open_once(req, timeout):
     return box["status"], box["html"]
 
 
-def fetch_page(url, now, opener=None, attempts=FETCH_ATTEMPTS, timeout=REQUEST_TIMEOUT):
+def fetch_page(url, now, opener=None, attempts=FETCH_ATTEMPTS, timeout=REQUEST_TIMEOUT, max_age=CACHE_TTL):
     """Fetch one page, or reuse a cached copy under a day old.
 
     Each attempt is limited to `timeout` seconds and a failed attempt is retried
     once. If both fail (timeout or network error, not an HTTP answer), the last
     good cached page is kept, so its flags stay as they were, and a warning is
-    logged. opener is a test hook.
+    logged. opener is a test hook. max_age=0 skips the fresh-cache shortcut so a
+    manual-closure re-check reads the live page.
     """
-    cached = _cache_get(url, now)
+    cached = _cache_get(url, now, max_age) if max_age else None
     if cached is not None:
         cached["cached"] = True
         return cached
@@ -850,18 +851,23 @@ def notice_evidence(page, camp_name, wording):
     (a list of closed tracks, as for McQuades Bend). A camp listed under
     "What's open" is not evidence.
     """
-    lines, _title = page_lines(page)
+    lines, title = page_lines(page)
     keys = camp_notice_keys(camp_name)
     stored = _fold(wording)
     if stored and stored in _fold(" ".join(lines)):
         return "stored wording still on page"
     open_section = False
+    title_fold = _fold(re.sub(r"\s*>\s*$", "", title or ""))
     for index, line in enumerate(lines):
         if OPEN_INTRO_RE.search(line):
             open_section = True
         elif _closure_line(line):
             open_section = False
         if not _names_camp(keys, line):
+            continue
+        # The page title and breadcrumb repeat the camp name on every place page.
+        # A nearby "Closed parks" heading is not a camp-specific notice.
+        if title_fold and _fold(re.sub(r"\s*>\s*$", "", line)) == title_fold:
             continue
         if _closure_line(line):
             return "line names the camp and a closure: " + line[:160]
@@ -939,7 +945,9 @@ def override_page(url, now=None, fetcher=None):
         return _OVERRIDE_PAGES[url]
     now = now or datetime.now(MELBOURNE)
     try:
-        row = (fetcher or (lambda u: fetch_page(u, now)))(url)
+        # Read the live page. A cached copy from earlier in the day can still
+        # show a notice Parks Victoria has already taken down.
+        row = (fetcher or (lambda u: fetch_page(u, now, max_age=None)))(url)
     except Exception as exc:
         row = {"error": str(exc)[:200] or "fetch failed", "html": "", "status": None}
     _OVERRIDE_PAGES[url] = row

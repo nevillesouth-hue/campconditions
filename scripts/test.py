@@ -2437,6 +2437,18 @@ _pv_review_kept = check_parksvic.review_manual_closure(
   {"status": 200, "html": _pv_closed_page}, "Kiata Campground", _pv_kiata_wording, "2026-10-26", "2026-12-31")
 if _pv_review_kept.get("keep") is not True or _pv_review_kept.get("gone") or _pv_review_kept.get("checked") != "2026-12-31":
   bad.append(("parksvic override", "successful read did not refresh checked date", _pv_review_kept))
+_pv_closed_parks_body = (
+  "<h2>Closed parks</h2>"
+  "<p>Catastrophic Fire Danger Rating Tuesday 29 December</p>"
+  "<h1>Great South West Walk - Cubbys Camping Area (COBBOBOONEE FOREST PARK)</h1>"
+  "<p>Camping Area</p>"
+)
+_pv_closed_parks_page = _pv_page("Great South West Walk - Cubbys Camping Area (COBBOBOONEE FOREST PARK)", _pv_closed_parks_body)
+_pv_closed_parks_gone = check_parksvic.override_notice_gone({"status": 200, "html": _pv_closed_parks_page}, "Cubby's Camp", cubby_note)
+if _pv_closed_parks_gone[0] is not True:
+  bad.append(("parksvic override", "closed parks heading beside the page title kept the closure", _pv_closed_parks_gone))
+if "max_age=None" not in open(os.path.join(root, "scripts", "check_parksvic.py"), encoding="utf-8").read():
+  bad.append(("parksvic override", "manual closure re-check still uses a day-old cached page"))
 
 # NPWS campground closure filed under a park name that is not an NPWS reserve:
 # place it in the reserve that contains the campground point (Doon Goonge).

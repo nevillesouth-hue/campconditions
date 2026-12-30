@@ -874,6 +874,8 @@ finally:
 if [state["slug"] for state in states.enabled()] != ["vic", "nsw", "nt", "qld", "sa", "tas", "wa"]: bad.append(("states", "enable reset"))
 act_sa = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_act_sa.py")], cwd=root)
 if act_sa.returncode != 0: bad.append(("act-sa foundations", "test_act_sa.py failed"))
+weekday_note_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_weekday_note.py")], cwd=root)
+if weekday_note_check.returncode != 0: bad.append(("weekday note", "test_weekday_note.py failed"))
 tas_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_tas.py")], cwd=root)
 digest_kit_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_digest_kit.py")], cwd=root)
 if digest_kit_check.returncode != 0: bad.append(("digest kit", "test_digest_kit.py failed"))
@@ -3266,6 +3268,13 @@ if os.path.isfile(_barokee_path):
     _barokee_html = open(_barokee_path, encoding="utf-8").read()
 if _barokee_html and ("closed right now" in _barokee_html.lower() or "Upcoming closure" not in _barokee_html):
     bad.append(("barokee-campground", "page still closed or missing upcoming note"))
+if _barokee_html:
+    _barokee_quote = "Barokee Campground will be closed from 10am Monday 13 April to 10am Wednesday 30 June 2027 for maintenance."
+    _barokee_note = "(NPWS says Monday, but 13 April 2027 is a Tuesday.)"
+    if _barokee_quote not in _barokee_html:
+        bad.append(("barokee-campground", "official quote changed"))
+    if _barokee_quote + " " + _barokee_note not in _barokee_html and html.escape(_barokee_quote) + " " + html.escape(_barokee_note) not in _barokee_html:
+        bad.append(("barokee-campground", "missing weekday mismatch note after the official quote"))
 if "closure_warnings" not in feed:
     bad.append(("status.json", "closure_warnings missing"))
 else:

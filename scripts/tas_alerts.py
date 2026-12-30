@@ -602,6 +602,21 @@ def apply_alerts(camps, alerts, now=None):
     return counts(camps)
 
 
+def _quoted_headline(headline, camp):
+    """Official headline unchanged, then a weekday note when the printed day is wrong."""
+    text = str(headline or "")
+    try:
+        import weekday_note
+        record = camp.get("closure") or camp.get("upcoming_closure") or {}
+        note = weekday_note.mismatch_note(text, "Parks and Wildlife Service", record)
+    except Exception:
+        note = ""
+    shown = html.escape(text)
+    if note:
+        shown += " " + html.escape(note)
+    return shown
+
+
 def html_block(camp):
     link = f'<a href="{html.escape(ALERTS_URL)}">{html.escape(LINK_TEXT)}</a>'
     bits = []
@@ -616,22 +631,22 @@ def html_block(camp):
         else:
             bits.append(f'<p class="tas-council"><strong>{sentence}</strong></p>')
     elif camp.get("tas_display") == "upcoming":
-        items = "".join(f"<li>{html.escape(row.get('headline') or '')}</li>" for row in camp.get("tas_upcoming") or [])
+        items = "".join(f"<li>{_quoted_headline(row.get('headline') or '', camp)}</li>" for row in camp.get("tas_upcoming") or [])
         when = date_sentence(camp.get("upcoming_closure") or {})
         lead = f"{html.escape(when)}. " if when else ""
         bits.append(
             f'<div class="warn" id="camp-closure"{_notice_attr(camp)}><strong>Upcoming closure.</strong> {lead}<ul>{items}</ul><p>{link}</p></div>'
         )
     elif camp.get("tas_display") == "closed":
-        items = "".join(f"<li>{html.escape(headline)}</li>" for headline in camp.get("tas_closures") or [])
+        items = "".join(f"<li>{_quoted_headline(headline, camp)}</li>" for headline in camp.get("tas_closures") or [])
         when = date_sentence(camp.get("closure") or {})
         lead = f"{html.escape(when)}. " if when else ""
         bits.append(f'<div class="warn" id="camp-closure"{_notice_attr(camp)}><strong>Closed.</strong> {lead}<ul>{items}</ul><p>{link}</p></div>')
         if camp.get("tas_ambers"):
-            extra = "".join(f"<li>{html.escape(headline)}</li>" for headline in camp["tas_ambers"])
+            extra = "".join(f"<li>{_quoted_headline(headline, camp)}</li>" for headline in camp["tas_ambers"])
             bits.append(f'<div class="warn" id="camp-alert"><strong>Alert in this park.</strong><ul>{extra}</ul><p>{link}</p></div>')
     elif camp.get("tas_display") == "amber":
-        items = "".join(f"<li>{html.escape(headline)}</li>" for headline in camp.get("tas_ambers") or [])
+        items = "".join(f"<li>{_quoted_headline(headline, camp)}</li>" for headline in camp.get("tas_ambers") or [])
         bits.append(
             f'<div class="warn" id="camp-alert"><strong>Alert in this park.</strong><ul>{items}</ul><p>{link}</p></div>'
         )

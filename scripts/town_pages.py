@@ -322,13 +322,28 @@ def closure_text(camp, limit=220):
     if camp.get("status") == "closed":
         record = camp.get("closure") or {}
         text = str(record.get("desc") or record.get("reason") or "").strip()
+        try:
+            import weekday_note
+            note = weekday_note.mismatch_note(text, weekday_note.agency_for_camp(camp), record)
+        except Exception:
+            note = ""
+        if note:
+            text = (text + " " + note).strip()
         reopen = str(record.get("reopen") or "")[:10]
         if reopen:
             text = (text + " · Reopens " + reopen).strip(" ·")
         return _clip(text, limit)
     upcoming = camp.get("upcoming_closure") or {}
     if upcoming.get("desc") or upcoming.get("start"):
-        bits = [str(upcoming.get("desc") or "").strip() or "Upcoming closure"]
+        quoted = str(upcoming.get("desc") or "").strip()
+        try:
+            import weekday_note
+            note = weekday_note.mismatch_note(quoted, weekday_note.agency_for_camp(camp), upcoming)
+        except Exception:
+            note = ""
+        if quoted and note:
+            quoted = quoted + " " + note
+        bits = [quoted or "Upcoming closure"]
         if upcoming.get("start"):
             bits.append("Starts " + str(upcoming["start"])[:10])
         if upcoming.get("reopen"):

@@ -14,6 +14,7 @@ import notice_phase
 import seo
 import states as statecfg
 import town_pages
+import weekday_note
 SITE = "https://campconditions.au"
 # Trip Check waitlist switch (config/trip-check.json, shared with functions/_lib/trip-check.js).
 # false: the page is not built, /trip-check/ redirects to /, and nothing links to it.
@@ -273,6 +274,33 @@ def strip_index_name(name):
         return name[match.end():].lstrip()
     return name
 e = lambda s: html.escape(str(s or ""), quote=True)
+def weekday_note_for(quote, camp=None, record=None, agency=None):
+    """Short note after an official quote. Empty on a match, no weekday, or a parse error."""
+    try:
+        return weekday_note.mismatch_note(
+            quote,
+            agency or weekday_note.agency_for_camp(camp),
+            record if record is not None else ((camp or {}).get("closure") or (camp or {}).get("upcoming_closure")),
+        )
+    except Exception:
+        return ""
+def quoted_html(quote, camp=None, record=None, agency=None):
+    """Escaped official quote, then the weekday note. The quote itself is unchanged."""
+    text = str(quote or "")
+    out = e(text)
+    note = weekday_note_for(text, camp, record, agency)
+    if note:
+        out += " " + e(note)
+    return out
+def quoted_text(quote, camp=None, record=None, agency=None):
+    text = str(quote or "")
+    note = weekday_note_for(text, camp, record, agency)
+    return (text + " " + note).strip() if note else text
+def agency_for_sa(camp):
+    try:
+        return weekday_note.agency_for_camp(camp)
+    except Exception:
+        return "Parks SA"
 def feed_date(value):
     """Day month year in Australia/Melbourne. Empty when the feed has no date."""
     raw = str(value or "").strip()
@@ -1574,16 +1602,89 @@ FRESH_JS = r"""<script>
     el.className = "badge " + c.status;
     el.textContent = badgeText(c);
   }
+  function pageStateSlug() {
+    var match = String(location.pathname || "").match(/^\/([a-z]+)\//);
+    return match ? match[1] : "";
+  }
+  function agencyFor(c) {
+    try {
+      var rec = (c && (c.closure || c.upcoming)) || {};
+      var url = String(rec.source_url || "");
+      if ((c && c.source === "qpws") || url.indexOf("parks.qld.gov.au") !== -1) return "QPWS";
+      if ((c && c.source === "npws") || url.indexOf("nationalparks.nsw.gov.au") !== -1) return "NPWS";
+      var slug = pageStateSlug();
+      if (slug === "qld") return "QPWS";
+      if (slug === "nsw") return "NPWS";
+      if (slug === "vic") return "Parks Victoria";
+      if (slug === "sa") return "Parks SA";
+      if (slug === "tas") return "Parks and Wildlife Service";
+      if (slug === "wa") return "Main Roads WA";
+      if (slug === "nt") return "NT Parks";
+      return "the agency";
+    } catch (err) {
+      return "the agency";
+    }
+  }
+  function weekdayNote(quote, record, agency) {
+    try {
+      var text = String(quote || "");
+      if (!text) return "";
+      var wdName = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      var months = {january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12,jan:1,feb:2,mar:3,apr:4,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+      var monthName = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      var re = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tues|thurs|thur|mon|tue|wed|thu|fri|sat|sun)\b\.?,?\s+(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\b(?:\s+(20\d{2}))?/gi;
+      var notes = [], seen = {}, match;
+      var parsed = [];
+      record = record || {};
+      ["start", "reopen", "end", "estimated_end"].forEach(function (key) {
+        var raw = String(record[key] || "").slice(0, 10);
+        var bits = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+        if (bits) parsed.push({ y: +bits[1], m: +bits[2], d: +bits[3] });
+      });
+      var yearHint = 0;
+      var yearMatch = /\b(20\d{2})\b/.exec(text);
+      if (yearMatch) yearHint = +yearMatch[1];
+      while ((match = re.exec(text))) {
+        var wdRaw = String(match[1] || "").toLowerCase();
+        var quotedIndex = wdRaw.indexOf("sun") === 0 ? 0 : wdRaw.indexOf("mon") === 0 ? 1 : wdRaw.indexOf("tue") === 0 ? 2 : wdRaw.indexOf("wed") === 0 ? 3 : wdRaw.indexOf("thu") === 0 ? 4 : wdRaw.indexOf("fri") === 0 ? 5 : wdRaw.indexOf("sat") === 0 ? 6 : -1;
+        var day = +match[2];
+        var month = months[String(match[3] || "").toLowerCase()];
+        var year = match[4] ? +match[4] : 0;
+        if (quotedIndex < 0 || !month || !day) continue;
+        var resolved = null;
+        for (var i = 0; i < parsed.length; i++) {
+          if (parsed[i].d === day && parsed[i].m === month) { resolved = parsed[i]; break; }
+        }
+        if (!resolved && year) resolved = { y: year, m: month, d: day };
+        if (!resolved && yearHint) resolved = { y: yearHint, m: month, d: day };
+        if (!resolved) continue;
+        var actual = new Date(Date.UTC(resolved.y, resolved.m - 1, resolved.d)).getUTCDay();
+        if (actual === quotedIndex) continue;
+        var key = quotedIndex + "|" + resolved.y + "-" + resolved.m + "-" + resolved.d;
+        if (seen[key]) continue;
+        seen[key] = true;
+        notes.push("(" + (agency || "the agency") + " says " + wdName[quotedIndex] + ", but " + resolved.d + " " + monthName[resolved.m] + " " + resolved.y + " is a " + wdName[actual] + ".)");
+      }
+      return notes.join(" ");
+    } catch (err) {
+      return "";
+    }
+  }
+  function withWeekdayNote(quote, c, record) {
+    var text = String(quote || "");
+    var note = weekdayNote(text, record || (c && (c.closure || c.upcoming)) || {}, agencyFor(c));
+    return note ? text + " " + note : text;
+  }
   function listNote(c) {
     if (c.source === "osm") {
-      if (c.status === "closed" && c.closure && c.closure.desc) return c.closure.desc;
+      if (c.status === "closed" && c.closure && c.closure.desc) return withWeekdayNote(c.closure.desc, c, c.closure);
       if (c.category === "Showground") return "Call first";
       if (c.category === PV) return "__BOOK_NOTE__";
       if (c.category === "Pub stay") return "Pub stay — check with the pub";
       return "Conditions: check with operator";
     }
     var desc = c.closure && c.closure.desc ? c.closure.desc : "";
-    if (desc) return desc;
+    if (desc) return withWeekdayNote(desc, c, c.closure);
     if (c.upcoming && (c.upcoming.desc || c.upcoming.start)) return "Upcoming closure";
     if (c.nearby && c.nearby.length) return c.nearby.length + " road closures nearby";
     return "";
@@ -1654,10 +1755,10 @@ FRESH_JS = r"""<script>
         var upWhen = "";
         if (upOsm.start) upWhen += (upOsm.weekly ? " · Next closed " : " · Starts ") + esc(spokenDay(upOsm.start, upOsm.start_time));
         upWhen += npwsUntil(upOsm);
-        return '<div class="warn"><strong>Upcoming closure:</strong> ' + esc(upOsm.desc) + upWhen + ' <span class="muted">Official NPWS wording.</span> <a href="' + esc(upOsm.source_url) + '">NPWS alert</a></div>';
+        return '<div class="warn"><strong>Upcoming closure:</strong> ' + esc(withWeekdayNote(upOsm.desc, c, upOsm)) + upWhen + ' <span class="muted">Official NPWS wording.</span> <a href="' + esc(upOsm.source_url) + '">NPWS alert</a></div>';
       }
       if (!ov || !ov.desc || !ov.source_url) return null;
-      return '<div class="warn"><strong>Closed:</strong> ' + esc(ov.desc) + ' <a href="' + esc(ov.source_url) + '">' + esc(ov.source_url) + "</a></div>";
+      return '<div class="warn"><strong>Closed:</strong> ' + esc(withWeekdayNote(ov.desc, c, ov)) + ' <a href="' + esc(ov.source_url) + '">' + esc(ov.source_url) + "</a></div>";
     }
     if (c.source === "npws") {
       var npwsUp = !c.closure && c.upcoming;
@@ -1667,7 +1768,7 @@ FRESH_JS = r"""<script>
       if (npwsUp && npwsBlock.start) npwsWhen += (npwsBlock.weekly ? " · Next closed " : " · Starts ") + esc(spokenDay(npwsBlock.start, npwsBlock.start_time));
       npwsWhen += npwsUntil(npwsBlock);
       var npwsLink = npwsBlock.source_url ? ' <a href="' + esc(npwsBlock.source_url) + '">NPWS alert</a>' : "";
-      return '<div class="warn"><strong>' + (npwsUp ? "Upcoming closure:" : "Closed:") + "</strong> " + esc(npwsBlock.desc) + npwsWhen + ' <span class="muted">Official NPWS wording.</span>' + npwsLink + "</div>";
+      return '<div class="warn"><strong>' + (npwsUp ? "Upcoming closure:" : "Closed:") + "</strong> " + esc(withWeekdayNote(npwsBlock.desc, c, npwsBlock)) + npwsWhen + ' <span class="muted">Official NPWS wording.</span>' + npwsLink + "</div>";
     }
     var parts = [];
     var cl = c.closure || null;
@@ -1678,14 +1779,14 @@ FRESH_JS = r"""<script>
     } else if (cl) {
       var label = cl.desc || cl.reason || "Full closure";
       var reopen = cl.reopen ? " · Reopens " + esc(spokenDay(cl.reopen, cl.reopen_time)) : " ";
-      parts.push('<div class="warn"><strong>Closed:</strong> ' + esc(label) + reopen + "</div>");
+      parts.push('<div class="warn"><strong>Closed:</strong> ' + esc(withWeekdayNote(label, c, cl)) + reopen + "</div>");
       if (cl.outdated) parts.push('<div class="warn"><strong>This closure record may be outdated.</strong> The listed reopening date (' + esc(spokenDay(cl.reopen || "", cl.reopen_time)) + ') has passed. Check <a href="__COC__">__CONDITIONS_NAME__</a> or call __PHONE__ before you go.</div>');
     } else if (up) {
       var upLabel = up.desc || up.reason || "Closure";
       var when = "";
       if (up.start) when += " · Starts " + esc(spokenDay(up.start, up.start_time));
       if (up.reopen) when += " · Reopens " + esc(spokenDay(up.reopen, up.reopen_time));
-      parts.push('<div class="warn"><strong>Upcoming closure:</strong> ' + esc(upLabel) + when + "</div>");
+      parts.push('<div class="warn"><strong>Upcoming closure:</strong> ' + esc(withWeekdayNote(upLabel, c, up)) + when + "</div>");
     }
     var nearby = c.nearby || [];
     if (nearby.length) {
@@ -3451,26 +3552,26 @@ def list_note(c):
     if c.get("source") == "nt":
         return c.get("status_label") or ""
     if c.get("source") == "tas":
-        return c.get("tas_list_note") or ""
+        return quoted_text(c.get("tas_list_note") or "", c, c.get("closure") or c.get("upcoming_closure"), "Parks and Wildlife Service")
     if c.get("source") == "wa":
         import wa_inventory
         return wa_inventory.list_note(c)
     if c.get("source") == "osm":
         if c.get("status") == "closed" and (c.get("closure") or {}).get("desc"):
-            return c["closure"]["desc"]
+            return quoted_text(c["closure"]["desc"], c, c.get("closure"))
         if c.get("alerts"):
-            return c["alerts"][0].get("heading") or ""
+            return quoted_text(c["alerts"][0].get("heading") or "", c, c.get("closure") or c.get("upcoming_closure"))
         if c.get("category") == "Showground": return "Call first"
         if c.get("category") == PV_LABEL: return LABELS.get("book_ahead_note") or ""
         if c.get("category") == "Pub stay": return "Pub stay — check with the pub"
         return "Conditions: check with operator"
     desc = (c.get("closure") or {}).get("desc") or ""
-    if desc: return desc
+    if desc: return quoted_text(desc, c, c.get("closure"))
     upcoming = c.get("upcoming_closure") or {}
     if upcoming.get("desc") or upcoming.get("start"):
         return "Upcoming closure"
     if c.get("alerts"):
-        return c["alerts"][0].get("heading") or ""
+        return quoted_text(c["alerts"][0].get("heading") or "", c, c.get("upcoming_closure"))
     if c["nearby_closures"]: return f"{len(c['nearby_closures'])} road closures nearby"
     return ""
 FIRE_HEAD = '<h2 class="fire-head" style="font-size:.95rem;line-height:1.25;margin:.45rem 0 0">Fire Ratings</h2>'
@@ -3597,7 +3698,12 @@ def official_npws_closure(desc, url, published, start=None, reopen=None, upcomin
         extra += " · NPWS estimated end date " + e(spoken_day(record["estimated_end"]))
     if agency == "QPWS":
         dated += " Times are Queensland time (AEST)." if (start_time or reopen_time) else ""
-    return f'<div class="warn"><strong>{label}:</strong> {e(desc)}{extra} <span class="muted">Official {agency} wording.{dated}</span>{link}</div>'
+    rec = dict(record)
+    if start and not rec.get("start"):
+        rec["start"] = start
+    if reopen and not rec.get("reopen"):
+        rec["reopen"] = reopen
+    return f'<div class="warn"><strong>{label}:</strong> {quoted_html(desc, record=rec, agency=agency)}{extra} <span class="muted">Official {agency} wording.{dated}</span>{link}</div>'
 def _agency(c):
     """NPWS or QPWS: the parks agency whose alerts this camp's state uses."""
     return "QPWS" if (c.get("state_slug") or SLUG) == "qld" else "NPWS"
@@ -3617,7 +3723,8 @@ def alert_notes_html(c):
         seen.add(key)
         when = feed_date(alert.get("published"))
         dated = f" ({e(when)})" if when else ""
-        rows.append((f'<a href="{e(url)}">{e(heading)}</a>' if url.startswith("https://") else e(heading)) + dated)
+        shown = quoted_html(heading, c, c.get("closure") or c.get("upcoming_closure"))
+        rows.append((f'<a href="{e(url)}">{shown}</a>' if url.startswith("https://") else shown) + dated)
     if not rows:
         return ""
     agency = _agency(c)
@@ -4092,7 +4199,7 @@ def emit_state(state, camps, include_home):
         cl = c.get("closure"); parts = []
         osm = c.get("source") == "osm"
         if cl:
-            parts.append(f'<div class="warn"><strong>Closed:</strong> {e(cl["desc"] or cl["reason"] or "Full closure")} {("· Reopens "+e(spoken_day(cl["reopen"], cl.get("reopen_time")))) if cl.get("reopen") else ""}</div>')
+            parts.append(f'<div class="warn"><strong>Closed:</strong> {quoted_html(cl["desc"] or cl["reason"] or "Full closure", c, cl)} {("· Reopens "+e(spoken_day(cl["reopen"], cl.get("reopen_time")))) if cl.get("reopen") else ""}</div>')
             if cl.get("outdated"): parts.append(COPY["outdated_html"].format(date=e(spoken_day(cl.get("reopen"), cl.get("reopen_time")))))
         else:
             upcoming = c.get("upcoming_closure") or None
@@ -4103,7 +4210,7 @@ def emit_state(state, camps, include_home):
                     when += " · Starts " + e(spoken_day(upcoming["start"], upcoming.get("start_time")))
                 if upcoming.get("reopen"):
                     when += " · Reopens " + e(spoken_day(upcoming["reopen"], upcoming.get("reopen_time")))
-                parts.append(f'<div class="warn"><strong>Upcoming closure:</strong> {e(label)}{when}</div>')
+                parts.append(f'<div class="warn"><strong>Upcoming closure:</strong> {quoted_html(label, c, upcoming)}{when}</div>')
         if c["nearby_closures"]: parts.append("<h2>Road and track closures within 5 km</h2><ul>" + "".join(f'<li>{e(x["type"])}{": "+e(x["name"]) if x["name"] else ""}{" — "+e(x["reason"]) if x["reason"] else ""}{" · reopens "+e(x["reopens"]) if x.get("reopens") else ""}</li>' for x in c["nearby_closures"]) + "</ul>")
         info_bits = []
         for heading, raw in (("About", c["about"]), ("Camping", c["camping"]), ("Caravans and campervans", c["caravans"]), ("Getting there", c["access"])):
@@ -4122,7 +4229,7 @@ def emit_state(state, camps, include_home):
                 else:
                     reopen = str((cl or {}).get("reopen") or "")[:10]
                     when = f" · Reopens {e(reopen)}" if reopen else ""
-                    block = f'<div class="warn"><strong>Closed:</strong> {e(wording)}{when} <a href="{e(source_url)}">{e(source_url)}</a></div>'
+                    block = f'<div class="warn"><strong>Closed:</strong> {quoted_html(wording, c, cl)}{when} <a href="{e(source_url)}">{e(source_url)}</a></div>'
                 condition = closure_div(c, block) + condition
             elif upcoming and ((c.get("state_slug") == "nsw" and str(upcoming.get("source_url") or "").startswith("https://www.nationalparks.nsw.gov.au/"))
                                or (c.get("state_slug") == "qld" and str(upcoming.get("source_url") or "").startswith("https://parks.qld.gov.au/"))):
@@ -4148,7 +4255,7 @@ def emit_state(state, camps, include_home):
                 if url.startswith("https://"):
                     block = official_npws_closure(wording, url, cl.get("source_published"), cl.get("start"), cl.get("reopen"), start_time=cl.get("start_time"), reopen_time=cl.get("reopen_time"), record=cl, agency=agency)
                 else:
-                    block = f'<div class="warn"><strong>Closed:</strong> {e(wording)}</div>'
+                    block = f'<div class="warn"><strong>Closed:</strong> {quoted_html(wording, c, cl)}</div>'
                 bits.append(closure_div(c, block))
             elif upcoming and (upcoming.get("desc") or upcoming.get("start")):
                 block = official_npws_closure(upcoming.get("desc") or "", upcoming.get("source_url") or "", upcoming.get("source_published"), upcoming.get("start"), upcoming.get("reopen"), upcoming=True, start_time=upcoming.get("start_time"), reopen_time=upcoming.get("reopen_time"), record=upcoming, agency=agency)
@@ -4214,7 +4321,7 @@ def emit_state(state, camps, include_home):
                 src = (f'<a href="{e(mc.get("source_url"))}" target="_blank" rel="noopener noreferrer">{e(mc.get("source_name"))}</a>')
                 bits = [closure_div(c, f'<strong>Closed until {e(mc.get("until_label"))}</strong> (source: {src}, checked {e(mc.get("checked"))})', box)]
             else:
-                bits = [closure_div(c, f'<strong>{e(label)}.</strong> {e(summary)}{link}', box)]
+                bits = [closure_div(c, f'<strong>{e(label)}.</strong> {quoted_html(summary, c, c.get("closure") or c.get("upcoming_closure"), agency_for_sa(c))}{link}', box)]
             if c.get("needs_review"):
                 bits.append('<p class="warn"><strong>Needs a check.</strong> This camp was not confirmed by the spot-check.</p>')
             if c.get("managed_by"):
@@ -4928,7 +5035,7 @@ def weekend_page():
                 src = str(rec.get("source_url") or "")
                 link = f' <a href="{e(src)}">Official source</a>' if src.startswith("https://") else ""
                 lis.append(f'<li><a href="{camp_url(c)}">{e(c.get("page_name") or c["name"])}</a> {status}'
-                           f'{"<br>" + e(wording) if wording else ""}<br><span class="muted">{e(" · ".join(dates))}</span>{note}{link}</li>')
+                           f'{"<br>" + quoted_html(wording, c, rec) if wording else ""}<br><span class="muted">{e(" · ".join(dates))}</span>{note}{link}</li>')
                 items.append(c)
             head = f'<a href="/{SLUG}/{key}/">{e(name)}</a>' if key else e(name)
             parts.append(f'<h3>{head}</h3><ul class="closure-list weekend-list">{"".join(lis)}</ul>')

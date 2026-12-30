@@ -714,6 +714,15 @@ NOTICE_NOT_CLOSURE_RE = re.compile(
     re.I,
 )
 OPEN_INTRO_RE = re.compile(r"what'?s\s+open|\bre-?opened\b|\bre-?opening\b|\bnow\s+open\b|\bhas\s+opened\b", re.I)
+# Parks Victoria place pages always include these quick-reference labels in the
+# HTML, even when the camp is not closed. They are template chrome, not a notice.
+TEMPLATE_LABEL_RE = re.compile(
+    r"^(?:this area is closed|this area has reported issues|this area has additional visitor advice)\b",
+    re.I,
+)
+GENERIC_CLOSURES_INFO_RE = re.compile(r"changed conditions and closures information", re.I)
+STALE_CHECK_DAYS = 14
+MAYBE_ENDED_NOTE = "This closure may have ended; check with Parks Victoria before you go."
 MIN_PAGE_CHARS = 5000
 
 
@@ -812,7 +821,24 @@ def _names_camp(keys, text):
     return any(_phrase_in(key, text) for key in keys)
 
 
+def _template_label(line):
+    """True for Parks Victoria template chrome that is not a camp closure notice."""
+    text = (line or "").strip()
+    if not text:
+        return False
+    if TEMPLATE_LABEL_RE.search(text):
+        return True
+    # The Need to know blurb mentions closures on every place page.
+    if GENERIC_CLOSURES_INFO_RE.search(text) and not re.search(
+        r"\b(?:camp(?:ground|ing area)?|campsite)\b.{0,60}\bclosed\b", text, re.I
+    ):
+        return True
+    return False
+
+
 def _closure_line(line):
+    if _template_label(line):
+        return False
     return bool(NOTICE_CLOSE_RE.search(line)) and not NOTICE_NOT_CLOSURE_RE.search(line) and not OPEN_INTRO_RE.search(line)
 
 
@@ -867,6 +893,41 @@ def override_notice_gone(page_row, camp_name, wording):
     if evidence:
         return False, evidence
     return True, "notice not on the page"
+
+
+def checked_age_days(checked, today):
+    """Days from a YYYY-MM-DD checked date to today, or None if either date is missing."""
+    try:
+        start = datetime.strptime(str(checked or "")[:10], "%Y-%m-%d").date()
+        end = datetime.strptime(str(today or "")[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return None
+    return (end - start).days
+
+
+def review_manual_closure(page_row, camp_name, wording, checked_date, today):
+    """Re-read a Parks Victoria manual closure.
+
+    A successfully read page with no camp-specific notice clears the closure
+    and moves the checked date to today. A failed or unreadable page keeps the
+    last state. When that last checked date is older than 14 days, stale is True.
+    """
+    today = str(today or "")[:10]
+    gone, reason = override_notice_gone(page_row, camp_name, wording)
+    read_ok = False
+    if isinstance(page_row, dict) and not page_row.get("error"):
+        read_ok = page_read_problem(page_row.get("status"), page_row.get("html") or "") == ""
+    age = checked_age_days(checked_date, today)
+    stale = (not read_ok) and age is not None and age > STALE_CHECK_DAYS
+    return {
+        "keep": not gone,
+        "gone": gone,
+        "read_ok": read_ok,
+        "checked": today if read_ok else (str(checked_date or "")[:10] or None),
+        "reason": reason,
+        "stale": stale,
+        "note": MAYBE_ENDED_NOTE if gone else "",
+    }
 
 
 _OVERRIDE_PAGES = {}

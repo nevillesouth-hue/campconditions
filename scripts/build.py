@@ -47,6 +47,8 @@ ALERTS_UPDATED = {}
 # Per-record problems found while loading data (see scripts/quarantine.py). One bad
 # record is logged and handled here instead of failing the whole build.
 QUARANTINE = []
+# Parks Victoria manual closures cleared or left unread, filled by apply_closed_override.
+CLOSURE_NOTICE_WARNINGS = []
 ALERTS_STALE_DAYS = 2
 # Filled while each state is emitted. Sitemap and llms.txt read it afterwards.
 TOWN_PAGES = []
@@ -655,14 +657,46 @@ def apply_closed_override(camp, row):
     if not check_parksvic.wording_closes_camp(wording, camp.get("name") or ""):
         print(f"Closure override is not this campground: {camp.get('name')}")
         return False
+    checked = override.get("checked_date")
     if "parks.vic.gov.au" in source_url.lower():
         # Parks Victoria took the notice down: clear the closure only when the
-        # page was read successfully and shows no closure for this camp.
-        gone, why = check_parksvic.override_notice_gone(
-            check_parksvic.override_page(source_url, NOW), camp.get("name") or "", wording)
-        if gone:
+        # page was read successfully and shows no camp-specific closure.
+        # Generic template labels such as "This area is closed" do not count.
+        review = check_parksvic.review_manual_closure(
+            check_parksvic.override_page(source_url, NOW),
+            camp.get("name") or "",
+            wording,
+            checked,
+            today,
+        )
+        if review.get("read_ok") and review.get("checked"):
+            checked = review["checked"]
+        if review.get("gone"):
             print(f"Closure override cleared, notice gone from Parks Victoria: {camp.get('name')} ({source_url})")
+            camp["status"] = "check"
+            camp["closure"] = None
+            camp["condition_note"] = review.get("note") or check_parksvic.MAYBE_ENDED_NOTE
+            CLOSURE_NOTICE_WARNINGS.append({
+                "kind": "parksvic_notice_gone",
+                "state": camp.get("state_slug") or SLUG or "vic",
+                "name": camp.get("name") or "",
+                "slug": camp.get("slug") or "",
+                "checked": checked,
+                "source_url": source_url,
+                "reason": review.get("reason") or "notice not on the page",
+            })
             return False
+        print(f"Closure override kept: {camp.get('name')} ({review.get('reason')})")
+        if review.get("stale"):
+            CLOSURE_NOTICE_WARNINGS.append({
+                "kind": "parksvic_check_stale",
+                "state": camp.get("state_slug") or SLUG or "vic",
+                "name": camp.get("name") or "",
+                "slug": camp.get("slug") or "",
+                "checked": override.get("checked_date"),
+                "source_url": source_url,
+                "reason": review.get("reason") or "page not read",
+            })
     camp["status"] = "closed"
     camp["closure"] = {
         "status": LABELS.get("closure_status") or "",
@@ -672,7 +706,7 @@ def apply_closed_override(camp, row):
         "reopen": end or None,
         "outdated": False,
         "source_url": source_url,
-        "checked": override.get("checked_date"),
+        "checked": checked,
     }
     return True
 def load_osm(seen):
@@ -1193,10 +1227,12 @@ def closure_guard(rows, now=None):
                     "text": text[:180],
                 })
                 break
+    for extra in CLOSURE_NOTICE_WARNINGS:
+        warnings.append(extra)
     for row in warnings:
         print("WARN closure guard: %s %s %s %s %s" % (
             row.get("kind"), row.get("state"), row.get("name"), row.get("slug"),
-            row.get("start") or row.get("expected_finish") or ""))
+            row.get("start") or row.get("expected_finish") or row.get("checked") or ""))
     if not warnings:
         print("Closure guard: no warnings")
     else:

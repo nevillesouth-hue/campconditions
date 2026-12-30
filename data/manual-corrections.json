@@ -15819,14 +15819,10 @@
   "website": "https://www.parks.vic.gov.au/places-to-see/sites/o'toole-flat-camping-area",
   "access_notes": "Eildon-Jamieson Road only; 4WD with small set-ups recommended, not long or towing vehicles",
   "needs_review": true,
-  "source_note": "Parks Victoria O'Toole Flat Camping Area page, checked 26 Nov 2026: Gap Track and O'Toole Flat are closed during bridge construction works, expected to be finished by mid-December. Earlier 19 Oct note that the site had re-opened is superseded by this closure.",
+  "source_note": "Parks Victoria O'Toole Flat Camping Area page, checked 30 Dec 2026: the Gap Track and O'Toole Flat bridge-works notice is no longer on the camp page, the Lake Eildon National Park page, or the Parks Victoria changes of conditions listing. The camp page still shows a 'This area is closed' badge, and the only current change-of-conditions items are Pinnacle Track Foot Bridge Closed and Lake Eildon camping facility updates. This closure may have ended. Parks Victoria expected the works to finish by mid-December; check with Parks Victoria before you go. Source: https://www.parks.vic.gov.au/places-to-see/sites/o'toole-flat-camping-area",
+  "condition_note": "This closure may have ended. Parks Victoria expected the works to finish by mid-December; check with Parks Victoria before you go.",
   "description": "O'Toole Flat: small camping area in Lake Eildon National Park for self-sufficient visitors, reached from Eildon-Jamieson Road. Best for 4WDs with small set-ups. No dogs or generators; fireplaces are temporarily removed, so no wood fires.",
-  "checked_date": "2026-11-26",
-  "closed_override": {
-   "source_url": "https://www.parks.vic.gov.au/places-to-see/sites/o'toole-flat-camping-area",
-   "wording": "Construction of a replacement bridge on Gap Track over O’Toole Creek began in mid-October and is expected to be finished by mid-December. During this time, the section of Gap Track, between Pinnacle Track and Eildon-Jameson Road, is closed. The O’Toole Flat Camping Area accessed by this section of Gap Track is also closed.",
-   "checked_date": "2026-11-26"
-  }
+  "checked_date": "2026-12-30"
  },
  "n2852358828": {
   "fee_type": "free",

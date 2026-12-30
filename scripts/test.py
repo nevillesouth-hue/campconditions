@@ -2406,6 +2406,38 @@ if check_parksvic.override_notice_gone({"status": 200, "html": _pv_page("Camping
   bad.append(("parksvic override", "track closure list cleared"))
 if "override_notice_gone" not in build_src or "Closure override cleared, notice gone from Parks Victoria" not in build_src:
   bad.append(("parksvic override", "build does not re-check override pages"))
+if "review_manual_closure" not in build_src or "parksvic_notice_gone" not in build_src or "parksvic_check_stale" not in build_src:
+  bad.append(("parksvic override", "build does not apply the stale-notice guard"))
+# Generic Parks Victoria template labels are not a camp closure notice.
+_pv_template_body = (
+  "<h1>Great South West Walk - Cubbys Camping Area (COBBOBOONEE FOREST PARK)</h1>"
+  "<p>This area is closed</p>"
+  "<p>This area has reported issues</p>"
+  "<p>This area has additional visitor advice</p>"
+  "<p>Before you go, take a look at our safety tips and check our changed conditions and closures information for a great visit.</p>"
+)
+_pv_template_page = _pv_page("Great South West Walk - Cubbys Camping Area (COBBOBOONEE FOREST PARK)", _pv_template_body)
+_pv_template_gone = check_parksvic.override_notice_gone({"status": 200, "html": _pv_template_page}, "Cubby's Camp", cubby_note)
+if _pv_template_gone[0] is not True:
+  bad.append(("parksvic override", "template label kept the closure", _pv_template_gone))
+_pv_review_gone = check_parksvic.review_manual_closure(
+  {"status": 200, "html": _pv_template_page}, "Cubby's Camp", cubby_note, "2026-11-26", "2026-12-31")
+if not _pv_review_gone.get("gone") or _pv_review_gone.get("keep") or _pv_review_gone.get("checked") != "2026-12-31":
+  bad.append(("parksvic override", "gone notice did not move to check", _pv_review_gone))
+if "may have ended" not in str(_pv_review_gone.get("note") or "") or "check with Parks Victoria" not in str(_pv_review_gone.get("note") or ""):
+  bad.append(("parksvic override", "gone notice missing check wording", _pv_review_gone))
+_pv_review_stale = check_parksvic.review_manual_closure(
+  {"status": None, "error": "timed out", "html": ""}, "Cubby's Camp", cubby_note, "2026-11-26", "2026-12-31")
+if _pv_review_stale.get("keep") is not True or _pv_review_stale.get("gone") or not _pv_review_stale.get("stale") or _pv_review_stale.get("checked") != "2026-11-26":
+  bad.append(("parksvic override", "failed fetch did not keep a stale closure", _pv_review_stale))
+_pv_review_recent = check_parksvic.review_manual_closure(
+  {"status": 403, "error": "403", "html": ""}, "Cubby's Camp", cubby_note, "2026-12-20", "2026-12-31")
+if _pv_review_recent.get("keep") is not True or _pv_review_recent.get("stale") or _pv_review_recent.get("checked") != "2026-12-20":
+  bad.append(("parksvic override", "recent failed fetch flagged stale", _pv_review_recent))
+_pv_review_kept = check_parksvic.review_manual_closure(
+  {"status": 200, "html": _pv_closed_page}, "Kiata Campground", _pv_kiata_wording, "2026-10-26", "2026-12-31")
+if _pv_review_kept.get("keep") is not True or _pv_review_kept.get("gone") or _pv_review_kept.get("checked") != "2026-12-31":
+  bad.append(("parksvic override", "successful read did not refresh checked date", _pv_review_kept))
 
 # NPWS campground closure filed under a park name that is not an NPWS reserve:
 # place it in the reserve that contains the campground point (Doon Goonge).
@@ -3203,6 +3235,20 @@ if "This closure may have ended. Parks Victoria expected the works to finish by 
     bad.append(("o-tooles-flat", "missing unclear wording"))
 if "closed right now" in _otoole_html.lower():
     bad.append(("o-tooles-flat", "still says closed right now"))
+_cubby_feed = next((c for c in feed["camps"] if c.get("slug") == "cubby-s-camp"), None)
+if not _cubby_feed or _cubby_feed.get("status") != "check" or _cubby_feed.get("closure"):
+    bad.append(("status.json", "cubby-s-camp still closed", (_cubby_feed or {}).get("status")))
+_cubby_html = ""
+_cubby_path = os.path.join(D, "vic", "camp", "cubby-s-camp", "index.html")
+if os.path.isfile(_cubby_path):
+    _cubby_html = open(_cubby_path, encoding="utf-8").read()
+if "This closure may have ended" not in _cubby_html or "check with Parks Victoria before you go." not in _cubby_html:
+    bad.append(("status.json", "cubby-s-camp missing unclear wording"))
+if "closed right now" in _cubby_html.lower():
+    bad.append(("status.json", "cubby-s-camp still says closed right now"))
+_cubby_warn = [w for w in (feed.get("closure_warnings") or []) if w.get("slug") == "cubby-s-camp"]
+if not any(w.get("kind") == "parksvic_notice_gone" for w in _cubby_warn):
+    bad.append(("status.json", "cubby-s-camp missing notice-gone warning", _cubby_warn))
 _barokee_html = ""
 _barokee_path = os.path.join(D, "nsw", "camp", "barokee-campground", "index.html")
 if os.path.isfile(_barokee_path):

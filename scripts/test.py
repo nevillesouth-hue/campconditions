@@ -1419,8 +1419,11 @@ for _key, _name in (
     bad.append(("corrections", "no rating", _key))
   if not (_row.get("closed_override") or {}).get("wording"):
     bad.append(("corrections", "missing closure", _key))
-if not (corrections.get("n3900592581") or {}).get("closed_override"):
-  bad.append(("corrections", "otoole override"))
+_otoole_corr = corrections.get("n3900592581") or {}
+if _otoole_corr.get("closed_override"):
+  bad.append(("corrections", "otoole still has a closed override"))
+if "This closure may have ended" not in str(_otoole_corr.get("condition_note") or ""):
+  bad.append(("corrections", "otoole unclear wording"))
 if not (corrections.get("n1490233468") or {}).get("closed_override"):
   bad.append(("corrections", "fortress override"))
 import facts
@@ -1523,9 +1526,15 @@ _barokee = _dated_item("Cathedral Rock National Park",
     "&lt;strong&gt;Closed areas: Barokee Campground Closed Due to Maintenance&lt;/strong&gt;&lt;br/&gt;"
     "Barokee Campground will be closed from 10am Monday 13 April to 10am Wednesday 30 June 2027 for maintenance.")
 _barokee_hit = nswcond.closure_for(_reserve("Cathedral Rock National Park", "NP"), "Barokee campground", _barokee, _when)
-# 13 April 2026 is a Monday, so the printed weekday puts the start in 2026: closed now.
-if not _barokee_hit or _barokee_hit.get("kind") != "current" or _barokee_hit.get("start") != "2026-04-13" or _barokee_hit.get("reopen") != "2027-06-30":
-    bad.append(("alerts", "barokee weekday year " + str(_barokee_hit)))
+# The end date prints 2027, so the yearless start stays 13 April 2027 and is upcoming.
+# A weekday does not pull that start back to Monday 13 April 2026.
+if not _barokee_hit or _barokee_hit.get("kind") != "upcoming" or _barokee_hit.get("start") != "2027-04-13" or _barokee_hit.get("reopen") != "2027-06-30":
+    bad.append(("alerts", "barokee future start " + str(_barokee_hit)))
+_barokee_now = nswcond.closure_timing(
+    "Barokee Campground will be closed from 10am Monday 13 April to 10am Wednesday 30 June 2027 for maintenance.",
+    __import__("datetime").datetime(2026, 12, 30, 8, 0, tzinfo=facts.MELBOURNE))
+if _barokee_now.get("kind") != "upcoming" or _barokee_now.get("start") != "2027-04-13":
+    bad.append(("alerts", "barokee december " + str(_barokee_now)))
 for _tok, _yr, _want in (("Monday 13 April", 2027, 2026), ("Saturday 7 November", 2026, 2026), ("Friday 1 January", 2026, 2027), ("13 April", 2027, 2027)):
     if nswcond._weekday_year(nswcond._date_tokens(_tok)[0], _yr) != _want: bad.append(("alerts", "weekday year " + _tok))
 # The NPWS alerts API (the JSON the NPWS alerts pages load), in its own shape.
@@ -3177,6 +3186,34 @@ for camp in feed["camps"]:
     upcoming = camp.get("upcoming_closure") or None
     closure = camp.get("closure") or {}
     if upcoming and camp.get("status") == "closed": bad.append((camp.get("slug"), "future closure still closed"))
+    if upcoming and upcoming.get("upcoming") is not True: bad.append((camp.get("slug"), "upcoming flag missing"))
+_barokee_feed = next((c for c in feed["camps"] if c.get("slug") == "barokee-campground"), None)
+if _barokee_feed:
+    _barokee_up = _barokee_feed.get("upcoming_closure") or {}
+    if _barokee_feed.get("status") == "closed" or _barokee_feed.get("closure") or _barokee_up.get("upcoming") is not True or _barokee_up.get("start") != "2027-04-13":
+        bad.append(("barokee-campground", _barokee_feed.get("status"), _barokee_up.get("start"), _barokee_feed.get("closure")))
+_otoole_feed = next((c for c in feed["camps"] if c.get("slug") == "o-tooles-flat"), None)
+if not _otoole_feed or _otoole_feed.get("status") == "closed" or _otoole_feed.get("closure"):
+    bad.append(("o-tooles-flat", "still closed", (_otoole_feed or {}).get("status")))
+_otoole_html = ""
+_otoole_path = os.path.join(D, "vic", "camp", "o-tooles-flat", "index.html")
+if os.path.isfile(_otoole_path):
+    _otoole_html = open(_otoole_path, encoding="utf-8").read()
+if "This closure may have ended. Parks Victoria expected the works to finish by mid-December; check with Parks Victoria before you go." not in _otoole_html:
+    bad.append(("o-tooles-flat", "missing unclear wording"))
+if "closed right now" in _otoole_html.lower():
+    bad.append(("o-tooles-flat", "still says closed right now"))
+_barokee_html = ""
+_barokee_path = os.path.join(D, "nsw", "camp", "barokee-campground", "index.html")
+if os.path.isfile(_barokee_path):
+    _barokee_html = open(_barokee_path, encoding="utf-8").read()
+if _barokee_html and ("closed right now" in _barokee_html.lower() or "Upcoming closure" not in _barokee_html):
+    bad.append(("barokee-campground", "page still closed or missing upcoming note"))
+if "closure_warnings" not in feed:
+    bad.append(("status.json", "closure_warnings missing"))
+else:
+    for _warn in feed.get("closure_warnings") or []:
+        warnings.append(("closure guard", _warn.get("kind"), _warn.get("state"), _warn.get("slug"), _warn.get("start") or _warn.get("expected_finish")))
     for record in (upcoming, closure):
         if not record: continue
         for key in ("start", "reopen"):

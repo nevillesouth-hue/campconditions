@@ -742,10 +742,12 @@ def closure_timing(text, now=None):
     first open day. A "to <day>" end is inclusive, so reopen is the next
     day; an "until <time> <day>" end reopens that day at that time. A start later than now is upcoming. An end
     that has passed is expired and must not be shown as closed. When the
-    end date carries the only year, the start uses that year, unless a
-    printed weekday only fits the year before or after (13 April is a
-    Monday in 2026, not 2027). A weekday that fits no nearby year leaves
-    the window ambiguous; one that is not clearly finished is upcoming.
+    end date carries the only year, the start uses that year. A printed
+    weekday does not pull that start into another year: "Monday 13 April
+    to Wednesday 30 June 2027" stays April 2027, even though 13 April 2027
+    is a Tuesday. A weekday still picks the year when neither date prints
+    one. A weekday that fits no nearby year leaves the window ambiguous;
+    one that is not clearly finished is upcoming.
     """
     now = now or dt.datetime.now(facts.MELBOURNE)
     if now.tzinfo is None:
@@ -797,10 +799,13 @@ def closure_timing(text, now=None):
             end_year = start_tok["year"]
     if end_tok and not end_tok.get("year") and start_tok is None:
         end_year = now.year
-    # A weekday printed with a yearless date picks the year: "Monday 13 April
-    # to Wednesday 30 June 2027" is 13 April 2026, the nearest Monday 13 April.
-    start_year = _weekday_year(start_tok, start_year)
-    end_year = _weekday_year(end_tok, end_year)
+    # A printed year on the end of the range is the clear date. Do not let a
+    # weekday move a yearless start into another year (Barokee: 13 April to
+    # 30 June 2027). Use the weekday only when the range itself has no year.
+    year_from_range = bool((end_tok or {}).get("year") or (start_tok or {}).get("year"))
+    if not year_from_range:
+        start_year = _weekday_year(start_tok, start_year)
+        end_year = _weekday_year(end_tok, end_year)
     start_day = _resolve_day(start_tok, start_year)
     end_day = _resolve_day(end_tok, end_year)
     start_ok = start_day is None or start_tok.get("weekday") is None or start_day.weekday() == start_tok["weekday"]

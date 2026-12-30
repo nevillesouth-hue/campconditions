@@ -567,7 +567,7 @@ def apply_row_facts(camp, row):
     if access and access.lower() not in ("unknown", "yes", "no"): camp["access_notes"] = access
     rubbish = facts.scrub_money(row.get("rubbish"))
     if rubbish: camp["rubbish"] = rubbish
-    for src, dest in (("vehicle_notes", "vehicle_notes"), ("accessibility", "accessibility"), ("self_sufficient_note", "self_sufficient_note"), ("area", "area"), ("source_scope", "source_scope"), ("source_note", "source_note")):
+    for src, dest in (("vehicle_notes", "vehicle_notes"), ("accessibility", "accessibility"), ("self_sufficient_note", "self_sufficient_note"), ("area", "area"), ("source_scope", "source_scope"), ("source_note", "source_note"), ("condition_note", "condition_note")):
         text = facts.scrub_money(row.get(src))
         if text and text.lower() != "unknown":
             if text[0].islower(): text = text[0].upper() + text[1:]
@@ -1063,6 +1063,149 @@ for slug, rows in by_state.items():
     qgov = sum(1 for camp in rows if (camp.get("info_line") or {}).get("phone") == contacts.QGOV_PHONE)
     road = sum(1 for camp in rows if camp.get("road_line"))
     print(f"Contacts {slug}: {with_button} pages with a button, {info} NPWS line, {pws} PWS line, {road} road line, {qgov} 13 QGOV")
+
+def _camp_state(camp):
+    slug = camp.get("state_slug") or ""
+    if slug:
+        return slug
+    return ""
+
+def _normal_status(camp):
+    """Status to restore when a future closure is not in force yet."""
+    if camp.get("source") == "datavic" and not camp.get("nearby_closures"):
+        return "open"
+    if camp.get("status") == "open":
+        return "open"
+    return "check"
+
+def _future_closure_start(record, now):
+    """A clear future start date, or '' when the start is missing or already begun.
+
+    Prefer the structured start on the record. Otherwise read 'closed from' /
+    'will be closed from' wording. If the date is unclear, return ''.
+    """
+    record = record or {}
+    today = now.date().isoformat()
+    start = str(record.get("start") or "")[:10]
+    if start and start > today:
+        return start
+    desc = str(record.get("desc") or record.get("reason") or "")
+    if not desc:
+        return ""
+    if not re.search(r"\b(?:will be closed from|closed from|will be closed|closes from)\b", desc, re.I):
+        # A structured start that is today or earlier stays current. Do not
+        # invent a future start from unrelated wording.
+        if start:
+            return ""
+    try:
+        import nsw_conditions
+        timing = nsw_conditions.closure_timing(desc, now)
+    except Exception:
+        return ""
+    parsed = str(timing.get("start") or "")[:10]
+    if timing.get("kind") == "upcoming" and parsed and parsed > today:
+        return parsed
+    return ""
+
+def reclassify_future_closures(rows, now=None):
+    """A closure whose start is still in the future is upcoming, not closed."""
+    now = now or NOW
+    moved = []
+    for camp in rows:
+        if camp.get("status") != "closed":
+            continue
+        record = camp.get("closure") or {}
+        start = _future_closure_start(record, now)
+        if not start:
+            continue
+        upcoming = dict(record)
+        upcoming["start"] = start
+        upcoming["upcoming"] = True
+        camp["upcoming_closure"] = upcoming
+        camp["closure"] = None
+        camp["status"] = _normal_status(camp)
+        camp.pop("notice_status", None)
+        moved.append(camp)
+    if moved:
+        print("Future-dated closures treated as upcoming: %s" % len(moved))
+        for camp in moved:
+            start = (camp.get("upcoming_closure") or {}).get("start") or ""
+            print("  upcoming %s %s %s starts %s" % (
+                camp.get("state_slug") or "", camp.get("name") or "", camp.get("slug") or "", start))
+    return moved
+
+def _expected_finish_date(text, today):
+    """Date from 'expected to be finished/complete by <month or date>', or None."""
+    match = re.search(
+        r"expected to be (?:finished|complete|completed)\s+by\s+([^.;]+)",
+        text or "",
+        re.I,
+    )
+    if not match:
+        return None
+    phrase = match.group(1).strip()
+    try:
+        import digest_kit
+        parsed = digest_kit.parse_until(phrase, today.year)
+    except Exception:
+        parsed = None
+    if parsed is None:
+        return None
+    # "mid-December" in late December is this year; in January it is last year.
+    if parsed > today + dt.timedelta(days=180):
+        try:
+            parsed = parsed.replace(year=parsed.year - 1)
+        except ValueError:
+            return parsed
+    return parsed
+
+def closure_guard(rows, now=None):
+    """Non-fatal warnings for future starts still counted closed, and stale expected-finish dates."""
+    now = now or NOW
+    today = now.date()
+    warnings = []
+    for camp in rows:
+        state = camp.get("state_slug") or ""
+        name = camp.get("name") or ""
+        slug = camp.get("slug") or ""
+        closure = camp.get("closure") or {}
+        upcoming = camp.get("upcoming_closure") or {}
+        if camp.get("status") == "closed":
+            start = _future_closure_start(closure, now)
+            if start:
+                warnings.append({
+                    "kind": "future_start_still_closed",
+                    "state": state,
+                    "name": name,
+                    "slug": slug,
+                    "start": start,
+                })
+        for record in (closure, upcoming):
+            text = " ".join(str(record.get(key) or "") for key in ("desc", "reason", "wording"))
+            finish = _expected_finish_date(text, today)
+            if finish and finish < today:
+                warnings.append({
+                    "kind": "expected_finish_passed",
+                    "state": state,
+                    "name": name,
+                    "slug": slug,
+                    "expected_finish": finish.isoformat(),
+                    "text": text[:180],
+                })
+                break
+    for row in warnings:
+        print("WARN closure guard: %s %s %s %s %s" % (
+            row.get("kind"), row.get("state"), row.get("name"), row.get("slug"),
+            row.get("start") or row.get("expected_finish") or ""))
+    if not warnings:
+        print("Closure guard: no warnings")
+    else:
+        print("Closure guard: %s warning%s" % (len(warnings), "" if len(warnings) == 1 else "s"))
+    return warnings
+
+reclassify_future_closures(camps)
+for rows in by_state.values():
+    reclassify_future_closures(rows)
 
 # ---------- rendering ----------
 CSS = """:root{--g:#2f5d3a;--o:#c2571a;--bg:#fbfaf6}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#222;background:var(--bg)}
@@ -3464,6 +3607,8 @@ def osm_blocks(c):
         bits = ["<p><strong>Pub stay.</strong> Conditions: check with operator.</p>"]
     else:
         bits = ["<p><strong>Conditions: check with operator.</strong></p>"]
+    if c.get("condition_note"):
+        bits.append(f'<p class="warn">{e(c["condition_note"])}</p>')
     if c.get("needs_review"):
         bits.append(f'<p class="warn"><strong>Unverified, help us confirm</strong> — <a href="{report_href(c)}">send a correction</a>.</p>')
     desc = c.get("description") or ""
@@ -4459,7 +4604,9 @@ def status_camp(c):
     row["url"] = f"{SITE}{camp_url(c)}"
     upcoming = c.get("upcoming_closure")
     if upcoming:
-        row["upcoming_closure"] = upcoming
+        flagged = dict(upcoming)
+        flagged["upcoming"] = True
+        row["upcoming_closure"] = flagged
     return row
 feed = {"name": "CampConditions.au status feed", "region": feed_region, "generated": NOW.isoformat(),
         "attribution": attribution,
@@ -4473,6 +4620,7 @@ import quarantine
 # too many to deploy and lists them in the job summary.
 quarantine.write_log(os.path.join(ROOT, "data", "quarantine.json"), QUARANTINE, NOW.isoformat())
 feed["quarantine"] = quarantine.feed_block(QUARANTINE)
+feed["closure_warnings"] = closure_guard(camps)
 json.dump(feed, open(os.path.join(OUT, "status.json"), "w"), ensure_ascii=False, indent=1)
 # --- Shared info pages: FAQ, About the data, Closures this weekend ---
 # Text here restates the state configs and the build workflow. No values are invented:

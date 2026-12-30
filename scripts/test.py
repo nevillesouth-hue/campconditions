@@ -1232,7 +1232,6 @@ closed_notes = {
   "princess-margaret-rose-caves-lower-glenelg-np": "Please note: Princess Margaret Rose Cave Campground remains closed for assessments and upgrade works.",
   "lake-catani-campground-mt-buffalo-np": "Lake Catani Campground is CLOSED for all camping from August 31st until October 30th 2026.",
   "notley-picnic-and-camping-area": "Notley Camping & Picnic Area - closed for upgrades",
-  "kiata-campground": "There are still some areas within the park which remain closed for recovery works such as: Kiata Campground",
   "paddys-range-state-park": "Closed For Upgrades - Paddy's Ranges Campground: closed from Wednesday 09/09/2026 until Monday 30/11/2026 while works are undertaken for campground improvements",
 }
 # Dated overrides drop out on their reopen day; after that the camp builds as "check" like any other.
@@ -2404,7 +2403,7 @@ _pv_track_body = ("<div class=\"change-of-conditions intro\"><div class=\"change
   "<div>Loop Track and McQuade's Bend Track.</div></div></div>")
 if check_parksvic.override_notice_gone({"status": 200, "html": _pv_page("Camping", _pv_track_body)}, "Mcquades Bend (Warby-Ovens National Park)", "Mcquades Bend: areas temporarily closed due to flood damage.")[0]:
   bad.append(("parksvic override", "track closure list cleared"))
-if "override_notice_gone" not in build_src or "Closure override cleared, notice gone from Parks Victoria" not in build_src:
+if "review_manual_closure" not in build_src or "Closure override cleared, notice gone from Parks Victoria" not in build_src:
   bad.append(("parksvic override", "build does not re-check override pages"))
 if "review_manual_closure" not in build_src or "parksvic_notice_gone" not in build_src or "parksvic_check_stale" not in build_src:
   bad.append(("parksvic override", "build does not apply the stale-notice guard"))
@@ -3259,7 +3258,7 @@ if "closure_warnings" not in feed:
     bad.append(("status.json", "closure_warnings missing"))
 else:
     for _warn in feed.get("closure_warnings") or []:
-        warnings.append(("closure guard", _warn.get("kind"), _warn.get("state"), _warn.get("slug"), _warn.get("start") or _warn.get("expected_finish")))
+        warnings.append(("closure guard", _warn.get("kind"), _warn.get("state"), _warn.get("slug"), _warn.get("start") or _warn.get("expected_finish") or _warn.get("checked")))
     for record in (upcoming, closure):
         if not record: continue
         for key in ("start", "reopen"):

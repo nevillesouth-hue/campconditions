@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "note": "State for the monthly camp details recheck (VIC, NSW, QLD, SA, TAS, WA, NT). Fires on the 1st, 2nd and 3rd of each month at 1:30am AEDT. The 2nd and 3rd only finish leftovers, or end quietly once the month is complete. Work in chunks of about 100 URLs and push this branch after each chunk so a stopped run can resume. Seeded 29 Nov 2026 before the first widened run on 1 Dec 2026.",
- "updated": "2027-01-01T02:16:51+11:00",
+ "updated": "2027-01-01T02:17:11+11:00",
  "month": "2027-01",
  "status": "in_progress",
  "chunk_size": 100,
@@ -988,9 +988,9 @@
     "changed": 190,
     "new": 11,
     "blocked": 36,
-    "broken": 16,
+    "broken": 15,
     "moved": 17,
-    "unchanged": 286,
+    "unchanged": 287,
     "redirected": 22
    },
    "changed": [
@@ -1241,7 +1241,6 @@
     "https://gleninnesshowground.com/showground-camping/",
     "https://huntervalleyvisitorcentre.com.au/businesses/detail/mcnamara-park-rest-area/",
     "https://visitweddin.com.au/things-to-do/caravan-camping/",
-    "https://www.bathurstregion.com.au/operators/bridle-track/",
     "https://www.coonambleshire.nsw.gov.au/visit/faqs",
     "https://www.jingellic.org.au/camping",
     "https://www.kyogle.nsw.gov.au/recreation-community/community-facilities/bonalbo-caravan-park/",
@@ -1999,12 +1998,12 @@
    "urls_remaining": [],
    "counts": {
     "changed": 0,
-    "new": 23,
-    "blocked": 2,
+    "new": 25,
+    "blocked": 0,
     "broken": 0,
-    "moved": 22,
+    "moved": 23,
     "unchanged": 0,
-    "redirected": 22
+    "redirected": 23
    },
    "changed": [],
    "new": [
@@ -2018,6 +2017,7 @@
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/judbarra-gregory-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/karlu-karlu-devils-marbles-conservation-reserve",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/keep-river-national-park",
+    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/limmen-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/litchfield-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/mary-river-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/ndhala-gorge-nature-park",
@@ -2030,12 +2030,10 @@
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/tjoritja-west-macdonnell-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/trephina-gorge-nature-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/umbrawarra-gorge-nature-park",
+    "https://nt.gov.au/parks/find-a-park/watarrka-national-park",
     "https://parkbookings.nt.gov.au/Web/"
    ],
-   "blocked": [
-    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/limmen-national-park",
-    "https://nt.gov.au/parks/find-a-park/watarrka-national-park"
-   ],
+   "blocked": [],
    "broken": [],
    "moved": [
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/chambers-pillar-historical-reserve",
@@ -2048,6 +2046,7 @@
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/judbarra-gregory-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/karlu-karlu-devils-marbles-conservation-reserve",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/keep-river-national-park",
+    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/limmen-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/litchfield-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/mary-river-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/ndhala-gorge-nature-park",
@@ -2072,6 +2071,7 @@
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/judbarra-gregory-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/karlu-karlu-devils-marbles-conservation-reserve",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/keep-river-national-park",
+    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/limmen-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/litchfield-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/mary-river-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/ndhala-gorge-nature-park",

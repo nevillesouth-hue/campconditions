@@ -12,7 +12,7 @@
    "blocked": false
   }
  },
- "updated": "2026-12-02T01:50:21+11:00",
+ "updated": "2027-01-01T01:41:07+11:00",
  "urls": {
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/firth-park": {
    "state": "vic",
@@ -41,7 +41,7 @@
     "dv:120028"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:19+11:00",
+   "last_fetched": "2027-01-01T01:40:45+11:00",
    "blocked": true
   },
   "https://www.forestrycorporation.com.au/visit/forests/bago-state-forest": {
@@ -50,7 +50,7 @@
     "w1054684124"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:17+11:00",
+   "last_fetched": "2027-01-01T01:40:45+11:00",
    "blocked": true
   },
   "https://parks.qld.gov.au/parks/amamoor/camping/amamoor-creek": {
@@ -58,9 +58,9 @@
    "camp_ids": [
     "111009000001476"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:16+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:40:45+11:00",
+   "blocked": true,
    "sha256": "431733627c0707ad5ee47ea8e42af5dae2727e3e6ffdcc241296a2bcbbd9ecd5",
    "last_changed": "2026-12-01T01:45:16+11:00"
   },
@@ -71,10 +71,11 @@
     "73108"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:16+11:00",
+   "last_fetched": "2027-01-01T01:40:45+11:00",
    "blocked": false,
-   "sha256": "9ae2b8342474a2f49d4b8201b154d44e3e855ba4b6b3aa34aff921722a3183c2",
-   "last_changed": "2026-12-01T01:45:16+11:00"
+   "sha256": "1f47ca08edb383de165ce0ff090c4b5de925fc29a93bb72fbb56e6dad814b9f3",
+   "last_changed": "2027-01-01T01:40:45+11:00",
+   "prev_sha256": "9ae2b8342474a2f49d4b8201b154d44e3e855ba4b6b3aa34aff921722a3183c2"
   },
   "https://www.nationalparks.nsw.gov.au/": {
    "state": "nsw",
@@ -82,10 +83,11 @@
     "w378124977"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:22:20+11:00",
+   "last_fetched": "2027-01-01T01:40:45+11:00",
    "blocked": false,
-   "sha256": "539ea94b42775764d0028db9e347f9c7152d3b7f909d6b99b8211dbca2d0ca63",
-   "last_changed": "2026-12-01T01:45:16+11:00"
+   "sha256": "975495d4ab628ac3ebda8a1cccc110d47d224261675510f60dd648bf21c9b4ad",
+   "last_changed": "2027-01-01T01:40:45+11:00",
+   "prev_sha256": "539ea94b42775764d0028db9e347f9c7152d3b7f909d6b99b8211dbca2d0ca63"
   },
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/andersons-campground": {
    "state": "vic",
@@ -93,7 +95,7 @@
     "dv:5674"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:20+11:00",
+   "last_fetched": "2027-01-01T01:40:46+11:00",
    "blocked": true
   },
   "https://www.forestrycorporation.com.au/visit/forests/barrington-tops": {
@@ -102,17 +104,18 @@
     "w405985967"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:18+11:00",
+   "last_fetched": "2027-01-01T01:40:46+11:00",
    "blocked": true
   },
   "https://parks.qld.gov.au/parks/apudthama/camping/captain-billy-landing": {
    "state": "qld",
    "camp_ids": [
-    "111009000001140"
+    "111009000001140",
+    "w865789357"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:18+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:40:46+11:00",
+   "blocked": true,
    "sha256": "b6cd391fb4c0d1244bcfbffcc62e4960fa17ebf6a6f375aa97b8ab4a01ecac53",
    "last_changed": "2026-12-01T01:45:18+11:00"
   },
@@ -122,10 +125,11 @@
     "n316597040"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:16+11:00",
+   "last_fetched": "2027-01-01T01:40:45+11:00",
    "blocked": false,
-   "sha256": "2253cfbc3ed4edb8445fc64608d850f72fe53a90e3e79c7aebbddc1958d40278",
-   "last_changed": "2026-12-01T01:45:16+11:00"
+   "sha256": "67557947c6ca66c15f204181155c1858e4a0fce41f996d47e8c709faccba2f04",
+   "last_changed": "2027-01-01T01:40:45+11:00",
+   "prev_sha256": "2253cfbc3ed4edb8445fc64608d850f72fe53a90e3e79c7aebbddc1958d40278"
   },
   "https://greatoceanroadparks.com.au/find-a-park/apollo-bay": {
    "state": "vic",
@@ -133,10 +137,11 @@
     "n2005938578"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:22:20+11:00",
+   "last_fetched": "2027-01-01T01:40:45+11:00",
    "blocked": false,
-   "sha256": "6193c1cd8a0dba1068b567d5235ae9e49aa1c784d97956f2f193b7fddf5249c8",
-   "last_changed": "2026-12-01T01:45:16+11:00"
+   "sha256": "161ae7a1286c0ce6d4550f8cc6d2d54f4d609a820ed17ee61beab217308da4ee",
+   "last_changed": "2027-01-01T01:40:45+11:00",
+   "prev_sha256": "6193c1cd8a0dba1068b567d5235ae9e49aa1c784d97956f2f193b7fddf5249c8"
   },
   "https://www.isaac.qld.gov.au": {
    "state": "qld",
@@ -144,11 +149,12 @@
     "n316605361"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:25:56+11:00",
+   "last_fetched": "2027-01-01T01:40:45+11:00",
    "blocked": false,
    "final_url": "https://www.isaac.qld.gov.au/Home",
-   "sha256": "34cce7aeb4a4e2042195d6ee7ff1169e364493a78b645db3a840dd84769a68e1",
-   "last_changed": "2026-12-01T01:45:16+11:00"
+   "sha256": "0d4ce8b3d757a84fb0e46ae6a8bca65255064209f8dae26c69ffbd43b03717c4",
+   "last_changed": "2027-01-01T01:40:45+11:00",
+   "prev_sha256": "34cce7aeb4a4e2042195d6ee7ff1169e364493a78b645db3a840dd84769a68e1"
   },
   "https://www.midcoast.nsw.gov.au/Recreation/Find-a-Facility/Outdoor-Facilities/Stroud-Showground": {
    "state": "nsw",
@@ -168,7 +174,7 @@
     "dv:1525"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:21+11:00",
+   "last_fetched": "2027-01-01T01:40:47+11:00",
    "blocked": true
   },
   "https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/gawler-ranges-national-park-23": {
@@ -178,7 +184,7 @@
     "73109"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:18+11:00",
+   "last_fetched": "2027-01-01T01:40:47+11:00",
    "blocked": false,
    "sha256": "5773f63e1c73ffd4e9e601347f76d2d9ef5fd1f4f8e168c6cd7d8d3434e5503c",
    "last_changed": "2026-12-01T01:45:18+11:00"
@@ -188,9 +194,9 @@
    "camp_ids": [
     "w405985967"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-02T01:40:20+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:40:48+11:00",
+   "blocked": true,
    "sha256": "fa27cbe80330befb6109a67ca168824582d6835ee94d11b78443344926f7d443",
    "last_changed": "2026-12-02T01:40:20+11:00"
   },
@@ -200,7 +206,7 @@
     "111009000001136"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:17+11:00",
+   "last_fetched": "2027-01-01T01:40:47+11:00",
    "blocked": true
   },
   "https://parks.tas.gov.au/Pages/Arthur-Pieman-Conservation-Area---camping.aspx": {
@@ -214,11 +220,12 @@
     "TAS-OSM-way396490482"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:25:56+11:00",
+   "last_fetched": "2027-01-01T01:40:45+11:00",
    "blocked": false,
    "final_url": "https://parks.tas.gov.au/explore-our-parks/arthur-pieman-conservation-area/arthur-pieman-camping",
-   "sha256": "099564bfb4db8d171f9de27e935a63a97eb6d1b964864f8aa3f31a5cd74a0c81",
-   "last_changed": "2026-12-01T01:45:16+11:00"
+   "sha256": "cabddd98a4583906080f8ca6cf715583bdede513f366b9cb6ef8034e54462881",
+   "last_changed": "2027-01-01T01:40:45+11:00",
+   "prev_sha256": "099564bfb4db8d171f9de27e935a63a97eb6d1b964864f8aa3f31a5cd74a0c81"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/Pinch-River-campground": {
    "state": "nsw",
@@ -226,11 +233,12 @@
     "w278135956"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:18+11:00",
+   "last_fetched": "2027-01-01T01:40:47+11:00",
    "blocked": false,
    "final_url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/pinch-river-moyangul-campground",
-   "sha256": "55c72770abf83fffbf5fc83aa01261e6161d9d0e56c959ec5c5c8c9d12f36a1c",
-   "last_changed": "2026-12-01T01:45:18+11:00"
+   "sha256": "fc741a11cd18afd28f1ef55d13a2a5befdb1e5aed20ebf63d7abbb3b8b682d55",
+   "last_changed": "2027-01-01T01:40:47+11:00",
+   "prev_sha256": "55c72770abf83fffbf5fc83aa01261e6161d9d0e56c959ec5c5c8c9d12f36a1c"
   },
   "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/about-us/fees-and-charges-schedule-2025-26-to-2026-27pdf.pdf": {
    "state": "vic",
@@ -242,12 +250,10 @@
     "n1808391826",
     "n1808391956",
     "n1808391995",
-    "n1808392044",
     "n1808392047",
     "n1808392134",
     "n1808392654",
     "n1808393497",
-    "n1808394728",
     "n3105067751",
     "n316596629",
     "n316596637",
@@ -258,6 +264,7 @@
     "n316599502",
     "n3507702732",
     "n8444624045",
+    "w1099468647",
     "w116094685",
     "w116434764",
     "w130361873",
@@ -274,7 +281,7 @@
     "w562981262"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:19+11:00",
+   "last_fetched": "2027-01-01T01:40:48+11:00",
    "blocked": false,
    "sha256": "dca3cca5bf6be877775d7108a14d7575d09eabf8be92f26cce8fc7418469e00a",
    "last_changed": "2026-12-01T01:45:19+11:00"
@@ -285,7 +292,7 @@
     "dv:80006"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:23+11:00",
+   "last_fetched": "2027-01-01T01:40:49+11:00",
    "blocked": true
   },
   "https://www.midcoast.nsw.gov.au/Services/Facilities-and-venues/Find-a-Facility/Outdoor-Facilities/Barrington-Reserve": {
@@ -305,7 +312,7 @@
     "111009000001138"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:18+11:00",
+   "last_fetched": "2027-01-01T01:40:49+11:00",
    "blocked": true
   },
   "https://www.forestrycorporation.com.au/visit/forests/belanglo-state-forest": {
@@ -314,7 +321,7 @@
     "w1348652085"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:22+11:00",
+   "last_fetched": "2027-01-01T01:40:49+11:00",
    "blocked": true
   },
   "https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/malkumba-coongie-lakes-national-park-and-innamincka-regional-reserve-2": {
@@ -326,7 +333,7 @@
     "73202"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:20+11:00",
+   "last_fetched": "2027-01-01T01:40:49+11:00",
    "blocked": false,
    "sha256": "426f19079c13e83b7142731cb67c9e2f341ac791d2e406691126188bcb96de85",
    "last_changed": "2026-12-01T01:45:20+11:00"
@@ -337,19 +344,20 @@
     "n316605361"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:26:04+11:00",
+   "last_fetched": "2027-01-01T01:40:49+11:00",
    "blocked": false,
-   "sha256": "efaad7fd995125a7ca6f58fc2999a0eabee86e93345ac7f07fbb2ee989e9dce5",
-   "last_changed": "2026-12-01T01:45:20+11:00"
+   "sha256": "ee47b1062f3f2f8ddcc43359ad9bf13956599f10d6601e2e6128ba4e1e058b1c",
+   "last_changed": "2027-01-01T01:40:49+11:00",
+   "prev_sha256": "efaad7fd995125a7ca6f58fc2999a0eabee86e93345ac7f07fbb2ee989e9dce5"
   },
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/beauchamp-falls-campground": {
    "state": "vic",
    "camp_ids": [
     "dv:8327"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:22+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:40:50+11:00",
+   "blocked": true,
    "sha256": "3dec75d6af71d9d3049276b06ca3374e326d59137791ec7623c3510df283cb6e",
    "last_changed": "2026-12-01T01:45:22+11:00"
   },
@@ -359,7 +367,7 @@
     "w385238214"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:24+11:00",
+   "last_fetched": "2027-01-01T01:40:50+11:00",
    "blocked": true
   },
   "https://greatoceanroadparks.com.au/find-a-park/lorne": {
@@ -368,10 +376,11 @@
     "w434298606"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:20+11:00",
+   "last_fetched": "2027-01-01T01:40:47+11:00",
    "blocked": false,
-   "sha256": "7aa1a57908a65f2500aa9bdaac612f960709eeb1d3d92d942311d6adb1f2b871",
-   "last_changed": "2026-12-01T01:45:20+11:00"
+   "sha256": "1546e932f330c921aae5e924debd5c1d3cb538c75c59ec07e43a5843d4e3f6ce",
+   "last_changed": "2027-01-01T01:40:47+11:00",
+   "prev_sha256": "7aa1a57908a65f2500aa9bdaac612f960709eeb1d3d92d942311d6adb1f2b871"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/Ten-Mile-Hollow-campground": {
    "state": "nsw",
@@ -379,11 +388,12 @@
     "n2933635299"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:21+11:00",
+   "last_fetched": "2027-01-01T01:40:50+11:00",
    "blocked": false,
    "final_url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/ten-mile-hollow-campground",
-   "sha256": "7838842460b00f92fb66f08b095c838a689cd3a3e6c3321f0514e1390fbf4767",
-   "last_changed": "2026-12-01T01:45:21+11:00"
+   "sha256": "bde3f408fa59546e143f162e3a50e983055b33a451353caf6fb2c9218f67d007",
+   "last_changed": "2027-01-01T01:40:50+11:00",
+   "prev_sha256": "7838842460b00f92fb66f08b095c838a689cd3a3e6c3321f0514e1390fbf4767"
   },
   "https://www.forestrycorporation.com.au/visit/forests/campbells-island-state-forest": {
    "state": "nsw",
@@ -391,7 +401,7 @@
     "n1811163872"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:25+11:00",
+   "last_fetched": "2027-01-01T01:40:52+11:00",
    "blocked": true
   },
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/bee-tree": {
@@ -399,9 +409,9 @@
    "camp_ids": [
     "dv:120553"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:23+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:40:51+11:00",
+   "blocked": true,
    "sha256": "35f06d667a04d23bdb622ac56fce235d9579a9e02c867cb8d0e35783e942a7b7",
    "last_changed": "2026-12-01T01:45:23+11:00"
   },
@@ -411,10 +421,11 @@
     "n5926516550"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:26:06+11:00",
+   "last_fetched": "2027-01-01T01:40:51+11:00",
    "blocked": false,
-   "sha256": "78ebb382770d21bd825b32ff6ca3ebc3dea96b2e399d2628a09a1ab433cf561b",
-   "last_changed": "2026-12-01T01:45:23+11:00"
+   "sha256": "dd0cae038524bebbbd8412a033dd62793a56c1d865b82a1456bdd57dd46130ab",
+   "last_changed": "2027-01-01T01:40:51+11:00",
+   "prev_sha256": "78ebb382770d21bd825b32ff6ca3ebc3dea96b2e399d2628a09a1ab433cf561b"
   },
   "https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/mount-remarkable-national-park-15": {
    "state": "sa",
@@ -423,7 +434,7 @@
     "69837"
    ],
    "http_status": 404,
-   "last_fetched": "2026-12-01T01:45:22+11:00",
+   "last_fetched": "2027-01-01T01:40:51+11:00",
    "blocked": false
   },
   "https://www.midcoast.nsw.gov.au/Services/Facilities-and-venues/Find-a-Facility/Outdoor-Facilities/Bulahdelah-Showground": {
@@ -443,11 +454,12 @@
     "TAS-LIST-CA-18909"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:26:01+11:00",
+   "last_fetched": "2027-01-01T01:40:50+11:00",
    "blocked": false,
    "final_url": "https://parks.tas.gov.au/explore-our-parks/southwest-national-park/cockle-creek-camping",
-   "sha256": "727607bd393fa6c2b8b8d720f1b1a4bbcb8a592dcfec6c3040d1c3fbf99caf96",
-   "last_changed": "2026-12-01T01:45:21+11:00"
+   "sha256": "35af9f56d09c0a10110008b13228d8d037408045497385a659646848e484fbad",
+   "last_changed": "2027-01-01T01:40:50+11:00",
+   "prev_sha256": "727607bd393fa6c2b8b8d720f1b1a4bbcb8a592dcfec6c3040d1c3fbf99caf96"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/acacia-flat-campground": {
    "state": "nsw",
@@ -456,10 +468,11 @@
     "N0022A-V0709-CGACA"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:24+11:00",
+   "last_fetched": "2027-01-01T01:40:53+11:00",
    "blocked": false,
-   "sha256": "33b4c5f929fd83d51db2df3f8ace6d75f98a820b069486c41b39ada6c8ff5c5c",
-   "last_changed": "2026-12-01T01:45:24+11:00"
+   "sha256": "421ed23bc5665f53d296ccfe967a6960fac002af1c60b31817d6da621f3fe576",
+   "last_changed": "2027-01-01T01:40:53+11:00",
+   "prev_sha256": "33b4c5f929fd83d51db2df3f8ace6d75f98a820b069486c41b39ada6c8ff5c5c"
   },
   "https://greatoceanroadparks.com.au/find-a-park/lorne/erskine-river-powered-sites": {
    "state": "vic",
@@ -467,19 +480,20 @@
     "w1068103063"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:24+11:00",
+   "last_fetched": "2027-01-01T01:40:50+11:00",
    "blocked": false,
-   "sha256": "774a837097412dbdd912344636f785d4de33f70478c270f77bcd0e01569abdb4",
-   "last_changed": "2026-12-01T01:45:24+11:00"
+   "sha256": "f2f4baa7b0b7c713bb303287dcb44bfd183e38d81da52d0083338fed88355655",
+   "last_changed": "2027-01-01T01:40:50+11:00",
+   "prev_sha256": "774a837097412dbdd912344636f785d4de33f70478c270f77bcd0e01569abdb4"
   },
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/beeripmo": {
    "state": "vic",
    "camp_ids": [
     "dv:2366"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:25+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:40:53+11:00",
+   "blocked": true,
    "sha256": "7e639865c4614d4b88d7521209f6bc363f70cdbcdfad4aaeff3a4a6548cb9376",
    "last_changed": "2026-12-01T01:45:25+11:00"
   },
@@ -491,18 +505,18 @@
     "w631574152",
     "w631574153"
    ],
-   "http_status": 404,
-   "last_fetched": "2026-12-01T01:45:25+11:00",
-   "blocked": false
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:40:53+11:00",
+   "blocked": true
   },
   "https://parks.qld.gov.au/parks/barakula/camping/dogwood-creek": {
    "state": "qld",
    "camp_ids": [
     "111009000001347"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:22+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:40:50+11:00",
+   "blocked": true,
    "sha256": "13c8f58e37ccbe91ba8097925adb102dd9b77df8f958501a678033fc16d40413",
    "last_changed": "2026-12-01T01:45:22+11:00"
   },
@@ -523,7 +537,7 @@
     "dv:4794"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:24+11:00",
+   "last_fetched": "2027-01-01T01:40:54+11:00",
    "blocked": true
   },
   "https://www.forestrycorporation.com.au/visit/forests/chichester-state-forest-allyn-river": {
@@ -533,9 +547,9 @@
     "w631574151",
     "w631574153"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-02T01:40:27+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:40:54+11:00",
+   "blocked": true,
    "sha256": "5adf613b1d58c536fa281f758579e3b11c7141a50df4d2ae9b06e7231a7671a7",
    "last_changed": "2026-12-02T01:40:27+11:00"
   },
@@ -575,7 +589,7 @@
     "new:ulupna-beach-camping-area-barmah-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:21+11:00",
+   "last_fetched": "2027-01-01T01:40:51+11:00",
    "blocked": false,
    "sha256": "4fe56f3b0b2bb27ccfca0946f8c083765dff06a2e2bcb6c3c374c7ae126a7c72",
    "last_changed": "2026-12-01T01:45:21+11:00"
@@ -586,7 +600,7 @@
     "73218"
    ],
    "http_status": 404,
-   "last_fetched": "2026-12-01T01:45:26+11:00",
+   "last_fetched": "2027-01-01T01:40:54+11:00",
    "blocked": false
   },
   "https://parks.qld.gov.au/parks/bartle-frere/camping/bartle-frere-camping": {
@@ -595,7 +609,7 @@
     "111009000001172"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:19+11:00",
+   "last_fetched": "2027-01-01T01:40:51+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/alexanders-hut-campground": {
@@ -604,7 +618,7 @@
     "N0111X-V0161-CGALE"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:26+11:00",
+   "last_fetched": "2027-01-01T01:40:55+11:00",
    "blocked": false,
    "sha256": "e636b4979ea4f83be46716b1760ab9c91a0abfb8fdb958ad9c2830c99d81bc8f",
    "last_changed": "2026-12-01T01:45:26+11:00"
@@ -615,10 +629,11 @@
     "n1811181734"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:26:10+11:00",
+   "last_fetched": "2027-01-01T01:40:54+11:00",
    "blocked": false,
-   "sha256": "d958c443b626dc38bb24d0b193b50ebb54ff05776e01ceab0053b9f9fea5bff8",
-   "last_changed": "2026-12-01T01:45:26+11:00"
+   "sha256": "6955df0b646b0cc5a7d591e9bc63bee155d582be484e3162d97bdddee2b80d89",
+   "last_changed": "2027-01-01T01:40:54+11:00",
+   "prev_sha256": "d958c443b626dc38bb24d0b193b50ebb54ff05776e01ceab0053b9f9fea5bff8"
   },
   "https://greatoceanroadparks.com.au/find-a-park/lorne/ocean-road-powered-sites": {
    "state": "vic",
@@ -626,10 +641,11 @@
     "w1068103062"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:26+11:00",
+   "last_fetched": "2027-01-01T01:40:52+11:00",
    "blocked": false,
-   "sha256": "da12d6bb9e6f2e0d681f9202d37a7786e719f4486f26d9808f151a456080ee6f",
-   "last_changed": "2026-12-01T01:45:26+11:00"
+   "sha256": "87d2aa77776f8f7f82513979be69c2de51d9729d27d420ee4d84988b39f6af9b",
+   "last_changed": "2027-01-01T01:40:52+11:00",
+   "prev_sha256": "da12d6bb9e6f2e0d681f9202d37a7786e719f4486f26d9808f151a456080ee6f"
   },
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/berrookcampground": {
    "state": "vic",
@@ -637,7 +653,7 @@
     "dv:203508"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:25+11:00",
+   "last_fetched": "2027-01-01T01:40:55+11:00",
    "blocked": true
   },
   "https://www.forestrycorporation.com.au/visit/forests/chichester-state-forest-telegherry-river": {
@@ -649,7 +665,7 @@
     "w674855010"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:29+11:00",
+   "last_fetched": "2027-01-01T01:40:56+11:00",
    "blocked": true
   },
   "https://www.midcoast.nsw.gov.au/Services/Facilities-and-venues/Find-a-Facility/Outdoor-Facilities/Lions-Park": {
@@ -669,7 +685,7 @@
     "111009000001490"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:21+11:00",
+   "last_fetched": "2027-01-01T01:40:53+11:00",
    "blocked": true
   },
   "https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/yumbarra-conservation-park-and-yellabinna-regional-reserve-and-wilderness-protection-area-including-googs-track-2": {
@@ -679,7 +695,7 @@
     "85966"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:28+11:00",
+   "last_fetched": "2027-01-01T01:40:58+11:00",
    "blocked": false,
    "sha256": "5ab6216df69ca721803a8a93ab5e25ebd4c787631da98194fcdd9e2d27556d3d",
    "last_changed": "2026-12-01T01:45:28+11:00"
@@ -689,9 +705,9 @@
    "camp_ids": [
     "dv:2977"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:29+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:40:57+11:00",
+   "blocked": true,
    "sha256": "441635dce19fe304fd64a7cd3a171254a66420548f2102d98c84821e7617332e",
    "last_changed": "2026-12-01T01:45:29+11:00"
   },
@@ -704,7 +720,7 @@
     "w674855010"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:31+11:00",
+   "last_fetched": "2027-01-01T01:40:57+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/apsley-falls-campground": {
@@ -713,7 +729,7 @@
     "N0043X-V0684-CG001"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:28+11:00",
+   "last_fetched": "2027-01-01T01:40:58+11:00",
    "blocked": false,
    "sha256": "03d00b5d452f11dd7933ed79d89a9f85cdf415e5cc7c44f22e5184a0cc13ae40",
    "last_changed": "2026-12-01T01:45:28+11:00"
@@ -724,7 +740,7 @@
     "w237352775"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:28+11:00",
+   "last_fetched": "2027-01-01T01:40:59+11:00",
    "blocked": false,
    "sha256": "77978862546fd01bd4066bb213d0a64a2e61b7096a842c077945d2a9293a2656",
    "last_changed": "2026-12-01T01:45:28+11:00"
@@ -735,11 +751,12 @@
     "TAS-LIST-CA-13165"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:26:06+11:00",
+   "last_fetched": "2027-01-01T01:40:55+11:00",
    "blocked": false,
    "final_url": "https://parks.tas.gov.au/explore-our-parks/tasman-national-park/fortescue-bay-camping",
-   "sha256": "3226fd0990845044b4bc31bf1265fcc09bac4a88aa1b7f1ad9671e634a3b2dc2",
-   "last_changed": "2026-12-01T01:45:26+11:00"
+   "sha256": "d0802ef895ce5ca3bb2d99b02eac11b91317c81b34e25087d2c82c7ca712528e",
+   "last_changed": "2027-01-01T01:40:55+11:00",
+   "prev_sha256": "3226fd0990845044b4bc31bf1265fcc09bac4a88aa1b7f1ad9671e634a3b2dc2"
   },
   "https://www.isaac.qld.gov.au/Tourism/Camping-across-Isaac/Mount-Britton": {
    "state": "qld",
@@ -747,19 +764,20 @@
     "n8958225457"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:26:13+11:00",
+   "last_fetched": "2027-01-01T01:40:57+11:00",
    "blocked": false,
-   "sha256": "8cf0ca888314e8157876b69080114db07b2e9258b13bc2e5af89d357f729c558",
-   "last_changed": "2026-12-01T01:45:29+11:00"
+   "sha256": "79956977ea1d05ec60a1b016da446e32134a5981daca9c10aeeaa87ae4aa4d84",
+   "last_changed": "2027-01-01T01:40:57+11:00",
+   "prev_sha256": "8cf0ca888314e8157876b69080114db07b2e9258b13bc2e5af89d357f729c558"
   },
   "https://parks.qld.gov.au/parks/benarkin/camping/clancys": {
    "state": "qld",
    "camp_ids": [
     "111009000001522"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:30+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:40:54+11:00",
+   "blocked": true,
    "sha256": "493c798bc9ab78069906dfce3f287dda68fd47d979b944947910e64a548ac34d",
    "last_changed": "2026-12-01T01:45:30+11:00"
   },
@@ -769,10 +787,11 @@
     "w1068103064"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:29+11:00",
+   "last_fetched": "2027-01-01T01:40:54+11:00",
    "blocked": false,
-   "sha256": "c8b4b12100ebbeece3b2482c9e60e2705aa78daceff26986c6e8517df577ebd4",
-   "last_changed": "2026-12-01T01:45:29+11:00"
+   "sha256": "6e96563e197132767829cfc6e3ec9e7e122306c7534f27b65adc03aa5261ac51",
+   "last_changed": "2027-01-01T01:40:54+11:00",
+   "prev_sha256": "c8b4b12100ebbeece3b2482c9e60e2705aa78daceff26986c6e8517df577ebd4"
   },
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/big-pats-recreation-area": {
    "state": "vic",
@@ -780,7 +799,7 @@
     "dv:4213"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:27+11:00",
+   "last_fetched": "2027-01-01T01:40:58+11:00",
    "blocked": true
   },
   "https://www.midcoast.nsw.gov.au/Services/Facilities-and-venues/Find-a-Facility/Outdoor-Facilities/Rocks-Crossing-Campground": {
@@ -800,7 +819,7 @@
     "111009000001523"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:22+11:00",
+   "last_fetched": "2027-01-01T01:40:55+11:00",
    "blocked": true
   },
   "https://www.forestrycorporation.com.au/visit/forests/coopernook": {
@@ -808,9 +827,9 @@
    "camp_ids": [
     "w675579702"
    ],
-   "http_status": 404,
-   "last_fetched": "2026-12-01T01:45:31+11:00",
-   "blocked": false
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:40:58+11:00",
+   "blocked": true
   },
   "https://www.parks.sa.gov.au/parks/canunda-national-park/booking/71593": {
    "state": "sa",
@@ -818,7 +837,7 @@
     "71593"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:31+11:00",
+   "last_fetched": "2027-01-01T01:41:00+11:00",
    "blocked": false,
    "sha256": "603914de2f94c0c82d924267fc25de0daa0d740e325f0bce1d679170156a79f9",
    "last_changed": "2026-12-01T01:45:31+11:00"
@@ -829,7 +848,7 @@
     "N0021X-V0171-CGARA"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:31+11:00",
+   "last_fetched": "2027-01-01T01:41:00+11:00",
    "blocked": false,
    "sha256": "356a001ea0d898a36e3ab692e2164b2ba5a8fd19c0a63e55512dd04dcba36898",
    "last_changed": "2026-12-01T01:45:31+11:00"
@@ -839,9 +858,9 @@
    "camp_ids": [
     "dv:6103"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-02T01:40:28+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:40:59+11:00",
+   "blocked": true,
    "sha256": "125e099589198e25bb3b8d71b23ece7030219caf9b1672268f1faf32cfbc45fb",
    "last_changed": "2026-12-02T01:40:28+11:00"
   },
@@ -862,10 +881,11 @@
     "n11195796994"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:31+11:00",
+   "last_fetched": "2027-01-01T01:41:04+11:00",
    "blocked": false,
-   "sha256": "cd753bbbd6322086c83f09aa777be2f71f8645a74da657d8047e02c60233d62b",
-   "last_changed": "2026-12-01T01:45:31+11:00"
+   "sha256": "13bdc8ccde2b273620a9275779bb2ff3eb7c16d8fcb385cf023b17f02b514ae8",
+   "last_changed": "2027-01-01T01:41:04+11:00",
+   "prev_sha256": "cd753bbbd6322086c83f09aa777be2f71f8645a74da657d8047e02c60233d62b"
   },
   "https://www.isaac.qld.gov.au/Tourism/Camping-across-Isaac/Notch-Point": {
    "state": "qld",
@@ -873,10 +893,11 @@
     "w1071359372"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:26:16+11:00",
+   "last_fetched": "2027-01-01T01:40:59+11:00",
    "blocked": false,
-   "sha256": "93c49ca982203c6e93e481a96d001cd6d9089b35b17288c4826c046a5286c56e",
-   "last_changed": "2026-12-01T01:45:31+11:00"
+   "sha256": "e5c87bdd9321d22ae64ef5c9bf371ff15c5d51fe6904aa981d94c5c172f08ac3",
+   "last_changed": "2027-01-01T01:40:59+11:00",
+   "prev_sha256": "93c49ca982203c6e93e481a96d001cd6d9089b35b17288c4826c046a5286c56e"
   },
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/blue-gum-flat": {
    "state": "vic",
@@ -884,7 +905,7 @@
     "dv:8201"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:33+11:00",
+   "last_fetched": "2027-01-01T01:41:00+11:00",
    "blocked": true
   },
   "https://greatoceanroadparks.com.au/find-a-park/port-campbell": {
@@ -893,10 +914,11 @@
     "n4583519690"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:32+11:00",
+   "last_fetched": "2027-01-01T01:40:56+11:00",
    "blocked": false,
-   "sha256": "221942a012db7c7c61a6eee02c2966186005373b57c9bba2f5a3e9d8b2d09619",
-   "last_changed": "2026-12-01T01:45:32+11:00"
+   "sha256": "0c90025aa72cfb3d22af2981f5fba4bee9c05444dd23be16b1be733ace963f5a",
+   "last_changed": "2027-01-01T01:40:56+11:00",
+   "prev_sha256": "221942a012db7c7c61a6eee02c2966186005373b57c9bba2f5a3e9d8b2d09619"
   },
   "https://www.parks.sa.gov.au/parks/canunda-national-park/booking/71594": {
    "state": "sa",
@@ -904,7 +926,7 @@
     "71594"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:33+11:00",
+   "last_fetched": "2027-01-01T01:41:02+11:00",
    "blocked": false,
    "sha256": "88fc430ad04fbb6988e977a3ac0e181e55799c17cf7788b770229fa3b1e46a64",
    "last_changed": "2026-12-01T01:45:33+11:00"
@@ -914,9 +936,9 @@
    "camp_ids": [
     "111009000001224"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:32+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:40:56+11:00",
+   "blocked": true,
    "sha256": "44a3f5faa615906545a5b880a643d5d0ebd971e7672e47be021befdb1f899825",
    "last_changed": "2026-12-01T01:45:32+11:00"
   },
@@ -925,9 +947,9 @@
    "camp_ids": [
     "w675579702"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:33+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:41:00+11:00",
+   "blocked": true,
    "sha256": "d27345ec44dc624780ff3ae269d01496bb8c38465e4c1505f8b5ec8e52d30eca",
    "last_changed": "2026-12-01T01:45:33+11:00"
   },
@@ -937,7 +959,7 @@
     "N0047X-V0222-CGBFL"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:33+11:00",
+   "last_fetched": "2027-01-01T01:41:03+11:00",
    "blocked": false,
    "sha256": "2b07827860c93ced24d83fd4a27c2122fef56de30b73ec49916ad96bbb6dfa38",
    "last_changed": "2026-12-01T01:45:33+11:00"
@@ -948,11 +970,12 @@
     "TAS-LIST-CA-18881"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:26:12+11:00",
+   "last_fetched": "2027-01-01T01:40:59+11:00",
    "blocked": false,
    "final_url": "https://parks.tas.gov.au/explore-our-parks/mount-william-national-park/mount-william-camping",
-   "sha256": "1976419d1818a3afa586c901f36efc1b6dee518abc5e582a1411a262242a4037",
-   "last_changed": "2026-12-01T01:45:31+11:00"
+   "sha256": "aad4bccd5551d62398622eec8103333a8eafc572c6795dfebc92ff823ce3e912",
+   "last_changed": "2027-01-01T01:40:59+11:00",
+   "prev_sha256": "1976419d1818a3afa586c901f36efc1b6dee518abc5e582a1411a262242a4037"
   },
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/blue-pool-campground": {
    "state": "vic",
@@ -960,7 +983,7 @@
     "dv:6145"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:34+11:00",
+   "last_fetched": "2027-01-01T01:41:02+11:00",
    "blocked": true
   },
   "https://www.midcoast.nsw.gov.au/Services/Facilities-and-venues/Find-a-Facility/Outdoor-Facilities/Stroud-Showground-Camping": {
@@ -980,7 +1003,7 @@
     "111009000001225"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:23+11:00",
+   "last_fetched": "2027-01-01T01:40:58+11:00",
    "blocked": true
   },
   "https://www.forestrycorporation.com.au/visit/forests/heaton-state-forest": {
@@ -989,7 +1012,7 @@
     "w84727278"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:32+11:00",
+   "last_fetched": "2027-01-01T01:41:01+11:00",
    "blocked": true
   },
   "https://www.parks.sa.gov.au/parks/cape-gantheaume-conservation-park-and-wilderness-protection-area/booking/83172": {
@@ -998,7 +1021,7 @@
     "83172"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:35+11:00",
+   "last_fetched": "2027-01-01T01:41:04+11:00",
    "blocked": false,
    "sha256": "c06f0c8a7a51fe716fd2c7f1805c111776f4c8277b4ec93c1abef2f1d5e1d17d",
    "last_changed": "2026-12-01T01:45:35+11:00"
@@ -1009,10 +1032,11 @@
     "n1811196429"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:26:18+11:00",
+   "last_fetched": "2027-01-01T01:41:02+11:00",
    "blocked": false,
-   "sha256": "80e32ac002300d8cf8119cff5df21b4922667dd63935cc869757b38da23dd615",
-   "last_changed": "2026-12-01T01:45:34+11:00"
+   "sha256": "318315ab0ad9d34abc3199acb8a6299439027433375757815a4c9ef8ef0361e2",
+   "last_changed": "2027-01-01T01:41:02+11:00",
+   "prev_sha256": "80e32ac002300d8cf8119cff5df21b4922667dd63935cc869757b38da23dd615"
   },
   "https://www.parks.vic.gov.au/places-to-see/parks/alpine-national-park/where-to-stay/7-Mile-Flat-Camping-Area": {
    "state": "vic",
@@ -1031,7 +1055,7 @@
     "dv:1939"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:35+11:00",
+   "last_fetched": "2027-01-01T01:41:03+11:00",
    "blocked": true
   },
   "https://parks.qld.gov.au/parks/blackdown-tableland/camping/munall": {
@@ -1040,7 +1064,7 @@
     "111009000001361"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:24+11:00",
+   "last_fetched": "2027-01-01T01:40:59+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/bald-rock-campground-and-picnic-area": {
@@ -1060,7 +1084,7 @@
     "w614188701"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:34+11:00",
+   "last_fetched": "2027-01-01T01:41:02+11:00",
    "blocked": true
   },
   "https://www.waternsw.com.au/nsw-dams/greater-sydney-dams/bendeela-recreation-area": {
@@ -1068,9 +1092,9 @@
    "camp_ids": [
     "w97173128"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:36+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:41:06+11:00",
+   "blocked": true,
    "sha256": "7e57c049b26a7c09676bad7e2eef6251b6aa1bb64c0186d9eff91fc85120c786",
    "last_changed": "2026-12-01T01:45:36+11:00"
   },
@@ -1080,10 +1104,11 @@
     "w112530284"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:22:24+11:00",
+   "last_fetched": "2027-01-01T01:40:59+11:00",
    "blocked": false,
-   "sha256": "26822ab564b9d68dcf7aacfea696151a3d4cc0034581b1b165c46d45ea09dc73",
-   "last_changed": "2026-12-01T01:45:35+11:00"
+   "sha256": "265cd7bcfb1598de1b82b6ce68c7c00e0df92df02921ac395289b091db588fcd",
+   "last_changed": "2027-01-01T01:40:59+11:00",
+   "prev_sha256": "26822ab564b9d68dcf7aacfea696151a3d4cc0034581b1b165c46d45ea09dc73"
   },
   "https://www.parks.sa.gov.au/parks/cape-gantheaume-conservation-park-and-wilderness-protection-area/booking/83173": {
    "state": "sa",
@@ -1091,7 +1116,7 @@
     "83173"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:37+11:00",
+   "last_fetched": "2027-01-01T01:41:06+11:00",
    "blocked": false,
    "sha256": "457b3d7b1ee1d33b4253a20c30b6c3e9152cda45767c7a4ec01959e08eac8a1f",
    "last_changed": "2026-12-01T01:45:37+11:00"
@@ -1101,9 +1126,9 @@
    "camp_ids": [
     "dv:6081"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:37+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:41:04+11:00",
+   "blocked": true,
    "sha256": "c67816e65cc7892be487042ea51f1b22df48f62de3884795571f5738e18d38f9",
    "last_changed": "2026-12-01T01:45:37+11:00"
   },
@@ -1113,7 +1138,7 @@
     "w1071359372"
    ],
    "http_status": 404,
-   "last_fetched": "2026-12-01T01:45:37+11:00",
+   "last_fetched": "2027-01-01T01:41:04+11:00",
    "blocked": false
   },
   "https://parks.qld.gov.au/parks/boodjamulla-lawn-hill/camping/lawn-hill-gorge-tent": {
@@ -1121,9 +1146,9 @@
    "camp_ids": [
     "111009000001231"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:38+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:41:00+11:00",
+   "blocked": true,
    "sha256": "78907706585642e709030c2b823bc965a0247e7938737a70bd360fd8ceab7f3e",
    "last_changed": "2026-12-01T01:45:38+11:00"
   },
@@ -1133,7 +1158,7 @@
     "w614188701"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:35+11:00",
+   "last_fetched": "2027-01-01T01:41:04+11:00",
    "blocked": true
   },
   "https://www.waternsw.com.au/nsw-dams/regional-nsw-dams/carcoar-dam": {
@@ -1178,7 +1203,7 @@
     "dv:120658"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:37+11:00",
+   "last_fetched": "2027-01-01T01:41:06+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/balor-hut-campground": {
@@ -1198,7 +1223,7 @@
     "111009000001232"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:26+11:00",
+   "last_fetched": "2027-01-01T01:41:02+11:00",
    "blocked": true
   },
   "https://www.forestrycorporation.com.au/visit/forests/koondrook-state-forest": {
@@ -1206,9 +1231,11 @@
    "camp_ids": [
     "n1811181490"
    ],
-   "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:37+11:00",
-   "blocked": true
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:41:05+11:00",
+   "blocked": false,
+   "sha256": "cae63517c66fc7b844ea8408da868df4ba39847f86bb9f98fea594f630da0a1f",
+   "last_changed": "2027-01-01T01:41:05+11:00"
   },
   "https://www.parks.sa.gov.au/parks/chowilla-game-reserve/booking/73206": {
    "state": "sa",
@@ -1238,7 +1265,7 @@
     "w204763505"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:38+11:00",
+   "last_fetched": "2027-01-01T01:41:02+11:00",
    "blocked": false,
    "sha256": "76ad20f3106dfc7cd88c2b57347da2ee6482f6ea517b5299263dfcd317426142",
    "last_changed": "2026-12-01T01:45:38+11:00"
@@ -1284,7 +1311,7 @@
     "w462465967"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:38+11:00",
+   "last_fetched": "2027-01-01T01:41:06+11:00",
    "blocked": true
   },
   "https://www.waternsw.com.au/nsw-dams/regional-nsw-dams/copeton-dam": {
@@ -1425,9 +1452,9 @@
    "camp_ids": [
     "111009000001237"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:45:46+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:41:03+11:00",
+   "blocked": true,
    "sha256": "ca156011060802bab6093d4c7a93ef787abc29c7086a16997b332bc84a1f7110",
    "last_changed": "2026-12-01T01:45:46+11:00"
   },
@@ -1478,9 +1505,9 @@
    "camp_ids": [
     "111009000001229"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-02T01:40:27+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:41:04+11:00",
+   "blocked": true,
    "sha256": "2be7a1f8386b8392de6058419073b86e23a3e64bca16261f77978c778af848c7",
    "last_changed": "2026-12-02T01:40:27+11:00"
   },
@@ -1556,7 +1583,7 @@
     "111009000001236"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:32+11:00",
+   "last_fetched": "2027-01-01T01:41:05+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/bark-hut-picnic-area-and-campground": {
@@ -25158,6 +25185,73 @@
    "blocked": false,
    "sha256": "35ba72f7b5ad674a5e6d03401a8ae2d375db54f42f5e250699135135826fd196",
    "last_changed": "2026-12-01T02:31:54+11:00"
+  },
+  "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/chambers-pillar-historical-reserve": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-8",
+    "NT-BOOK-9"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:40:45+11:00",
+   "blocked": false,
+   "final_url": "https://nt.gov.au/parks/find-a-park/chambers-pillar-historical-reserve",
+   "sha256": "920ae7325a6f882c3dfc4de88423480580ce7d9fd9aa1be0c4f862ebe56a11a4",
+   "last_changed": "2027-01-01T01:40:45+11:00"
+  },
+  "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/channel-point-coastal-reserve": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-74"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:40:48+11:00",
+   "blocked": false,
+   "final_url": "https://nt.gov.au/parks/find-a-park/channel-point-coastal-reserve",
+   "sha256": "7e6bf9db379d464fa437f88e503da9bb235796f4df559d99cc7b8422a6b495a0",
+   "last_changed": "2027-01-01T01:40:48+11:00"
+  },
+  "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/douglas-daly-river-conservation-areas": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-170",
+    "NT-BOOK-80"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:40:52+11:00",
+   "blocked": false,
+   "final_url": "https://nt.gov.au/parks/find-a-park/douglas-daly-river-conservation-areas",
+   "sha256": "db2a6323c3b4d7484db70583837098e30ff50082a11d2b85b67fa06ebd724f61",
+   "last_changed": "2027-01-01T01:40:52+11:00"
+  },
+  "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/elsey-national-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-112",
+    "NT-BOOK-115",
+    "NT-BOOK-199"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:40:58+11:00",
+   "blocked": false,
+   "final_url": "https://nt.gov.au/parks/find-a-park/elsey-national-park",
+   "sha256": "3cfd279b0e715c26ec8716393bc8be030c788805d7734f336679df2564119090",
+   "last_changed": "2027-01-01T01:40:58+11:00"
+  },
+  "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/finke-gorge-national-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-10",
+    "NT-BOOK-11",
+    "NT-BOOK-12",
+    "NT-BOOK-13"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:41:01+11:00",
+   "blocked": false,
+   "final_url": "https://nt.gov.au/parks/find-a-park/finke-gorge-national-park",
+   "sha256": "da1b1fd7055d81cb3cdef86ccd9bcdc49da3fe30d262a6e75ed47b9a40e6816d",
+   "last_changed": "2027-01-01T01:41:01+11:00"
   }
  }
 }

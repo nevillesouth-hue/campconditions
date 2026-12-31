@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "note": "State for the monthly camp details recheck (VIC, NSW, QLD, SA, TAS, WA, NT). Fires on the 1st, 2nd and 3rd of each month at 1:30am AEDT. The 2nd and 3rd only finish leftovers, or end quietly once the month is complete. Work in chunks of about 100 URLs and push this branch after each chunk so a stopped run can resume. Seeded 29 Nov 2026 before the first widened run on 1 Dec 2026.",
- "updated": "2027-01-01T02:24:10+11:00",
+ "updated": "2027-01-01T02:25:06+11:00",
  "month": "2027-01",
- "status": "in_progress",
+ "status": "checked",
  "chunk_size": 100,
  "next_run": "2027-01-02T01:30:00+11:00",
  "why_1_nov_failed": "The 1 Nov 2026 run tried to open all 1,045 source pages in one go, stopped part-way and lost its progress. Fix: fingerprint-diff checking, chunks of about 100 URLs with a push after each, resume runs on the 2nd and 3rd.",
@@ -11,7 +11,7 @@
   "vic": {
    "urls_total": 1050,
    "urls_done": 1050,
-   "status": "in_progress",
+   "status": "checked",
    "fetch_status": "fetched",
    "urls_remaining": [],
    "counts": {
@@ -979,7 +979,7 @@
   "nsw": {
    "urls_total": 543,
    "urls_done": 543,
-   "status": "in_progress",
+   "status": "checked",
    "fetch_status": "fetched",
    "urls_remaining": [],
    "counts": {
@@ -1298,7 +1298,7 @@
   "qld": {
    "urls_total": 453,
    "urls_done": 453,
-   "status": "in_progress",
+   "status": "checked",
    "fetch_status": "fetched",
    "urls_remaining": [],
    "counts": {
@@ -1775,7 +1775,7 @@
   "sa": {
    "urls_total": 162,
    "urls_done": 162,
-   "status": "in_progress",
+   "status": "checked",
    "fetch_status": "fetched",
    "urls_remaining": [],
    "counts": {
@@ -1826,7 +1826,7 @@
   "tas": {
    "urls_total": 33,
    "urls_done": 33,
-   "status": "in_progress",
+   "status": "checked",
    "fetch_status": "fetched",
    "urls_remaining": [],
    "counts": {
@@ -1893,7 +1893,7 @@
   "wa": {
    "urls_total": 66,
    "urls_done": 66,
-   "status": "in_progress",
+   "status": "checked",
    "fetch_status": "fetched",
    "urls_remaining": [],
    "counts": {
@@ -1990,7 +1990,7 @@
   "nt": {
    "urls_total": 25,
    "urls_done": 25,
-   "status": "in_progress",
+   "status": "checked",
    "fetch_status": "fetched",
    "urls_remaining": [],
    "counts": {
@@ -2371,7 +2371,6 @@
   "Data check: Quaama rest area n1811172562 uses an aggregator (caravancaravan, now campingaustralia) as its OSM website. It is not our source."
  ],
  "pr_2026_12": "https://github.com/nevillesouth-hue/campconditions/pull/122 merged as 7e66d5a5af0529fe943fb1159624de67b28e3cd2; local tests 5,416 pages, 0 broken, 22 warnings; Actions run 46724282252 (Build and deploy #544) success",
- "wrap_up_note": "Complete 2 Dec after Micky approved the two site-fix follow-ups at 6:06am AEDT. Weekend test now matches weekend_rows(); four VIC OSM camps relabelled Camping area. PR #122 merge-committed as 7e66d5a; Actions deploy #544 succeeded at 6:22am AEDT; live checks of Candlebark (Lake Eildon), Greenpatch Gordonvale, Mia Mia Recreation Reserve, Lake Meran (Bush Camp) and /closures-this-weekend/ passed. Todoist in Camp Conditions / Chuck: 6j6QHhq3cHMrmV3H (re-source 29 broken links) and 6j6QHhv38jw3x4jH (SA council manual closure field).",
  "history": {
   "2026-12": {
    "completed": "2026-12-02T06:25:54+11:00",
@@ -2382,7 +2381,12 @@
  },
  "done": 2336,
  "remaining": 0,
- "leftovers": [],
+ "leftovers": [
+  {
+   "id": "pr-171-review",
+   "action": "Review and, after approval, merge PR #171; then mark January complete after the Micky note."
+  }
+ ],
  "retired_urls_2027_01": [
   "https://www.visithay.com.au/stay/venue/maude-hotel-and-caravan-park/",
   "https://www.cabonne.nsw.gov.au/Services/Council-Facilities/Caravan-Parks/Canowindra-Caravan-Park",
@@ -2395,5 +2399,810 @@
   "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/schedule_6_short_term_camping.pdf",
   "https://www.toogoolawahshow.com.au/camping",
   "https://www.mrsc.vic.gov.au/See-Do/Parks-Gardens-Reserves/Find-a-park/Kyneton-Showgrounds"
- ]
+ ],
+ "frozen_lists_2027_01": {
+  "sa_parks_campgrounds": {
+   "url": "https://www.parks.sa.gov.au/sitemaps-1-section-bookings-1-sitemap.xml",
+   "sha256": "017c5a73e7c16d2792aa1644248e724dc311ced443524a38fae891faeaf9fb8a",
+   "count": 321,
+   "december_saved_snapshot_same": false,
+   "added": [
+    "https://www.parks.sa.gov.au/parks/wirrabara-forest-3/booking/94146"
+   ],
+   "removed": [
+    "https://www.parks.sa.gov.au/booking/860167"
+   ],
+   "checked": "2027-01-01",
+   "outcome": "No published camp added, removed or renamed. Ippinitchie Campground (held, unpublished) appears to have moved from /booking/860167 to /parks/wirrabara-forest-3/booking/94146, which now shows Ippinitchie Campground at Wirrabara."
+  },
+  "tas_inventory": {
+   "layers": {
+    "79": {
+     "url": "https://services.thelist.tas.gov.au/arcgis/rest/services/Public/TopographyAndRelief/MapServer/79/query?where=1%3D1&outFields=INFRA_ID,INFTY2_TXT,NAME&returnGeometry=false&f=json",
+     "sha256": "14d4dc9c0962f6254758153904202431d30a1154dcb7ecbc426b1404fa4e78c6",
+     "count": 115,
+     "truncated": false,
+     "added": {},
+     "removed": {},
+     "renamed": {}
+    },
+    "46": {
+     "url": "https://services.thelist.tas.gov.au/arcgis/rest/services/Public/TopographyAndRelief/MapServer/46/query?where=1%3D1&outFields=INFRA_ID,INFTY2_TXT,NAME&returnGeometry=false&f=json",
+     "sha256": "2f2b8b0009a898fe4be3ead79b38c5089be440cb9bf59102e55c61a11990b1c1",
+     "count": 99,
+     "truncated": false,
+     "added": {},
+     "removed": {},
+     "renamed": {}
+    },
+    "81": {
+     "url": "https://services.thelist.tas.gov.au/arcgis/rest/services/Public/TopographyAndRelief/MapServer/81/query?where=1%3D1&outFields=INFRA_ID,INFTY2_TXT,NAME&returnGeometry=false&f=json",
+     "sha256": "542037c7dd44e2db257a0d8c0c738f8a4b1d74117bddd16772b9afe6fa968eb3",
+     "count": 83,
+     "truncated": false,
+     "added": {},
+     "removed": {},
+     "renamed": {}
+    }
+   },
+   "checked": "2027-01-01",
+   "outcome": "theLIST layers 79 (115), 46 (99) and 81 (83) are unchanged: nothing added, removed or renamed."
+  },
+  "sa_council_community": {
+   "sha256": "e4ae53986d9f439ba670ad49843d82962470fd921513ee197ae0011edc6f9743",
+   "sources": {
+    "https://alpanastation.com/": "8c31defcca31467118bafffebd96773b7b65c1e098825bd0a8328a4a3905c29a",
+    "https://alpanastation.com/camp/": "7f1a789ea92d8aceee1931196e3e571d84fbca797fffb3989cda66ab27c1942b",
+    "https://ardrossancaravanpark.com.au": "05fafebe25f63918d823dfcf64bbc6321a715d51d8080e4b2f2ccd2865405b1f",
+    "https://book.bookeasy.com/agent/eyre-peninsula/10733449/accom/farm-beach-campground/142882": "26fe5239d0c28ad478ff6a0b06206faac042db2ddf40fa10579bbf9f29d1292d",
+    "https://book.bookeasy.com/agent/eyre-peninsula/10733449/accom/point-drummond-campground/142878": "991bba5fe4c854a603dd1653be7ce8e89f780dd00254270caa74d44a1349513c",
+    "https://book.kangarooisland.sa.gov.au/american-river-campground": "a2092ff739ad85db294ca3c7012a0f1d0c1ba5b4403369e9dcca5de3982b81a7",
+    "https://book.kangarooisland.sa.gov.au/brown-beach-campground": "19a8965e91497aeac023cd44681c716043f5e7b21ff3b850e9ad393fb7f3b6a3",
+    "https://book.kangarooisland.sa.gov.au/duck-lagoon-campground": "d0848fcdc532c77909bea967ff178ab1b009f9404baa72282dae8bd2475ede73",
+    "https://book.kangarooisland.sa.gov.au/stokes-bay-campground": "5c9371e1ad6eb0bb81b1de1cef68e76d816b13c7945377a2b115ed34d81e67f9",
+    "https://book.kangarooisland.sa.gov.au/vivonne-bay-campground": "b40f02c9648e7578728fcb30d29b82ed52955cad0a21f4797049d9d390095788",
+    "https://book.kangarooisland.sa.gov.au/western-river-campground": "75664c506c4f9e8934f0285834859e4efd69a5cdb7df69c860c7a6b19763a706",
+    "https://book.roommanager.com.au/eight-mile-creek-campground/accommodation/147432": "42e192d84e95b664d054edb4c68686f1e8bc08acf64099d0fb285c7822e5b452",
+    "https://coobowiecaravanpark.com": "76f4bae430427ebae84fa1973e29ca87b057a420687f0c4efdb7ec032ed5dd66",
+    "https://cowardsprings.com.au/": "8e0ddf30e2f3cb29eb256d9a1de7bec6c6a30deef9c27550b10e1125d15b629a",
+    "https://cowardsprings.com.au/info/": "2c13d22159c9bb7ce6eea07b4edde5ccac45f8f3c9e78c0ad37de18a57360989",
+    "https://crystalbrookcaravanparksa.au/": "53a2e0913cfa9073ad0139f3bcdd3f58ee5e9b01679be477ee02e3e318ab860f",
+    "https://discoverylagooncampsite.com.au/": "7c005ff042765f592165091c3fa869247ccb065b937b7cd4cb9bca1ce8356a97",
+    "https://eudundacaravanpark.com/": "e95b363fa7193b14c2a7f6eb2d6ef5243d63288a87b4a214f0bf5db27f8609f4",
+    "https://farinastation.com.au/": "b3b6c3d5e895467114ca72d18e3d01a7c84b6b335846825e042e5a66967b24eb",
+    "https://farinastation.com.au/camping/": "6829f9a48a7c010049df74d1aae494b0bbaadf49571cc0f5b13f53ed79d7a610",
+    "https://flindersbushretreats.com.au/": "8ec7a38a5480970b90a88a4163014460304bfd26a3182e7b128723e482bd44f0",
+    "https://flindersbushretreats.com.au/bush-camping/": "cac0f0eb4cadc4d78bc8e227d2c27cff12b68b5835bf6735b838e63bc95f98a6",
+    "https://gluepot.org/": "7d00f565111696876deda7c627ba3ade05f06a15869481958575ca174a6337c3",
+    "https://gluepot.org/visit-us/camping-information/": "f7f25306bcc6a63c350dfdba76802d3f29bdb09efbafb396ebc7bf352ceaece9",
+    "https://lauracaravanpark.com.au/": "2e910c89efd4b5e1cda5138a1bb29bcf2875e954f2e0ac34162c6d2a2c47739b",
+    "https://marionbaycp.com.au": "e92bafd63cfda313e940468eefd6d1851a6bd1f5e3d5670653bb60893433a8eb",
+    "https://mikkirakoalas.com/camping.html": "8f32b434fe21b7ec382c68842e0ef7138c162e8fd282dc2327308aefa7e49bb7",
+    "https://pointturtoncp.com.au": "2adcbc1e8719f1c8858e3ca30f89235130528686da43b1d0f1cbde2cd29bf046",
+    "https://portrickabycp.com.au": "577920dccef8444a77299dd2af3c50849a24032cfd976fdf8373f903121cc9da",
+    "https://pricecaravanpark.com.au": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "https://thepainteddesert.com.au/": "de56cdc469354adf2115342fbb2cdb8c09dc6e5f4c4d1f62a0de53c272711929",
+    "https://thepainteddesert.com.au/accommodation/": "5b2ceba9a20c486815af7bc2a1a2d436b8eb8768235ec0697dd7a75133857af1",
+    "https://visitburra.com.au/booborowie-recreation-ground/": "829945250f64ee7471cd8a8a20f60baf8edc4ce915c6c99f35621061362205b6",
+    "https://visitburra.com.au/burra-showgrounds/": "17d1b87239debd77f75d07f02dec338b4e21de67176024b2cad3f18d2bc64f5e",
+    "https://visitburra.com.au/eudunda-caravan-park/": "4bb7a4ba8fe5514ac32b44e8833ecfd9d35d7ed42f5d9a7844976da4b9ac7b8e",
+    "https://visitburra.com.au/hallett-recreation-camping-ground/": "db3a433a4e61c8f0308b17df706d76cc05d7dc601913ef8a17a72911e1eb9688",
+    "https://visitburra.com.au/jaki-ina-worlds-end-gorge/": "db9a5867d2f6380c0718dce6af198314e72986ad7a0baa2a38f68e5541ee8a18",
+    "https://www.christiesbeachtouristpark.com.au/": "1047c9dba7c2ec9cd220b19980aa913d316b9e2ee98b3c4d44ef00fbe2e22d41",
+    "https://www.christiesbeachtouristpark.com.au/Accommodation": "1885110698c20eef3a50f9db0e0c6a5bb15ec88972de19fb0f96f3739ffac057",
+    "https://www.environment.sa.gov.au/goodliving/posts/2025/06/beltana-state-heritage-area": "9d9154376ab5ec28509efd01ed650d03cb2d0903f847ecfedc0c5c5a712bc6a8",
+    "https://www.forestrysa.com.au/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "https://www.forestrysa.com.au/camping/chalks-campground/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "https://www.forestrysa.com.au/camping/chookarloo-campground/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "https://www.igawarta.com/": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
+    "https://www.igawarta.com/accomodation.html": "92dd407f2302b980102cc740b325d97931014eeaa843b94cf1e7061bb5084fe9",
+    "https://www.karoonda.com/stay/caravan-tourist-parks": "451478e5b28331b6bf24315d6901d042a147fa7ef732f94143e986c6c10a5e78",
+    "https://www.lameroohotelmotel.com.au/caravan-park/": "a505357234a7bb3e27a8b523868e47c4b2044e78b6dc24882f4039b49ab261a7",
+    "https://www.lucindalefc.com.au/caravanpark": "d0af59f2859f7b2ed467cd43eae782ca09fe4017a9e98ef8a1dfd0a71fd92296",
+    "https://www.mernamora.com.au/": "f2024515d054573ea845612c40209a9eae01a7cea93b08a8b1b491c4ea682d72",
+    "https://www.naturefoundation.org.au/": "34462b9cf7a4ece4f94de81552042d3ff6cd596a6b28136aeb21227c7f4b9431",
+    "https://www.naturefoundation.org.au/get-involved/visit-stay/visit-hiltaba/faqs-visit-hiltaba-nature-reserve": "1a5b6eb7906112b5506058080943982e2e57952d7d26231827d234fe93357e9a",
+    "https://www.rapidbaycampground.com.au/": "35b32b21309e1339a98a30b3f61b021f184b1297469707270f664fd702fff467",
+    "https://www.skytrekwillowsprings.com.au/": "29dd09d9d08d5c0ff4f2d14b0a6491fc10e5a55626c121bd45b1692a6e40d1aa",
+    "https://www.skytrekwillowsprings.com.au/camping.html": "35a583e6cbeac6d7b30080a4c80d79068fa270b88dcc2be0515d13d34efea4a5",
+    "https://www.topoftheyorke.com.au/sites/topoftheyorke/media/pdf/bwc_caravan-and-camping-fact-sheet_web3.pdf": "a1c96f8e0a08d10cd9a104652b41e33d092c06c9c7fe8374236299d8b631c9a5",
+    "https://www.visitfleurieucoast.com.au/rapid-bay-campground": "f0a6c3c1b4129458898688c5237ef8adc0971578c5b5b91d63555cb6f7a64c5e",
+    "https://www.warraweena-station.com.au/": "1631f03c8c0c0b36e80b9a7b0dd005659b134546bc49dc1c61b43bccf23f4b4f",
+    "https://yorke.sa.gov.au/discover/places-to-stay/caravan-parks/": "204e3b574c0daa409b277ea774ac4a18c18fcaf49435fdd814ecc98f94135a85",
+    "https://yorke.sa.gov.au/discover/things-to-do/bush-camping/": "75a194b44e47636193e8800d6792ca9ccbe4f86e7d689e688a95ad1a4ac02dec",
+    "https://yorketowncp.com.au": "6d3664310233e7fe408eabc6582691b9d6263bbdc9824e17b45882d1513de780"
+   },
+   "count_total": 63,
+   "changed_against_december": [
+    "https://farinastation.com.au/",
+    "https://farinastation.com.au/camping/",
+    "https://gluepot.org/",
+    "https://gluepot.org/visit-us/camping-information/",
+    "https://visitburra.com.au/burra-showgrounds/",
+    "https://visitburra.com.au/hallett-recreation-camping-ground/",
+    "https://www.christiesbeachtouristpark.com.au/Accommodation",
+    "https://www.mernamora.com.au/",
+    "https://www.naturefoundation.org.au/",
+    "https://www.skytrekwillowsprings.com.au/",
+    "https://www.skytrekwillowsprings.com.au/camping.html"
+   ],
+   "new_baselines": 1,
+   "unavailable": [
+    {
+     "url": "https://edithburghcaravanpark.com",
+     "status": 0,
+     "error": "SSLError: HTTPSConnectionPool(host='edithburghcaravanpark.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE"
+    },
+    {
+     "url": "https://gulfhavencaravanpark.com.au",
+     "status": 0,
+     "error": "SSLError: HTTPSConnectionPool(host='gulfhavencaravanpark.com.au', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHI"
+    },
+    {
+     "url": "https://stansburycaravanpark.com",
+     "status": 0,
+     "error": "SSLError: HTTPSConnectionPool(host='stansburycaravanpark.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_"
+    }
+   ],
+   "pending": 0,
+   "name_checks": [],
+   "checked": "2027-01-01",
+   "outcome": "No removals or renames found. Farina Station pages now serve gambling spam; flagged for Micky. Four SA pages could not be read."
+  },
+  "wa_shire": {
+   "sha256": "ece154535982b1f0dd4296ca93c7402be9f3a9adf9b84ce00f0476b02466bf4a",
+   "sources": {
+    "https://coorow.wa.gov.au/stay/": "9ac0d21bff843805a39ad605123fa281a65be709c3027f6937a2d76a026b5be9",
+    "https://irwin.wa.gov.au/camping/": "eab71acb7df988e3701580378176b29e86317d43c6bed82bf331f1419104146a",
+    "https://mingenew.wa.gov.au/visitors/stay/": "66cc5699c32a15000634c588afa99420561a85377baa3bdf387966d1ed88a15f",
+    "https://mtmarshall.wa.gov.au/tourism/accommodation/": "c729c591c2bf030a71c127f6c4fed98a12b24b6ee4de702fd30ed1dbe19ca4bd",
+    "https://mtmarshall.wa.gov.au/tourism/attractions/": "b34181fc1d6956a7a63c376073697fd1b82ff3fb01eb5aa3971e53a55c91f58c",
+    "https://www.albany.wa.gov.au/facilities/recreation/camping.aspx": "5b361b33b0ec7d4f78d2cd00adb469ff5ad163ddded827460059e3df53c8d224",
+    "https://www.amrshire.wa.gov.au/recreation-leisure/tourists-and-visitors/holiday-parks-and-campgrounds": "c593b7ee1ff1d9d45c4edcf7e992fe3482acd7648c39e3bfe24533547f4ca99a",
+    "https://www.beverley.wa.gov.au/community/your-community/what-s-in-beverley.aspx": "dd82eb65753d4440251f23fda9bd96ddd2ffb08623fb1323d2ac356048388962",
+    "https://www.boyupbrook.wa.gov.au/explore/where-to-stay/camping-picnic-sites.aspx": "c8aa58f0037498f90b2b00067bedd6ca7336d3af755f9305f9aecc4550fc3ed3",
+    "https://www.boyupbrook.wa.gov.au/explore/where-to-stay/caravan-park.aspx": "a49758212e03bf8f1adb8ee0e9278add4ac5ab03f915a1ebc54657287ce985b3",
+    "https://www.brookton.wa.gov.au/visitors/visiting-brookton/places-to-stay.aspx": "29ebe1e2d60dc04a10551d1e7cb973bc1ba587e26f2983be6a3148e742a07586",
+    "https://www.brucerock.wa.gov.au/visit/what-to-do-see/kwolyin-campsite.aspx": "098a472cf26b698c39ab328829874ab1c70b73880c1606670661be40d8b9c14a",
+    "https://www.brucerock.wa.gov.au/visit/where-to-stay/caravan-park.aspx": "692278af21fc5f55f22ab9042f0344130c5bcc7a7d9e1bec369818fbe3004bbf",
+    "https://www.carnamah.wa.gov.au/visitors/accommodation/": "30c7d0fd1c4aca651a2884533d1e003124a3eaea41cf11e39848dd2a2040aafd",
+    "https://www.carnamah.wa.gov.au/visitors/attractions/lake-indoon/": "ec50ffd09e2f3d5c19aa3fb83104acc0e93356b5a23e608bb4b847c0f39a44b0",
+    "https://www.carnarvon.wa.gov.au/services/community-planning-sustainability/ranger-services/blowholes-reserve.aspx": "acc34e9a66d65f872e88944d3722ca44c1f4b26c3a8d41da841c93015a0434ab",
+    "https://www.carnarvon.wa.gov.au/services/community-planning-sustainability/ranger-services/camping.aspx": "05aa10be9465f8e112013af4ea59bb75b1fc9a9a909bd1b2bdf2a171e8547e59",
+    "https://www.cgg.wa.gov.au/documents/1317/city-of-greater-geraldton-self-contained-recreational-vehicle-(rv)-support-strategy": "417cdfdc66e00ce2434c639b0ecf419b39fd203981b44d8adae367d1777b5cbb",
+    "https://www.chapmanvalley.wa.gov.au/community/facilities/camping-grounds.aspx": "e4621be69c52030ab76e0cd604b78de1efd6eadd0ba9ce04fa43eb606efa07e4",
+    "https://www.coolgardie.wa.gov.au/visit/plan-your-trip/camping-rvs.aspx": "322f373755eb2200cebf88ca4ccaba150d1448c6863aca477c78fd6ce9598fcc",
+    "https://www.cranbrook.wa.gov.au/visit-the-region/accommodation/": "211f39a078780818dc9fb7cad29f274fed92b9c4b25b00611de69eae40bdf08d",
+    "https://www.cranbrook.wa.gov.au/visit-the-region/attractions/lakes/": "c4156d82e048501b24f426375ada357347e19b98246f73091ade241566b8fe68",
+    "https://www.cue.wa.gov.au/visitors/accommodation/cue-tourist-park.aspx": "c87b43dcff1253f341f9528bbe8597111456154ce76f7c1c88edd2af45d322f8",
+    "https://www.denmark.wa.gov.au/our-community/facilities/parry-beach-campground.aspx": "09aaab8cc27b2c1dcd9ea94c840efc2ce3db219b8b51e7598d0ed40c1765232f",
+    "https://www.dowerin.wa.gov.au/tourism/stay-eat/accommodation.aspx": "626604eb4b5c3935c21ceadb309aff07943248016e749c53b8218e1cc6756812",
+    "https://www.eastpilbara.wa.gov.au/our-region/tourism/newman-campgrounds.aspx": "bbc89b83c5c2675c990639549dc31ff29b17ed7b1b00a970e555f72bd071a026",
+    "https://www.eastpilbara.wa.gov.au/our-region/tourism/nullagine-caravan-park.aspx": "fc4ebfa9c68f848cad66189370a7d591ad8ccd492ac1aad1030d89b1c00c5691",
+    "https://www.esperance.wa.gov.au/community/explore/our-natural-coast.aspx": "5bcbb4ec6c8b8a74c0f13130b8286dfe961c82d2405d5684de9fae2a071368f6",
+    "https://www.karratha.wa.gov.au/recreation-and-sports/boating-camping-and-fishing/camping-40-mile": "0fcb80332ba4a1fceec049e9a298362d86e62838128445daa914d1fdb6575266",
+    "https://www.karratha.wa.gov.au/recreation-and-sports/boating-camping-and-fishing/camping-cleaverville": "cea2fc2214d261b089186bdd2b4971aea1a68157ef1772424f4cd31d90c37670",
+    "https://www.kellerberrin.wa.gov.au/the-shire/council-facilities/caravan-park.aspx": "537622c80cfa4e4907b9d6af8c7ddd6a60bcd449e941dc810b20c8a44e8ed7ec",
+    "https://www.kent.wa.gov.au/visitors/accommodation/camping-at-nyabing/": "7cd255e8e5425c292bb57a17a2baa52651dcef07d50d518a35236611fc063224",
+    "https://www.kent.wa.gov.au/visitors/accommodation/camping-at-pingrup/": "ef00003e481f94f01c87b79fe94abbf5ea2477c9e5e99864c48f10346de65859",
+    "https://www.kondinin.wa.gov.au/tourism/where-to-stay/kondinin-caravan-park.aspx": "3dd5b056c7f55b5b05940ec2e55931de9b6e67538d22b0eecdfdb67ab2b7ca1f",
+    "https://www.koorda.wa.gov.au/visit/where-to-stay/accommodation/caravans.aspx": "c80da6ad8859770386a085388a835a074aa5a7b0c11f06d5972183c409915344",
+    "https://www.menzies.wa.gov.au/visit-menzies/where-to-stay/caravan-park.aspx": "d85fe3a4ea5b3a3bb518d58a8c4997003a706111ec46b98effd665877b3011e5",
+    "https://www.merredin.wa.gov.au/accommodation.aspx": "4a2e680b9c988bc0f5b94cafd62462e12b94ec34de07b5200e4020e6d4ce7c40",
+    "https://www.moora.wa.gov.au/tourism/what-to-do/caravan-parks-camping-and-rv-information.aspx": "610c4d8a55d3c4def0777565b5f27328d56026e99272cda61a8f49f444f8833e",
+    "https://www.mtmagnet.wa.gov.au/caravan-park": "e9574635a9652f9e8ddeadcbb3dda7c024c14b9d8ac270eb075876429ea7fde0",
+    "https://www.mukinbudin.wa.gov.au/tourism/explore/places-of-interest.aspx": "eda08bf3f00086c61a2eb073c1894f84948252dc29006769eb59aade2fff782b",
+    "https://www.murray.wa.gov.au/documents/417/policy-c5-recreational-vehicle-use-portion-of-reserve-45518": "efa92601542f841dedd20a81246a7ca0e79006b6a473ad1bc77c960d21a55734",
+    "https://www.narembeen.wa.gov.au/discover/where-to-stay/narembeen-caravan-park-cabins.aspx": "50f3d1f1250a5f1cb9ecc98545d2258e68ce881e29d83d70a0616f1deab3cf5b",
+    "https://www.northam.wa.gov.au/visit-northam/plan-your-trip/rv-information.aspx": "1d520d7c2ef111c4086475733970242445c26ad192ca81d51376461208aedc13",
+    "https://www.nungarin.wa.gov.au/tourism/accommodation.aspx": "2c413ef13a56fcba83e438358c932861c991416d51fb7bd3c3eb6a9b92fb066f",
+    "https://www.perenjori.wa.gov.au/facilities/accommodation.aspx": "e4a83bdb8f0eea3696d1756b18fa8d74738c0f745c7d4188182db0492880aeaa",
+    "https://www.perenjori.wa.gov.au/facilities/sporting-facilities.aspx": "669bc475eb3ba99fe4bc4ed5adfb581eb3f464b442126742e4b31df3bf6abc52",
+    "https://www.quairading.wa.gov.au/exploring-quairading/accommodation/caravan-park/": "55c073264211032bc7f1b8ffef079c4895a0ea70c07c54d7dc8259c5b6d6a43e",
+    "https://www.ravensthorpe.wa.gov.au/visit/camping-and-beaches.aspx": "b8edf22fb44f4259f7adc18e1b0990537a7d77972d61ef9c86e5d3951a40f769",
+    "https://www.threesprings.wa.gov.au/index.php/visitors/accommodation": "0b4faddda4b7920885f58f63f1d2e369bfa20144383832fdbd6358de3a788a39",
+    "https://www.trayning.wa.gov.au/living-here/community-facilities/caravan-park.aspx": "2cb61ea8cc57d389534642b3ade492d69b978fcf6209c9ee997e086cce6c54df",
+    "https://www.victoriaplains.wa.gov.au/services/shire-assets-and-facilities/facilities.aspx": "a0ee3387a251a0a457a7fddb642d01781254fce8eb787517aab64133aef8e90d",
+    "https://www.victoriaplains.wa.gov.au/visit/accommodation/gillingarra.aspx": "6fd74ae25db2c2fa998c91b809e685bea594c098a982b19138be3ce3a623db4f",
+    "https://www.victoriaplains.wa.gov.au/visit/accommodation/mogumber.aspx": "7488076461f005dcb134c33c30b4c0d03a737f1cef0d8ec32c892b57d94619eb",
+    "https://www.visitdumbleyungshire.com/accommodation": "780503b6264a9d504c3a176c8cb53a58d04019a9d8bc58aca611ffdb948c6d74",
+    "https://www.wagin.wa.gov.au/caravan-park-and-rv-areas-faq.aspx": "12073e89292f025d25c67fc371c0dfce3d0cf02ceb0f50de56afb7b1081fe1eb",
+    "https://www.wagin.wa.gov.au/sportsground-rv-area-faqs.aspx": "690ffbd8b489b769c1e0258d7ecf098b2446d2df5136372d880ffdae63c73a5b",
+    "https://www.wandering.wa.gov.au/discovering-wandering/visitor-information/caravan-park.aspx": "a69274dade4ab41aeeab1b782934f406a6718147bd3f4428bbf1d7a9e1c79289",
+    "https://www.westarthur.wa.gov.au/accommodation/visitors/darkan-caravan-park.aspx": "2b47fe4acc1b669d54474c386e17d1177a1b0695e7309a1932fb4a6b5a852985",
+    "https://www.westonia.wa.gov.au/explore/what-to-do-attractions-/granite-outcropsnature-reserves/baladjie-rock.aspx": "00436e12ec953ab7e5dd454410d0ed8a983858e7f3844bb3d3cfd89cbbe4b8b0",
+    "https://www.westonia.wa.gov.au/explore/where-to-stay-eat/westonia-shire-caravan-park.aspx": "f96d44088d13d1c55e98295a1bcfd235879147fca17752504b48f2c604a66bd4",
+    "https://www.wickepin.wa.gov.au/explore/accommodation.aspx": "2179256961f4992a93b56ecccf62a0528cadbf902c82e45bc6d0ddaf660c123e",
+    "https://www.wickepin.wa.gov.au/explore/caravan-parks.aspx": "31d44c0b10c08702f6af21b99f6a373b27760a3fc49e5bb72e6e01794769191e",
+    "https://www.wiluna.wa.gov.au/about/tourism/wiluna-caravan-park.aspx": "a001b41a9cd1416ecad414a768d04ca3c41797376e7bf0c5d4ca2b61b93b9da1",
+    "https://www.wongan.wa.gov.au/discover/tourism/where-to-stay.aspx": "557d3e9a97bf293b0dd1efbb7c73737dce3cc6aca00b048869942083dc4bc68f",
+    "https://www.yalgoo.wa.gov.au/tourism/local-accommodation/yalgoo-caravan-park.aspx": "877dd6dcc4cff8c6b07bec75fd8b78daac7d54afe3d649842f37ffe07ab70da5"
+   },
+   "count_total": 65,
+   "changed_against_december": [],
+   "new_baselines": 65,
+   "unavailable": [],
+   "pending": 0,
+   "checked": "2027-01-01",
+   "outcome": "December stored no WA baseline. Stored hashes for all 65 current WA council/shire sources for next month; no additions, removals or renames can be derived without a previous baseline."
+  },
+  "basis": "December did not store frozen-list hashes in refresh-state. January compared with the recorded December outcomes and the saved December local snapshots; hashes saved now for February."
+ },
+ "pending_osm_vetting_2027_01": {
+  "scope": "Entries added after the 2 Dec 2026 recheck (PR #122, 7e66d5a): 7 new candidates and 3 removal candidates.",
+  "accepted": {
+   "nsw": [
+    "n14441432301 Crookwell Showground camp and caravan",
+    "n14454529001 Gooloogong Country Club camp and caravan"
+   ]
+  },
+  "rejected": {
+   "nsw": [
+    "n14480298856 Tullamore Showgrounds Events (shower facility; duplicate)"
+   ],
+   "vic": [
+    "n10576279495 Holey Hill campground (duplicate)"
+   ],
+   "qld": [
+    "w1596770044 River Gum Tourist Park (commercial tourist park)"
+   ]
+  },
+  "held_in_pending": {
+   "nsw": [
+    "n14493633001 Archers Campsite (informal campsite reported in Jilliby State Conservation Area; permission to camp not confirmed)"
+   ],
+   "vic": [
+    "n14522825301 River campground near Old Toolamba (generic name, no details or ownership)"
+   ]
+  },
+  "removals": {
+   "qld": [
+    "n1811172616 Dulacca Hotel Camping kept as a self-contained record; hotel still offers camping",
+    "n1811196369 River Gum Tourist Park excluded as a commercial tourist park"
+   ],
+   "vic": [
+    "w141323427 Carisbrook Showgrounds held for now; OSM now maps it as Maryborough Harness Racing Complex, but camping closure is not confirmed"
+   ]
+  },
+  "pr": "https://github.com/nevillesouth-hue/campconditions/pull/171"
+ },
+ "moved_pages_2027_01": [
+  {
+   "state": "qld",
+   "url": "http://www.CMCA.net.au",
+   "final_url": "https://cmca.au/",
+   "updated_in_pr": false,
+   "previously_recorded": false
+  },
+  {
+   "state": "nsw",
+   "url": "http://www.coolamon.nsw.gov.au/s/DAS-FOR-2025-g5h2.pdf",
+   "final_url": "https://static1.squarespace.com/static/6119a6edaf35db238026cbe1/t/698c03c12787b6102ac28523/1770783681120/DA%27S+FOR+2025.pdf",
+   "updated_in_pr": false,
+   "previously_recorded": false
+  },
+  {
+   "state": "vic",
+   "url": "http://www.shorehamforeshorereserve.com.au/",
+   "final_url": "https://www.shorehamforeshorereserve.com.au:443/",
+   "updated_in_pr": false,
+   "previously_recorded": false
+  },
+  {
+   "state": "nsw",
+   "url": "https://bogan.nsw.gov.au/everyday-living/community-directory/accommodation/cmc-nyngan-van-park",
+   "final_url": "https://parks.cmca.au/park/nyngan",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "nsw",
+   "url": "https://bogan.nsw.gov.au/everyday-living/community-directory/accommodation/nyngan-riverside-tourist-park",
+   "final_url": "https://www.nynganriverside.com.au/tourist-park/",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "qld",
+   "url": "https://goldcoasttouristparks.com.au/park/tallebudgera-creek-tourist-park/",
+   "final_url": "https://www.goldcoasttouristparks.com.au/parks/tallebudgera-creek",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "qld",
+   "url": "https://maryboroughpark.ourfrasercoast.com.au/",
+   "final_url": "https://www.frasercoast.qld.gov.au/Community/Sports-and-Recreation/Maryborough-Showgrounds-and-Equestrian-Park",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "qld",
+   "url": "https://myhealth.net.au/brisbane-showgrounds/",
+   "final_url": "https://www.myhealth.net.au:443/clinics/brisbane-showgrounds/",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/chambers-pillar-historical-reserve",
+   "final_url": "https://nt.gov.au/parks/find-a-park/chambers-pillar-historical-reserve",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/channel-point-coastal-reserve",
+   "final_url": "https://nt.gov.au/parks/find-a-park/channel-point-coastal-reserve",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/douglas-daly-river-conservation-areas",
+   "final_url": "https://nt.gov.au/parks/find-a-park/douglas-daly-river-conservation-areas",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/elsey-national-park",
+   "final_url": "https://nt.gov.au/parks/find-a-park/elsey-national-park",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/finke-gorge-national-park",
+   "final_url": "https://nt.gov.au/parks/find-a-park/finke-gorge-national-park",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/henbury-meteorites-conservation-reserve",
+   "final_url": "https://nt.gov.au/parks/find-a-park/henbury-meteorites-conservation-reserve",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/iytwelepenty-davenport-ranges-national-park",
+   "final_url": "https://nt.gov.au/parks/find-a-park/iytwelepenty-davenport-ranges-national-park",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/judbarra-gregory-national-park",
+   "final_url": "https://nt.gov.au/parks/find-a-park/judbarra-gregory-national-park",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/karlu-karlu-devils-marbles-conservation-reserve",
+   "final_url": "https://nt.gov.au/parks/find-a-park/karlu-karlu-devils-marbles-conservation-reserve",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/keep-river-national-park",
+   "final_url": "https://nt.gov.au/parks/find-a-park/keep-river-national-park",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/limmen-national-park",
+   "final_url": "https://nt.gov.au/parks/find-a-park/limmen-national-park",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/litchfield-national-park",
+   "final_url": "https://nt.gov.au/parks/find-a-park/litchfield-national-park",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/mary-river-national-park",
+   "final_url": "https://nt.gov.au/parks/find-a-park/mary-river-national-park",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/ndhala-gorge-nature-park",
+   "final_url": "https://nt.gov.au/parks/find-a-park/ndhala-gorge-nature-park",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/nitmiluk-national-park",
+   "final_url": "https://nt.gov.au/parks/find-a-park/nitmiluk-national-park",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/oolloo-crossing-conservation-area",
+   "final_url": "https://nt.gov.au/parks/find-a-park/oolloo-crossing-conservation-area",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/owen-springs-reserve",
+   "final_url": "https://nt.gov.au/parks/find-a-park/owen-springs-reserve",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/rainbow-valley-conservation-reserve",
+   "final_url": "https://nt.gov.au/parks/find-a-park/rainbow-valley-conservation-reserve",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/ruby-gap-nature-park",
+   "final_url": "https://nt.gov.au/parks/find-a-park/ruby-gap-nature-park",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/stray-creek-conservation-area",
+   "final_url": "https://nt.gov.au/parks/find-a-park/stray-creek-conservation-area",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/tjoritja-west-macdonnell-national-park",
+   "final_url": "https://nt.gov.au/parks/find-a-park/tjoritja-west-macdonnell-national-park",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/trephina-gorge-nature-park",
+   "final_url": "https://nt.gov.au/parks/find-a-park/trephina-gorge-nature-park",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nt",
+   "url": "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/umbrawarra-gorge-nature-park",
+   "final_url": "https://nt.gov.au/parks/find-a-park/umbrawarra-gorge-nature-park",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "tas",
+   "url": "https://parks.tas.gov.au/Pages/Arthur-Pieman-Conservation-Area---camping.aspx",
+   "final_url": "https://parks.tas.gov.au/explore-our-parks/arthur-pieman-conservation-area/arthur-pieman-camping",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "tas",
+   "url": "https://parks.tas.gov.au/Pages/Cockle-Creek-camping.aspx",
+   "final_url": "https://parks.tas.gov.au/explore-our-parks/southwest-national-park/cockle-creek-camping",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "tas",
+   "url": "https://parks.tas.gov.au/Pages/Fortescue-Bay-Campground.aspx",
+   "final_url": "https://parks.tas.gov.au/explore-our-parks/tasman-national-park/fortescue-bay-camping",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "tas",
+   "url": "https://parks.tas.gov.au/Pages/Mount-William-National-Park---campgrounds.aspx",
+   "final_url": "https://parks.tas.gov.au/explore-our-parks/mount-william-national-park/mount-william-camping",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "tas",
+   "url": "https://parks.tas.gov.au/Pages/South-Coast-Track---walk-notes.aspx",
+   "final_url": "https://parks.tas.gov.au/explore-our-parks/southwest-national-park/south-coast-track/south-coast-track-walk-notes",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "tas",
+   "url": "https://parks.tas.gov.au/Pages/Walls-of-Jerusalem-National-Park.aspx",
+   "final_url": "https://parks.tas.gov.au/explore-our-parks/walls-of-jerusalem-national-park",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "tas",
+   "url": "https://parks.tas.gov.au/Pages/Waterhouse-Conservation-Area---campgrounds.aspx",
+   "final_url": "https://parks.tas.gov.au/explore-our-parks/waterhouse-conservation-area/waterhouse-camping",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "nsw",
+   "url": "https://patongacamping.cchp.com.au/",
+   "final_url": "https://patongacamping.com.au/",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "wa",
+   "url": "https://www.albany.wa.gov.au/facilities/recreation/camping.aspx",
+   "final_url": "https://www.albany.wa.gov.au/community-places/parks-outdoor-recreation/camping.aspx",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "nsw",
+   "url": "https://www.bathurstregion.com.au/members/chifley-dam-primitive-camping-area/",
+   "final_url": "https://www.bathurstregion.com.au/operators/chifley-dam-primitive-camping-area/",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "nsw",
+   "url": "https://www.caravancaravan.com.au/entity/quaama-rest-area/nsw",
+   "final_url": "https://campingaustralia.com.au/apps/campsite-explorer/camp-sites/quaama-rest-area",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "qld",
+   "url": "https://www.cassowarycoast.qld.gov.au/",
+   "final_url": "https://www.cassowarycoast.qld.gov.au/Home",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "qld",
+   "url": "https://www.cassowarycoast.qld.gov.au/Living-Here/Places-and-Spaces/Camping-facilities",
+   "final_url": "https://www.cassowarycoast.qld.gov.au/Living-Here/Places-and-Spaces/Caravanning-and-Camping",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "vic",
+   "url": "https://www.castlemainemaldon.com.au/Stay/Camping",
+   "final_url": "https://www.castlemainemaldon.com.au/Stay/Camping-and-Caravanning",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "sa",
+   "url": "https://www.christiesbeachtouristpark.com.au/",
+   "final_url": "https://www.christiesbeachtouristpark.com.au/Home",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "wa",
+   "url": "https://www.cue.wa.gov.au/visitors/accommodation/cue-tourist-park.aspx",
+   "final_url": "https://www.cue.wa.gov.au/discover-cue/accommodation/cue-tourist-park.aspx",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "qld",
+   "url": "https://www.gladstone.qld.gov.au/Things-To-Do/Parks-and-Recreation/Camping-and-Beaches",
+   "final_url": "https://www.gladstone.qld.gov.au/Things-To-Do/Parks-and-Recreation/Camping",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "nsw",
+   "url": "https://www.hornsby.nsw.gov.au/lifestyle/sports-and-recreation/parks-and-playgrounds/crosslands-reserve",
+   "final_url": "https://www.hornsby.nsw.gov.au/Community/Sports-and-recreation/Parks-and-playgrounds/Crosslands-Reserve",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "vic",
+   "url": "https://www.indigoshire.vic.gov.au/Community/Sport-and-recreation/Parks-and-gardens",
+   "final_url": "https://www.indigoshire.vic.gov.au/Community/Sport-and-recreation/Playgrounds-parks-and-gardens",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "qld",
+   "url": "https://www.isaac.qld.gov.au",
+   "final_url": "https://www.isaac.qld.gov.au/Home",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "qld",
+   "url": "https://www.mackay.qld.gov.au/facilities/fitness_and_health/camping_in_the_mackay_region/ball_bay",
+   "final_url": "https://www.mackay.qld.gov.au/Explore/Beaches-and-camping",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "nsw",
+   "url": "https://www.midcoast.nsw.gov.au/Recreation/Find-a-Facility/Outdoor-Facilities/Stroud-Showground",
+   "final_url": "https://www.midcoast.nsw.gov.au/Services/Facilities-and-venues/Find-a-Facility/Outdoor-Facilities/Stroud-Showground",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "vic",
+   "url": "https://www.mornpen.vic.gov.au/Activities/Camping/Book-a-campsite",
+   "final_url": "https://www.mornpen.vic.gov.au/Things-to-do/Camping/Book-a-campsite",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "vic",
+   "url": "https://www.mornpen.vic.gov.au/Activities/Camping/Other-foreshore-camping-locations",
+   "final_url": "https://www.mornpen.vic.gov.au/Things-to-do/Camping/Other-foreshore-camping-locations",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "vic",
+   "url": "https://www.mornpen.vic.gov.au/Activities/Camping/Rye-Foreshore-Camping",
+   "final_url": "https://www.mornpen.vic.gov.au/Things-to-do/Camping/Rye-foreshore-camping",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "vic",
+   "url": "https://www.mornpen.vic.gov.au/Activities/Camping/Sorrento-Foreshore-Camping",
+   "final_url": "https://www.mornpen.vic.gov.au/Things-to-do/Camping/Sorrento-foreshore-camping",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "nsw",
+   "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/Pinch-River-campground",
+   "final_url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/pinch-river-moyangul-campground",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "nsw",
+   "url": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/blue-waterholes-campground",
+   "final_url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/high-plains-area",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "nsw",
+   "url": "https://www.nationalparks.nsw.gov.au/things-to-do/Walking-tracks/Six-Foot-walking-track",
+   "final_url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/six-foot-track",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "wa",
+   "url": "https://www.nungarin.wa.gov.au/tourism/accommodation.aspx",
+   "final_url": "https://www.nungarin.wa.gov.au/tourism/accommodation/accommodation.aspx",
+   "updated_in_pr": true,
+   "previously_recorded": false
+  },
+  {
+   "state": "vic",
+   "url": "https://www.parks.vic.gov.au/places-to-see/parks/great-otway-national-park/where-to-stay/jamieson-creek-campground",
+   "final_url": "https://www.greatoceanroadauthority.vic.gov.au/Land-We-Manage/National-Parks/Great-Otway-National-Park/Drive-in-campgrounds/Jamieson-Creek-Campground",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "nsw",
+   "url": "https://www.singleton.nsw.gov.au/Experience/Visit/Adventure-and-Camping/Council-Managed-Camping-Sites",
+   "final_url": "https://www.singleton.nsw.gov.au/Experience/Visit/Outdoor-Adventure-Camping/Council-Managed-Camping-Sites",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "nsw",
+   "url": "https://www.singleton.nsw.gov.au/Experience/Visit/Adventure-and-Camping/Lake-St-Clair",
+   "final_url": "https://www.singleton.nsw.gov.au/Experience/Facilities-and-Recreation/Lake-St-Clair",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "vic",
+   "url": "https://www.surfcoast.vic.gov.au/Experience/Tourism/Winchelsea-RV-Friendly-48-Hour-Parking-Area",
+   "final_url": "https://www.surfcoast.vic.gov.au/Experience/Visit-the-Surf-Coast/Winchelsea-RV-Friendly-48-Hour-Parking-Area",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "qld",
+   "url": "https://www.toowoombashow.com.au/caravans/",
+   "final_url": "https://www.toowoombashow.com.au/campgrounds/",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "qld",
+   "url": "https://www.tr.qld.gov.au/facilities-recreation/sport-recreation/lakes-dams/14109-camping-in-the-toowoomba-region",
+   "final_url": "https://www.tr.qld.gov.au/Places-and-activities/Sport-and-recreation",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "nsw",
+   "url": "https://www.uralla.nsw.gov.au/Community/Recreation/Parks-and-Reserves/Bundarra-Lions-Park-Emu-Crossing-Campground",
+   "final_url": "https://www.uralla.nsw.gov.au/Your-Community/Things-to-do-places-to-go/Parks-and-reserves/Bundarra-Lions-Park-Emu-Crossing-Campground",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "nsw",
+   "url": "https://www.uralla.nsw.gov.au/Community/Recreation/Parks-and-Reserves/Yarrowyck-Crossing-Reserve",
+   "final_url": "https://www.uralla.nsw.gov.au/Your-Community/Things-to-do-places-to-go/Parks-and-reserves/Yarrowyck-Crossing-Reserve",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "nsw",
+   "url": "https://www.uralla.nsw.gov.au/Community/Recreation/Queen-Street-Uralla-Caravan-Park",
+   "final_url": "https://www.uralla.nsw.gov.au/Your-Community/Things-to-do-places-to-go/Queen-Street-Uralla-Caravan-Park",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "nsw",
+   "url": "https://www.uralla.nsw.gov.au/Your-Community/Things-to-do-and-places-to-go/Parks-and-Reserves/Wooldridge-Recreation-and-Fossicking-Reserve",
+   "final_url": "https://www.uralla.nsw.gov.au/Your-Community/Things-to-do-places-to-go/Parks-and-reserves/Wooldridge-Recreation-and-Fossicking-Reserve",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  },
+  {
+   "state": "qld",
+   "url": "https://www.westerndownsqueensland.com.au/stay/caravan-camping/waterloo-plains-caravan-camping-wandoan/",
+   "final_url": "https://www.westerndownsqueensland.com.au/stay/caravan-camping/caravan-camping-wandoan/",
+   "updated_in_pr": false,
+   "previously_recorded": true
+  }
+ ],
+ "updates_2027_01": [
+  "Cathedral Reserve Camping Ground (NSW): access restoration",
+  "Tocumwal Town Beach Primitive Camping Area (NSW): on-arrival sites, payment and dogs on lead",
+  "Pumphouse Camping Ground (NSW): no booking needed",
+  "Parkes Showground Camping (NSW): new website and entrance",
+  "Kumbia Caravan Stop (QLD): coin-operated showers",
+  "Watchem Lake (VIC): online booking for powered sites",
+  "Tidal River Campground (VIC): toilet door codes",
+  "Lake Hattah Campground and Lake Mournpall Campground (VIC): recommended southern access"
+ ],
+ "pr_2027_01": "https://github.com/nevillesouth-hue/campconditions/pull/171",
+ "site_faults_for_micky_2027_01": [
+  {
+   "issue": "Farina Station (SA) official homepage and camping page now serve gambling spam. Proposed fix: remove both links and find another official source. Low risk; camp details unchanged.",
+   "camp": "Farina Station Camping Ground",
+   "urls": [
+    "https://farinastation.com.au/",
+    "https://farinastation.com.au/camping/"
+   ]
+  },
+  {
+   "issue": "Parks SA notice gawler-ranges-national-park-21 now closes Chillunie, Kolay Hut, Mattera and Scrubby Peak from 21 Dec 2026 through 28 Feb 2027. Scrubby Peak and Yandinga still show Unknown on our site. Check whether the live Parks SA feed resolves this.",
+   "urls": [
+    "https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/gawler-ranges-national-park-21"
+   ]
+  }
+ ],
+ "follow_ups_carried_2027_01": [
+  "Broken source links to re-source: 23 of December's gone links are still current and still return an error. Full current list in blocked-sources.md.",
+  "QUESTION FOR NEV: Gulf Areas 1 to 4 numbering.",
+  "Decision: Mount Taylor (VIC), whether to re-add from OSM or leave out."
+ ],
+ "checking_finished": true
 }

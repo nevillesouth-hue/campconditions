@@ -12,7 +12,7 @@
    "blocked": false
   }
  },
- "updated": "2027-01-01T02:24:10+11:00",
+ "updated": "2027-01-01T02:25:06+11:00",
  "urls": {
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/firth-park": {
    "state": "vic",
@@ -27862,6 +27862,370 @@
    "blocked": false,
    "sha256": "414e0b74a8c24ced62bf3616cef56d3b62ed65a21532c3a4e6d3d9218e8374d1",
    "last_changed": "2027-01-01T01:58:58+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/chambers-pillar-historical-reserve": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-8",
+    "NT-BOOK-9"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:40:45+11:00",
+   "blocked": false,
+   "sha256": "920ae7325a6f882c3dfc4de88423480580ce7d9fd9aa1be0c4f862ebe56a11a4",
+   "last_changed": "2027-01-01T01:40:45+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/channel-point-coastal-reserve": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-74"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:40:48+11:00",
+   "blocked": false,
+   "sha256": "7e6bf9db379d464fa437f88e503da9bb235796f4df559d99cc7b8422a6b495a0",
+   "last_changed": "2027-01-01T01:40:48+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/douglas-daly-river-conservation-areas": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-170",
+    "NT-BOOK-80"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:40:52+11:00",
+   "blocked": false,
+   "sha256": "db2a6323c3b4d7484db70583837098e30ff50082a11d2b85b67fa06ebd724f61",
+   "last_changed": "2027-01-01T01:40:52+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/elsey-national-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-112",
+    "NT-BOOK-115",
+    "NT-BOOK-199"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:40:58+11:00",
+   "blocked": false,
+   "sha256": "3cfd279b0e715c26ec8716393bc8be030c788805d7734f336679df2564119090",
+   "last_changed": "2027-01-01T01:40:58+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/finke-gorge-national-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-10",
+    "NT-BOOK-11",
+    "NT-BOOK-12",
+    "NT-BOOK-13"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:41:01+11:00",
+   "blocked": false,
+   "sha256": "da1b1fd7055d81cb3cdef86ccd9bcdc49da3fe30d262a6e75ed47b9a40e6816d",
+   "last_changed": "2027-01-01T01:41:01+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/henbury-meteorites-conservation-reserve": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-15"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:41:04+11:00",
+   "blocked": false,
+   "sha256": "0597987e3087249f7ccd37650e20710b6b8963c434ba040ec7b887e27b71329d",
+   "last_changed": "2027-01-01T01:41:04+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/iytwelepenty-davenport-ranges-national-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-2",
+    "NT-BOOK-3",
+    "NT-BOOK-4",
+    "NT-BOOK-5"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:41:10+11:00",
+   "blocked": false,
+   "sha256": "436e7317261951079f236f55a50ffe529d45780412e329b925ae594b596239c3",
+   "last_changed": "2027-01-01T01:41:10+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/judbarra-gregory-national-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-119",
+    "NT-BOOK-121",
+    "NT-BOOK-123",
+    "NT-BOOK-126",
+    "NT-BOOK-128",
+    "NT-BOOK-130",
+    "NT-BOOK-132",
+    "NT-BOOK-135",
+    "NT-BOOK-137",
+    "NT-BOOK-142",
+    "NT-BOOK-144",
+    "NT-BOOK-146",
+    "NT-BOOK-149",
+    "NT-BOOK-151",
+    "NT-BOOK-157",
+    "NT-BOOK-158",
+    "NT-BOOK-197"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:41:15+11:00",
+   "blocked": false,
+   "sha256": "eb11684c606c0f931b78e478dd099667e230200ac106c4c78e6bafae1aaed823",
+   "last_changed": "2027-01-01T01:41:15+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/karlu-karlu-devils-marbles-conservation-reserve": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-6",
+    "NT-BOOK-7"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:41:19+11:00",
+   "blocked": false,
+   "sha256": "1c890b782e220d6742ab13e16240f3bebb7cd8cf74ab990dc7f76d179b9adae5",
+   "last_changed": "2027-01-01T01:41:19+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/keep-river-national-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-107",
+    "NT-BOOK-108"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:41:22+11:00",
+   "blocked": false,
+   "sha256": "7cbcf22ad272df554e5429934187fa2b632db6483da992979ef145756de3ffef",
+   "last_changed": "2027-01-01T01:41:22+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/limmen-national-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-109",
+    "NT-BOOK-110",
+    "NT-BOOK-111",
+    "NT-BOOK-113",
+    "NT-BOOK-114",
+    "NT-BOOK-116",
+    "NT-BOOK-118",
+    "NT-BOOK-120",
+    "NT-BOOK-122",
+    "NT-BOOK-124",
+    "NT-BOOK-125",
+    "NT-BOOK-127",
+    "NT-BOOK-129",
+    "NT-BOOK-198"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T02:16:55+11:00",
+   "blocked": false,
+   "sha256": "75e7669dedd71543c2ae439ba81872fe433c5b412ce5d3cb3bfb69927c5ab9d6",
+   "last_changed": "2027-01-01T02:16:55+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/litchfield-national-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-186",
+    "NT-BOOK-187",
+    "NT-BOOK-188",
+    "NT-BOOK-79",
+    "NT-BOOK-81",
+    "NT-BOOK-82",
+    "NT-BOOK-84",
+    "NT-BOOK-86",
+    "NT-BOOK-91",
+    "NT-BOOK-98"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:41:27+11:00",
+   "blocked": false,
+   "sha256": "65bc678fd24de88537595314528598b44fa0cee4bc2c64e5f87f0ed2c0f9f714",
+   "last_changed": "2027-01-01T01:41:27+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/mary-river-national-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-95",
+    "NT-BOOK-97"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:41:32+11:00",
+   "blocked": false,
+   "sha256": "bd52abec078ab4d1405c339b7896076217576c668b5944d8dd473826dede84cb",
+   "last_changed": "2027-01-01T01:41:32+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/ndhala-gorge-nature-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-17"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:41:36+11:00",
+   "blocked": false,
+   "sha256": "bdcb3b40615dd91107187851fe882f59b7ebcc093ae5fc459507577fa784941b",
+   "last_changed": "2027-01-01T01:41:36+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/nitmiluk-national-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-145",
+    "NT-BOOK-147",
+    "NT-BOOK-148",
+    "NT-BOOK-150",
+    "NT-BOOK-152",
+    "NT-BOOK-153",
+    "NT-BOOK-190",
+    "NT-BOOK-204"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:41:46+11:00",
+   "blocked": false,
+   "sha256": "9763a86d656963f49a6c497a0000740cc67c77204152272528cfb1173ed2718b",
+   "last_changed": "2027-01-01T01:41:46+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/oolloo-crossing-conservation-area": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-99"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:41:51+11:00",
+   "blocked": false,
+   "sha256": "0cecd99172b102da6868b346fe2f82ee2e4f8a08904ba357654510852a7ca7df",
+   "last_changed": "2027-01-01T01:41:51+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/owen-springs-reserve": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-16",
+    "NT-BOOK-18"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:41:56+11:00",
+   "blocked": false,
+   "sha256": "330773d130f272e01b45f2dba27d795dcf7cacf1edeef88ec722b03e1846bb6a",
+   "last_changed": "2027-01-01T01:41:56+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/rainbow-valley-conservation-reserve": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-20",
+    "NT-BOOK-21"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:41:59+11:00",
+   "blocked": false,
+   "sha256": "250f80b37c44c22f7639b2f81af7fd3c554a6eecd899cddc87117fe88266b801",
+   "last_changed": "2027-01-01T01:41:59+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/ruby-gap-nature-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-22"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:42:03+11:00",
+   "blocked": false,
+   "sha256": "fbad17253f4605520b0835d489439373007f1c6928f06bb0227896b17a4e53ed",
+   "last_changed": "2027-01-01T01:42:03+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/stray-creek-conservation-area": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-101"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:42:15+11:00",
+   "blocked": false,
+   "sha256": "03a1d4eb712ee0c90821ac84949b742e516002fdc62eaa59b703d1a70e277942",
+   "last_changed": "2027-01-01T01:42:15+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/tjoritja-west-macdonnell-national-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-172",
+    "NT-BOOK-176",
+    "NT-BOOK-177",
+    "NT-BOOK-178",
+    "NT-BOOK-179",
+    "NT-BOOK-201",
+    "NT-BOOK-202",
+    "NT-BOOK-203",
+    "NT-BOOK-43",
+    "NT-BOOK-61",
+    "NT-BOOK-63"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:42:32+11:00",
+   "blocked": false,
+   "sha256": "652d2004c79309ec5d1d2e00295500df30c7894a7b5249a44072a2b5a2d66494",
+   "last_changed": "2027-01-01T01:42:32+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/trephina-gorge-nature-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-67",
+    "NT-BOOK-69",
+    "NT-BOOK-70",
+    "NT-BOOK-72"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:42:35+11:00",
+   "blocked": false,
+   "sha256": "5519e4340347c8348d941b8bf9650ad0ac5598ff7fbc55f7dd69fe4ab08b522f",
+   "last_changed": "2027-01-01T01:42:35+11:00"
+  },
+  "https://nt.gov.au/parks/find-a-park/umbrawarra-gorge-nature-park": {
+   "state": "nt",
+   "camp_ids": [
+    "NT-BOOK-106"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:42:38+11:00",
+   "blocked": false,
+   "sha256": "c8a8615b01ffbda80b93f996e9697621ef5abcd70505b34574728d3ec943b116",
+   "last_changed": "2027-01-01T01:42:38+11:00"
+  },
+  "https://www.albany.wa.gov.au/community-places/parks-outdoor-recreation/camping.aspx": {
+   "state": "wa",
+   "camp_ids": [
+    "WA-OSM-WAY-1138539059",
+    "WA-OSM-WAY-1138539065",
+    "WA-OSM-WAY-1138539067",
+    "WA-OSM-WAY-1367209475",
+    "WA-OSM-WAY-1367209476",
+    "WA-OSM-WAY-1367209478"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:45:31+11:00",
+   "blocked": false,
+   "sha256": "5b361b33b0ec7d4f78d2cd00adb469ff5ad163ddded827460059e3df53c8d224",
+   "last_changed": "2027-01-01T01:45:31+11:00"
+  },
+  "https://www.cue.wa.gov.au/discover-cue/accommodation/cue-tourist-park.aspx": {
+   "state": "wa",
+   "camp_ids": [
+    "WA-OSM-WAY-933846453"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:45:53+11:00",
+   "blocked": false,
+   "sha256": "c87b43dcff1253f341f9528bbe8597111456154ce76f7c1c88edd2af45d322f8",
+   "last_changed": "2027-01-01T01:45:53+11:00"
+  },
+  "https://www.nungarin.wa.gov.au/tourism/accommodation/accommodation.aspx": {
+   "state": "wa",
+   "camp_ids": [
+    "WA-OSM-NODE-10564165974"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:46:28+11:00",
+   "blocked": false,
+   "sha256": "2c413ef13a56fcba83e438358c932861c991416d51fb7bd3c3eb6a9b92fb066f",
+   "last_changed": "2027-01-01T01:46:28+11:00"
   }
  }
 }

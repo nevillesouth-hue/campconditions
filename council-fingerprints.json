@@ -12,7 +12,7 @@
    "blocked": false
   }
  },
- "updated": "2027-01-01T01:47:48+11:00",
+ "updated": "2027-01-01T01:49:50+11:00",
  "urls": {
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/firth-park": {
    "state": "vic",
@@ -16380,7 +16380,7 @@
     "N0168X-V0747-CGMHD"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:04+11:00",
+   "last_fetched": "2027-01-01T01:47:47+11:00",
    "blocked": false,
    "sha256": "6a9bd4d499121fd95b1dea8938fa179e36a3dd18619e0b11bf27f41d2bf34cdd",
    "last_changed": "2026-12-01T01:53:04+11:00"
@@ -16404,7 +16404,7 @@
     "N1137B-V0874-CGMID"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:06+11:00",
+   "last_fetched": "2027-01-01T01:47:51+11:00",
    "blocked": false,
    "sha256": "540f40878c1bdaf7d37b728783d229739f1582f8f921ae3075eadbe755d770f9",
    "last_changed": "2026-12-01T01:53:06+11:00"
@@ -16427,10 +16427,11 @@
     "N0068X-V0122-CGMOG"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:09+11:00",
+   "last_fetched": "2027-01-01T01:47:53+11:00",
    "blocked": false,
-   "sha256": "6838878c5d4993d7663187a971e0676d707afde20f1278cab265b1bd0503eeb9",
-   "last_changed": "2026-12-01T01:53:09+11:00"
+   "sha256": "9db505b909faf9c0d886694c05fc995be3ad7ddb10e5af3a09091ea923a4f38d",
+   "last_changed": "2027-01-01T01:47:53+11:00",
+   "prev_sha256": "6838878c5d4993d7663187a971e0676d707afde20f1278cab265b1bd0503eeb9"
   },
   "https://parks.qld.gov.au/parks/kutini-payamu/camping/gordon-creek": {
    "state": "qld",
@@ -16470,7 +16471,7 @@
     "N0042B-V0692-CG001"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:11+11:00",
+   "last_fetched": "2027-01-01T01:47:56+11:00",
    "blocked": false,
    "sha256": "e42ccafe77b07faf6154ec7e44ac810d93cda9331622dd56b34f5b4669e533ee",
    "last_changed": "2026-12-01T01:53:11+11:00"
@@ -16479,10 +16480,10 @@
    "state": "nsw",
    "camp_ids": [
     "N0004B-V0025-CGWER",
-    "n4797405128"
+    "w444245457"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:14+11:00",
+   "last_fetched": "2027-01-01T01:47:58+11:00",
    "blocked": false,
    "sha256": "82bfe6ec23d60004b22b09d4b90fecc1aa4cc19bb0ed79e4c042da4e094b87ff",
    "last_changed": "2026-12-01T01:53:14+11:00"
@@ -16504,7 +16505,7 @@
     "N0032X-V0279-CGMTW"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:16+11:00",
+   "last_fetched": "2027-01-01T01:48:01+11:00",
    "blocked": false,
    "sha256": "e1872787709f5a2189e3fc3ed48844000beb8cd161531c421b4ee3cb5e7b0a76",
    "last_changed": "2026-12-01T01:53:16+11:00"
@@ -16533,7 +16534,7 @@
     "N0068X-V0118-CGARM"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:18+11:00",
+   "last_fetched": "2027-01-01T01:48:03+11:00",
    "blocked": false,
    "sha256": "51e03eefd6fa942295dd172be4af8ad7e0f7a1f76fbd58aef600b1856538c92f",
    "last_changed": "2026-12-01T01:53:18+11:00"
@@ -16556,10 +16557,11 @@
     "N0003X-OTHVA-CGMOW"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:21+11:00",
+   "last_fetched": "2027-01-01T01:48:06+11:00",
    "blocked": false,
-   "sha256": "6017cc18136e8be23a9d739a013659312dd3f31afc0caf704ceb4de1bf499b68",
-   "last_changed": "2026-12-01T01:53:21+11:00"
+   "sha256": "80e33d7c9a4a9b274bd0098626ffc49332638a06759df2c11c2079ebd573ab50",
+   "last_changed": "2027-01-01T01:48:06+11:00",
+   "prev_sha256": "6017cc18136e8be23a9d739a013659312dd3f31afc0caf704ceb4de1bf499b68"
   },
   "https://parks.qld.gov.au/parks/lamington/camping/lost-world-creek-remote": {
    "state": "qld",
@@ -16578,7 +16580,7 @@
     "N0012X-V0653-CG001"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:23+11:00",
+   "last_fetched": "2027-01-01T01:48:08+11:00",
    "blocked": false,
    "sha256": "c693b3be71a23f440e8a7c246ffb663b17529fc25219c717c3aa631ff723853a",
    "last_changed": "2026-12-01T01:53:23+11:00"
@@ -16610,10 +16612,11 @@
     "w334830192"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:25+11:00",
+   "last_fetched": "2027-01-01T01:48:11+11:00",
    "blocked": false,
-   "sha256": "6e01c244dde56df32cefeda4d3c9e15b5eb64e9fffd194ea920c006f4b257602",
-   "last_changed": "2026-12-01T01:53:25+11:00"
+   "sha256": "40d18fbb760812e70ca06c23c8f025d0eeda925f616852959720806315a2ac04",
+   "last_changed": "2027-01-01T01:48:11+11:00",
+   "prev_sha256": "6e01c244dde56df32cefeda4d3c9e15b5eb64e9fffd194ea920c006f4b257602"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/big-cutting-camping-area": {
    "state": "vic",
@@ -16633,7 +16636,7 @@
     "N0026B-V0339-CGMUN"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:28+11:00",
+   "last_fetched": "2027-01-01T01:48:13+11:00",
    "blocked": false,
    "sha256": "d0e77855854e927b5f0e0b1eecb6a7094ee3b350ce9cde76de8ad7d448d7b5f1",
    "last_changed": "2026-12-01T01:53:28+11:00"
@@ -16675,10 +16678,11 @@
     "N0004C-V0008-CGMUG"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:38+11:00",
+   "last_fetched": "2027-01-01T01:48:16+11:00",
    "blocked": false,
-   "sha256": "2659b2e3b05a7cbfce798a2b0d38f539832e6953f923016963a15eeeb2a704a6",
-   "last_changed": "2026-12-01T01:53:38+11:00"
+   "sha256": "61eb45abb1106edf3c82471b4e6fbd6e5062397458fcb4e2a32d256f58491b73",
+   "last_changed": "2027-01-01T01:48:16+11:00",
+   "prev_sha256": "2659b2e3b05a7cbfce798a2b0d38f539832e6953f923016963a15eeeb2a704a6"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/big-woodcutter-lagoon-camping-area-2": {
    "state": "vic",
@@ -16698,7 +16702,7 @@
     "N0046X-V0552-CG001"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:40+11:00",
+   "last_fetched": "2027-01-01T01:48:18+11:00",
    "blocked": false,
    "sha256": "b30d172cd52d1596f489f88a198712b702a3bf2cae6a243a163a181972679d2e",
    "last_changed": "2026-12-01T01:53:40+11:00"
@@ -16743,7 +16747,7 @@
     "N0026B-V0340-CGNER"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:42+11:00",
+   "last_fetched": "2027-01-01T01:48:22+11:00",
    "blocked": false,
    "sha256": "e319d0dd224468dc9abd1f33a92dc004af88ff5e82096f4d408f5e96268bf78d",
    "last_changed": "2026-12-01T01:53:42+11:00"
@@ -16766,7 +16770,7 @@
     "N0129X-V0682-CG001"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:45+11:00",
+   "last_fetched": "2027-01-01T01:48:25+11:00",
    "blocked": false,
    "sha256": "568c786261f05830a5dd6267adf5271b9ad6d83e1dafdf51f77b5fbd98edcba3",
    "last_changed": "2026-12-01T01:53:45+11:00"
@@ -16790,7 +16794,7 @@
     "w1424038345"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:47+11:00",
+   "last_fetched": "2027-01-01T01:48:27+11:00",
    "blocked": false,
    "sha256": "681c1197e4f57dec093286026551cee4b27925bb448c340148ed1a7a6d8d3620",
    "last_changed": "2026-12-01T01:53:47+11:00"
@@ -16824,10 +16828,11 @@
     "N0018D-V0908-CGNGA"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:50+11:00",
+   "last_fetched": "2027-01-01T01:48:30+11:00",
    "blocked": false,
-   "sha256": "ce14a18d5f237bcd06a11d7bb04db032533585847aa5e76acbd0369a0310814b",
-   "last_changed": "2026-12-01T01:53:50+11:00"
+   "sha256": "b47d402845660378160f027491eb56109437cbaad6394edffda4677dcb22d26c",
+   "last_changed": "2027-01-01T01:48:30+11:00",
+   "prev_sha256": "ce14a18d5f237bcd06a11d7bb04db032533585847aa5e76acbd0369a0310814b"
   },
   "https://parks.qld.gov.au/parks/main-range-cp/camping/glen-rock": {
    "state": "qld",
@@ -16853,10 +16858,11 @@
     "N0018D-V0909-CGNIN"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:52+11:00",
+   "last_fetched": "2027-01-01T01:48:32+11:00",
    "blocked": false,
-   "sha256": "9bcf15f6149f62809700fb74853575147d1fbd79bf0dffb7e69e7629caee4b64",
-   "last_changed": "2026-12-01T01:53:52+11:00"
+   "sha256": "c77744a947fbd4d79e28f119e62903f54cb9e093fb423493773d66616fc0e0c2",
+   "last_changed": "2027-01-01T01:48:32+11:00",
+   "prev_sha256": "9bcf15f6149f62809700fb74853575147d1fbd79bf0dffb7e69e7629caee4b64"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/billy-goat-bend-camping-area": {
    "state": "vic",
@@ -16894,7 +16900,7 @@
     "N0025X-V0758-CGNTH"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:54+11:00",
+   "last_fetched": "2027-01-01T01:48:34+11:00",
    "blocked": false,
    "sha256": "364c418dd030e1d8908c93941be98b431e7f23c3bf70640ce94721514fb73386",
    "last_changed": "2026-12-01T01:53:54+11:00"
@@ -16935,7 +16941,7 @@
     "N0111X-V0161-CGNUN"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:57+11:00",
+   "last_fetched": "2027-01-01T01:48:37+11:00",
    "blocked": false,
    "sha256": "563875eb645b3ab9f435d80f2ba595bc6f6377fb7eb699d3d2a4db09521a7a7b",
    "last_changed": "2026-12-01T01:53:57+11:00"
@@ -16955,10 +16961,11 @@
     "N0055A-V0515-CGNYM"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:59+11:00",
+   "last_fetched": "2027-01-01T01:48:39+11:00",
    "blocked": false,
-   "sha256": "5e805a516427bd3ca63c2d9cad9c4b34857251af333426d16d63b8a5c874c986",
-   "last_changed": "2026-12-01T01:53:59+11:00"
+   "sha256": "86415a0633d4ae12efcfd4647be6b10f31b551f4812da911fcd7d983a8bf0e06",
+   "last_changed": "2027-01-01T01:48:39+11:00",
+   "prev_sha256": "5e805a516427bd3ca63c2d9cad9c4b34857251af333426d16d63b8a5c874c986"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/binn-beach-campground": {
    "state": "vic",
@@ -16978,7 +16985,7 @@
     "N0025X-V0758-CGOAK"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:01+11:00",
+   "last_fetched": "2027-01-01T01:48:42+11:00",
    "blocked": false,
    "sha256": "1d1004f96b807d0d53df85a09abbf05be18cf4750d2f7fc8f8572d09d3b3083e",
    "last_changed": "2026-12-01T01:54:01+11:00"
@@ -17000,10 +17007,11 @@
     "N1137A-OTHVA-CGOMC"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:04+11:00",
+   "last_fetched": "2027-01-01T01:48:44+11:00",
    "blocked": false,
-   "sha256": "639bd1a514339ec119862e3d9934826bd69bf66e5ff1398e6c7e1d24d9cae18f",
-   "last_changed": "2026-12-01T01:54:04+11:00"
+   "sha256": "8c7f361d94fcff1423aa84ed633cefdd70ce57341e61b988cb350f6c9404d411",
+   "last_changed": "2027-01-01T01:48:44+11:00",
+   "prev_sha256": "639bd1a514339ec119862e3d9934826bd69bf66e5ff1398e6c7e1d24d9cae18f"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/black-box-track-camping-area-2": {
    "state": "vic",
@@ -17034,10 +17042,11 @@
     "N0018B-V0901-CGOLD"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:06+11:00",
+   "last_fetched": "2027-01-01T01:48:47+11:00",
    "blocked": false,
-   "sha256": "f403a661c5de0f367fb64736962ede84687f5d556d3f2edeb5152447e2c9f280",
-   "last_changed": "2026-12-01T01:54:06+11:00"
+   "sha256": "c9384f80cb156611d8e5dbf1e39ee6d7596a497337ad95c7fcd4baab68405913",
+   "last_changed": "2027-01-01T01:48:47+11:00",
+   "prev_sha256": "f403a661c5de0f367fb64736962ede84687f5d556d3f2edeb5152447e2c9f280"
   },
   "https://parks.qld.gov.au/parks/mia-mia/camping/mia-mia": {
    "state": "qld",
@@ -17066,7 +17075,7 @@
     "N0032X-V0280-CGOLD"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:09+11:00",
+   "last_fetched": "2027-01-01T01:48:49+11:00",
    "blocked": false,
    "sha256": "faefe92c65629997ab4b41e7492909a04937543935a4a0e0cd0ec4f4c3d89289",
    "last_changed": "2026-12-01T01:54:09+11:00"
@@ -17112,7 +17121,7 @@
     "N0110X-V0645-CGPEA"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:11+11:00",
+   "last_fetched": "2027-01-01T01:48:52+11:00",
    "blocked": false,
    "sha256": "3d8897b81d373139d1351b5650d1f013f4dff4a3c96427303cbc290db1498167",
    "last_changed": "2026-12-01T01:54:11+11:00"
@@ -17134,7 +17143,7 @@
     "N0025X-V0760-CBPEB"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:16+11:00",
+   "last_fetched": "2027-01-01T01:48:54+11:00",
    "blocked": false,
    "sha256": "13af8d6562bf09d2de8fb61d9fdba8ca76e951a01f1c1b434f92c8d90019bb72",
    "last_changed": "2026-12-01T01:54:16+11:00"
@@ -17178,7 +17187,7 @@
     "n396491193"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:18+11:00",
+   "last_fetched": "2027-01-01T01:48:57+11:00",
    "blocked": false,
    "sha256": "e0b1962703e9362a18e35a773d12bd52b191433037efc0049f64d029a83b4050",
    "last_changed": "2026-12-01T01:54:18+11:00"
@@ -17221,10 +17230,11 @@
     "N0018B-OTHVA-CGPER"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:21+11:00",
+   "last_fetched": "2027-01-01T01:48:59+11:00",
    "blocked": false,
-   "sha256": "e9ee4abc1c62f9700bd83e89d2dc78c971f4252966bbf1ed3689beddc9e9b055",
-   "last_changed": "2026-12-01T01:54:21+11:00"
+   "sha256": "69dbacaf524667be4e7b91901106e34179cadf63e20cee823b6c583bd52597bb",
+   "last_changed": "2027-01-01T01:48:59+11:00",
+   "prev_sha256": "e9ee4abc1c62f9700bd83e89d2dc78c971f4252966bbf1ed3689beddc9e9b055"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/black-gate-camping-area-3": {
    "state": "vic",
@@ -17244,7 +17254,7 @@
     "N0021X-V0182-CGPIC"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:23+11:00",
+   "last_fetched": "2027-01-01T01:49:02+11:00",
    "blocked": false,
    "sha256": "51303e8407aecaa7565c7209240003e0f0b6b279b6599cdfce14d0cc855686cc",
    "last_changed": "2026-12-01T01:54:23+11:00"
@@ -17255,10 +17265,11 @@
     "w1263994090"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:24+11:00",
+   "last_fetched": "2027-01-01T01:47:48+11:00",
    "blocked": false,
-   "sha256": "868a7ba8f062dbe502a28a05a285f72eb68728f1f24bbb4984a07eb22e308b6a",
-   "last_changed": "2026-12-01T01:54:24+11:00"
+   "sha256": "a6146e5cc50c52dfaf69f0586d514254bc126faec234bf1b79024b12d6322fe4",
+   "last_changed": "2027-01-01T01:47:48+11:00",
+   "prev_sha256": "868a7ba8f062dbe502a28a05a285f72eb68728f1f24bbb4984a07eb22e308b6a"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/plateau-beech-campground": {
    "state": "nsw",
@@ -17266,7 +17277,7 @@
     "N0042A-V0411-CGPLA"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:25+11:00",
+   "last_fetched": "2027-01-01T01:49:04+11:00",
    "blocked": false,
    "sha256": "6644ea40ce0d336799bdc9b09be2c2807a3d0a9bd1437ce7c8fb686197506989",
    "last_changed": "2026-12-01T01:54:25+11:00"
@@ -17277,10 +17288,11 @@
     "N0109B-V0564-CGPLA"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:28+11:00",
+   "last_fetched": "2027-01-01T01:49:07+11:00",
    "blocked": false,
-   "sha256": "71973148c8d0f94a81cf14c61187f35a84ae86b484f28bc40a4038519c8afa80",
-   "last_changed": "2026-12-01T01:54:28+11:00"
+   "sha256": "70d64548c7b1a4390cd398f4c3932e8f92fc99503ef5d17e16ca428ef5d392f6",
+   "last_changed": "2027-01-01T01:49:07+11:00",
+   "prev_sha256": "71973148c8d0f94a81cf14c61187f35a84ae86b484f28bc40a4038519c8afa80"
   },
   "https://parks.qld.gov.au/parks/molle-islands/camping/sandy-bay-long-island": {
    "state": "qld",
@@ -17310,7 +17322,7 @@
     "N1154X-V0582-CGPPL"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:30+11:00",
+   "last_fetched": "2027-01-01T01:49:09+11:00",
    "blocked": false,
    "sha256": "23f08121cbd6fbcd835d568bbb779a16647eaa03538b7dcc317b057159e230bb",
    "last_changed": "2026-12-01T01:54:30+11:00"
@@ -17341,7 +17353,7 @@
     "N0002X-V0148-CGPOL"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:33+11:00",
+   "last_fetched": "2027-01-01T01:49:12+11:00",
    "blocked": false,
    "sha256": "4ba4ed453c507a89edade16889dd42fa2c8177a242066298fde171b51cfbd331",
    "last_changed": "2026-12-01T01:54:33+11:00"
@@ -17352,10 +17364,11 @@
     "new:blacks-bend-wyuna-camping-area-lower-goulburn-national-park-goulburn-river-heritage-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:27+11:00",
+   "last_fetched": "2027-01-01T01:47:51+11:00",
    "blocked": false,
-   "sha256": "174e3656b702f0c679c75ff247ad171eb828fee1d9020c664fc13d34b659e647",
-   "last_changed": "2026-12-01T01:54:27+11:00"
+   "sha256": "a44bfb9a52d133e15eeee81e130fde712f395eb2149ffcc3336cdc1a19e0d550",
+   "last_changed": "2027-01-01T01:47:51+11:00",
+   "prev_sha256": "174e3656b702f0c679c75ff247ad171eb828fee1d9020c664fc13d34b659e647"
   },
   "https://parks.qld.gov.au/parks/moogerah-peaks/camping/mount-french": {
    "state": "qld",
@@ -17372,10 +17385,11 @@
     "N0640X-V0016-PASHW-CG001"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:35+11:00",
+   "last_fetched": "2027-01-01T01:49:14+11:00",
    "blocked": false,
-   "sha256": "8d13b5fb37a8fe7b9ac6625d9d547510a1de0c98648aebb616d8a6b686cd2315",
-   "last_changed": "2026-12-01T01:54:35+11:00"
+   "sha256": "4d2db246d409496c91cfefa91f5649f9d77412b084f763ab480cc2804d78536a",
+   "last_changed": "2027-01-01T01:49:14+11:00",
+   "prev_sha256": "8d13b5fb37a8fe7b9ac6625d9d547510a1de0c98648aebb616d8a6b686cd2315"
   },
   "https://parks.qld.gov.au/parks/mount-barney/camping/ballow-creek-junction-remote": {
    "state": "qld",
@@ -17394,10 +17408,11 @@
     "new:blacks-track-wyuna-camping-area-lower-goulburn-national-park-goulburn-river-heritage-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:36+11:00",
+   "last_fetched": "2027-01-01T01:47:54+11:00",
    "blocked": false,
-   "sha256": "d141b528cd00ba0f418bca913d48fd7776544379239a241e4100c34d9cc5fd8e",
-   "last_changed": "2026-12-01T01:54:36+11:00"
+   "sha256": "e6790ca543b224ca20466b872ca29c125df61ad04840955f33ec31747234f0a5",
+   "last_changed": "2027-01-01T01:47:54+11:00",
+   "prev_sha256": "d141b528cd00ba0f418bca913d48fd7776544379239a241e4100c34d9cc5fd8e"
   },
   "https://parks.qld.gov.au/parks/mount-barney/camping/barney-gorge-junction-remote": {
    "state": "qld",
@@ -17414,10 +17429,11 @@
     "N0111X-V0164-CGPOS"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:37+11:00",
+   "last_fetched": "2027-01-01T01:49:16+11:00",
    "blocked": false,
-   "sha256": "ea72a11fb6c2624a5533d35ed7d60f4f466b1f7282a354b7273cffeaa32058e5",
-   "last_changed": "2026-12-01T01:54:37+11:00"
+   "sha256": "c7c726bafd7982930bc90bbdf91362f8af2382683f4fde8325d8961794138e56",
+   "last_changed": "2027-01-01T01:49:16+11:00",
+   "prev_sha256": "ea72a11fb6c2624a5533d35ed7d60f4f466b1f7282a354b7273cffeaa32058e5"
   },
   "https://parks.qld.gov.au/parks/mount-barney/camping/barrabool-remote": {
    "state": "qld",
@@ -17434,10 +17450,11 @@
     "n316596768"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:38+11:00",
+   "last_fetched": "2027-01-01T01:47:56+11:00",
    "blocked": false,
-   "sha256": "691b00fa791b1f7719ac742303e544c60bc05b224e78cf20ee8b4b1cd51a02d4",
-   "last_changed": "2026-12-01T01:54:38+11:00"
+   "sha256": "bc3a5145f5becf700418ddda14b2859c8dc389a3e1130574a911d811e21a3de4",
+   "last_changed": "2027-01-01T01:47:56+11:00",
+   "prev_sha256": "691b00fa791b1f7719ac742303e544c60bc05b224e78cf20ee8b4b1cd51a02d4"
   },
   "https://parks.qld.gov.au/parks/mount-barney/camping/boonah-border-gate-remote": {
    "state": "qld",
@@ -17454,7 +17471,7 @@
     "N0025X-V0761-CGPRE"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:40+11:00",
+   "last_fetched": "2027-01-01T01:49:18+11:00",
    "blocked": false,
    "sha256": "2a07bd5dc5bb23582c13e312a333a7680cec88588dc3ea2246c66a99252ec28f",
    "last_changed": "2026-12-01T01:54:40+11:00"
@@ -17466,10 +17483,11 @@
     "n7650872873"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:41+11:00",
+   "last_fetched": "2027-01-01T01:47:59+11:00",
    "blocked": false,
-   "sha256": "43f93b4ef95e8f0d30244c807a9a98c674dc9624704b1a324b73a6a675a1e9a8",
-   "last_changed": "2026-12-01T01:54:41+11:00"
+   "sha256": "8f57d62aa31a41faf82e685fbb07a0d038a493e56f5f21a3aee713c0e8462d5e",
+   "last_changed": "2027-01-01T01:47:59+11:00",
+   "prev_sha256": "43f93b4ef95e8f0d30244c807a9a98c674dc9624704b1a324b73a6a675a1e9a8"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/putty-beach-campground": {
    "state": "nsw",
@@ -17477,10 +17495,11 @@
     "N0005X-V0102-CGPUT"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:42+11:00",
+   "last_fetched": "2027-01-01T01:49:21+11:00",
    "blocked": false,
-   "sha256": "f68d4a1eedffcb02c3c549456b0c806fd81143c073e14745868bee0df8ae8f50",
-   "last_changed": "2026-12-01T01:54:42+11:00"
+   "sha256": "dbca8fd6fef5ccd943988105e40db820a4abe7c96e36e8e339f16ce3982e6da8",
+   "last_changed": "2027-01-01T01:49:21+11:00",
+   "prev_sha256": "f68d4a1eedffcb02c3c549456b0c806fd81143c073e14745868bee0df8ae8f50"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/quicks-beach-campground": {
    "state": "nsw",
@@ -17488,7 +17507,7 @@
     "N1129X-V0955-CGQUI"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:44+11:00",
+   "last_fetched": "2027-01-01T01:49:23+11:00",
    "blocked": false,
    "sha256": "7efd747f38212fe997d7c354abde4b5caa7c8a54275482e08f151a49bd75d221",
    "last_changed": "2026-12-01T01:54:44+11:00"
@@ -17499,7 +17518,7 @@
     "N1140X-V0571-CGRAC"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:47+11:00",
+   "last_fetched": "2027-01-01T01:49:26+11:00",
    "blocked": false,
    "sha256": "b3b7945ee8b04efec4133c6ca582133b1b83932d6a48fe42dbf34adf6ef40a0d",
    "last_changed": "2026-12-01T01:54:47+11:00"
@@ -17510,10 +17529,11 @@
     "new:bonnemans-bend-camping-area-gunbower-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:44+11:00",
+   "last_fetched": "2027-01-01T01:48:02+11:00",
    "blocked": false,
-   "sha256": "ad2cc73df16fafe7e8b9b30ca66e19f5366a54b667a66e6f1523351d18c45ca1",
-   "last_changed": "2026-12-01T01:54:44+11:00"
+   "sha256": "02009477f0ff05d9cc8e42bf05f8794d5fd8fd44d3eb27182c5d4af3b431662e",
+   "last_changed": "2027-01-01T01:48:02+11:00",
+   "prev_sha256": "ad2cc73df16fafe7e8b9b30ca66e19f5366a54b667a66e6f1523351d18c45ca1"
   },
   "https://parks.qld.gov.au/parks/mount-barney/camping/burrajum-peak-remote-bush-camp": {
    "state": "qld",
@@ -17533,7 +17553,7 @@
     "N1133X-V0941-CGRED"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:49+11:00",
+   "last_fetched": "2027-01-01T01:49:28+11:00",
    "blocked": false,
    "sha256": "10321c2458cc0984893da1879b692e49a88dc6c19dd4f1fa402875e488026458",
    "last_changed": "2026-12-01T01:54:49+11:00"
@@ -17553,10 +17573,11 @@
     "new:bonnemans-bend-camping-area-site-2-gunbower-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:50+11:00",
+   "last_fetched": "2027-01-01T01:48:04+11:00",
    "blocked": false,
-   "sha256": "f6dc0c69c5aa539c949b96e235bb8cf368424d148a58ce2aaa608f67d3041e85",
-   "last_changed": "2026-12-01T01:54:50+11:00"
+   "sha256": "3a9aada9a8479627737f849eb6fa81e26d96fed3a79b87d2b5a8da8ee792d813",
+   "last_changed": "2027-01-01T01:48:04+11:00",
+   "prev_sha256": "f6dc0c69c5aa539c949b96e235bb8cf368424d148a58ce2aaa608f67d3041e85"
   },
   "https://parks.qld.gov.au/parks/mount-barney/camping/montserrat-lookout-remote": {
    "state": "qld",
@@ -17573,7 +17594,7 @@
     "N0043X-V0693-CG001"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:51+11:00",
+   "last_fetched": "2027-01-01T01:49:30+11:00",
    "blocked": false,
    "sha256": "c4a4cf50e87ba6a95918b27eb58955fb1dd7d4154f9228147c7b790cfc5d09f7",
    "last_changed": "2026-12-01T01:54:51+11:00"
@@ -17596,10 +17617,11 @@
     "w1056321174"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:54+11:00",
+   "last_fetched": "2027-01-01T01:49:33+11:00",
    "blocked": false,
-   "sha256": "1f1e058738327f8736969f2e7e0fac5e1b19bc78a8a6f36128e7a9f219434f48",
-   "last_changed": "2026-12-01T01:54:54+11:00"
+   "sha256": "b449a9f0988709a4dedabd6d59df7c291824560d2f1726eeab881d40148e9735",
+   "last_changed": "2027-01-01T01:49:33+11:00",
+   "prev_sha256": "1f1e058738327f8736969f2e7e0fac5e1b19bc78a8a6f36128e7a9f219434f48"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/bonnemans-bend-camping-area-site-3": {
    "state": "vic",
@@ -17607,10 +17629,11 @@
     "new:bonnemans-bend-camping-area-site-3-gunbower-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:53+11:00",
+   "last_fetched": "2027-01-01T01:48:10+11:00",
    "blocked": false,
-   "sha256": "d87beb8edb38285ee61c509a388cf3643fc62e6f07968ca4741b48771c22898c",
-   "last_changed": "2026-12-01T01:54:53+11:00"
+   "sha256": "dfad353f80e4e4149c9921d95f97c9ad07b7c92ca901da586ae6849329d6dc1e",
+   "last_changed": "2027-01-01T01:48:10+11:00",
+   "prev_sha256": "d87beb8edb38285ee61c509a388cf3643fc62e6f07968ca4741b48771c22898c"
   },
   "https://parks.qld.gov.au/parks/mount-barney/camping/old-hut-site-remote": {
    "state": "qld",
@@ -17627,10 +17650,11 @@
     "N0018B-V0899-CGRPL"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:55+11:00",
+   "last_fetched": "2027-01-01T01:49:35+11:00",
    "blocked": false,
-   "sha256": "6cd19177a3397e6f20e3138f9332da7fc09d030eaf6e158abbc4b9c4deeb48a5",
-   "last_changed": "2026-12-01T01:54:55+11:00"
+   "sha256": "fca11e9d4acbf8c78692192104953a677a7d6065a9476c59305f9a0c1b8fc030",
+   "last_changed": "2027-01-01T01:49:35+11:00",
+   "prev_sha256": "6cd19177a3397e6f20e3138f9332da7fc09d030eaf6e158abbc4b9c4deeb48a5"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/bonnie-doon-bend-camping-area": {
    "state": "vic",
@@ -17638,10 +17662,11 @@
     "new:bonnie-doon-bend-camping-area-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:56+11:00",
+   "last_fetched": "2027-01-01T01:48:13+11:00",
    "blocked": false,
-   "sha256": "6be0d1de963bb6b87da730a28223dab67de546afb20389107591769f19ed346a",
-   "last_changed": "2026-12-01T01:54:56+11:00"
+   "sha256": "a2c49cad5f8547effa369929ef82c96c63f3a7a3abfa0da90bbf17ef15fe9d2c",
+   "last_changed": "2027-01-01T01:48:13+11:00",
+   "prev_sha256": "6be0d1de963bb6b87da730a28223dab67de546afb20389107591769f19ed346a"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/rocky-point-campground": {
    "state": "nsw",
@@ -17649,10 +17674,11 @@
     "N0040X-V0519-CGRPT"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:58+11:00",
+   "last_fetched": "2027-01-01T01:49:37+11:00",
    "blocked": false,
-   "sha256": "905fc3071094619ed7ec977f66ed2cce16e40e3c7b647374fe0b5567d608faf0",
-   "last_changed": "2026-12-01T01:54:58+11:00"
+   "sha256": "da4f397919158bd900bbd7fa868211dd7da53a1899cb4a84f0eff259812e058c",
+   "last_changed": "2027-01-01T01:49:37+11:00",
+   "prev_sha256": "905fc3071094619ed7ec977f66ed2cce16e40e3c7b647374fe0b5567d608faf0"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/border-camping-area": {
    "state": "vic",
@@ -17660,10 +17686,11 @@
     "n7738705057"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:54:59+11:00",
+   "last_fetched": "2027-01-01T01:48:16+11:00",
    "blocked": false,
-   "sha256": "ce671752cdf564fc854b62b2d65dfbe0a4c2e031e27055bfff8833d525cb8af9",
-   "last_changed": "2026-12-01T01:54:59+11:00"
+   "sha256": "d30bada03c344c580cf80b28175886899d418f0121d47db0f6e70d197adde773",
+   "last_changed": "2027-01-01T01:48:16+11:00",
+   "prev_sha256": "ce671752cdf564fc854b62b2d65dfbe0a4c2e031e27055bfff8833d525cb8af9"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/rummery-park-campground": {
    "state": "nsw",
@@ -17671,7 +17698,7 @@
     "N0699X-V0631-CGRUM"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:00+11:00",
+   "last_fetched": "2027-01-01T01:49:40+11:00",
    "blocked": false,
    "sha256": "bed12d91cafc61ee799dbd684e45db3b03f3c30748d99b5bddd3035eddc76cc5",
    "last_changed": "2026-12-01T01:55:00+11:00"
@@ -17693,10 +17720,11 @@
     "new:boreang-campground-grampians-gariwerd-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:01+11:00",
+   "last_fetched": "2027-01-01T01:48:18+11:00",
    "blocked": false,
-   "sha256": "b5619402ad68751886738ca080a720bade6d7c506effd6e5622c482790609892",
-   "last_changed": "2026-12-01T01:55:01+11:00"
+   "sha256": "65c0bc9ef326ed35210c5a2931df90a592b82e5bc325d7288cc23ff1306b589c",
+   "last_changed": "2027-01-01T01:48:18+11:00",
+   "prev_sha256": "b5619402ad68751886738ca080a720bade6d7c506effd6e5622c482790609892"
   },
   "https://parks.qld.gov.au/parks/mount-barney/camping/rum-jungle-remote": {
    "state": "qld",
@@ -17713,10 +17741,11 @@
     "N0018D-V0909-CGRUN"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:02+11:00",
+   "last_fetched": "2027-01-01T01:49:42+11:00",
    "blocked": false,
-   "sha256": "e02537771c2fa9b466b3508eeefb93d1f1a8f23fe2f195fe19330af1c343dc40",
-   "last_changed": "2026-12-01T01:55:02+11:00"
+   "sha256": "3f1d1617d47c1c1d9749991de3f01899bf72984e747963dfeff98826c2de406a",
+   "last_changed": "2027-01-01T01:49:42+11:00",
+   "prev_sha256": "e02537771c2fa9b466b3508eeefb93d1f1a8f23fe2f195fe19330af1c343dc40"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/boss-beach-camping-area": {
    "state": "vic",
@@ -17724,10 +17753,11 @@
     "n7650933933"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:04+11:00",
+   "last_fetched": "2027-01-01T01:48:21+11:00",
    "blocked": false,
-   "sha256": "f3b1b1fd98de6c6e81951a92d46822aba9c05d67237fcab9b9d23ea150871c1c",
-   "last_changed": "2026-12-01T01:55:04+11:00"
+   "sha256": "43b909e614297b54ba2a9c0f21a865f8c8c87455c610b2a519bd51eec6001917",
+   "last_changed": "2027-01-01T01:48:21+11:00",
+   "prev_sha256": "f3b1b1fd98de6c6e81951a92d46822aba9c05d67237fcab9b9d23ea150871c1c"
   },
   "https://parks.qld.gov.au/parks/mount-barney/camping/skull-camp-remote": {
    "state": "qld",
@@ -17746,7 +17776,7 @@
     "N1067X-V0587-CG001"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:13+11:00",
+   "last_fetched": "2027-01-01T01:49:45+11:00",
    "blocked": false,
    "sha256": "0663cb771f5f8eb9f5f450761bdfa08ee2999e59e61d49ed7e4ed33ba344dce1",
    "last_changed": "2026-12-01T01:55:13+11:00"
@@ -17768,10 +17798,11 @@
     "N0003X-V0202-PASLT"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:15+11:00",
+   "last_fetched": "2027-01-01T01:49:47+11:00",
    "blocked": false,
-   "sha256": "691dd69896a3ccb0950089dec1fefbae868c3e61536a8f710c038101777322f3",
-   "last_changed": "2026-12-01T01:55:15+11:00"
+   "sha256": "fb2708f186bdc27018218147a0053d24e3bab6df2caa4fbb58e428c4fb3cf2e7",
+   "last_changed": "2027-01-01T01:49:47+11:00",
+   "prev_sha256": "691dd69896a3ccb0950089dec1fefbae868c3e61536a8f710c038101777322f3"
   },
   "https://parks.qld.gov.au/parks/mount-barney/camping/yamahra-creek-remote": {
    "state": "qld",
@@ -17788,10 +17819,11 @@
     "new:bottle-neck-bend-camping-area-goulburn-river-heritage-river-lower-goulburn-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:13+11:00",
+   "last_fetched": "2027-01-01T01:48:24+11:00",
    "blocked": false,
-   "sha256": "87990e08a9051f3762dcc6441465a701ed28f8df9681da703c016b96ee15ad5c",
-   "last_changed": "2026-12-01T01:55:13+11:00"
+   "sha256": "1f433e257d4b4c4c2acb63ab3247a41a9b2195b5adf5406609faf4a8f051986b",
+   "last_changed": "2027-01-01T01:48:24+11:00",
+   "prev_sha256": "87990e08a9051f3762dcc6441465a701ed28f8df9681da703c016b96ee15ad5c"
   },
   "https://parks.qld.gov.au/parks/mount-walsh/camping/mount-walsh": {
    "state": "qld",
@@ -17830,10 +17862,11 @@
     "new:boundary-bend-camping-area-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:19+11:00",
+   "last_fetched": "2027-01-01T01:48:27+11:00",
    "blocked": false,
-   "sha256": "81277b783b7f8cb8da04cd842e9041e68eeeeb95a955dd7123b191be9f51efbd",
-   "last_changed": "2026-12-01T01:55:19+11:00"
+   "sha256": "cf0adc2ec0275329b567ef413230e55e98f20fa03634186e1219d3025ea7a6ea",
+   "last_changed": "2027-01-01T01:48:27+11:00",
+   "prev_sha256": "81277b783b7f8cb8da04cd842e9041e68eeeeb95a955dd7123b191be9f51efbd"
   },
   "https://parks.qld.gov.au/parks/newry-islands/camping/newry-island": {
    "state": "qld",
@@ -17872,10 +17905,11 @@
     "new:boundary-bend-straight-camping-area-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:22+11:00",
+   "last_fetched": "2027-01-01T01:48:29+11:00",
    "blocked": false,
-   "sha256": "d4805c476aa40c452b72f67c30fcd620c85579f9c491e3f8dff042822a9d1680",
-   "last_changed": "2026-12-01T01:55:22+11:00"
+   "sha256": "c62f866deec5f8319f445a9c9e57d82091ad77fe840aa1917e46ef78332b8e5f",
+   "last_changed": "2027-01-01T01:48:29+11:00",
+   "prev_sha256": "d4805c476aa40c452b72f67c30fcd620c85579f9c491e3f8dff042822a9d1680"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/sandy-beach-campground": {
    "state": "nsw",
@@ -17967,10 +18001,11 @@
     "new:bourkes-beach-camping-area-no-1-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:24+11:00",
+   "last_fetched": "2027-01-01T01:48:31+11:00",
    "blocked": false,
-   "sha256": "9ecc23e7d7ae30e76c1d305426893d8a1b9bcdf582dc2f88611c337b87cacb1b",
-   "last_changed": "2026-12-01T01:55:24+11:00"
+   "sha256": "81d051009c4351249244d233b82894f626ad4769e48ee136b4c02ff85418b196",
+   "last_changed": "2027-01-01T01:48:31+11:00",
+   "prev_sha256": "9ecc23e7d7ae30e76c1d305426893d8a1b9bcdf582dc2f88611c337b87cacb1b"
   },
   "https://parks.qld.gov.au/parks/porcupine-gorge/camping/pyramid": {
    "state": "qld",
@@ -18009,10 +18044,11 @@
     "new:bourkes-bend-beach-no-2-camping-area-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:31+11:00",
+   "last_fetched": "2027-01-01T01:48:34+11:00",
    "blocked": false,
-   "sha256": "cd81b11716c112d0237cd68c2e769729fca78504c1d3e451b6c1b182ae5262ca",
-   "last_changed": "2026-12-01T01:55:31+11:00"
+   "sha256": "a95d4d99262fa11f41c9f59e25082e19286f3418b405d0036d50ecbafa6eb223",
+   "last_changed": "2027-01-01T01:48:34+11:00",
+   "prev_sha256": "cd81b11716c112d0237cd68c2e769729fca78504c1d3e451b6c1b182ae5262ca"
   },
   "https://parks.qld.gov.au/parks/scenic-rim-trail/camping/scenic-rim-trail-walkers-camps": {
    "state": "qld",
@@ -18060,10 +18096,11 @@
     "new:bourkes-bend-no-3-beach-camping-area-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:33+11:00",
+   "last_fetched": "2027-01-01T01:48:37+11:00",
    "blocked": false,
-   "sha256": "887ac875efc9668eb3357f390a7804de9b71d078fedfc8d312d8f75555c685ad",
-   "last_changed": "2026-12-01T01:55:33+11:00"
+   "sha256": "c06809c50fc6793ace6a6469874730e6aa08b94c4ac85f8f621d04d7d01a657e",
+   "last_changed": "2027-01-01T01:48:37+11:00",
+   "prev_sha256": "887ac875efc9668eb3357f390a7804de9b71d078fedfc8d312d8f75555c685ad"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/silent-creek-campground": {
    "state": "nsw",
@@ -18103,10 +18140,11 @@
     "n7396581125"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:36+11:00",
+   "last_fetched": "2027-01-01T01:48:39+11:00",
    "blocked": false,
-   "sha256": "a64c348c6d9299c83f733b0fc6b4864a60c89709de4abf36db822e119b6ea7e8",
-   "last_changed": "2026-12-01T01:55:36+11:00"
+   "sha256": "f82813e46cd5fb61d89ab9921ad33e79df322207c19791b57980867459ce1b78",
+   "last_changed": "2027-01-01T01:48:39+11:00",
+   "prev_sha256": "a64c348c6d9299c83f733b0fc6b4864a60c89709de4abf36db822e119b6ea7e8"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/smithers-beach-campground": {
    "state": "nsw",
@@ -18125,10 +18163,11 @@
     "new:braund-bend-camping-area-site-1-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:39+11:00",
+   "last_fetched": "2027-01-01T01:48:42+11:00",
    "blocked": false,
-   "sha256": "7a82a3ad54514243e5002793f35cf76e481a7809bb2a6721e6ed19afe7b34b5e",
-   "last_changed": "2026-12-01T01:55:39+11:00"
+   "sha256": "e14b40784a9ae6592f18f1a441a0a9cbd9c31b2765c712fbc2c1cf50c7e6553c",
+   "last_changed": "2027-01-01T01:48:42+11:00",
+   "prev_sha256": "7a82a3ad54514243e5002793f35cf76e481a7809bb2a6721e6ed19afe7b34b5e"
   },
   "https://parks.qld.gov.au/parks/south-cumberland-islands/camping/singapore-bay": {
    "state": "qld",
@@ -18169,10 +18208,11 @@
     "new:braund-bend-camping-area-site-2-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:42+11:00",
+   "last_fetched": "2027-01-01T01:48:45+11:00",
    "blocked": false,
-   "sha256": "8c51aa8bd9e9994d7b521ff904bb5bb752c282576809ac0ae77f30627d737cda",
-   "last_changed": "2026-12-01T01:55:42+11:00"
+   "sha256": "7e6d1eb16522bf8d982a48f1a8720d11fbcd64592bdbc06a4d00803e94712def",
+   "last_changed": "2027-01-01T01:48:45+11:00",
+   "prev_sha256": "8c51aa8bd9e9994d7b521ff904bb5bb752c282576809ac0ae77f30627d737cda"
   },
   "https://parks.qld.gov.au/parks/springbrook/camping/the-settlement": {
    "state": "qld",
@@ -18253,10 +18293,11 @@
     "new:braund-bend-camping-area-site-3-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:45+11:00",
+   "last_fetched": "2027-01-01T01:48:48+11:00",
    "blocked": false,
-   "sha256": "1c90a74e91a57b7e9ddca0ed222809b606aff3ffc83812f1a5af11274d08a749",
-   "last_changed": "2026-12-01T01:55:45+11:00"
+   "sha256": "b9124af9cd017096d6cb544bc8edcd67bc815fa75a3d0f5e04c194e4f16c80f1",
+   "last_changed": "2027-01-01T01:48:48+11:00",
+   "prev_sha256": "1c90a74e91a57b7e9ddca0ed222809b606aff3ffc83812f1a5af11274d08a749"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/sunnyside-campground": {
    "state": "nsw",
@@ -18275,10 +18316,11 @@
     "new:breens-beach-camping-area-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:51+11:00",
+   "last_fetched": "2027-01-01T01:48:50+11:00",
    "blocked": false,
-   "sha256": "25162e9a7e450c099b467a3264c00da5931e80364074d2cc1499dbde4ef8dd97",
-   "last_changed": "2026-12-01T01:55:51+11:00"
+   "sha256": "7819a8198f455d74d1c61d17dac7173e172b7ef6e3da0707a1b2949e9d58d809",
+   "last_changed": "2027-01-01T01:48:50+11:00",
+   "prev_sha256": "25162e9a7e450c099b467a3264c00da5931e80364074d2cc1499dbde4ef8dd97"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/swifts-creek-campground": {
    "state": "nsw",
@@ -18308,10 +18350,11 @@
     "new:broken-river-bend-camping-area-gunbower-island"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:54+11:00",
+   "last_fetched": "2027-01-01T01:48:53+11:00",
    "blocked": false,
-   "sha256": "bdc81fc1616efa88d36a1d4aa5feabab144f239ee65e8bfeb0784f16f8dffdd0",
-   "last_changed": "2026-12-01T01:55:54+11:00"
+   "sha256": "f62e2e6c02d56a72bef0b70c42f3985e97ecfec28a8658257bb60d8b6e84cf22",
+   "last_changed": "2027-01-01T01:48:53+11:00",
+   "prev_sha256": "bdc81fc1616efa88d36a1d4aa5feabab144f239ee65e8bfeb0784f16f8dffdd0"
   },
   "https://parks.qld.gov.au/parks/teerk-roo-ra/camping/platypus-bay": {
    "state": "qld",
@@ -18339,10 +18382,11 @@
     "new:broken-river-bend-camping-area-1-gunbower-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:57+11:00",
+   "last_fetched": "2027-01-01T01:48:56+11:00",
    "blocked": false,
-   "sha256": "32a4fb9f76214281e77b47b5ad4df29fad8ce27ef0d5a2b79a0e9b5ac4104ea8",
-   "last_changed": "2026-12-01T01:55:57+11:00"
+   "sha256": "bf743b70c508a61269a02d6778eaf89d5babc2dfa0df0f76dbd7db7e15c89980",
+   "last_changed": "2027-01-01T01:48:56+11:00",
+   "prev_sha256": "32a4fb9f76214281e77b47b5ad4df29fad8ce27ef0d5a2b79a0e9b5ac4104ea8"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/tattersalls-campground": {
    "state": "nsw",
@@ -18383,10 +18427,11 @@
     "new:broken-river-bend-camping-area-2-gunbower-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:55:59+11:00",
+   "last_fetched": "2027-01-01T01:48:59+11:00",
    "blocked": false,
-   "sha256": "2ab9350ee4c4e61c7fe1577525797dec5ab7a38a4058fb0e69a5a81f52da344b",
-   "last_changed": "2026-12-01T01:55:59+11:00"
+   "sha256": "77e361cd5a1cba56d29cfd8c9cb08c3d9bf61cf6c3f54949a321bc42db69dc54",
+   "last_changed": "2027-01-01T01:48:59+11:00",
+   "prev_sha256": "2ab9350ee4c4e61c7fe1577525797dec5ab7a38a4058fb0e69a5a81f52da344b"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/the-barracks-campground": {
    "state": "nsw",
@@ -18416,10 +18461,11 @@
     "new:broken-river-bend-camping-area-4-gunbower-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:06+11:00",
+   "last_fetched": "2027-01-01T01:49:01+11:00",
    "blocked": false,
-   "sha256": "c15adcf1beac502af6545bb1d772675b0a0a0013926a48209ff272fa0c03e9ed",
-   "last_changed": "2026-12-01T01:56:06+11:00"
+   "sha256": "abfa8ac8da73a500d78cdd65cfd5a90f0f25301fd6f7c67f41b84e39438d7c26",
+   "last_changed": "2027-01-01T01:49:01+11:00",
+   "prev_sha256": "c15adcf1beac502af6545bb1d772675b0a0a0013926a48209ff272fa0c03e9ed"
   },
   "https://parks.qld.gov.au/parks/thrushton/camping/thrushton-woolshed": {
    "state": "qld",
@@ -18458,10 +18504,11 @@
     "new:brookes-lane-camping-area-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:08+11:00",
+   "last_fetched": "2027-01-01T01:49:04+11:00",
    "blocked": false,
-   "sha256": "6a631da84490876642e97fba9c1fe2483645eaa9c44cfe74fbad8851bfc58d5c",
-   "last_changed": "2026-12-01T01:56:08+11:00"
+   "sha256": "156b7edfaa304917f6f6c0250e19946c6ce51939fad454beb5dcd6e38ad91a91",
+   "last_changed": "2027-01-01T01:49:04+11:00",
+   "prev_sha256": "6a631da84490876642e97fba9c1fe2483645eaa9c44cfe74fbad8851bfc58d5c"
   },
   "https://parks.qld.gov.au/parks/tuan/camping/log-dump": {
    "state": "qld",
@@ -18503,10 +18550,11 @@
     "new:broughtons-waterhole-camping-area-little-desert-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:11+11:00",
+   "last_fetched": "2027-01-01T01:49:07+11:00",
    "blocked": false,
-   "sha256": "011d0d773600249bb780bd0bded363b16a196482622ce517ebc164faef066a96",
-   "last_changed": "2026-12-01T01:56:11+11:00"
+   "sha256": "2040dccb28701ce040305f31849fcb54e7e4b219ce69b6d7420bf31982782750",
+   "last_changed": "2027-01-01T01:49:07+11:00",
+   "prev_sha256": "011d0d773600249bb780bd0bded363b16a196482622ce517ebc164faef066a96"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/the-diggings-campground": {
    "state": "nsw",
@@ -18569,10 +18617,11 @@
     "new:brownings-bend-camping-area-yarrawonga-regional-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:14+11:00",
+   "last_fetched": "2027-01-01T01:49:09+11:00",
    "blocked": false,
-   "sha256": "fad9b8f6303f7564d72f78e79b08445e6a2273ef60201c55bd75aba8db0dab2a",
-   "last_changed": "2026-12-01T01:56:14+11:00"
+   "sha256": "32e57fa3fdc10c297a1478b92621a119376ea191866c640213abc71c051e9078",
+   "last_changed": "2027-01-01T01:49:09+11:00",
+   "prev_sha256": "fad9b8f6303f7564d72f78e79b08445e6a2273ef60201c55bd75aba8db0dab2a"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/the-ruins-campground-and-picnic-area": {
    "state": "nsw",
@@ -18602,10 +18651,11 @@
     "n7650933922"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:20+11:00",
+   "last_fetched": "2027-01-01T01:49:14+11:00",
    "blocked": false,
-   "sha256": "0d7ed5305c2018a4e61088f754074e9a8a06275757ab508ab1ec6a7351fc1ac7",
-   "last_changed": "2026-12-01T01:56:20+11:00"
+   "sha256": "a9f293693826df4ef4cc626b1c9b01e99cdd9c5546547d213d73ba6564a226ce",
+   "last_changed": "2027-01-01T01:49:14+11:00",
+   "prev_sha256": "0d7ed5305c2018a4e61088f754074e9a8a06275757ab508ab1ec6a7351fc1ac7"
   },
   "https://parks.qld.gov.au/parks/turtle-group/camping/turtle-group-b": {
    "state": "qld",
@@ -18633,10 +18683,11 @@
     "n1808392606"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:23+11:00",
+   "last_fetched": "2027-01-01T01:49:17+11:00",
    "blocked": false,
-   "sha256": "709091843dfcec48cfbcce06703ed57929725a59383a61eb73cdb8265e37caea",
-   "last_changed": "2026-12-01T01:56:23+11:00"
+   "sha256": "cd03501ed559d9d0e91283acc2c5e369f7001e6a1af38f7700ac33119e5b428e",
+   "last_changed": "2027-01-01T01:49:17+11:00",
+   "prev_sha256": "709091843dfcec48cfbcce06703ed57929725a59383a61eb73cdb8265e37caea"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/the-sink-campground/map/": {
    "state": "nsw",
@@ -18655,10 +18706,11 @@
     "new:bruces-beach-no-1-camping-area-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:26+11:00",
+   "last_fetched": "2027-01-01T01:49:19+11:00",
    "blocked": false,
-   "sha256": "93b7e7721c77600c874d3457390f467f0180f3016ebdee94b770b495e857612f",
-   "last_changed": "2026-12-01T01:56:26+11:00"
+   "sha256": "5ef655f38509d6b9b07312c1e0cdce17ed94bf6002a13b355826b225617fd5cd",
+   "last_changed": "2027-01-01T01:49:19+11:00",
+   "prev_sha256": "93b7e7721c77600c874d3457390f467f0180f3016ebdee94b770b495e857612f"
   },
   "https://parks.qld.gov.au/parks/turtle-group/camping/turtle-group-f": {
    "state": "qld",
@@ -18697,10 +18749,11 @@
     "new:bruces-beach-no-2-camping-area-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:27+11:00",
+   "last_fetched": "2027-01-01T01:49:22+11:00",
    "blocked": false,
-   "sha256": "d07c7763d2b955eaf810ea1a582a084843acbfa5a77efc5bbcf2445e2f5d60c8",
-   "last_changed": "2026-12-01T01:56:27+11:00"
+   "sha256": "344a815baaeb06c5bd7abe51eac6f16912ce3d613553423cf430203f26afb424",
+   "last_changed": "2027-01-01T01:49:22+11:00",
+   "prev_sha256": "d07c7763d2b955eaf810ea1a582a084843acbfa5a77efc5bbcf2445e2f5d60c8"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/three-mile-dam-campground": {
    "state": "nsw",
@@ -18763,10 +18816,11 @@
     "n13424644601"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:30+11:00",
+   "last_fetched": "2027-01-01T01:49:24+11:00",
    "blocked": false,
-   "sha256": "483070b5f6578280ff6b0c452f2e41fc1c43823dbb94fc4b9f201eeb9a9535b0",
-   "last_changed": "2026-12-01T01:56:30+11:00"
+   "sha256": "6a60c723265b7f8f5d38c93b9ddce9cb273ee708336e02167917648c1ee1bb3b",
+   "last_changed": "2027-01-01T01:49:24+11:00",
+   "prev_sha256": "483070b5f6578280ff6b0c452f2e41fc1c43823dbb94fc4b9f201eeb9a9535b0"
   },
   "https://parks.qld.gov.au/parks/whitsunday-islands/camping/crayfish-beach-hook-island": {
    "state": "qld",
@@ -18805,10 +18859,11 @@
     "new:buandik-campground-grampians-gariwerd-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:37+11:00",
+   "last_fetched": "2027-01-01T01:49:31+11:00",
    "blocked": false,
-   "sha256": "f9e1aed70d98c1fad9220157c7b96b02bc59c00cd396ed9b5aa3ccd6be971a3a",
-   "last_changed": "2026-12-01T01:56:37+11:00"
+   "sha256": "04ee8b3ff09681f519137dff9f26987d2094ca5fd5c73af6995887cfb5615bba",
+   "last_changed": "2027-01-01T01:49:31+11:00",
+   "prev_sha256": "f9e1aed70d98c1fad9220157c7b96b02bc59c00cd396ed9b5aa3ccd6be971a3a"
   },
   "https://parks.qld.gov.au/parks/whitsunday-islands/camping/dugong-beach-whitsunday-island": {
    "state": "qld",
@@ -18847,19 +18902,20 @@
     "new:buchanans-bend-1-camping-area-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:45+11:00",
+   "last_fetched": "2027-01-01T01:49:33+11:00",
    "blocked": false,
-   "sha256": "719f236fde3b5eb193fac7d6b99a8f56c2ff3017e0097043982edf6ad476c5b9",
-   "last_changed": "2026-12-01T01:56:45+11:00"
+   "sha256": "6b215c145a95abbccc78bf46f66338417bba5a8357fede30e31d5949d1c73cea",
+   "last_changed": "2027-01-01T01:49:33+11:00",
+   "prev_sha256": "719f236fde3b5eb193fac7d6b99a8f56c2ff3017e0097043982edf6ad476c5b9"
   },
   "https://parks.qld.gov.au/parks/whitsunday-islands/camping/naris-beach-whitsunday-island": {
    "state": "qld",
    "camp_ids": [
     "111009000001259"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-02T01:46:11+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:47:51+11:00",
+   "blocked": true,
    "sha256": "d67fbce28d9cb84f971b77ae30777dc0efb97e4f9305889bedb64d90947c16ef",
    "last_changed": "2026-12-02T01:46:11+11:00"
   },
@@ -18880,7 +18936,7 @@
     "111009000001257"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:46:18+11:00",
+   "last_fetched": "2027-01-01T01:47:52+11:00",
    "blocked": true
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/buchanans-bend-2-camping-area": {
@@ -18889,10 +18945,11 @@
     "new:buchanans-bend-2-camping-area-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:47+11:00",
+   "last_fetched": "2027-01-01T01:49:36+11:00",
    "blocked": false,
-   "sha256": "f0160aa0a485f534bd8d852fe93dd9fdbd5ed3d2b7fdcd06c90fd37f02468e97",
-   "last_changed": "2026-12-01T01:56:47+11:00"
+   "sha256": "a9467dee6f379eee725106270f9977aa5c6018da09890276adc0d577b9bfac33",
+   "last_changed": "2027-01-01T01:49:36+11:00",
+   "prev_sha256": "f0160aa0a485f534bd8d852fe93dd9fdbd5ed3d2b7fdcd06c90fd37f02468e97"
   },
   "https://parks.qld.gov.au/parks/whitsunday-islands/camping/steens-beach-hook-island": {
    "state": "qld",
@@ -18900,7 +18957,7 @@
     "111009000001611"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:46:19+11:00",
+   "last_fetched": "2027-01-01T01:47:54+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/tumut-ponds-campground": {
@@ -18920,7 +18977,7 @@
     "111009000001263"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:46:21+11:00",
+   "last_fetched": "2027-01-01T01:47:55+11:00",
    "blocked": true
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/buchanans-camping-area": {
@@ -18929,10 +18986,11 @@
     "new:buchanans-camping-area-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:50+11:00",
+   "last_fetched": "2027-01-01T01:49:39+11:00",
    "blocked": false,
-   "sha256": "a925ff03711ef612fdc3d7c52d23a31760b9de2234fda6e59b9eb5cc4ea523b2",
-   "last_changed": "2026-12-01T01:56:50+11:00"
+   "sha256": "c3566c19698ab221ffd87b54c870062fd30deedaf11bb1479f7c315cca29b4d4",
+   "last_changed": "2027-01-01T01:49:39+11:00",
+   "prev_sha256": "a925ff03711ef612fdc3d7c52d23a31760b9de2234fda6e59b9eb5cc4ea523b2"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/turon-river-camping": {
    "state": "nsw",
@@ -18950,9 +19008,9 @@
    "camp_ids": [
     "111009000001372"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:53+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:47:56+11:00",
+   "blocked": true,
    "sha256": "b8936d848b54e6485864fb80ce2b123d6801c0a66ebd33f951344529dbbbeafd",
    "last_changed": "2026-12-01T01:56:53+11:00"
   },
@@ -18973,7 +19031,7 @@
     "111009000001390"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:46:22+11:00",
+   "last_fetched": "2027-01-01T01:47:57+11:00",
    "blocked": true
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/budgee-creek-camping-area-2": {
@@ -18982,10 +19040,11 @@
     "n7650872879"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:53+11:00",
+   "last_fetched": "2027-01-01T01:49:42+11:00",
    "blocked": false,
-   "sha256": "147576099562538f2eed02e9b14f2f51cacebabf7a28dd7be7abbd2e7d9ff549",
-   "last_changed": "2026-12-01T01:56:53+11:00"
+   "sha256": "e84935dfa6f86131b98470777c2fe92b2c7acabdb66c009cfb7d252a83290cd2",
+   "last_changed": "2027-01-01T01:49:42+11:00",
+   "prev_sha256": "147576099562538f2eed02e9b14f2f51cacebabf7a28dd7be7abbd2e7d9ff549"
   },
   "https://parks.qld.gov.au/parks/wooroonooran-goldsborough-valley/camping/goldsborough-valley": {
    "state": "qld",
@@ -18993,7 +19052,7 @@
     "111009000001166"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:46:24+11:00",
+   "last_fetched": "2027-01-01T01:47:59+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/two-mile-sands-campground": {
@@ -19013,7 +19072,7 @@
     "111009000001167"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:46:25+11:00",
+   "last_fetched": "2027-01-01T01:48:00+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/uloola-falls-campground": {
@@ -19032,9 +19091,9 @@
    "camp_ids": [
     "111009000000884"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:57:00+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:48:01+11:00",
+   "blocked": true,
    "sha256": "6f0a2888a90564f5ffb4e90cfcf0cb4a217301398725afda7f68e2755bdb7d28",
    "last_changed": "2026-12-01T01:57:00+11:00"
   },
@@ -19057,10 +19116,11 @@
     "n316596664"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:56:58+11:00",
+   "last_fetched": "2027-01-01T01:49:44+11:00",
    "blocked": false,
-   "sha256": "23e7fb64f1c84bf6a327b55348c5c9174ae1b26a59b66f61054a6da62bd1b084",
-   "last_changed": "2026-12-01T01:56:58+11:00"
+   "sha256": "93368ddb3b8823c1edf7a2c5a656e207b1dd3b9bcdef3ec20837bbbae4a7ac5e",
+   "last_changed": "2027-01-01T01:49:44+11:00",
+   "prev_sha256": "23e7fb64f1c84bf6a327b55348c5c9174ae1b26a59b66f61054a6da62bd1b084"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/violet-hill-campground-and-picnic-area": {
    "state": "nsw",
@@ -19078,9 +19138,9 @@
    "camp_ids": [
     "111009000001141"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:57:02+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:48:02+11:00",
+   "blocked": true,
    "sha256": "0e8e2b0935e5b9dfa5bc1abab376e6368cbab0d07df57a5737d52a09e4a5aa4c",
    "last_changed": "2026-12-01T01:57:02+11:00"
   },

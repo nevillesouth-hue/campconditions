@@ -172,6 +172,20 @@ def main():
     paged = parks_sa.read_index(pages, now=moment)
     expect(paged["ok"] is False and paged["reason"] == "paginated" and len(calls) == before_calls + 1, "a paginated page is reported and not followed")
 
+    expect(parks_sa._name_in("Closed campgrounds: Scrubby Peak", "Scrubby Peak Campground Gawler Ranges National Park", "Gawler Ranges National Park"), "a short Gawler camp name matches the official title")
+    expect(not parks_sa._name_in("Yandinga Campground is open", "Scrubby Peak Campground Gawler Ranges National Park", "Gawler Ranges National Park"), "yandinga does not match scrubby peak")
+    through = parks_sa._window("Scrubby Peak campground is closed from the 21 December 2026 through to the 28 February 2027.", at(2027, 1, 1, 10, 0))
+    expect(through[0].startswith("2026-12-21") and through[1].startswith("2027-03-01"), "from through-to dates keep 28 February inside the window")
+    gawler_live = [row for row in parsed if row["link"].endswith("gawler-ranges-national-park-21")]
+    expect(gawler_live, "the saved closures page still lists the Gawler notice")
+    summer, _rows = bookings_at(parsed, at(2027, 1, 1, 10, 0))
+    expect(summer.get("73105") == "closed" and summer.get("73109") == "closed", "scrubby peak and mattera are closed in the summer window")
+    expect(summer.get("73108") != "closed" and summer.get("73108") != "unknown", "yandinga is not closed by the summer notice")
+    before_summer, _rows = bookings_at(parsed, at(2026, 12, 20, 10, 0))
+    expect(before_summer.get("73105") == "upcoming", "scrubby peak is upcoming before 21 December")
+    after_summer, _rows = bookings_at(parsed, at(2027, 3, 1, 0, 0))
+    expect(after_summer.get("73105") != "closed", "scrubby peak is not closed once 28 February has ended")
+
     copy = parks_sa.checked_copy(parks_sa.stamp(fresh), moment)
     expect(copy and copy["line"].startswith("Parks SA closures checked ") and copy["stale"] is False, "a fresh read is shown as checked")
     old = parks_sa.checked_copy(parks_sa.stamp(again), at(2026, 11, 21, 12, 0))

@@ -2266,7 +2266,9 @@
   "description": "Budget camping on the banks of the Castlereagh River in Binnaway. Plenty of shady unpowered sites plus eight powered sites for a small fee (water connection on powered sites). Toilets and coin-operated hot showers (accessible) open 24 hours. Dump point. Pets: enquire.",
   "source_url": "https://www.warrumbungleregion.com.au/ATDW/Accommodations/Pumphouse-Camping-Ground-56b2433dd5f1565045d89190",
   "needs_review": false,
-  "checked_date": "2026-10-31"
+  "checked_date": "2027-01-01",
+  "booking": "no (first come, first served)",
+  "source_note": "2027-01-01 monthly recheck: Official tourism listing added that camping is first come, first served and no advance booking is needed."
  },
  "n1811163753": {
   "name": "Camp Cypress Cabin and Caravan Park",
@@ -3368,9 +3370,11 @@
   "category": "showground",
   "operator": "Parkes Showground",
   "source_url": "https://visitparkes.com.au/stay/caravans-camping/",
-  "source_note": "Council tourism lists a dump point and potable water at Parkes Showground, Mitchell St; camping details not stated on the page read.",
+  "source_note": "Council tourism lists a dump point and potable water at Parkes Showground, Mitchell St; camping details not stated on the page read. 2027-01-01 monthly recheck: Showground society page now directs campers to its dedicated website and says all camping arrivals use the Mitchell Street entrance.",
   "needs_review": true,
-  "checked_date": "2026-11-01"
+  "checked_date": "2027-01-01",
+  "website": "https://www.parkesshowground.com",
+  "access_notes": "All camping arrivals use the Mitchell Street entrance."
  },
  "w369088317": {
   "exclude": true,
@@ -4129,9 +4133,12 @@
   "category": "free",
   "operator": "Other",
   "source_url": "https://tocumwallifestyle.com.au/?page_id=3277",
-  "source_note": "Tocumwal community site lists 65 unpowered sites, $7.50 per adult per night, toilets, cold showers, dump point, dogs on lead; operator not clearly the council.",
+  "source_note": "Tocumwal community site lists 65 unpowered sites, $7.50 per adult per night, toilets, cold showers, dump point, dogs on lead; operator not clearly the council. 2027-01-01 monthly recheck: Operator now describes choosing a site on arrival, paying on site, and keeping dogs on a lead.",
   "needs_review": true,
-  "checked_date": "2026-11-01"
+  "checked_date": "2027-01-01",
+  "booking": "no (choose a site on arrival)",
+  "dogs": "yes (on lead)",
+  "description": "Primitive camping at Tocumwal Town Beach. Choose an available site on arrival and pay on site online by QR code or through the honesty box at the amenities block. Some sites have town water and sullage. Dogs must be kept on a lead."
  },
  "w354286977": {
   "exclude": true,
@@ -4894,9 +4901,10 @@
   "category": "free",
   "operator": "Blue Mountains City Council",
   "source_url": "https://www.bmcc.nsw.gov.au/camping",
-  "source_note": "Council campground (Cathedral Ferns Reserve, Mt Wilson) is temporarily closed: Mt Wilson Rd closed to general traffic from 3 Apr 2026, so not accessible for camping.",
+  "source_note": "Council campground (Cathedral Ferns Reserve, Mt Wilson). 2027-01-01 monthly recheck: Council removed the temporary closure notice and now says visitor access is being restored from 21 December 2026 under revised safety controls.",
   "needs_review": true,
-  "checked_date": "2026-11-02"
+  "checked_date": "2027-01-01",
+  "access_notes": "Blue Mountains City Council began restoring visitor access to Mount Wilson Road on 21 December 2026. A single lane remains through the affected section; follow signs and check with the council before travelling."
  },
  "w565282867": {
   "exclude": true,
@@ -5252,5 +5260,42 @@
  "w258591982": {
   "checked_date": "2026-12-06",
   "website": "https://narromine.nsw.gov.au/community/showground-hall"
+ },
+ "n14441432301": {
+  "name": "Crookwell Showground camp and caravan",
+  "lat": -34.464823,
+  "lon": 149.477082,
+  "new": true,
+  "category": "showground",
+  "self_contained_only": "unknown",
+  "toilets": "unknown",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "label": "check with operator",
+  "needs_review": true,
+  "checked_date": "2027-01-01",
+  "source_note": "Accepted from pending-osm in the Jan 2027 recheck. OSM-only showground camp on East Street. The nearby flagged record w171005300 is an excluded service road, not a published camp. No duplicate published showground found; contact the operator before travel."
+ },
+ "n14454529001": {
+  "name": "Gooloogong Country Club camp and caravan",
+  "lat": -33.619494,
+  "lon": 148.433828,
+  "new": true,
+  "category": "pub_stay",
+  "self_contained_only": "unknown",
+  "toilets": "unknown",
+  "dogs": "unknown",
+  "dump_point": "unknown",
+  "showers": "unknown",
+  "label": "check with operator",
+  "needs_review": true,
+  "checked_date": "2027-01-01",
+  "source_note": "Accepted from pending-osm in the Jan 2027 recheck. OSM-only camping at a country club on Nelligan Lane, separate from the other Gooloogong camps. No facility details invented; contact the club before travel."
+ },
+ "n14480298856": {
+  "exclude": true,
+  "exclude_reason": "Not a separate camp: OSM shower facility at Tullamore Showgrounds; camping there is already published as n1811200272 Tullamore Showgrounds.",
+  "checked_date": "2027-01-01"
  }
 }

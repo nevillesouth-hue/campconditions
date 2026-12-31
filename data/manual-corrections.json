@@ -148,11 +148,13 @@
   "showers": "yes",
   "suits": "tent|caravan|motorhome",
   "self_contained_only": "no",
-  "description": "Lakeside camping a kilometre from Watchem with 20 powered sites, a camp kitchen, laundry and new amenities. Bookings via the caretaker.",
+  "description": "Lakeside camping a kilometre from Watchem with 20 powered sites, a camp kitchen, laundry and new amenities. Powered sites are booked online; unpowered sites cannot be booked ahead, so choose a spot on arrival.",
   "source_url": "https://www.visitbuloke.com.au/attractions-in-buloke/watchem-lake",
   "needs_review": false,
-  "checked_date": "2026-10-16",
-  "fee_note": "book_ahead"
+  "checked_date": "2027-01-01",
+  "fee_note": "book_ahead",
+  "booking": "powered sites booked online; unpowered sites first come, first served",
+  "source_note": "2027-01-01 monthly recheck: Tourism listing now says powered sites are booked online and unpowered sites are chosen on arrival, replacing booking through the caretaker."
  },
  "n11532511190": {
   "phone": "03 5350 2204",
@@ -2232,7 +2234,7 @@
   "fee_type": "paid",
   "category": "park_campground",
   "source_url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/about-us/fees-and-charges-schedule-2025-26-to-2026-27pdf.pdf",
-  "checked_date": "2026-10-17",
+  "checked_date": "2027-01-01",
   "needs_review": false,
   "booking": "required (Parks Victoria)",
   "phone": "13 1963",
@@ -2240,14 +2242,16 @@
   "toilets": "yes",
   "showers": "no",
   "description": "Parks Victoria campground listed as \"Lake Mournpall Camping Area\" in the mid fee category: a booked, paid site with basic facilities (pit or composting toilets, no showers) and mostly unmarked pitches.",
-  "fee_note": "book_ahead"
+  "fee_note": "book_ahead",
+  "access_notes": "Parks Victoria recommends reaching Lake Hattah and Lake Mournpall campgrounds from the south via Hattah Entrance Road because sections of Mournpall Track are soft and unstable.",
+  "source_note": "2027-01-01 monthly recheck: Parks Victoria published a new advisory recommending access from the south via Hattah Entrance Road."
  },
  "n316598097": {
   "name": "Lake Hattah Campground - Hattah-Kulkyne NP",
   "fee_type": "paid",
   "category": "park_campground",
   "source_url": "https://www.parks.vic.gov.au/-/media/project/pv/main/parks/documents/about-us/fees-and-charges-schedule-2025-26-to-2026-27pdf.pdf",
-  "checked_date": "2026-10-17",
+  "checked_date": "2027-01-01",
   "needs_review": false,
   "booking": "required (Parks Victoria)",
   "phone": "13 1963",
@@ -2255,7 +2259,9 @@
   "toilets": "yes",
   "showers": "no",
   "description": "Parks Victoria campground listed as \"Lake Hattah Camping Area\" in the mid fee category: a booked, paid site with basic facilities (pit or composting toilets, no showers) and mostly unmarked pitches.",
-  "fee_note": "book_ahead"
+  "fee_note": "book_ahead",
+  "access_notes": "Parks Victoria recommends reaching Lake Hattah and Lake Mournpall campgrounds from the south via Hattah Entrance Road because sections of Mournpall Track are soft and unstable.",
+  "source_note": "2027-01-01 monthly recheck: Parks Victoria published a new advisory recommending access from the south via Hattah Entrance Road."
  },
  "n316599373": {
   "name": "Pritchards Campground - Lower Glenelg NP",
@@ -10804,17 +10810,17 @@
   "name": "Tidal River Campground (Wilsons Promontory National Park)",
   "operator": "Parks Victoria",
   "source_url": "https://www.parks.vic.gov.au/places-to-see/sites/tidal-river-campground",
-  "checked_date": "2026-10-17",
+  "checked_date": "2027-01-01",
   "dogs": "no",
   "needs_review": false,
-  "description": "Camping area in Wilsons Promontory National Park, managed by Parks Victoria.",
+  "description": "Camping area in Wilsons Promontory National Park, managed by Parks Victoria. Toilets in the main camping areas require a door code, which Parks Victoria emails to campers before arrival.",
   "phone": "13 1963",
   "suits": "tents, caravans",
   "category": "park_campground",
   "fee_type": "paid",
   "booking": "required",
   "source_url2": "https://www.parks.vic.gov.au/places-to-see/parks/wilsons-promontory-national-park/where-to-stay/tidal-river-campground",
-  "source_note": "Parks Victoria campground page: Tidal River Campground.",
+  "source_note": "Parks Victoria campground page: Tidal River Campground. 2027-01-01 monthly recheck: Parks Victoria added a door-code requirement for toilets in the main Tidal River camping areas.",
   "fee_note": "book_ahead"
  },
  "n2852358827": {
@@ -17193,5 +17199,10 @@
   "lon": 143.134842,
   "new": true,
   "source_note": "Replaces OSM n1808391958: node deleted 27 Nov 2026 by bob3bob3, changeset 192531815 (drive survey); area w914522733 \"Landsborough Caravan Park\" at 35 King Street is 135 m away. Flagged new so the build shows it from this record (OSM tags on the new id are filtered out by the camp rules, e.g. fee=yes without a council operator)."
+ },
+ "n10576279495": {
+  "exclude": true,
+  "exclude_reason": "Duplicate of new:holey-hill-camping-area-holey-plains-state-park Holey Hill Camping Area (Holey Plains State Park), 21 m away.",
+  "checked_date": "2027-01-01"
  }
 }

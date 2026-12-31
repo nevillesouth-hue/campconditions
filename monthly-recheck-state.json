@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "note": "State for the monthly camp details recheck (VIC, NSW, QLD, SA, TAS, WA, NT). Fires on the 1st, 2nd and 3rd of each month at 1:30am AEDT. The 2nd and 3rd only finish leftovers, or end quietly once the month is complete. Work in chunks of about 100 URLs and push this branch after each chunk so a stopped run can resume. Seeded 29 Nov 2026 before the first widened run on 1 Dec 2026.",
- "updated": "2027-01-01T02:17:53+11:00",
+ "updated": "2027-01-01T02:19:04+11:00",
  "month": "2027-01",
  "status": "in_progress",
  "chunk_size": 100,
@@ -17,10 +17,10 @@
    "counts": {
     "changed": 777,
     "new": 13,
-    "blocked": 125,
+    "blocked": 124,
     "broken": 8,
     "moved": 9,
-    "unchanged": 127,
+    "unchanged": 128,
     "redirected": 9
    },
    "changed": [
@@ -901,7 +901,6 @@
     "https://www.exploreoutdoors.vic.gov.au/activities/camping/parkers-flat",
     "https://www.exploreoutdoors.vic.gov.au/activities/camping/picnic-point-campground",
     "https://www.exploreoutdoors.vic.gov.au/activities/camping/pinnibar-gibsons-hut",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/pioneer-bridges",
     "https://www.exploreoutdoors.vic.gov.au/activities/camping/poplars-reserve",
     "https://www.exploreoutdoors.vic.gov.au/activities/camping/razorback-hut",
     "https://www.exploreoutdoors.vic.gov.au/activities/camping/richards",
@@ -1304,8 +1303,8 @@
    "urls_remaining": [],
    "counts": {
     "changed": 61,
-    "new": 11,
-    "blocked": 320,
+    "new": 12,
+    "blocked": 319,
     "broken": 28,
     "moved": 12,
     "unchanged": 32,
@@ -1377,6 +1376,7 @@
    "new": [
     "http://www.CMCA.net.au",
     "https://goldcoasttouristparks.com.au/park/tallebudgera-creek-tourist-park/",
+    "https://parks.qld.gov.au/parks/carnarvon-great-walk/camping/consuelo",
     "https://sandstonewonders.com/stay/caravan-camping-and-holiday-parks/camp-at-goovigen-recreation-grounds/",
     "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/banana-shire-council-planning-scheme-2021/schedule_6_short_term_camping.pdf",
     "https://www.goldcoast.qld.gov.au/Things-to-do/Parks-gardens-reserves/Park-Finder/Mudgeeraba-Showgrounds",
@@ -1437,7 +1437,6 @@
     "https://parks.qld.gov.au/parks/capricornia-cays/camping/lady-musgrave-island",
     "https://parks.qld.gov.au/parks/carnarvon-gorge/camping/carnarvon-gorge",
     "https://parks.qld.gov.au/parks/carnarvon-great-walk/camping/big-bend-walkers",
-    "https://parks.qld.gov.au/parks/carnarvon-great-walk/camping/consuelo",
     "https://parks.qld.gov.au/parks/carnarvon-great-walk/camping/west-branch-walkers",
     "https://parks.qld.gov.au/parks/carnarvon-ka-ka-mundi/camping/bunbuncundoo-springs-ka-ka-mundi",
     "https://parks.qld.gov.au/parks/carnarvon-mount-moffatt/camping/dargonelly-rock-hole-mount-moffatt",

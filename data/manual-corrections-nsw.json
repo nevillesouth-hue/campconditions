@@ -5297,5 +5297,21 @@
   "exclude": true,
   "exclude_reason": "Not a separate camp: OSM shower facility at Tullamore Showgrounds; camping there is already published as n1811200272 Tullamore Showgrounds.",
   "checked_date": "2027-01-01"
+ },
+ "n302466147": {
+  "website": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/six-foot-track",
+  "checked_date": "2027-01-01"
+ },
+ "n298932847": {
+  "website": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/six-foot-track",
+  "checked_date": "2027-01-01"
+ },
+ "w583631231": {
+  "website": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/high-plains-area",
+  "checked_date": "2027-01-01"
+ },
+ "w278135956": {
+  "website": "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/pinch-river-moyangul-campground",
+  "checked_date": "2027-01-01"
  }
 }

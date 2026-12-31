@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "note": "State for the monthly camp details recheck (VIC, NSW, QLD, SA, TAS, WA, NT). Fires on the 1st, 2nd and 3rd of each month at 1:30am AEDT. The 2nd and 3rd only finish leftovers, or end quietly once the month is complete. Work in chunks of about 100 URLs and push this branch after each chunk so a stopped run can resume. Seeded 29 Nov 2026 before the first widened run on 1 Dec 2026.",
- "updated": "2027-01-01T01:44:37+11:00",
+ "updated": "2027-01-01T01:45:03+11:00",
  "month": "2027-01",
  "status": "in_progress",
  "chunk_size": 100,
@@ -10,30 +10,10 @@
  "states": {
   "vic": {
    "urls_total": 1050,
-   "urls_done": 301,
+   "urls_done": 330,
    "status": "in_progress",
    "fetch_status": "in_progress",
    "urls_remaining": [
-    "http://www.shorehamforeshorereserve.com.au/",
-    "https://akoonahpark.com.au/",
-    "https://arr.news/2024/06/14/newstead-racecourse-recreation-reserve/",
-    "https://balnarring.net/camping/",
-    "https://betterboating.vic.gov.au/ramp-upgrades/rocklands-reservoir-hynes-road/",
-    "https://charltoncaravanpark.com.au/",
-    "https://clunesshow.com.au/clunes-showgrounds/facilities",
-    "https://cobden.org.au/accommodation/",
-    "https://dargoriverinn.com.au/accommodation/",
-    "https://docs.buloke.vic.gov.au/Open/2015/09/ORD_09092015_AGN_AT.htm",
-    "https://eaglepointcaravanpark.com.au/",
-    "https://greatershepparton.com.au/assets/files/documents/tourism/venues/tatura_park/Tatura_Park_-_Hire_Charges_2025-2026.pdf",
-    "https://greenhilllake.com.au/",
-    "https://greenlakeregionalpark.com.au/",
-    "https://harrow.org.au/stay/camping/",
-    "https://horshamshow.com.au/facilities/",
-    "https://janjucpark.com.au/",
-    "https://kyabramshow.com.au/",
-    "https://lakeboga.com.au/",
-    "https://lakebolac.com.au/accommodation/lake-bolac-foreshore/",
     "https://lakecharlegrark.com.au",
     "https://langlang.org.au/",
     "https://mansfieldshow.com.au/",
@@ -71,15 +51,6 @@
     "https://www.moyne.vic.gov.au/Our-services/Tourism-and-visitor-services/Caravan-Parks",
     "https://www.murrindindi.vic.gov.au/Explore/Parks-Reserves-and-Forests/Parks-and-Reserves",
     "https://www.orbostcaravanpark.com.au/",
-    "https://www.parks.vic.gov.au/places-to-see/sites/aberfeldy-river-camping-area",
-    "https://www.parks.vic.gov.au/places-to-see/sites/access-11-sandbar-,-a-,-camping-area",
-    "https://www.parks.vic.gov.au/places-to-see/sites/ambler-lane-campground",
-    "https://www.parks.vic.gov.au/places-to-see/sites/angling-club-bend-camping-area",
-    "https://www.parks.vic.gov.au/places-to-see/sites/angusvale-camping-area",
-    "https://www.parks.vic.gov.au/places-to-see/sites/apex-beach",
-    "https://www.parks.vic.gov.au/places-to-see/sites/army-bridge-camping-area-1",
-    "https://www.parks.vic.gov.au/places-to-see/sites/army-bridge-camping-area-2",
-    "https://www.parks.vic.gov.au/places-to-see/sites/arnalds-camping-area",
     "https://www.parks.vic.gov.au/places-to-see/sites/arnold-bend-camping-area",
     "https://www.parks.vic.gov.au/places-to-see/sites/bailes-camping-area",
     "https://www.parks.vic.gov.au/places-to-see/sites/baillieu-bend-camping-area-1",
@@ -765,17 +736,21 @@
     "https://www.yoursaywarrnambool.com.au/engagement/warrnambool-holiday-parks-strategic-plan"
    ],
    "counts": {
-    "changed": 109,
-    "new": 10,
+    "changed": 123,
+    "new": 11,
     "blocked": 122,
-    "broken": 3,
-    "moved": 6,
-    "unchanged": 57,
-    "redirected": 6
+    "broken": 4,
+    "moved": 7,
+    "unchanged": 70,
+    "redirected": 7
    },
    "changed": [
+    "https://arr.news/2024/06/14/newstead-racecourse-recreation-reserve/",
+    "https://balnarring.net/camping/",
+    "https://betterboating.vic.gov.au/ramp-upgrades/rocklands-reservoir-hynes-road/",
     "https://discover.data.vic.gov.au/dataset/recreation-assets",
     "https://discover.data.vic.gov.au/dataset/recreation-sites",
+    "https://eaglepointcaravanpark.com.au/",
     "https://greatoceanroadparks.com.au/find-a-park/apollo-bay",
     "https://greatoceanroadparks.com.au/find-a-park/lorne",
     "https://greatoceanroadparks.com.au/find-a-park/lorne/erskine-river-powered-sites",
@@ -783,6 +758,7 @@
     "https://greatoceanroadparks.com.au/find-a-park/lorne/top-bank-powered-sites",
     "https://greatoceanroadparks.com.au/find-a-park/port-campbell",
     "https://greatoceanroadparks.com.au/find-a-park/torquay",
+    "https://janjucpark.com.au/",
     "https://pointleo.com",
     "https://www.bendigoregion.com.au/visit-loddon-valley/skinners-flat-reservoir",
     "https://www.buloke.vic.gov.au/wycheproof-caravan-park",
@@ -872,6 +848,15 @@
     "https://www.parks.vic.gov.au/places-to-see/sites/86-bend-camping-area-2",
     "https://www.parks.vic.gov.au/places-to-see/sites/86-bend-camping-area-3",
     "https://www.parks.vic.gov.au/places-to-see/sites/abbotsford-bend-camping-area",
+    "https://www.parks.vic.gov.au/places-to-see/sites/aberfeldy-river-camping-area",
+    "https://www.parks.vic.gov.au/places-to-see/sites/access-11-sandbar-,-a-,-camping-area",
+    "https://www.parks.vic.gov.au/places-to-see/sites/ambler-lane-campground",
+    "https://www.parks.vic.gov.au/places-to-see/sites/angling-club-bend-camping-area",
+    "https://www.parks.vic.gov.au/places-to-see/sites/angusvale-camping-area",
+    "https://www.parks.vic.gov.au/places-to-see/sites/apex-beach",
+    "https://www.parks.vic.gov.au/places-to-see/sites/army-bridge-camping-area-1",
+    "https://www.parks.vic.gov.au/places-to-see/sites/army-bridge-camping-area-2",
+    "https://www.parks.vic.gov.au/places-to-see/sites/arnalds-camping-area",
     "https://www.sthgrampians.vic.gov.au/Caravan-Parks/Coleraine-Caravan-Park",
     "https://www.sthgrampians.vic.gov.au/Caravan-Parks/Penshurst-Caravan-Park",
     "https://www.visitbuloke.com.au/attractions-in-buloke/watchem-lake",
@@ -886,6 +871,7 @@
    ],
    "new": [
     "http://www.karnkendi.pcsa.org.au/",
+    "http://www.shorehamforeshorereserve.com.au/",
     "https://forrestholidaypark.com.au/",
     "https://forrestholidaypark.com.au/accommodation/caravanning-camping/",
     "https://visitpyrenees.com.au/seeanddo/moonambel-common/",
@@ -1021,11 +1007,13 @@
     "https://www.exploreoutdoors.vic.gov.au/activities/paddling/lake-burrumbeet"
    ],
    "broken": [
+    "https://greatershepparton.com.au/assets/files/documents/tourism/venues/tatura_park/Tatura_Park_-_Hire_Charges_2025-2026.pdf",
     "https://parkweb.vic.gov.au/explore/parks/french-island-national-park/things-to-do/fairhaven",
     "https://parkweb.vic.gov.au/explore/parks/mount-granya-state-park/things-to-do/cottontree-creek",
     "https://www.colacotway.vic.gov.au/News-media/Forrest-Holiday-Park-re-opens-ahead-of-June-long-weekend"
    ],
    "moved": [
+    "http://www.shorehamforeshorereserve.com.au/",
     "https://www.indigoshire.vic.gov.au/Community/Sport-and-recreation/Parks-and-gardens",
     "https://www.mornpen.vic.gov.au/Activities/Camping/Book-a-campsite",
     "https://www.mornpen.vic.gov.au/Activities/Camping/Other-foreshore-camping-locations",
@@ -1034,6 +1022,7 @@
     "https://www.parks.vic.gov.au/places-to-see/parks/great-otway-national-park/where-to-stay/jamieson-creek-campground"
    ],
    "redirected": [
+    "http://www.shorehamforeshorereserve.com.au/",
     "https://www.indigoshire.vic.gov.au/Community/Sport-and-recreation/Parks-and-gardens",
     "https://www.mornpen.vic.gov.au/Activities/Camping/Book-a-campsite",
     "https://www.mornpen.vic.gov.au/Activities/Camping/Other-foreshore-camping-locations",
@@ -1044,25 +1033,10 @@
   },
   "nsw": {
    "urls_total": 543,
-   "urls_done": 248,
+   "urls_done": 273,
    "status": "in_progress",
    "fetch_status": "in_progress",
    "urls_remaining": [
-    "https://assets.northofthemurray.com.au/1f8e0221b4fe8/PDF-documents/NoTM-Free-Camp-Guide.pdf",
-    "https://balranald.nsw.gov.au/businesses/homebush-hotel-caravan-backpacker-accommodation/",
-    "https://blayneytouristpark.com.au/rooms-2/",
-    "https://bmcc.nsw.gov.au/",
-    "https://brewarrina.nsw.gov.au/community/goodooga-artesian-bore-baths/",
-    "https://bungendoreshowground.com.au/camping-and-caravanning/",
-    "https://carrathool.nsw.gov.au/services/caravan-parks/",
-    "https://en.wikipedia.org/wiki/Taylors_Arm,_New_South_Wales",
-    "https://experiencetenterfield.com.au/listings/tenterfield-showground/",
-    "https://explorenarrabriregion.com.au/pilliga-tour-bookings/",
-    "https://foreshorecaravanpark.com.au/",
-    "https://gleninneshighlands.com/camping-accommodation.html",
-    "https://gleninnesshowground.com/showground-camping/",
-    "https://grenfellcaravanpark.com.au/",
-    "https://huntervalleyvisitorcentre.com.au/businesses/detail/mcnamara-park-rest-area/",
     "https://mitchellcaravanpark.com.au/",
     "https://murwillumbahshowground.com/",
     "https://narromine.nsw.gov.au/community/showground-hall",
@@ -1130,16 +1104,6 @@
     "https://www.mullumbimbyshowground.org.au/camping",
     "https://www.murrumbidgee.nsw.gov.au/Services-facilities/Parks-playgrounds-recreation-areas/Jerilderie/Brew-Park-Jerilderie",
     "https://www.muswellbrook.nsw.gov.au/venue/muswellbrook-showground/",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dry-tank-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dubbo-flats-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dunphys-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/edward-river-bridge-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/emu-lake-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/euston-regional-park-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/federal-falls-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/ferny-creek-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/finchley-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/flea-creek-campground",
     "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/forest-tops-campground",
     "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/fort-grey-campground",
     "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/freemans-campground",
@@ -1345,16 +1309,20 @@
     "https://www.yassvalley.nsw.gov.au/our-community/experience-yass-valley/yass-caravan-park/"
    ],
    "counts": {
-    "changed": 87,
+    "changed": 94,
     "new": 7,
-    "blocked": 32,
-    "broken": 8,
+    "blocked": 33,
+    "broken": 11,
     "moved": 13,
-    "unchanged": 112,
-    "redirected": 14
+    "unchanged": 126,
+    "redirected": 15
    },
    "changed": [
+    "https://bmcc.nsw.gov.au/",
     "https://bogan.nsw.gov.au/everyday-living/community-directory/accommodation/cmc-nyngan-van-park",
+    "https://brewarrina.nsw.gov.au/community/goodooga-artesian-bore-baths/",
+    "https://explorenarrabriregion.com.au/pilliga-tour-bookings/",
+    "https://gleninneshighlands.com/camping-accommodation.html",
     "https://lockhart.nsw.gov.au/",
     "https://visitgwydir.com.au/cranky-rock-recreation-reserve/",
     "https://visitsnowyvalleys.au/explore-snowy-valleys/tumbarumba-surrounds/jingellic/",
@@ -1416,6 +1384,9 @@
     "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/devils-hole-campground",
     "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/doon-goonge-campground",
     "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dows-camp",
+    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dubbo-flats-campground",
+    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/dunphys-campground",
+    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/flea-creek-campground",
     "https://www.queanbeyanpalerang.com.au/stay/braidwood-showground-caravans-and-camping/",
     "https://www.singleton.nsw.gov.au/Experience/Visit/Adventure-and-Camping/Council-Managed-Camping-Sites",
     "https://www.singleton.nsw.gov.au/Experience/Visit/Adventure-and-Camping/Lake-St-Clair",
@@ -1452,6 +1423,7 @@
     "https://www.kyogle.nsw.gov.au/community/community-facilities/kyogle-parks/woodenbong-camp-ground"
    ],
    "blocked": [
+    "https://balranald.nsw.gov.au/businesses/homebush-hotel-caravan-backpacker-accommodation/",
     "https://visitwagga.com/discover/seendo/product?productId=5aa211c20995eedc735cbd04",
     "https://visitwagga.com/plan-your-trip/wagga-wagga-visitor-information-centre/faqs/recreational-vehicle-rv-useful-information",
     "https://www.forestrycorporation.com.au/visit/forests/bago-state-forest",
@@ -1486,6 +1458,9 @@
     "https://www.waternsw.com.au/supply/visit/chaffey-dam"
    ],
    "broken": [
+    "https://blayneytouristpark.com.au/rooms-2/",
+    "https://gleninnesshowground.com/showground-camping/",
+    "https://huntervalleyvisitorcentre.com.au/businesses/detail/mcnamara-park-rest-area/",
     "https://www.bathurstregion.com.au/operators/bridle-track/",
     "https://www.jingellic.org.au/camping",
     "https://www.kyogle.nsw.gov.au/recreation-community/community-facilities/bonalbo-caravan-park/",
@@ -1512,6 +1487,7 @@
    ],
    "redirected": [
     "http://www.coolamon.nsw.gov.au/s/DAS-FOR-2025-g5h2.pdf",
+    "https://bmcc.nsw.gov.au/",
     "https://bogan.nsw.gov.au/everyday-living/community-directory/accommodation/cmc-nyngan-van-park",
     "https://bogan.nsw.gov.au/everyday-living/community-directory/accommodation/nyngan-riverside-tourist-park",
     "https://www.bathurstregion.com.au/members/chifley-dam-primitive-camping-area/",
@@ -1529,43 +1505,14 @@
   },
   "qld": {
    "urls_total": 453,
-   "urls_done": 245,
+   "urls_done": 274,
    "status": "in_progress",
    "fetch_status": "in_progress",
    "urls_remaining": [
-    "http://www.CMCA.net.au",
-    "https://allora.show/camping/",
-    "https://boonahshowsociety.org.au/caravan-park/",
-    "https://cabooltureshowgrounds.com.au/camping/",
-    "https://centralqueenslandhighlands.com.au/wp-content/uploads/2025/10/202526-Central-Queensland-Highlands-Visitor-Guide-SP.pdf",
-    "https://douglas.qld.gov.au/camping-grounds-caravan-parks/",
-    "https://flanaganreservebushcamping.com.au/",
-    "https://goldcoasttouristparks.com.au/park/tallebudgera-creek-tourist-park/",
-    "https://kalbarshow.net.au/camping/",
-    "https://malenyshowsociety.org.au/camping/",
     "https://maryboroughpark.ourfrasercoast.com.au/",
     "https://msc.qld.gov.au/community/facilities/caravan-parks-camping/",
     "https://myhealth.net.au/brisbane-showgrounds/",
     "https://parks.cmca.au/park/gordonvale",
-    "https://parks.qld.gov.au/parks/inskip-peninsula/camping/mv-natone-camping-area",
-    "https://parks.qld.gov.au/parks/inskip-peninsula/camping/pelican-bay",
-    "https://parks.qld.gov.au/parks/inskip-peninsula/camping/sarawak-west-camping-area",
-    "https://parks.qld.gov.au/parks/inskip-peninsula/camping/ss-dorrigo-camping-area",
-    "https://parks.qld.gov.au/parks/isla-gorge/camping/isla-gorge",
-    "https://parks.qld.gov.au/parks/jimna/camping/peach-trees-wheelchair-friendly",
-    "https://parks.qld.gov.au/parks/keppel-bay-islands/camping/divided-island",
-    "https://parks.qld.gov.au/parks/keppel-bay-islands/camping/humpy-island",
-    "https://parks.qld.gov.au/parks/keppel-bay-islands/camping/miall-island",
-    "https://parks.qld.gov.au/parks/keppel-bay-islands/camping/middle-island",
-    "https://parks.qld.gov.au/parks/keppel-bay-islands/camping/pelican-island",
-    "https://parks.qld.gov.au/parks/kgari-fraser/camping/awinya-creek",
-    "https://parks.qld.gov.au/parks/kgari-fraser/camping/beach-camping-zone-1",
-    "https://parks.qld.gov.au/parks/kgari-fraser/camping/beach-camping-zone-2",
-    "https://parks.qld.gov.au/parks/kgari-fraser/camping/beach-camping-zone-3",
-    "https://parks.qld.gov.au/parks/kgari-fraser/camping/beach-camping-zone-6",
-    "https://parks.qld.gov.au/parks/kgari-fraser/camping/beach-camping-zone-7",
-    "https://parks.qld.gov.au/parks/kgari-fraser/camping/beach-camping-zone-9",
-    "https://parks.qld.gov.au/parks/kgari-fraser/camping/bowal-creek",
     "https://parks.qld.gov.au/parks/kgari-fraser/camping/bowarrady-creek",
     "https://parks.qld.gov.au/parks/kgari-fraser/camping/central-station-tent",
     "https://parks.qld.gov.au/parks/kgari-fraser/camping/coolooloi-creek",
@@ -1744,12 +1691,12 @@
    ],
    "counts": {
     "changed": 30,
-    "new": 5,
-    "blocked": 182,
-    "broken": 18,
-    "moved": 6,
-    "unchanged": 10,
-    "redirected": 7
+    "new": 7,
+    "blocked": 202,
+    "broken": 21,
+    "moved": 8,
+    "unchanged": 14,
+    "redirected": 11
    },
    "changed": [
     "https://experiencesomerset.com.au/stay/caravan-and-camping/",
@@ -1784,6 +1731,8 @@
     "https://www.visitgoondiwindiregion.com/Plan/RV-caravan-tips"
    ],
    "new": [
+    "http://www.CMCA.net.au",
+    "https://goldcoasttouristparks.com.au/park/tallebudgera-creek-tourist-park/",
     "https://sandstonewonders.com/stay/caravan-camping-and-holiday-parks/camp-at-goovigen-recreation-grounds/",
     "https://www.maranoa.qld.gov.au/files/assets/public/v/1/about-council/governance/policies-and-procedures/documents/showgrounds_camping_policy.pdf",
     "https://www.sdrc.qld.gov.au/living-here/parks-sports-recreation/caravan-camping-information",
@@ -1791,6 +1740,7 @@
     "https://www.trc.qld.gov.au/explore/rocky-creek-war-memorial/"
    ],
    "blocked": [
+    "https://douglas.qld.gov.au/camping-grounds-caravan-parks/",
     "https://parks.des.qld.gov.au/parks/bribie-island/camping/mission-point",
     "https://parks.des.qld.gov.au/parks/brooyar/camping/glastonbury-creek",
     "https://parks.des.qld.gov.au/parks/culgoa-floodplain/camping/nebine-creek",
@@ -1967,6 +1917,25 @@
     "https://parks.qld.gov.au/parks/hinchinbrook/camping/sunset-beach",
     "https://parks.qld.gov.au/parks/inskip-peninsula/camping/dorrigo-south-camping-area",
     "https://parks.qld.gov.au/parks/inskip-peninsula/camping/mv-beagle-camping-area",
+    "https://parks.qld.gov.au/parks/inskip-peninsula/camping/mv-natone-camping-area",
+    "https://parks.qld.gov.au/parks/inskip-peninsula/camping/pelican-bay",
+    "https://parks.qld.gov.au/parks/inskip-peninsula/camping/sarawak-west-camping-area",
+    "https://parks.qld.gov.au/parks/inskip-peninsula/camping/ss-dorrigo-camping-area",
+    "https://parks.qld.gov.au/parks/isla-gorge/camping/isla-gorge",
+    "https://parks.qld.gov.au/parks/jimna/camping/peach-trees-wheelchair-friendly",
+    "https://parks.qld.gov.au/parks/keppel-bay-islands/camping/divided-island",
+    "https://parks.qld.gov.au/parks/keppel-bay-islands/camping/humpy-island",
+    "https://parks.qld.gov.au/parks/keppel-bay-islands/camping/miall-island",
+    "https://parks.qld.gov.au/parks/keppel-bay-islands/camping/middle-island",
+    "https://parks.qld.gov.au/parks/keppel-bay-islands/camping/pelican-island",
+    "https://parks.qld.gov.au/parks/kgari-fraser/camping/awinya-creek",
+    "https://parks.qld.gov.au/parks/kgari-fraser/camping/beach-camping-zone-1",
+    "https://parks.qld.gov.au/parks/kgari-fraser/camping/beach-camping-zone-2",
+    "https://parks.qld.gov.au/parks/kgari-fraser/camping/beach-camping-zone-3",
+    "https://parks.qld.gov.au/parks/kgari-fraser/camping/beach-camping-zone-6",
+    "https://parks.qld.gov.au/parks/kgari-fraser/camping/beach-camping-zone-7",
+    "https://parks.qld.gov.au/parks/kgari-fraser/camping/beach-camping-zone-9",
+    "https://parks.qld.gov.au/parks/kgari-fraser/camping/bowal-creek",
     "https://www.cairns.qld.gov.au/experience-cairns/parks-beaches-community-venues/camping-and-caravan",
     "https://www.cairns.qld.gov.au/experience-cairns/parks-beaches-community-venues/camping-and-caravan/conditions-of-use-for-council-campgrounds",
     "https://www.townsville.qld.gov.au/facilities-and-recreation/parks-beaches-and-community-venues/gardens-trails-and-camping/camping-caravan-and-rv-sites",
@@ -1978,6 +1947,9 @@
     "http://www.derm.qld.gov.au/parks/benarkin/camping.html#clancys_camping_area",
     "http://www.derm.qld.gov.au/parks/girraween/camping.html",
     "http://www.npsr.qld.gov.au/parks/palmer-goldfield",
+    "https://boonahshowsociety.org.au/caravan-park/",
+    "https://centralqueenslandhighlands.com.au/wp-content/uploads/2025/10/202526-Central-Queensland-Highlands-Visitor-Guide-SP.pdf",
+    "https://malenyshowsociety.org.au/camping/",
     "https://sandstonewonders.com/discover/camp-goovigen-recreation-grounds/",
     "https://woodfordshow.com/show/",
     "https://woodfordshow.com/show/camping/",
@@ -1995,6 +1967,8 @@
     "https://www.scenicrim.qld.gov.au/national-parks-and-camping"
    ],
    "moved": [
+    "http://www.CMCA.net.au",
+    "https://goldcoasttouristparks.com.au/park/tallebudgera-creek-tourist-park/",
     "https://www.cassowarycoast.qld.gov.au/",
     "https://www.cassowarycoast.qld.gov.au/Living-Here/Places-and-Spaces/Camping-facilities",
     "https://www.isaac.qld.gov.au",
@@ -2003,6 +1977,10 @@
     "https://www.tr.qld.gov.au/facilities-recreation/sport-recreation/lakes-dams/14109-camping-in-the-toowoomba-region"
    ],
    "redirected": [
+    "http://www.CMCA.net.au",
+    "https://flanaganreservebushcamping.com.au/",
+    "https://goldcoasttouristparks.com.au/park/tallebudgera-creek-tourist-park/",
+    "https://malenyshowsociety.org.au/camping/",
     "https://www.cassowarycoast.qld.gov.au/",
     "https://www.cassowarycoast.qld.gov.au/Living-Here/Places-and-Spaces/Camping-facilities",
     "https://www.isaac.qld.gov.au",
@@ -2014,21 +1992,10 @@
   },
   "sa": {
    "urls_total": 162,
-   "urls_done": 123,
+   "urls_done": 135,
    "status": "in_progress",
    "fetch_status": "in_progress",
    "urls_remaining": [
-    "https://ardrossancaravanpark.com.au",
-    "https://blackpointcp.com.au/",
-    "https://book.roommanager.com.au/eight-mile-creek-campground/accommodation/147432",
-    "https://coobowiecaravanpark.com",
-    "https://crystalbrookcaravanparksa.au/",
-    "https://discoverylagooncampsite.com.au/",
-    "https://edithburghcaravanpark.com",
-    "https://eudundacaravanpark.com/",
-    "https://gulfhavencaravanpark.com.au",
-    "https://hillocksdrive.com/",
-    "https://lauracaravanpark.com.au/",
     "https://marionbaycp.com.au",
     "https://mikkirakoalas.com/camping.html",
     "https://mtive.com.au/",
@@ -2055,17 +2022,16 @@
     "https://www.visitfleurieucoast.com.au/rapid-bay-campground",
     "https://www.warraweena-station.com.au/",
     "https://yalata.com.au/roadhouse-caravan-park/",
-    "https://yorke.sa.gov.au/discover/things-to-do/bush-camping/",
     "https://yorketowncp.com.au"
    ],
    "counts": {
     "changed": 11,
     "new": 0,
     "blocked": 0,
-    "broken": 2,
+    "broken": 4,
     "moved": 1,
-    "unchanged": 109,
-    "redirected": 1
+    "unchanged": 119,
+    "redirected": 2
    },
    "changed": [
     "https://farinastation.com.au/",
@@ -2083,6 +2049,8 @@
    "new": [],
    "blocked": [],
    "broken": [
+    "https://edithburghcaravanpark.com",
+    "https://gulfhavencaravanpark.com.au",
     "https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/mount-remarkable-national-park-15",
     "https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/ngarkat-conservation-park-15"
    ],
@@ -2090,17 +2058,16 @@
     "https://www.christiesbeachtouristpark.com.au/"
    ],
    "redirected": [
+    "https://ardrossancaravanpark.com.au",
     "https://www.christiesbeachtouristpark.com.au/"
    ]
   },
   "tas": {
    "urls_total": 33,
-   "urls_done": 27,
+   "urls_done": 29,
    "status": "in_progress",
    "fetch_status": "in_progress",
    "urls_remaining": [
-    "https://centralhighlands.tas.gov.au/caravan-camping-sites",
-    "https://data.thelist.tas.gov.au/datagn/srv/eng/metadata.show?uuid=a17beb43-99c8-43b3-b389-822882c92522",
     "https://northernmidlands.tas.gov.au/community/facilities/rv-friendly-towns",
     "https://www.dorset.tas.gov.au/caravan-parks",
     "https://www.hydro.com.au/things-to-do/visitor-information-and-safety",
@@ -2108,11 +2075,11 @@
    ],
    "counts": {
     "changed": 24,
-    "new": 0,
+    "new": 1,
     "blocked": 0,
     "broken": 0,
     "moved": 7,
-    "unchanged": 3,
+    "unchanged": 4,
     "redirected": 7
    },
    "changed": [
@@ -2141,7 +2108,9 @@
     "https://parks.tas.gov.au/explore-our-parks/walls-of-jerusalem-national-park",
     "https://parks.tas.gov.au/explore-our-parks/waterhouse-conservation-area"
    ],
-   "new": [],
+   "new": [
+    "https://centralhighlands.tas.gov.au/caravan-camping-sites"
+   ],
    "blocked": [],
    "broken": [],
    "moved": [
@@ -2165,13 +2134,11 @@
   },
   "wa": {
    "urls_total": 66,
-   "urls_done": 28,
+   "urls_done": 31,
    "status": "in_progress",
    "fetch_status": "in_progress",
    "urls_remaining": [
-    "https://coorow.wa.gov.au/stay/",
     "https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/19/query?where=STAY_24_HOUR%3D%27Yes%27&outFields=*&outSR=4326&f=json",
-    "https://irwin.wa.gov.au/camping/",
     "https://mingenew.wa.gov.au/visitors/stay/",
     "https://www.albany.wa.gov.au/facilities/recreation/camping.aspx",
     "https://www.amrshire.wa.gov.au/recreation-leisure/tourists-and-visitors/holiday-parks-and-campgrounds",
@@ -2203,14 +2170,13 @@
     "https://www.visitdumbleyungshire.com/accommodation",
     "https://www.wandering.wa.gov.au/discovering-wandering/visitor-information/caravan-park.aspx",
     "https://www.westarthur.wa.gov.au/accommodation/visitors/darkan-caravan-park.aspx",
-    "https://www.westonia.wa.gov.au/explore/where-to-stay-eat/westonia-shire-caravan-park.aspx",
     "https://www.wiluna.wa.gov.au/about/tourism/wiluna-caravan-park.aspx",
     "https://www.wongan.wa.gov.au/discover/tourism/where-to-stay.aspx",
     "https://www.yalgoo.wa.gov.au/tourism/local-accommodation/yalgoo-caravan-park.aspx"
    ],
    "counts": {
     "changed": 0,
-    "new": 28,
+    "new": 31,
     "blocked": 0,
     "broken": 0,
     "moved": 0,
@@ -2219,6 +2185,8 @@
    },
    "changed": [],
    "new": [
+    "https://coorow.wa.gov.au/stay/",
+    "https://irwin.wa.gov.au/camping/",
     "https://mtmarshall.wa.gov.au/tourism/accommodation/",
     "https://mtmarshall.wa.gov.au/tourism/attractions/",
     "https://www.boyupbrook.wa.gov.au/explore/where-to-stay/camping-picnic-sites.aspx",
@@ -2245,6 +2213,7 @@
     "https://www.wagin.wa.gov.au/caravan-park-and-rv-areas-faq.aspx",
     "https://www.wagin.wa.gov.au/sportsground-rv-area-faqs.aspx",
     "https://www.westonia.wa.gov.au/explore/what-to-do-attractions-/granite-outcropsnature-reserves/baladjie-rock.aspx",
+    "https://www.westonia.wa.gov.au/explore/where-to-stay-eat/westonia-shire-caravan-park.aspx",
     "https://www.wickepin.wa.gov.au/explore/accommodation.aspx",
     "https://www.wickepin.wa.gov.au/explore/caravan-parks.aspx"
    ],
@@ -2646,8 +2615,8 @@
    "pr": "https://github.com/nevillesouth-hue/campconditions/pull/122 merged as 7e66d5a5af0529fe943fb1159624de67b28e3cd2; local tests 5,416 pages, 0 broken, 22 warnings; Actions run 46724282252 (Build and deploy #544) success"
   }
  },
- "done": 1000,
- "remaining": 1336,
+ "done": 1100,
+ "remaining": 1236,
  "leftovers": [],
  "retired_urls_2027_01": [
   "https://www.visithay.com.au/stay/venue/maude-hotel-and-caravan-park/",

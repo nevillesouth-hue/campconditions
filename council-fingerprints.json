@@ -12,7 +12,7 @@
    "blocked": false
   }
  },
- "updated": "2027-01-01T01:56:15+11:00",
+ "updated": "2027-01-01T02:00:50+11:00",
  "urls": {
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/firth-park": {
    "state": "vic",
@@ -21031,10 +21031,11 @@
     "new:gear-box-loop-camping-area-2-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:00+11:00",
+   "last_fetched": "2027-01-01T01:56:18+11:00",
    "blocked": false,
-   "sha256": "53359844ecbf5facabdcae8bfa46d458351f9ea31dd7179608a5a0823edd2239",
-   "last_changed": "2026-12-01T02:05:00+11:00"
+   "sha256": "52d19acecc57f33da7d626da2e78de9903198702bb4981f23bcb46e33010692b",
+   "last_changed": "2027-01-01T01:56:18+11:00",
+   "prev_sha256": "53359844ecbf5facabdcae8bfa46d458351f9ea31dd7179608a5a0823edd2239"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/glasshouse-sandbar-camping-area": {
    "state": "vic",
@@ -21042,10 +21043,11 @@
     "new:glasshouse-sandbar-camping-area-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:03+11:00",
+   "last_fetched": "2027-01-01T01:56:21+11:00",
    "blocked": false,
-   "sha256": "9bccad823ff59f994abd456bc8b5310e176f88d54c22cc861e77f2600787a5d3",
-   "last_changed": "2026-12-01T02:05:03+11:00"
+   "sha256": "803e628a61e47c9bfd7a868f4ccddfe8b5b46cab536a80758f7a70afb789b7be",
+   "last_changed": "2027-01-01T01:56:21+11:00",
+   "prev_sha256": "9bccad823ff59f994abd456bc8b5310e176f88d54c22cc861e77f2600787a5d3"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/glenalbyn-camping-area": {
    "state": "vic",
@@ -21053,10 +21055,11 @@
     "new:glenalbyn-camping-area-kooyoora-state-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:06+11:00",
+   "last_fetched": "2027-01-01T01:56:23+11:00",
    "blocked": false,
-   "sha256": "5c4669ffd74745d8e572f60eaeb5c3e0ce4dc9f276fd67b10c2c3a0112e57d6b",
-   "last_changed": "2026-12-01T02:05:06+11:00"
+   "sha256": "cfe048a413c1f94e4cf1f6ac6cd3ca12913fc7cffb39c9f6dcee1698c3043037",
+   "last_changed": "2027-01-01T01:56:23+11:00",
+   "prev_sha256": "5c4669ffd74745d8e572f60eaeb5c3e0ce4dc9f276fd67b10c2c3a0112e57d6b"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/glenelg-river-road-bush-camp-1": {
    "state": "vic",
@@ -21064,10 +21067,11 @@
     "new:glenelg-river-road-bush-camp-1-grampians-gariwerd-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:09+11:00",
+   "last_fetched": "2027-01-01T01:56:26+11:00",
    "blocked": false,
-   "sha256": "8ab4ae374115f3fbeb8fdc0e5573bb1216bb0ec901c648169e0f77d365cdda4a",
-   "last_changed": "2026-12-01T02:05:09+11:00"
+   "sha256": "a5128006207971579af8cba51362f4e1c4248db83a5ee65cd1fbec077583aa53",
+   "last_changed": "2027-01-01T01:56:26+11:00",
+   "prev_sha256": "8ab4ae374115f3fbeb8fdc0e5573bb1216bb0ec901c648169e0f77d365cdda4a"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/glenelg-river-road-bush-camp-2-": {
    "state": "vic",
@@ -21075,10 +21079,11 @@
     "new:glenelg-river-road-bush-camp-2-grampians-gariwerd-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:12+11:00",
+   "last_fetched": "2027-01-01T01:56:28+11:00",
    "blocked": false,
-   "sha256": "119f21044b2c453080ffacc89578d4e93f149212e3d4928b356b292f93042609",
-   "last_changed": "2026-12-01T02:05:12+11:00"
+   "sha256": "52b3d2f3e347279376be57bd4a86422f15355d2cd7450772f9660e2c5975f950",
+   "last_changed": "2027-01-01T01:56:28+11:00",
+   "prev_sha256": "119f21044b2c453080ffacc89578d4e93f149212e3d4928b356b292f93042609"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/goldings-bend": {
    "state": "vic",
@@ -21086,10 +21091,11 @@
     "new:goldings-bend-ovens-river-heritage-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:14+11:00",
+   "last_fetched": "2027-01-01T01:56:31+11:00",
    "blocked": false,
-   "sha256": "991251b6e55ff1afa2d9645cc06ada61ce416313e60cec644aae45f41c9e9a6c",
-   "last_changed": "2026-12-01T02:05:14+11:00"
+   "sha256": "28b5a269c7dd880ae79d2f5f44e6a2966008114633df144d4dbb7e854c0aeda7",
+   "last_changed": "2027-01-01T01:56:31+11:00",
+   "prev_sha256": "991251b6e55ff1afa2d9645cc06ada61ce416313e60cec644aae45f41c9e9a6c"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/gona-bend-camping-area-1": {
    "state": "vic",
@@ -21097,10 +21103,11 @@
     "new:gona-bend-camping-area-1-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:17+11:00",
+   "last_fetched": "2027-01-01T01:56:33+11:00",
    "blocked": false,
-   "sha256": "ac73942025a01cbf7bd8d643ca6b1b16feff1ff7e11420cf83d7a8fb06d052dd",
-   "last_changed": "2026-12-01T02:05:17+11:00"
+   "sha256": "2d15a7174002ccdf2f1f668f1a6f9015f61aa9c7a3c99e4df573c1826ae2a217",
+   "last_changed": "2027-01-01T01:56:33+11:00",
+   "prev_sha256": "ac73942025a01cbf7bd8d643ca6b1b16feff1ff7e11420cf83d7a8fb06d052dd"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/gona-bend-camping-area-2": {
    "state": "vic",
@@ -21108,10 +21115,11 @@
     "new:gona-bend-camping-area-2-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:20+11:00",
+   "last_fetched": "2027-01-01T01:56:36+11:00",
    "blocked": false,
-   "sha256": "da84da654a68f90ed44995b9e3248c5dc3dc81c07b64f86fcf36eab75b494f14",
-   "last_changed": "2026-12-01T02:05:20+11:00"
+   "sha256": "85355b615165720d05e6db8aa5e751ea3225226b7439abb47e3c09ebd9ac2bda",
+   "last_changed": "2027-01-01T01:56:36+11:00",
+   "prev_sha256": "da84da654a68f90ed44995b9e3248c5dc3dc81c07b64f86fcf36eab75b494f14"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/goom-gooruduron---yeran-camping-area": {
    "state": "vic",
@@ -21119,10 +21127,11 @@
     "new:goom-gooruduron-yeran-camping-area-greater-bendigo-national-park-sandhurst-reference-area"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:22+11:00",
+   "last_fetched": "2027-01-01T01:56:39+11:00",
    "blocked": false,
-   "sha256": "57f0672ab700a44cebb9909892965adef8ed5f53349e8d7c1945fb3738d95fa2",
-   "last_changed": "2026-12-01T02:05:22+11:00"
+   "sha256": "2d3e0e605e199093f2fd9556a93f2cc169de823fa5cf7201a3491562894192ba",
+   "last_changed": "2027-01-01T01:56:39+11:00",
+   "prev_sha256": "57f0672ab700a44cebb9909892965adef8ed5f53349e8d7c1945fb3738d95fa2"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/goose-neck-camping-area-(pile-bend)": {
    "state": "vic",
@@ -21130,10 +21139,11 @@
     "new:goose-neck-camping-area-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:25+11:00",
+   "last_fetched": "2027-01-01T01:56:42+11:00",
    "blocked": false,
-   "sha256": "b49dfaf9dfcb927d2333d3972fc12289159da5b08f8f60aecdc2ad17e06d62fd",
-   "last_changed": "2026-12-01T02:05:25+11:00"
+   "sha256": "d6f9a68f530e019d622f2f3786ff8d47c5d904b18fd82cecdff05bc7f769d68a",
+   "last_changed": "2027-01-01T01:56:42+11:00",
+   "prev_sha256": "b49dfaf9dfcb927d2333d3972fc12289159da5b08f8f60aecdc2ad17e06d62fd"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/goose-neck-rocks-camping-area-": {
    "state": "vic",
@@ -21141,7 +21151,7 @@
     "new:goose-neck-rocks-camping-area-murray-sunset-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:28+11:00",
+   "last_fetched": "2027-01-01T01:56:44+11:00",
    "blocked": false,
    "sha256": "108b6b7f2894a93d5a94aeab8367f7bbeeb0854e89f698879c9c6eca8dcaec53",
    "last_changed": "2026-12-01T02:05:28+11:00"
@@ -21152,10 +21162,11 @@
     "new:graces-bend-camping-area-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:30+11:00",
+   "last_fetched": "2027-01-01T01:56:47+11:00",
    "blocked": false,
-   "sha256": "ee7ca97983d177abda515bf54734586d95a87bc4393c5ed1f977ae88c8a2a665",
-   "last_changed": "2026-12-01T02:05:30+11:00"
+   "sha256": "eac998c09c6ae68485dc77237f0270de56af199af0599c89f0e3ea00aad3ef9c",
+   "last_changed": "2027-01-01T01:56:47+11:00",
+   "prev_sha256": "ee7ca97983d177abda515bf54734586d95a87bc4393c5ed1f977ae88c8a2a665"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/grant-historic-township-camping-area": {
    "state": "vic",
@@ -21163,10 +21174,11 @@
     "n1861006215"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:33+11:00",
+   "last_fetched": "2027-01-01T01:56:49+11:00",
    "blocked": false,
-   "sha256": "780e88873dfeb35b6983242db05603efd8b17e37e46e24818bc0651e585e6d66",
-   "last_changed": "2026-12-01T02:05:33+11:00"
+   "sha256": "e3e8c31482e2a4f8f73ad716a6f0084f1c670b7c7a775c8308e53694893303fb",
+   "last_changed": "2027-01-01T01:56:49+11:00",
+   "prev_sha256": "780e88873dfeb35b6983242db05603efd8b17e37e46e24818bc0651e585e6d66"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/granthams-bend-camping-area": {
    "state": "vic",
@@ -21175,10 +21187,11 @@
     "w484342677"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:36+11:00",
+   "last_fetched": "2027-01-01T01:56:52+11:00",
    "blocked": false,
-   "sha256": "f77efaf7e74c4b510e39117c0a020b598995b6c458c55059a0810eb3317d95cf",
-   "last_changed": "2026-12-01T02:05:36+11:00"
+   "sha256": "2c8704ca1799fa3c8f69a114d58d084d9712bc9cec53ef236d119abc2e895f33",
+   "last_changed": "2027-01-01T01:56:52+11:00",
+   "prev_sha256": "f77efaf7e74c4b510e39117c0a020b598995b6c458c55059a0810eb3317d95cf"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/gravel-bend-camping-area": {
    "state": "vic",
@@ -21186,10 +21199,11 @@
     "new:gravel-bend-camping-area-gunbower-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:39+11:00",
+   "last_fetched": "2027-01-01T01:56:55+11:00",
    "blocked": false,
-   "sha256": "53b087fe8f892467815fcb66b8b61d5224d58c764944576cbbb79424aa8b1ea2",
-   "last_changed": "2026-12-01T02:05:39+11:00"
+   "sha256": "aae0c3ba817b8fed201fdfb46cd055f98db74625d11eeb2d202254b63e9a4487",
+   "last_changed": "2027-01-01T01:56:55+11:00",
+   "prev_sha256": "53b087fe8f892467815fcb66b8b61d5224d58c764944576cbbb79424aa8b1ea2"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/gravel-point": {
    "state": "vic",
@@ -21197,10 +21211,11 @@
     "new:gravel-point-warby-ovens-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:49+11:00",
+   "last_fetched": "2027-01-01T01:56:56+11:00",
    "blocked": false,
-   "sha256": "e6f4efd7efe831cc62db3550b32ddb62e13ffd84aec271df0d31d815ef5cdbd5",
-   "last_changed": "2026-12-01T02:05:49+11:00"
+   "sha256": "077b194bed911a0b2ded5c11c989b28821c08dab739c40057f09f6e01ce546b8",
+   "last_changed": "2027-01-01T01:56:56+11:00",
+   "prev_sha256": "e6f4efd7efe831cc62db3550b32ddb62e13ffd84aec271df0d31d815ef5cdbd5"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---cubbys-camping-area": {
    "state": "vic",
@@ -21208,10 +21223,11 @@
     "new:cubbys-camp-cobboboonee-forest-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:51+11:00",
+   "last_fetched": "2027-01-01T01:56:59+11:00",
    "blocked": false,
-   "sha256": "46d5893496548ba4e6e8a0de8a74713417223c679d8c039c4294c02bb705206c",
-   "last_changed": "2026-12-01T02:05:51+11:00"
+   "sha256": "2273315af31743bba6d805017289b9d28f4fe19b08db4ce32d700bdf6a3a7691",
+   "last_changed": "2027-01-01T01:56:59+11:00",
+   "prev_sha256": "46d5893496548ba4e6e8a0de8a74713417223c679d8c039c4294c02bb705206c"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---cut-out-camping-area": {
    "state": "vic",
@@ -21219,10 +21235,11 @@
     "new:cut-out-camp-cobboboonee-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:54+11:00",
+   "last_fetched": "2027-01-01T01:57:02+11:00",
    "blocked": false,
-   "sha256": "7f4d49efa535c2aa8eab401540fa8c1ecb2bee54953b8a9ea69eedd3884a034f",
-   "last_changed": "2026-12-01T02:05:54+11:00"
+   "sha256": "7b3f73aaa9a9259fc8352476833afc81a460043c996a08556e324d7777a6fb3b",
+   "last_changed": "2027-01-01T01:57:02+11:00",
+   "prev_sha256": "7f4d49efa535c2aa8eab401540fa8c1ecb2bee54953b8a9ea69eedd3884a034f"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---mallee-camping-area": {
    "state": "vic",
@@ -21230,10 +21247,11 @@
     "n8543395225"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:57+11:00",
+   "last_fetched": "2027-01-01T01:57:04+11:00",
    "blocked": false,
-   "sha256": "fa5374c6c848257cac30dcc17d551f4c6e42de2caa198f1cda26b2ea93a94cd0",
-   "last_changed": "2026-12-01T02:05:57+11:00"
+   "sha256": "49d70b64515a9150de18bb4aa1cc230890cf7ea4146aeb952e3a1c4be929748f",
+   "last_changed": "2027-01-01T01:57:04+11:00",
+   "prev_sha256": "fa5374c6c848257cac30dcc17d551f4c6e42de2caa198f1cda26b2ea93a94cd0"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---simsons-camping-area-to-lake-mombeong-camping-area": {
    "state": "vic",
@@ -21241,10 +21259,11 @@
     "n1808391940"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:05:59+11:00",
+   "last_fetched": "2027-01-01T01:57:07+11:00",
    "blocked": false,
-   "sha256": "f9ab97afb3e0d89487b85024b7a647668e3e753cb85ec8571e0352be91b6402d",
-   "last_changed": "2026-12-01T02:05:59+11:00"
+   "sha256": "b08b92ebcb6b2460b618c200ce8078ffd0459946d3b89c0b281d260226ff7056",
+   "last_changed": "2027-01-01T01:57:07+11:00",
+   "prev_sha256": "f9ab97afb3e0d89487b85024b7a647668e3e753cb85ec8571e0352be91b6402d"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---springs-camping-area": {
    "state": "vic",
@@ -21252,10 +21271,11 @@
     "n9687187841"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:09+11:00",
+   "last_fetched": "2027-01-01T01:57:10+11:00",
    "blocked": false,
-   "sha256": "acec546135885d7cfd615c7b5c9c14fa5df5c88451f0e4df95bfa9ece293e85b",
-   "last_changed": "2026-12-01T02:06:09+11:00"
+   "sha256": "9955eedd1366d95dfff382f3b98e3f8e47dc1c6387c85842514e5d2464c7663b",
+   "last_changed": "2027-01-01T01:57:10+11:00",
+   "prev_sha256": "acec546135885d7cfd615c7b5c9c14fa5df5c88451f0e4df95bfa9ece293e85b"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---springs-camping-area-to-trewalla-camping-area-": {
    "state": "vic",
@@ -21263,10 +21283,11 @@
     "n9687187841"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:12+11:00",
+   "last_fetched": "2027-01-01T01:57:13+11:00",
    "blocked": false,
-   "sha256": "1b428e2c5ce99b1056352607ebeebbe23c90f2321f282af554bccc7c13d0440b",
-   "last_changed": "2026-12-01T02:06:12+11:00"
+   "sha256": "953063f4ece919e0a46f3cf21a9200bde31dcc318ad03b2154e40111fe85f8b3",
+   "last_changed": "2027-01-01T01:57:13+11:00",
+   "prev_sha256": "1b428e2c5ce99b1056352607ebeebbe23c90f2321f282af554bccc7c13d0440b"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---tarragal-camping-area-to-springs-camping-area": {
    "state": "vic",
@@ -21274,10 +21295,11 @@
     "n7199811485"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:14+11:00",
+   "last_fetched": "2027-01-01T01:57:15+11:00",
    "blocked": false,
-   "sha256": "1e5eaab335585506c97f688a2700055d6ff6f64fb35458d8b68e3d7e421d7443",
-   "last_changed": "2026-12-01T02:06:14+11:00"
+   "sha256": "abed580ead56eeb4931593d4058ac0c6c8e428104120b214afd9f0053480e2ce",
+   "last_changed": "2027-01-01T01:57:15+11:00",
+   "prev_sha256": "1e5eaab335585506c97f688a2700055d6ff6f64fb35458d8b68e3d7e421d7443"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/great-south-west-walk---trewalla-camping-area": {
    "state": "vic",
@@ -21285,10 +21307,11 @@
     "n9687219942"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:17+11:00",
+   "last_fetched": "2027-01-01T01:57:18+11:00",
    "blocked": false,
-   "sha256": "b7ceb030c4b8e44912a6051ffc5cea48345d4e9487c4c03db3a712287859849d",
-   "last_changed": "2026-12-01T02:06:17+11:00"
+   "sha256": "4ad692a4b42489b420fa35ff347d1a7be72f98d13b218991aaefdc4b666069bc",
+   "last_changed": "2027-01-01T01:57:18+11:00",
+   "prev_sha256": "b7ceb030c4b8e44912a6051ffc5cea48345d4e9487c4c03db3a712287859849d"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/green-engine-camping-area-1": {
    "state": "vic",
@@ -21296,10 +21319,11 @@
     "n7650872856"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:20+11:00",
+   "last_fetched": "2027-01-01T01:57:20+11:00",
    "blocked": false,
-   "sha256": "64e474bb971e62fa2e7e91c8bbc6f72b16f2e5db9505741b23663e4602ffb754",
-   "last_changed": "2026-12-01T02:06:20+11:00"
+   "sha256": "1cb46914e0ca924c819aedf0bdbb3acc9a39f70e6278e38315de40c42d1af455",
+   "last_changed": "2027-01-01T01:57:20+11:00",
+   "prev_sha256": "64e474bb971e62fa2e7e91c8bbc6f72b16f2e5db9505741b23663e4602ffb754"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/green-engine-camping-area-2": {
    "state": "vic",
@@ -21307,10 +21331,11 @@
     "n7650872855"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:22+11:00",
+   "last_fetched": "2027-01-01T01:57:23+11:00",
    "blocked": false,
-   "sha256": "a5666351fe3ec73afed53973d2722ced4d6939b5e854b09f4edbf7d997e23443",
-   "last_changed": "2026-12-01T02:06:22+11:00"
+   "sha256": "19eab8283ecc34ead425b51099e7249bf635bd3e578abf172e940a0a3fe6f80e",
+   "last_changed": "2027-01-01T01:57:23+11:00",
+   "prev_sha256": "a5666351fe3ec73afed53973d2722ced4d6939b5e854b09f4edbf7d997e23443"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/greens-beach": {
    "state": "vic",
@@ -21318,10 +21343,11 @@
     "n7472732148"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:25+11:00",
+   "last_fetched": "2027-01-01T01:57:25+11:00",
    "blocked": false,
-   "sha256": "fd9cbbf64d2a35263e540af6adbc1164420e57566d83ede871721f9f375e6051",
-   "last_changed": "2026-12-01T02:06:25+11:00"
+   "sha256": "5ae350ad6cda7e15c3b33482b4cf707025b758086f2cecd253f96cb45a320371",
+   "last_changed": "2027-01-01T01:57:25+11:00",
+   "prev_sha256": "fd9cbbf64d2a35263e540af6adbc1164420e57566d83ede871721f9f375e6051"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/greys-bend-camping-area": {
    "state": "vic",
@@ -21329,10 +21355,11 @@
     "new:greys-bend-camping-area-goulburn-river-heritage-river-lower-goulburn-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:28+11:00",
+   "last_fetched": "2027-01-01T01:57:27+11:00",
    "blocked": false,
-   "sha256": "d5d0234311613d20a36e6acb68c675219186f8c68adc8ae3924448244d582261",
-   "last_changed": "2026-12-01T02:06:28+11:00"
+   "sha256": "94d868def6e6badda132004e734190934efa767073e760d4e358f4296a5de073",
+   "last_changed": "2027-01-01T01:57:27+11:00",
+   "prev_sha256": "d5d0234311613d20a36e6acb68c675219186f8c68adc8ae3924448244d582261"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/gunnai-beach-campground": {
    "state": "vic",
@@ -21340,10 +21367,11 @@
     "new:gunnai-beach-campground-cape-conran-coastal-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:31+11:00",
+   "last_fetched": "2027-01-01T01:57:30+11:00",
    "blocked": false,
-   "sha256": "f4f0dfcf5b4525faf0d176fa4775c466df9aa5b38f30673a497b27935a9e4aed",
-   "last_changed": "2026-12-01T02:06:31+11:00"
+   "sha256": "2065002e535f9b55b8c2f145cdd4bae13a487c076dbb588c4e0d2c8fa83e9078",
+   "last_changed": "2027-01-01T01:57:30+11:00",
+   "prev_sha256": "f4f0dfcf5b4525faf0d176fa4775c466df9aa5b38f30673a497b27935a9e4aed"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/guttrum-camping-area-1": {
    "state": "vic",
@@ -21351,10 +21379,11 @@
     "n1808393393"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:34+11:00",
+   "last_fetched": "2027-01-01T01:57:33+11:00",
    "blocked": false,
-   "sha256": "ef924f1346c068af839dd704baf72dd52edb0b595457db768ad437cc6a8a64ea",
-   "last_changed": "2026-12-01T02:06:34+11:00"
+   "sha256": "5c3964aff1bbd39813e33b667d0198d748e43c50d73533a26c19948a03e4a75a",
+   "last_changed": "2027-01-01T01:57:33+11:00",
+   "prev_sha256": "ef924f1346c068af839dd704baf72dd52edb0b595457db768ad437cc6a8a64ea"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/hair-pin-bend-track-camping-area": {
    "state": "vic",
@@ -21362,10 +21391,11 @@
     "new:hair-pin-bend-track-camping-area-lower-goulburn-national-park-goulburn-river-heritage-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:41+11:00",
+   "last_fetched": "2027-01-01T01:57:36+11:00",
    "blocked": false,
-   "sha256": "a4874b919e43d106426a4afa03fd4c2c9dafd5e99b9481e55b502fdee4c17ce0",
-   "last_changed": "2026-12-01T02:06:41+11:00"
+   "sha256": "e70a48f00ec2e9d2e8b792ffc7b4e1ac2c31b68f24c72217cc766159add7ffb9",
+   "last_changed": "2027-01-01T01:57:36+11:00",
+   "prev_sha256": "a4874b919e43d106426a4afa03fd4c2c9dafd5e99b9481e55b502fdee4c17ce0"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/halfway-bend-camping-area-1": {
    "state": "vic",
@@ -21373,10 +21403,11 @@
     "new:halfway-bend-camping-area-1-gunbower-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:47+11:00",
+   "last_fetched": "2027-01-01T01:57:38+11:00",
    "blocked": false,
-   "sha256": "0f77c20c7fcba41ef5dc81a78aaa045acee4677a1aae6153c891d2dd433ea515",
-   "last_changed": "2026-12-01T02:06:47+11:00"
+   "sha256": "3017797968abc6c50c024be038ae2d6917d1196f06057a342ab8aaf82171fb4e",
+   "last_changed": "2027-01-01T01:57:38+11:00",
+   "prev_sha256": "0f77c20c7fcba41ef5dc81a78aaa045acee4677a1aae6153c891d2dd433ea515"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/halfway-bend-camping-area-2": {
    "state": "vic",
@@ -21384,10 +21415,11 @@
     "new:halfway-bend-camping-area-2-gunbower-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:48+11:00",
+   "last_fetched": "2027-01-01T01:57:41+11:00",
    "blocked": false,
-   "sha256": "53d0a799f2570eb7d5ee7bd57c7b2baab55030736735525e5e929b1878ef770c",
-   "last_changed": "2026-12-01T02:06:48+11:00"
+   "sha256": "7a7b790935909d61a14f85efada8e7357e11ed7eb107876fa76c3077ec66db7d",
+   "last_changed": "2027-01-01T01:57:41+11:00",
+   "prev_sha256": "53d0a799f2570eb7d5ee7bd57c7b2baab55030736735525e5e929b1878ef770c"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/happy-valley-landing-camping-area": {
    "state": "vic",
@@ -21395,10 +21427,11 @@
     "new:happy-valley-landing-camping-area-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:51+11:00",
+   "last_fetched": "2027-01-01T01:57:44+11:00",
    "blocked": false,
-   "sha256": "7631792be5f2936408819d2a21a9377a303fab3dd844fd1f01f1489505ef59bb",
-   "last_changed": "2026-12-01T02:06:51+11:00"
+   "sha256": "7edfea9a8ff0ec27994b8e7601a1cff8f1034456da6a700ccb001d6a53e3a38d",
+   "last_changed": "2027-01-01T01:57:44+11:00",
+   "prev_sha256": "7631792be5f2936408819d2a21a9377a303fab3dd844fd1f01f1489505ef59bb"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/happy-valley-reef--camping-area": {
    "state": "vic",
@@ -21406,10 +21439,11 @@
     "new:happy-valley-reef-camping-area-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:54+11:00",
+   "last_fetched": "2027-01-01T01:57:47+11:00",
    "blocked": false,
-   "sha256": "67069633c83b87a66915fe6243bfea7176b03246242584796eb1ea1f41288b6f",
-   "last_changed": "2026-12-01T02:06:54+11:00"
+   "sha256": "22850aeddc36618af4a77de091f8f002fb7e6bcfafca58aa3b073a1af61cba5c",
+   "last_changed": "2027-01-01T01:57:47+11:00",
+   "prev_sha256": "67069633c83b87a66915fe6243bfea7176b03246242584796eb1ea1f41288b6f"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/harlows-track-boat-ramp-and-camping-area": {
    "state": "vic",
@@ -21417,10 +21451,11 @@
     "new:harlows-track-boat-ramp-and-camping-area-goulburn-river-heritage-river-lower-goulburn-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:57+11:00",
+   "last_fetched": "2027-01-01T01:57:54+11:00",
    "blocked": false,
-   "sha256": "5a691e69a6dc923c5751cf6705f93a44f072939f1b934f248eaa9c24437155a7",
-   "last_changed": "2026-12-01T02:06:57+11:00"
+   "sha256": "87516665dc709eac999fb7ae680648603af1b54db9596074eac8370cf947b957",
+   "last_changed": "2027-01-01T01:57:54+11:00",
+   "prev_sha256": "5a691e69a6dc923c5751cf6705f93a44f072939f1b934f248eaa9c24437155a7"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/harrier-swamp-campground": {
    "state": "vic",
@@ -21428,10 +21463,11 @@
     "n1808391871"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:06:59+11:00",
+   "last_fetched": "2027-01-01T01:57:56+11:00",
    "blocked": false,
-   "sha256": "5722b6efba28fde7d5919fbff8517b2ba0fe04e224e080b95154f686d91fd9e7",
-   "last_changed": "2026-12-01T02:06:59+11:00"
+   "sha256": "6668370a75841b8a19ebd1388b63a6996440bf3813dfb8bf66421d97c78fa497",
+   "last_changed": "2027-01-01T01:57:56+11:00",
+   "prev_sha256": "5722b6efba28fde7d5919fbff8517b2ba0fe04e224e080b95154f686d91fd9e7"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/henschke-track-camping-area": {
    "state": "vic",
@@ -21439,10 +21475,11 @@
     "w1464582535"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:02+11:00",
+   "last_fetched": "2027-01-01T01:58:03+11:00",
    "blocked": false,
-   "sha256": "fedb50cd36e333e92898ee8c77db1e88fd9352fec50cb69f8ed134611fe02a64",
-   "last_changed": "2026-12-01T02:07:02+11:00"
+   "sha256": "1b5451ae76a81ede44b4030e515e3e13866ed85c85b27fa9a92a2ea5f8cf7f83",
+   "last_changed": "2027-01-01T01:58:03+11:00",
+   "prev_sha256": "fedb50cd36e333e92898ee8c77db1e88fd9352fec50cb69f8ed134611fe02a64"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/herberts-(wymbooliel)-campground": {
    "state": "vic",
@@ -21450,10 +21487,11 @@
     "w386943409"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:05+11:00",
+   "last_fetched": "2027-01-01T01:58:05+11:00",
    "blocked": false,
-   "sha256": "c13052378df1ad1e2bb5ab3f55951df99e76cb92fa0d594c082120435bf12d8d",
-   "last_changed": "2026-12-01T02:07:05+11:00"
+   "sha256": "4b144869168f2b5cde5d1330f3f23543abe00aaeca2e220df1a4a295775f642c",
+   "last_changed": "2027-01-01T01:58:05+11:00",
+   "prev_sha256": "c13052378df1ad1e2bb5ab3f55951df99e76cb92fa0d594c082120435bf12d8d"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/heritage-fence-camping-area": {
    "state": "vic",
@@ -21461,10 +21499,11 @@
     "new:heritage-fence-camping-area-kurth-kiln-regional-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:08+11:00",
+   "last_fetched": "2027-01-01T01:58:09+11:00",
    "blocked": false,
-   "sha256": "2d10d28aabf670572af8af86fca718b6e34ee0b1c699fa409ea333c67039cf9e",
-   "last_changed": "2026-12-01T02:07:08+11:00"
+   "sha256": "a0260bc20fe2296116c49d33effe7ced5aeb36d63ed09dcc51206b52181d1e3b",
+   "last_changed": "2027-01-01T01:58:09+11:00",
+   "prev_sha256": "2d10d28aabf670572af8af86fca718b6e34ee0b1c699fa409ea333c67039cf9e"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/hicks-camping-area": {
    "state": "vic",
@@ -21472,10 +21511,11 @@
     "new:hicks-camping-area-snowy-river-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:10+11:00",
+   "last_fetched": "2027-01-01T01:58:12+11:00",
    "blocked": false,
-   "sha256": "f4f6e79f79a0dadf99cba3677bf332d046ee764cb98a1d97218c7cdc3e20168d",
-   "last_changed": "2026-12-01T02:07:10+11:00"
+   "sha256": "a6cb9dc87dfc4d7eb68803d56ff531cdbb7e39dbfe12d1beadabcc428e88684e",
+   "last_changed": "2027-01-01T01:58:12+11:00",
+   "prev_sha256": "f4f6e79f79a0dadf99cba3677bf332d046ee764cb98a1d97218c7cdc3e20168d"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/hide-hole-camping-area": {
    "state": "vic",
@@ -21483,10 +21523,11 @@
     "new:hide-hole-camping-area-murray-sunset-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:13+11:00",
+   "last_fetched": "2027-01-01T01:58:14+11:00",
    "blocked": false,
-   "sha256": "7e9273fe2927d245e9e71b8e8ea3c1cdfb94ca046efc9dd59bc1ac02da5f5298",
-   "last_changed": "2026-12-01T02:07:13+11:00"
+   "sha256": "16510b882776fe752890f63275cc2d186dc2075533be8cc86068f935132974c1",
+   "last_changed": "2027-01-01T01:58:14+11:00",
+   "prev_sha256": "7e9273fe2927d245e9e71b8e8ea3c1cdfb94ca046efc9dd59bc1ac02da5f5298"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/hideaway-camping-area": {
    "state": "vic",
@@ -21494,10 +21535,11 @@
     "new:hideaway-camping-area-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:19+11:00",
+   "last_fetched": "2027-01-01T01:58:17+11:00",
    "blocked": false,
-   "sha256": "dc1f7df4fdeb916cfb64315f75599b5a907ab38487b3352df1546bbfb47ad108",
-   "last_changed": "2026-12-01T02:07:19+11:00"
+   "sha256": "0fd2c371113c84359f137224dc91227035ab47b520bde41a2e56d4b2ed5f2d27",
+   "last_changed": "2027-01-01T01:58:17+11:00",
+   "prev_sha256": "dc1f7df4fdeb916cfb64315f75599b5a907ab38487b3352df1546bbfb47ad108"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/higgins-cutting-camping-area-": {
    "state": "vic",
@@ -21505,10 +21547,11 @@
     "new:higgins-cutting-camping-area-murray-sunset-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:22+11:00",
+   "last_fetched": "2027-01-01T01:58:20+11:00",
    "blocked": false,
-   "sha256": "564e5b336c2838ca64292f7ddba0b636323ccbf6784baa8c3c324ab700258c2f",
-   "last_changed": "2026-12-01T02:07:22+11:00"
+   "sha256": "881473a41f9e3c70da4cfa358ce944bf82addfe86431b3d52afd1a5850e16759",
+   "last_changed": "2027-01-01T01:58:20+11:00",
+   "prev_sha256": "564e5b336c2838ca64292f7ddba0b636323ccbf6784baa8c3c324ab700258c2f"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/high-bank-camping-area": {
    "state": "vic",
@@ -21516,10 +21559,11 @@
     "new:high-bank-camping-area-murray-sunset-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:25+11:00",
+   "last_fetched": "2027-01-01T01:58:22+11:00",
    "blocked": false,
-   "sha256": "f4b2b2322a637efa638ef7ae30db01e8015ff95afe03a992a3e300a856fa62b0",
-   "last_changed": "2026-12-01T02:07:25+11:00"
+   "sha256": "0efc601b060c4045c73114df4f26d56ccce54083491ab47f35ea00cad074923e",
+   "last_changed": "2027-01-01T01:58:22+11:00",
+   "prev_sha256": "f4b2b2322a637efa638ef7ae30db01e8015ff95afe03a992a3e300a856fa62b0"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/hills-bend": {
    "state": "vic",
@@ -21527,10 +21571,11 @@
     "new:hills-bend-warby-ovens-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:27+11:00",
+   "last_fetched": "2027-01-01T01:58:25+11:00",
    "blocked": false,
-   "sha256": "a81fba7dc261b30f8e7b01f8e718a0d02cf2f0da2e7635a3741f56a7e8c2ac20",
-   "last_changed": "2026-12-01T02:07:27+11:00"
+   "sha256": "1875d75de4398d2f5af40c30d4ce1047e7cec02729a519dfe483b42afe8a5587",
+   "last_changed": "2027-01-01T01:58:25+11:00",
+   "prev_sha256": "a81fba7dc261b30f8e7b01f8e718a0d02cf2f0da2e7635a3741f56a7e8c2ac20"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/hills-track-camp": {
    "state": "vic",
@@ -21538,10 +21583,11 @@
     "new:hills-track-camp-warby-ovens-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:30+11:00",
+   "last_fetched": "2027-01-01T01:58:28+11:00",
    "blocked": false,
-   "sha256": "6087828de5f987233a4ed0135111cd1e3ba1fdb15ae57153a4ae7d5fe2c2d318",
-   "last_changed": "2026-12-01T02:07:30+11:00"
+   "sha256": "9b724b94d33b8f0621b801daa268f00789878eee7f2914cc4d3bf00e71b7f2b0",
+   "last_changed": "2027-01-01T01:58:28+11:00",
+   "prev_sha256": "6087828de5f987233a4ed0135111cd1e3ba1fdb15ae57153a4ae7d5fe2c2d318"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/holey-hill-camping-area": {
    "state": "vic",
@@ -21549,7 +21595,7 @@
     "new:holey-hill-camping-area-holey-plains-state-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:33+11:00",
+   "last_fetched": "2027-01-01T01:58:31+11:00",
    "blocked": false,
    "sha256": "1267cb17e0835e4d4f5d1f9a8222cd36a5a81744f19b95650ad4712c6514ea85",
    "last_changed": "2026-12-01T02:07:33+11:00"
@@ -21560,10 +21606,11 @@
     "n1802391346"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:35+11:00",
+   "last_fetched": "2027-01-01T01:58:33+11:00",
    "blocked": false,
-   "sha256": "b793999a7fb0b940545e7cd8b7e726bd8e1cb217c5251e47b529479265fa94e6",
-   "last_changed": "2026-12-01T02:07:35+11:00"
+   "sha256": "8f7a3403088b5f0cb8886da758eb24f82c5811c8ffc5dbe7e8527bbc3adcbd2e",
+   "last_changed": "2027-01-01T01:58:33+11:00",
+   "prev_sha256": "b793999a7fb0b940545e7cd8b7e726bd8e1cb217c5251e47b529479265fa94e6"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/honeymoon-bend-camping-area": {
    "state": "vic",
@@ -21571,10 +21618,11 @@
     "new:honeymoon-bend-camping-area-barmah-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:38+11:00",
+   "last_fetched": "2027-01-01T01:58:36+11:00",
    "blocked": false,
-   "sha256": "5f6c1ca302f83f1e396eb31e37429af60f9c1745bc7e52a6e95f0013489e4ae4",
-   "last_changed": "2026-12-01T02:07:38+11:00"
+   "sha256": "c2df753de5bb5da375664c326944d0f6c8103ea8572b296616bbe051d2e4ac10",
+   "last_changed": "2027-01-01T01:58:36+11:00",
+   "prev_sha256": "5f6c1ca302f83f1e396eb31e37429af60f9c1745bc7e52a6e95f0013489e4ae4"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/hopcroft-camping-area": {
    "state": "vic",
@@ -21582,10 +21630,11 @@
     "new:hopcroft-camping-area-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:46+11:00",
+   "last_fetched": "2027-01-01T01:58:39+11:00",
    "blocked": false,
-   "sha256": "24f2377add9a9d4810fb6465c302d52263e8101b8e1bb5d0a9ae31faa5db48f5",
-   "last_changed": "2026-12-01T02:07:46+11:00"
+   "sha256": "aced7e3586903399b8505819902bcb1b708bb3c007315cc5f74198f57b7c1645",
+   "last_changed": "2027-01-01T01:58:39+11:00",
+   "prev_sha256": "24f2377add9a9d4810fb6465c302d52263e8101b8e1bb5d0a9ae31faa5db48f5"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/horseshoe-beach-camping-area": {
    "state": "vic",
@@ -21593,10 +21642,11 @@
     "n1808393403"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:48+11:00",
+   "last_fetched": "2027-01-01T01:58:41+11:00",
    "blocked": false,
-   "sha256": "0f2460a09592338448e71cb326a477480598d1fad5f3e1d02a37cc177703136e",
-   "last_changed": "2026-12-01T02:07:48+11:00"
+   "sha256": "4e55dfaeee0a53ae3524e681b0cab93c50620478fcc93cf836ce1dad00b8989a",
+   "last_changed": "2027-01-01T01:58:41+11:00",
+   "prev_sha256": "0f2460a09592338448e71cb326a477480598d1fad5f3e1d02a37cc177703136e"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/horseshoe-bend-camping-area---iraak": {
    "state": "vic",
@@ -21604,10 +21654,11 @@
     "new:horseshoe-bend-camping-area-iraak-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:51+11:00",
+   "last_fetched": "2027-01-01T01:58:43+11:00",
    "blocked": false,
-   "sha256": "175d57e65c6836f80be57dca3d7fb03c5df7237bf4c84a3c32d6c12f753eb183",
-   "last_changed": "2026-12-01T02:07:51+11:00"
+   "sha256": "0679ed0d7cc7006cb978eacfee1df90c8ff24b77a70fd222f90901e8bf956b8c",
+   "last_changed": "2027-01-01T01:58:43+11:00",
+   "prev_sha256": "175d57e65c6836f80be57dca3d7fb03c5df7237bf4c84a3c32d6c12f753eb183"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/horseshoe-bend-camping-area-1-": {
    "state": "vic",
@@ -21615,10 +21666,11 @@
     "new:horseshoe-bend-camping-area-1-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:07:58+11:00",
+   "last_fetched": "2027-01-01T01:58:45+11:00",
    "blocked": false,
-   "sha256": "8d2249bae744b021f27c63cc3de8bf05fcb4dfb1bbdfb5b9856cf4078a34f026",
-   "last_changed": "2026-12-01T02:07:58+11:00"
+   "sha256": "afdbb5ecdeef421a944042671c62fa228606352b0ffa98a3849321bc4c486cd8",
+   "last_changed": "2027-01-01T01:58:45+11:00",
+   "prev_sha256": "8d2249bae744b021f27c63cc3de8bf05fcb4dfb1bbdfb5b9856cf4078a34f026"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/horseshoe-bend-camping-area-2": {
    "state": "vic",
@@ -21626,10 +21678,11 @@
     "new:horseshoe-bend-camping-area-2-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:08:01+11:00",
+   "last_fetched": "2027-01-01T01:58:48+11:00",
    "blocked": false,
-   "sha256": "94d021e1ff5393f7ada7dfb91ce970f8b2fd9716bb5bccf349c0476d673c3e87",
-   "last_changed": "2026-12-01T02:08:01+11:00"
+   "sha256": "53e869d92877b2ef99de81063a29469505d3e9ddf1bf1eff40aeeba80997c3bd",
+   "last_changed": "2027-01-01T01:58:48+11:00",
+   "prev_sha256": "94d021e1ff5393f7ada7dfb91ce970f8b2fd9716bb5bccf349c0476d673c3e87"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/horseshoe-bend-camping-area-3": {
    "state": "vic",
@@ -21637,10 +21690,11 @@
     "new:horseshoe-bend-camping-area-3-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:08:04+11:00",
+   "last_fetched": "2027-01-01T01:58:51+11:00",
    "blocked": false,
-   "sha256": "34a9bf21266498242889c78302d51afc11ce3a225a1260344d7ab4f7153836de",
-   "last_changed": "2026-12-01T02:08:04+11:00"
+   "sha256": "2e1d455ac2af43bf66349574729f009e83bc416ae650bfdeaf2b4794025f3b3a",
+   "last_changed": "2027-01-01T01:58:51+11:00",
+   "prev_sha256": "34a9bf21266498242889c78302d51afc11ce3a225a1260344d7ab4f7153836de"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/horseshoe-bend-camping-area-4": {
    "state": "vic",
@@ -21648,10 +21702,11 @@
     "new:horseshoe-bend-camping-area-4-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:08:06+11:00",
+   "last_fetched": "2027-01-01T01:58:53+11:00",
    "blocked": false,
-   "sha256": "70f3cb82530b16048ee7cdc07ff7897b037a1458db3bf3a19c1dff86151f5906",
-   "last_changed": "2026-12-01T02:08:06+11:00"
+   "sha256": "585f72b9bfec7b2d72ef0caf39df6ec54f3449056fed05ee5e0ec5e17987ec6c",
+   "last_changed": "2027-01-01T01:58:53+11:00",
+   "prev_sha256": "70f3cb82530b16048ee7cdc07ff7897b037a1458db3bf3a19c1dff86151f5906"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/horseyard-flat-campground": {
    "state": "vic",
@@ -21659,10 +21714,11 @@
     "n1520630745"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:08:10+11:00",
+   "last_fetched": "2027-01-01T01:58:56+11:00",
    "blocked": false,
-   "sha256": "77dcfb158497ec991c6e9e40c7c3a7f34adbeeff9dbb850deb27186670dce371",
-   "last_changed": "2026-12-01T02:08:10+11:00"
+   "sha256": "8be48efc657f5e22dd63269fc82b723d6c1dcbe5b531122e70ca99a6a9ef1d55",
+   "last_changed": "2027-01-01T01:58:56+11:00",
+   "prev_sha256": "77dcfb158497ec991c6e9e40c7c3a7f34adbeeff9dbb850deb27186670dce371"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/hughes-bend-camping-area": {
    "state": "vic",
@@ -21670,10 +21726,11 @@
     "new:hughes-bend-camping-area-lower-goulburn-national-park-goulburn-river-heritage-river-lower-goulburn-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:08:12+11:00",
+   "last_fetched": "2027-01-01T01:59:01+11:00",
    "blocked": false,
-   "sha256": "aa369c84774991ef01facb71bd4b389a8bf257217a64f07495a35d80ba67300d",
-   "last_changed": "2026-12-01T02:08:12+11:00"
+   "sha256": "215076bd7dac3245e29bef1bfe103ab70991573941af7ac6ca5009d3b551bb14",
+   "last_changed": "2027-01-01T01:59:01+11:00",
+   "prev_sha256": "aa369c84774991ef01facb71bd4b389a8bf257217a64f07495a35d80ba67300d"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/ingleton-fireline-bush-camp": {
    "state": "vic",
@@ -21681,10 +21738,11 @@
     "new:ingleton-fireline-bush-camp-grampians-gariwerd-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:08:15+11:00",
+   "last_fetched": "2027-01-01T01:59:03+11:00",
    "blocked": false,
-   "sha256": "37406db6361a6604f725dadc9ba928a53f6200af8e4e20a9c85187d27de16642",
-   "last_changed": "2026-12-01T02:08:15+11:00"
+   "sha256": "35ca7f4cf7bdc76a114f882a2190e04f51ca714e2e8c2c0d340800644f9196d8",
+   "last_changed": "2027-01-01T01:59:03+11:00",
+   "prev_sha256": "37406db6361a6604f725dadc9ba928a53f6200af8e4e20a9c85187d27de16642"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/invincible-bend-sandbar-camping-area": {
    "state": "vic",
@@ -21692,10 +21750,11 @@
     "new:invincible-bend-sandbar-camping-area-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:08:18+11:00",
+   "last_fetched": "2027-01-01T01:59:06+11:00",
    "blocked": false,
-   "sha256": "8f332c690f832c9f7da6b2cc3c30f537ede9acc46fe183a75a3a0a66f5259030",
-   "last_changed": "2026-12-01T02:08:18+11:00"
+   "sha256": "f019f6e806f64973ff30fb48c7c24a8964c3a8efd04893b72b5678c9a2c11348",
+   "last_changed": "2027-01-01T01:59:06+11:00",
+   "prev_sha256": "8f332c690f832c9f7da6b2cc3c30f537ede9acc46fe183a75a3a0a66f5259030"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/jack-pell-sandbar-camping-area": {
    "state": "vic",
@@ -21703,10 +21762,11 @@
     "new:jack-pell-sandbar-camping-area-lower-goulburn-national-park-goulburn-river-heritage-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:08:30+11:00",
+   "last_fetched": "2027-01-01T01:59:08+11:00",
    "blocked": false,
-   "sha256": "a01749491ceeae217d89974b10228233f234c98614e5f72de01e3f6811d4b577",
-   "last_changed": "2026-12-01T02:08:30+11:00"
+   "sha256": "629efb4c5d31430029105e2aaf048aade1049f98f285e64ba8cfc4ace7dd4057",
+   "last_changed": "2027-01-01T01:59:08+11:00",
+   "prev_sha256": "a01749491ceeae217d89974b10228233f234c98614e5f72de01e3f6811d4b577"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/jacksons-crossing-camping-area": {
    "state": "vic",
@@ -21714,10 +21774,11 @@
     "new:jacksons-crossing-camping-area-snowy-river-heritage-river-snowy-river-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:08:32+11:00",
+   "last_fetched": "2027-01-01T01:59:13+11:00",
    "blocked": false,
-   "sha256": "add766e204508b99574005fcad4d4693c94635b78925acf52266b2c513ce431e",
-   "last_changed": "2026-12-01T02:08:32+11:00"
+   "sha256": "8d64711306b1e840565733ef406de3e43d86a01e8cbeed345eab238d381c953b",
+   "last_changed": "2027-01-01T01:59:13+11:00",
+   "prev_sha256": "add766e204508b99574005fcad4d4693c94635b78925acf52266b2c513ce431e"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/jimmy-creek-campground": {
    "state": "vic",
@@ -21725,10 +21786,11 @@
     "new:jimmy-creek-campground-grampians-gariwerd-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:08:42+11:00",
+   "last_fetched": "2027-01-01T01:59:15+11:00",
    "blocked": false,
-   "sha256": "a5c158605d31b85abe07c1ffe116d0a516ec6232409ea4ca43bba54a172c9ab4",
-   "last_changed": "2026-12-01T02:08:42+11:00"
+   "sha256": "a4781812d335a448aeeede9b425585fbb40dc1a9489592099d579d099f85a92f",
+   "last_changed": "2027-01-01T01:59:15+11:00",
+   "prev_sha256": "a5c158605d31b85abe07c1ffe116d0a516ec6232409ea4ca43bba54a172c9ab4"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/jinkers-bend-camping-area": {
    "state": "vic",
@@ -21736,10 +21798,11 @@
     "new:jinkers-bend-camping-area-hattah-kulkyne-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:08:49+11:00",
+   "last_fetched": "2027-01-01T01:59:18+11:00",
    "blocked": false,
-   "sha256": "b0d70188563ec7bfd8c61e446c9e1ef69a527c8bffcfff6ff8945071a7e0b225",
-   "last_changed": "2026-12-01T02:08:49+11:00"
+   "sha256": "fd377859ef38829c866c897537557bcfb7b5d29c94e4196bccceb2a7b3bc78de",
+   "last_changed": "2027-01-01T01:59:18+11:00",
+   "prev_sha256": "b0d70188563ec7bfd8c61e446c9e1ef69a527c8bffcfff6ff8945071a7e0b225"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/johnsons-bend-camping-area": {
    "state": "vic",
@@ -21747,10 +21810,11 @@
     "new:johnsons-bend-camping-area-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:08:52+11:00",
+   "last_fetched": "2027-01-01T01:59:21+11:00",
    "blocked": false,
-   "sha256": "62380c0c6e2a78998e17ede49ccbeb085d4ff3d19d14412c8c7f905854998c61",
-   "last_changed": "2026-12-01T02:08:52+11:00"
+   "sha256": "d59338583449e78ca75556f9f850dd64658c3b0ab6906cde63dfe31334c26ea6",
+   "last_changed": "2027-01-01T01:59:21+11:00",
+   "prev_sha256": "62380c0c6e2a78998e17ede49ccbeb085d4ff3d19d14412c8c7f905854998c61"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/johnsons-camping-area": {
    "state": "vic",
@@ -21758,10 +21822,11 @@
     "new:johnsons-camping-area-chiltern-mt-pilot-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:08:55+11:00",
+   "last_fetched": "2027-01-01T01:59:24+11:00",
    "blocked": false,
-   "sha256": "92c744eeab7d043779050cd4c59a85fa9504f4fb601301875c17e7e844115af4",
-   "last_changed": "2026-12-01T02:08:55+11:00"
+   "sha256": "fa766ba9fdc37342828a9931271a8a499fd1f8749badef38505bb256f37b4d65",
+   "last_changed": "2027-01-01T01:59:24+11:00",
+   "prev_sha256": "92c744eeab7d043779050cd4c59a85fa9504f4fb601301875c17e7e844115af4"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/jones-bend-camping-area-3": {
    "state": "vic",
@@ -21769,10 +21834,11 @@
     "new:jones-bend-camping-area-3-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:08:57+11:00",
+   "last_fetched": "2027-01-01T01:59:26+11:00",
    "blocked": false,
-   "sha256": "442a025eb41d3fb03670c8ddbdcdf3d5a92fb68639cbc8baae34cd7e2da8560f",
-   "last_changed": "2026-12-01T02:08:57+11:00"
+   "sha256": "01bff088c2cc95e60c7707e1abce3ec7138e1c83e8554f97d3a68750f21a3b7d",
+   "last_changed": "2027-01-01T01:59:26+11:00",
+   "prev_sha256": "442a025eb41d3fb03670c8ddbdcdf3d5a92fb68639cbc8baae34cd7e2da8560f"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/jones-bend-camping-area-4": {
    "state": "vic",
@@ -21780,10 +21846,11 @@
     "new:jones-bend-camping-area-4-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:00+11:00",
+   "last_fetched": "2027-01-01T01:59:29+11:00",
    "blocked": false,
-   "sha256": "b98adc06fc70281d434926c126a6112450dc6eaeeb6d338192e22db44164e4c2",
-   "last_changed": "2026-12-01T02:09:00+11:00"
+   "sha256": "0d267ab7fc92d03f302b2a79fcbee45a51c1f3cce423a6fa31c9b3420f0e8039",
+   "last_changed": "2027-01-01T01:59:29+11:00",
+   "prev_sha256": "b98adc06fc70281d434926c126a6112450dc6eaeeb6d338192e22db44164e4c2"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/jones-bend-camping-area-6": {
    "state": "vic",
@@ -21791,10 +21858,11 @@
     "new:jones-bend-camping-area-6-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:03+11:00",
+   "last_fetched": "2027-01-01T01:59:32+11:00",
    "blocked": false,
-   "sha256": "1632d612dcc57fb1485be947035494fd064465849ba46788f4b81e225075d663",
-   "last_changed": "2026-12-01T02:09:03+11:00"
+   "sha256": "49287e380a39c80841c628ab29db3b02a50546501b977745446f73e9ae133729",
+   "last_changed": "2027-01-01T01:59:32+11:00",
+   "prev_sha256": "1632d612dcc57fb1485be947035494fd064465849ba46788f4b81e225075d663"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/junction-park-track-camping-area-(piambie)": {
    "state": "vic",
@@ -21802,10 +21870,11 @@
     "new:junction-park-track-camping-area-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:06+11:00",
+   "last_fetched": "2027-01-01T01:59:34+11:00",
    "blocked": false,
-   "sha256": "cc996f112f8273e770ac60bca05dd1b8e120c306de955f4b5522bd1daa7ef53e",
-   "last_changed": "2026-12-01T02:09:06+11:00"
+   "sha256": "3c1a10befed80b27c04b6457bb70d13db7809d8333f307b060071bf3bcb6d6ad",
+   "last_changed": "2027-01-01T01:59:34+11:00",
+   "prev_sha256": "cc996f112f8273e770ac60bca05dd1b8e120c306de955f4b5522bd1daa7ef53e"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/junction-track-camping-area-1": {
    "state": "vic",
@@ -21813,10 +21882,11 @@
     "n7540063626"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:08+11:00",
+   "last_fetched": "2027-01-01T01:59:37+11:00",
    "blocked": false,
-   "sha256": "3597348cfdab3961b09b302c307a59049b70a333d0210dbdeabd7fc970e0e54c",
-   "last_changed": "2026-12-01T02:09:08+11:00"
+   "sha256": "f94a90a4081edbae0e138c7a09abe6b8837a82afeb6a980f4f70ddbbc8d1793b",
+   "last_changed": "2027-01-01T01:59:37+11:00",
+   "prev_sha256": "3597348cfdab3961b09b302c307a59049b70a333d0210dbdeabd7fc970e0e54c"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/junction-track-camping-area-2": {
    "state": "vic",
@@ -21824,10 +21894,11 @@
     "n7540063627"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:13+11:00",
+   "last_fetched": "2027-01-01T01:59:40+11:00",
    "blocked": false,
-   "sha256": "4ae5e5230e1b69ae34b9ae21857225469111902540d47e9c9face76f39973ef4",
-   "last_changed": "2026-12-01T02:09:13+11:00"
+   "sha256": "b64fa9c5fec4b4ed669c6caec92375e5cf9ad8ed1c33206abb5897ce7a73f275",
+   "last_changed": "2027-01-01T01:59:40+11:00",
+   "prev_sha256": "4ae5e5230e1b69ae34b9ae21857225469111902540d47e9c9face76f39973ef4"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/junction-track-camping-area-3": {
    "state": "vic",
@@ -21835,10 +21906,11 @@
     "n7540063628"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:16+11:00",
+   "last_fetched": "2027-01-01T01:59:43+11:00",
    "blocked": false,
-   "sha256": "bedf503a7e88b95d9ffb48ed63f204b86422779b1e881f192910520e13d84479",
-   "last_changed": "2026-12-01T02:09:16+11:00"
+   "sha256": "82fafdefb364237c682d21770487df9915140834e43f2cdc9551a65a77e62460",
+   "last_changed": "2027-01-01T01:59:43+11:00",
+   "prev_sha256": "bedf503a7e88b95d9ffb48ed63f204b86422779b1e881f192910520e13d84479"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/kalymna-campground": {
    "state": "vic",
@@ -21846,10 +21918,11 @@
     "n8660421057"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:19+11:00",
+   "last_fetched": "2027-01-01T01:59:44+11:00",
    "blocked": false,
-   "sha256": "6fc6a96b3971fb918e527becc5436c4e7cba419beb188ab7d51c31b0fdb5429b",
-   "last_changed": "2026-12-01T02:09:19+11:00"
+   "sha256": "e24bb3611a5308161218c6ef088463637ded0267062b9ef82dc13dbc28fada6a",
+   "last_changed": "2027-01-01T01:59:44+11:00",
+   "prev_sha256": "6fc6a96b3971fb918e527becc5436c4e7cba419beb188ab7d51c31b0fdb5429b"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/kangaroo-crossing-camping-area": {
    "state": "vic",
@@ -21857,10 +21930,11 @@
     "new:kangaroo-crossing-camping-area-chiltern-mt-pilot-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:21+11:00",
+   "last_fetched": "2027-01-01T01:59:47+11:00",
    "blocked": false,
-   "sha256": "bb9b261121042429dac8179a01ea6da1f74d2ebd739b9d9b57c685aa7bd95166",
-   "last_changed": "2026-12-01T02:09:21+11:00"
+   "sha256": "f2c10015bc76afb7da5532441f5641d99434dc7e1528d3c6c769ad7541116172",
+   "last_changed": "2027-01-01T01:59:47+11:00",
+   "prev_sha256": "bb9b261121042429dac8179a01ea6da1f74d2ebd739b9d9b57c685aa7bd95166"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/kangaroo-track-camping-area": {
    "state": "vic",
@@ -21868,10 +21942,11 @@
     "new:kangaroo-track-camping-area-gunbower-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:23+11:00",
+   "last_fetched": "2027-01-01T01:59:50+11:00",
    "blocked": false,
-   "sha256": "8816eeb9a06a560163b6d2026daeba5880d15b28978c7b282a9c572a48d18f9e",
-   "last_changed": "2026-12-01T02:09:23+11:00"
+   "sha256": "3e17802c2146a9ebd44af13244ffd4210b70d33d3aa3b51c940a99c0d3cb30d0",
+   "last_changed": "2027-01-01T01:59:50+11:00",
+   "prev_sha256": "8816eeb9a06a560163b6d2026daeba5880d15b28978c7b282a9c572a48d18f9e"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/karadoc-sandbar-camping-area": {
    "state": "vic",
@@ -21879,10 +21954,11 @@
     "new:karadoc-sandbar-camping-area-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:30+11:00",
+   "last_fetched": "2027-01-01T01:59:52+11:00",
    "blocked": false,
-   "sha256": "e3027e7a44ad73e7c1b4b2c5d542cde16088c7e23c302c6a818282b2495ba382",
-   "last_changed": "2026-12-01T02:09:30+11:00"
+   "sha256": "328c944504fd9914bee5c141ae643e719722c9de1c839b9a4b6b85732d4073f5",
+   "last_changed": "2027-01-01T01:59:52+11:00",
+   "prev_sha256": "e3027e7a44ad73e7c1b4b2c5d542cde16088c7e23c302c6a818282b2495ba382"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/kate-malone-bend-camping-area-1": {
    "state": "vic",
@@ -21890,10 +21966,11 @@
     "new:kate-malone-bend-camping-area-1-gunbower-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:33+11:00",
+   "last_fetched": "2027-01-01T01:59:55+11:00",
    "blocked": false,
-   "sha256": "9ec6552c6557da83b7cb56b277c17895101a1dcec7fe2c0a1007dc14ae5678c7",
-   "last_changed": "2026-12-01T02:09:33+11:00"
+   "sha256": "39a0edc0b1d3630921f1f9da86e135bef869b82e30a8ad88bd99b14f57964256",
+   "last_changed": "2027-01-01T01:59:55+11:00",
+   "prev_sha256": "9ec6552c6557da83b7cb56b277c17895101a1dcec7fe2c0a1007dc14ae5678c7"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/kate-malone-bend-camping-area-2": {
    "state": "vic",
@@ -21901,10 +21978,11 @@
     "new:kate-malone-bend-camping-area-2-gunbower-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:35+11:00",
+   "last_fetched": "2027-01-01T01:59:57+11:00",
    "blocked": false,
-   "sha256": "f6e8d6ee5488e1be9c71e3f05a4bdf77f1bae6ba60661e7d9b274f6a4f987a38",
-   "last_changed": "2026-12-01T02:09:35+11:00"
+   "sha256": "c9b7fe590b50d07bdc59347ae8bb34bf2c2a9f4d3f951594aaa2be37d23d7d15",
+   "last_changed": "2027-01-01T01:59:57+11:00",
+   "prev_sha256": "f6e8d6ee5488e1be9c71e3f05a4bdf77f1bae6ba60661e7d9b274f6a4f987a38"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/kate-malone-bend-camping-area-3": {
    "state": "vic",
@@ -21912,10 +21990,11 @@
     "new:kate-malone-bend-camping-area-3-gunbower-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:37+11:00",
+   "last_fetched": "2027-01-01T02:00:00+11:00",
    "blocked": false,
-   "sha256": "a99b7a888187239eba0c71ef55f0f255a2cd44cc036c45c62167c551d377d137",
-   "last_changed": "2026-12-01T02:09:37+11:00"
+   "sha256": "89a70ed1da89ee6f536cffbd9203be5805f2a08db7077e50c4b509d2ae61a8d6",
+   "last_changed": "2027-01-01T02:00:00+11:00",
+   "prev_sha256": "a99b7a888187239eba0c71ef55f0f255a2cd44cc036c45c62167c551d377d137"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/kellys-pump-camping-area": {
    "state": "vic",
@@ -21923,10 +22002,11 @@
     "n7396646269"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:40+11:00",
+   "last_fetched": "2027-01-01T02:00:02+11:00",
    "blocked": false,
-   "sha256": "697a4116ff58b16317b34177e0d12b1f0275f6ac81e509c63f881c77651928e6",
-   "last_changed": "2026-12-01T02:09:40+11:00"
+   "sha256": "630e67f24ba7e1b41d8d9833af22a8bbc64e1809576116ffe036c5f87962c8c2",
+   "last_changed": "2027-01-01T02:00:02+11:00",
+   "prev_sha256": "697a4116ff58b16317b34177e0d12b1f0275f6ac81e509c63f881c77651928e6"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/ki-bend-camping-area": {
    "state": "vic",
@@ -21934,10 +22014,11 @@
     "new:ki-bend-camping-area-hattah-kulkyne-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:42+11:00",
+   "last_fetched": "2027-01-01T02:00:04+11:00",
    "blocked": false,
-   "sha256": "79f610747aca61fcb654b376b764a6e36b02dfb0bea9b82d23de5f0db05e27df",
-   "last_changed": "2026-12-01T02:09:42+11:00"
+   "sha256": "b0274281adf560d1ba806b339c23714ff7d05636a3f26fc466a451c79f9fd6be",
+   "last_changed": "2027-01-01T02:00:04+11:00",
+   "prev_sha256": "79f610747aca61fcb654b376b764a6e36b02dfb0bea9b82d23de5f0db05e27df"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/kiata-camping-area": {
    "state": "vic",
@@ -21945,10 +22026,11 @@
     "w36706958"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:45+11:00",
+   "last_fetched": "2027-01-01T02:00:07+11:00",
    "blocked": false,
-   "sha256": "64a6e5b90ffe2fa80d3c501b0a619f061a351470ecafab8de8d316b976e9f0b3",
-   "last_changed": "2026-12-01T02:09:45+11:00"
+   "sha256": "b72e49166417dbaa001c6a62ea40a2dc824bb6a50403b02538e593e274e69b33",
+   "last_changed": "2027-01-01T02:00:07+11:00",
+   "prev_sha256": "64a6e5b90ffe2fa80d3c501b0a619f061a351470ecafab8de8d316b976e9f0b3"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/killawara-forest-camp": {
    "state": "vic",
@@ -21956,10 +22038,11 @@
     "w503368571"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:48+11:00",
+   "last_fetched": "2027-01-01T02:00:10+11:00",
    "blocked": false,
-   "sha256": "6861baa87e1aafdbfd907c93be9e3a6f01eb9f586c74777ff837491d2f6e5c1e",
-   "last_changed": "2026-12-01T02:09:48+11:00"
+   "sha256": "c8c8593eb2fc6aceb666e246de7464e7fdbc83bc549040bbf95f41cbdeda23f1",
+   "last_changed": "2027-01-01T02:00:10+11:00",
+   "prev_sha256": "6861baa87e1aafdbfd907c93be9e3a6f01eb9f586c74777ff837491d2f6e5c1e"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/killers-beach-camping-area": {
    "state": "vic",
@@ -21967,10 +22050,11 @@
     "new:killers-beach-camping-area-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:51+11:00",
+   "last_fetched": "2027-01-01T02:00:12+11:00",
    "blocked": false,
-   "sha256": "409a6804832baf859d2c757e315a3b97f92479b647ca7c2b6577fdf38cf4ec25",
-   "last_changed": "2026-12-01T02:09:51+11:00"
+   "sha256": "43dc6b5d57d2e7ff674839443023440c81ef3a3687b8857fd4691cb5ccb7e87f",
+   "last_changed": "2027-01-01T02:00:12+11:00",
+   "prev_sha256": "409a6804832baf859d2c757e315a3b97f92479b647ca7c2b6577fdf38cf4ec25"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/kiln-loop-track-camping-area-1": {
    "state": "vic",
@@ -21978,10 +22062,11 @@
     "n7540063632"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:54+11:00",
+   "last_fetched": "2027-01-01T02:00:16+11:00",
    "blocked": false,
-   "sha256": "1c11bcae635f096ea140151db686fc0f9f080b291095974633b03660442a697f",
-   "last_changed": "2026-12-01T02:09:54+11:00"
+   "sha256": "d64f00bf24e9d6bd3f05fbc2404dddb44090a025786c994e11f98eab1778639d",
+   "last_changed": "2027-01-01T02:00:16+11:00",
+   "prev_sha256": "1c11bcae635f096ea140151db686fc0f9f080b291095974633b03660442a697f"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/kiln-loop-track-camping-area-2-": {
    "state": "vic",
@@ -21989,10 +22074,11 @@
     "n7540063633"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:56+11:00",
+   "last_fetched": "2027-01-01T02:00:19+11:00",
    "blocked": false,
-   "sha256": "f98a8b956a35373fc566b0df4a9ca6c2f0ae2ff36e7222d5092422463beb1ae0",
-   "last_changed": "2026-12-01T02:09:56+11:00"
+   "sha256": "d2ae57c3fa27d3bd001c8cd2e31f509d3ffd9eba5b678e60f6f50744b666ae8b",
+   "last_changed": "2027-01-01T02:00:19+11:00",
+   "prev_sha256": "f98a8b956a35373fc566b0df4a9ca6c2f0ae2ff36e7222d5092422463beb1ae0"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/king-hut-camping-area": {
    "state": "vic",
@@ -22000,10 +22086,11 @@
     "n316596772"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:09:59+11:00",
+   "last_fetched": "2027-01-01T02:00:22+11:00",
    "blocked": false,
-   "sha256": "2465c163b3979ab6d3150fc5da80b994f4a93e07d281c4dab7da1e327f373995",
-   "last_changed": "2026-12-01T02:09:59+11:00"
+   "sha256": "6543327b5cdba4c5a277f7be030034eb5d6c517c9ca5f4b79983a21206c5662f",
+   "last_changed": "2027-01-01T02:00:22+11:00",
+   "prev_sha256": "2465c163b3979ab6d3150fc5da80b994f4a93e07d281c4dab7da1e327f373995"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/knights-bend-camping-area": {
    "state": "vic",
@@ -22011,10 +22098,11 @@
     "new:knights-bend-camping-area-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:10:02+11:00",
+   "last_fetched": "2027-01-01T02:00:24+11:00",
    "blocked": false,
-   "sha256": "a98f469eef014fab2fa6d57c79c2f37aa5bde74362995b6548495171db78eee3",
-   "last_changed": "2026-12-01T02:10:02+11:00"
+   "sha256": "840cec6e4ba3c57e7c3c0a9fb5cf317ee29a4d75508b853c3d794005a1398276",
+   "last_changed": "2027-01-01T02:00:24+11:00",
+   "prev_sha256": "a98f469eef014fab2fa6d57c79c2f37aa5bde74362995b6548495171db78eee3"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/kulkurna-cliffs-camping-area-": {
    "state": "vic",
@@ -22022,10 +22110,11 @@
     "new:kulkurna-cliffs-camping-area-murray-sunset-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:10:05+11:00",
+   "last_fetched": "2027-01-01T02:00:27+11:00",
    "blocked": false,
-   "sha256": "49b18fd88a125f60f872c03c2d4481d87f0df549de2fe29808df3856dea54f16",
-   "last_changed": "2026-12-01T02:10:05+11:00"
+   "sha256": "0829dd1c60d581144802d98e013192b244d2a2c0f05d7a64154ee18fa2ae8c2d",
+   "last_changed": "2027-01-01T02:00:27+11:00",
+   "prev_sha256": "49b18fd88a125f60f872c03c2d4481d87f0df549de2fe29808df3856dea54f16"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/kulnine-graves-gate-camping-area": {
    "state": "vic",
@@ -22033,7 +22122,7 @@
     "new:kulnine-graves-gate-camping-area-murray-sunset-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:10:07+11:00",
+   "last_fetched": "2027-01-01T02:00:29+11:00",
    "blocked": false,
    "sha256": "f5576e7d2c84b6e4f69f2ef1d87d2664e468e2442cda8030be618d9bf78b277a",
    "last_changed": "2026-12-01T02:10:07+11:00"
@@ -22044,10 +22133,11 @@
     "new:lagoon-beach-camping-area-barmah-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:10:10+11:00",
+   "last_fetched": "2027-01-01T02:00:32+11:00",
    "blocked": false,
-   "sha256": "6ece3c628f276a1c4cb83ebd85017c6cd662079662f5c9950cde9a3519cc5ccb",
-   "last_changed": "2026-12-01T02:10:10+11:00"
+   "sha256": "0c1179d93d48e6551db833612134fc09531bb88006b7b7fc5a6d25380040c70a",
+   "last_changed": "2027-01-01T02:00:32+11:00",
+   "prev_sha256": "6ece3c628f276a1c4cb83ebd85017c6cd662079662f5c9950cde9a3519cc5ccb"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/lagoon-camping-site": {
    "state": "vic",
@@ -22055,10 +22145,11 @@
     "n7396646261"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:10:12+11:00",
+   "last_fetched": "2027-01-01T02:00:34+11:00",
    "blocked": false,
-   "sha256": "f0038ab5aa1dc2da74fb96c8847646eb570e190f2d39dc00d8531d1b576a165e",
-   "last_changed": "2026-12-01T02:10:12+11:00"
+   "sha256": "66f974de3215a27777af9125c013765b1f9924851804c41f327389eaaeab6b06",
+   "last_changed": "2027-01-01T02:00:34+11:00",
+   "prev_sha256": "f0038ab5aa1dc2da74fb96c8847646eb570e190f2d39dc00d8531d1b576a165e"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/lake-becking-campground": {
    "state": "vic",
@@ -22066,10 +22157,11 @@
     "n5002954855"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:10:21+11:00",
+   "last_fetched": "2027-01-01T02:00:37+11:00",
    "blocked": false,
-   "sha256": "65c12b90fcfa2821ffe1b3d4a6685fbb6be8d9798a89fa2402eff8e3f1e16672",
-   "last_changed": "2026-12-01T02:10:21+11:00"
+   "sha256": "998e8f545ca208a9415ff85557004410381ed34798c883957a78ab06bde2ec4f",
+   "last_changed": "2027-01-01T02:00:37+11:00",
+   "prev_sha256": "65c12b90fcfa2821ffe1b3d4a6685fbb6be8d9798a89fa2402eff8e3f1e16672"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/lake-crosbie-campground": {
    "state": "vic",
@@ -22077,10 +22169,11 @@
     "n1808391953"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:10:24+11:00",
+   "last_fetched": "2027-01-01T02:00:40+11:00",
    "blocked": false,
-   "sha256": "31e9cd6f5aab8d2ba5d14c81fba902b3d9fc37ccbe4a425214e5e8a244b99eb2",
-   "last_changed": "2026-12-01T02:10:24+11:00"
+   "sha256": "14a9755febd2d7269782563d9d83a1293470455102c90808b6d0b2c34e7c3c2b",
+   "last_changed": "2027-01-01T02:00:40+11:00",
+   "prev_sha256": "31e9cd6f5aab8d2ba5d14c81fba902b3d9fc37ccbe4a425214e5e8a244b99eb2"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/lake-victoria-station-sandbar-camping-area": {
    "state": "vic",
@@ -22088,7 +22181,7 @@
     "new:lake-victoria-station-sandbar-camping-area-murray-sunset-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:10:26+11:00",
+   "last_fetched": "2027-01-01T02:00:43+11:00",
    "blocked": false,
    "sha256": "5002c6216a6e58ad933f28e2ce8c5f9de7d561c1dea474d455090768033f31f4",
    "last_changed": "2026-12-01T02:10:26+11:00"
@@ -22099,10 +22192,11 @@
     "new:lake-walla-walla-camping-area-murray-sunset-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:10:29+11:00",
+   "last_fetched": "2027-01-01T02:00:46+11:00",
    "blocked": false,
-   "sha256": "5896764e279dcb041919cb59bd312850f3e0b1e7ac6f814b835947aa429dd24b",
-   "last_changed": "2026-12-01T02:10:29+11:00"
+   "sha256": "32a4680aab73ed4d7bc41c1e559003fb66182c224d48f84fdb633f797a61e114",
+   "last_changed": "2027-01-01T02:00:46+11:00",
+   "prev_sha256": "5896764e279dcb041919cb59bd312850f3e0b1e7ac6f814b835947aa429dd24b"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/langi-oonah-camping-area": {
    "state": "vic",
@@ -22110,10 +22204,11 @@
     "new:langi-oonah-camping-area-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:10:40+11:00",
+   "last_fetched": "2027-01-01T02:00:48+11:00",
    "blocked": false,
-   "sha256": "720043ddac80997c72cfbda1bae1f2b95cb34f051d3aa4ce187f450a5ab97a5b",
-   "last_changed": "2026-12-01T02:10:40+11:00"
+   "sha256": "302bdad2afc5deb4cea9e641996e97c3f1d0d1c3bfee1d4ed1656aeba72a2f0f",
+   "last_changed": "2027-01-01T02:00:48+11:00",
+   "prev_sha256": "720043ddac80997c72cfbda1bae1f2b95cb34f051d3aa4ce187f450a5ab97a5b"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/latterns-bend-camping-area": {
    "state": "vic",
@@ -27429,6 +27524,17 @@
    "blocked": false,
    "sha256": "341db24f37386eb89efa13a66a06013d9325b93dbb68cb3671e5d7e48b22a1b8",
    "last_changed": "2027-01-01T01:47:00+11:00"
+  },
+  "https://www.parks.vic.gov.au/places-to-see/sites/howitt-hut-and-camping-area": {
+   "state": "vic",
+   "camp_ids": [
+    "n6696950050"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:58:58+11:00",
+   "blocked": false,
+   "sha256": "414e0b74a8c24ced62bf3616cef56d3b62ed65a21532c3a4e6d3d9218e8374d1",
+   "last_changed": "2027-01-01T01:58:58+11:00"
   }
  }
 }

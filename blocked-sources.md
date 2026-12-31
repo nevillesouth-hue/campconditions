@@ -621,3 +621,20 @@ Rewritten 1 Jan 2027 (AEDT) from the January 2027 recheck. Each blocked or faile
 
 - https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/limmen-national-park (200) - camps: NT-BOOK-109, NT-BOOK-110, NT-BOOK-111, NT-BOOK-113, NT-BOOK-114 (+9)
 - https://nt.gov.au/parks/find-a-park/watarrka-national-park (200) - camps: NT-BOOK-200
+
+## Quarterly rescan 2027-Q1 — 1 January 2027
+
+The summary table above is from the January monthly recheck. No block below was bypassed.
+
+### Blocked
+
+- https://parks.qld.gov.au/robots.txt (403) - QLD park links
+- https://parks.qld.gov.au/sitemap.xml (403) - QLD park links
+- https://www.exploreoutdoors.vic.gov.au/robots.txt (403) - VIC park links
+- https://www.exploreoutdoors.vic.gov.au/sitemap.xml (403) - VIC park links
+- https://www.austrade.gov.au/en/site-information/site-disclaimer (403) - TRA tourism regions licence check
+
+### Unavailable
+
+- https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/TR/FeatureServer/0?f=json (503) - NSW and QLD tourism regions
+- https://geo.abs.gov.au/arcgis/rest/services?f=json (503) - NSW and QLD tourism regions

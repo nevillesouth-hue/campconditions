@@ -4396,11 +4396,6 @@
   "exclude_reason": "Commercial tourist park: River Gum Tourist Park, St George (rivergumtouristpark.com.au).",
   "checked_date": "2027-01-01"
  },
- "n1811196369": {
-  "exclude": true,
-  "exclude_reason": "Commercial tourist park: River Gum Tourist Park, St George (rivergumtouristpark.com.au). OSM tag also changed; removal reviewed in the Jan 2027 recheck.",
-  "checked_date": "2027-01-01"
- },
  "n1811172616": {
   "name": "Dulacca Hotel Camping",
   "lat": -26.643559,

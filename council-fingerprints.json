@@ -12,7 +12,7 @@
    "blocked": false
   }
  },
- "updated": "2027-01-01T01:45:31+11:00",
+ "updated": "2027-01-01T01:45:59+11:00",
  "urls": {
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/firth-park": {
    "state": "vic",
@@ -7949,10 +7949,11 @@
     "n4053832914"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:27:56+11:00",
+   "last_fetched": "2027-01-01T01:45:42+11:00",
    "blocked": false,
-   "sha256": "7cf540bad2fbf6caaef9429c5697c41fdd90316dd57f659679384cefd429db4d",
-   "last_changed": "2026-12-01T01:48:27+11:00"
+   "sha256": "5215ad1393b4bf7b268aa454ee4edfb85a47ac8c98994288e5e542ccfadf7b0a",
+   "last_changed": "2027-01-01T01:45:42+11:00",
+   "prev_sha256": "7cf540bad2fbf6caaef9429c5697c41fdd90316dd57f659679384cefd429db4d"
   },
   "https://www.bendigoregion.com.au/visit-loddon-valley/skinners-flat-reservoir": {
    "state": "vic",
@@ -12391,7 +12392,7 @@
     "w130006390"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:26+11:00",
+   "last_fetched": "2027-01-01T01:45:29+11:00",
    "blocked": false,
    "sha256": "79ac078c131a0ba9d7e6bb270663c8b7ddddb73f3829badb6d25b0e9b6eac1b3",
    "last_changed": "2026-12-01T01:50:26+11:00"
@@ -12403,7 +12404,7 @@
     "w367897972"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:26+11:00",
+   "last_fetched": "2027-01-01T01:45:29+11:00",
    "blocked": false,
    "sha256": "95f11b0c8179d8cd52ec5d381a2d6df721e6e3981e7f1120a5a0b82e8304ea7d",
    "last_changed": "2026-12-01T01:50:26+11:00"
@@ -12414,7 +12415,7 @@
     "w333522073"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:27+11:00",
+   "last_fetched": "2027-01-01T01:45:31+11:00",
    "blocked": false,
    "sha256": "a98900063f112fd77b86ab314e1a4a7d931b2ac2257f7114d86f5279504fe51a",
    "last_changed": "2026-12-01T01:50:27+11:00"
@@ -12426,10 +12427,11 @@
     "w192030401"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:28+11:00",
+   "last_fetched": "2027-01-01T01:45:31+11:00",
    "blocked": false,
-   "sha256": "4dfc9f05d5cd8ed1e3cbef786b2dacbb70d47e17521bd8739950fa7eda4232c7",
-   "last_changed": "2026-12-01T01:50:28+11:00"
+   "sha256": "cf17ae02a2ce462b84ced23719c3e549cff85f2c4e99396519c766ec2390038c",
+   "last_changed": "2027-01-01T01:45:31+11:00",
+   "prev_sha256": "4dfc9f05d5cd8ed1e3cbef786b2dacbb70d47e17521bd8739950fa7eda4232c7"
   },
   "https://parks.qld.gov.au/parks/great-walks-cooloola/camping/kauri-walkers": {
    "state": "qld",
@@ -12457,7 +12459,7 @@
     "n1808392205"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:28+11:00",
+   "last_fetched": "2027-01-01T01:45:34+11:00",
    "blocked": false,
    "sha256": "7c6b0ed331f77470548a129c2df89c06ba0c36eacfba03ff0a42bdfa4085c688",
    "last_changed": "2026-12-01T01:50:28+11:00"
@@ -12469,10 +12471,11 @@
     "w1420845093"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:16+11:00",
+   "last_fetched": "2027-01-01T01:45:34+11:00",
    "blocked": false,
-   "sha256": "a7cf3f042413a88c6b8760b670f04ecda5a7b2a626e1796979ef06e4854af440",
-   "last_changed": "2026-12-01T01:50:28+11:00"
+   "sha256": "d381468d25e60e278421dc953e36c642348e47536a62cfb957c80e6d19c9ddd3",
+   "last_changed": "2027-01-01T01:45:34+11:00",
+   "prev_sha256": "a7cf3f042413a88c6b8760b670f04ecda5a7b2a626e1796979ef06e4854af440"
   },
   "https://parks.qld.gov.au/parks/great-walks-cooloola/camping/litoria-walkers": {
    "state": "qld",
@@ -12491,10 +12494,11 @@
     "w344372711"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:16+11:00",
+   "last_fetched": "2027-01-01T01:45:34+11:00",
    "blocked": false,
-   "sha256": "5abcfafd37b922f2f56f2f1906613fc96784bfbc96a94a760cf1782895b73047",
-   "last_changed": "2026-12-01T01:50:29+11:00"
+   "sha256": "1073a92017a25f3ed8be1480b12d6ca924312e5defcbd2f1a2bac94c8f8b4183",
+   "last_changed": "2027-01-01T01:45:34+11:00",
+   "prev_sha256": "5abcfafd37b922f2f56f2f1906613fc96784bfbc96a94a760cf1782895b73047"
   },
   "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/schedule_6_short_term_camping.pdf": {
    "state": "qld",
@@ -12525,7 +12529,7 @@
     "node/9728326074"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:31+11:00",
+   "last_fetched": "2027-01-01T01:45:36+11:00",
    "blocked": false,
    "sha256": "8029ab7d694f10b2c9541a7d3a8416431e9d85e9e18296f68f01c498b6c2e799",
    "last_changed": "2026-12-01T01:50:31+11:00"
@@ -12533,13 +12537,14 @@
   "https://www.bawbawshire.vic.gov.au/Local-Directory/Erica-Caravan-Park": {
    "state": "vic",
    "camp_ids": [
-    "n10855673205"
+    "w167307383"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:16+11:00",
+   "last_fetched": "2027-01-01T01:45:36+11:00",
    "blocked": false,
-   "sha256": "85af2647d32245ff5ae3bec77c5faa7780425bcb0e4b47a97807fa8e912dff99",
-   "last_changed": "2026-12-01T01:50:30+11:00"
+   "sha256": "82db1238537e6fe9cc7c097019a1e8978c9e0d79fc74452e6ead3db4343df8a0",
+   "last_changed": "2027-01-01T01:45:36+11:00",
+   "prev_sha256": "85af2647d32245ff5ae3bec77c5faa7780425bcb0e4b47a97807fa8e912dff99"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/geehi-horse-camp": {
    "state": "nsw",
@@ -12571,10 +12576,11 @@
     "n1811193861"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:16+11:00",
+   "last_fetched": "2027-01-01T01:45:36+11:00",
    "blocked": false,
-   "sha256": "f8dc1a2308ffaf6b2a7bba1ba51438b5443788cf1a42b93d0a9038285bea49ee",
-   "last_changed": "2026-12-01T01:50:32+11:00"
+   "sha256": "6df36d380dbed651bcbf996e558dc1384b7d274581323cf378aa70243e39ca86",
+   "last_changed": "2027-01-01T01:45:36+11:00",
+   "prev_sha256": "f8dc1a2308ffaf6b2a7bba1ba51438b5443788cf1a42b93d0a9038285bea49ee"
   },
   "https://parks.qld.gov.au/parks/great-walks-kgari-fraser/camping/jabiru-swamp": {
    "state": "qld",
@@ -12603,7 +12609,7 @@
     "w292257155"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:32+11:00",
+   "last_fetched": "2027-01-01T01:45:36+11:00",
    "blocked": false,
    "sha256": "f0da09dc9184f4ed0a5efa5ccf9455cacb7b23836bd58077415327a617a5ab55",
    "last_changed": "2026-12-01T01:50:32+11:00"
@@ -12614,7 +12620,7 @@
     "w1495970936"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:16+11:00",
+   "last_fetched": "2027-01-01T01:45:38+11:00",
    "blocked": false,
    "sha256": "59a9e4b6cd5e46f8341e6e0fd63b009ca29547d9761604e9a47f3db1ac3fc08e",
    "last_changed": "2026-12-01T01:50:32+11:00"
@@ -12637,7 +12643,7 @@
     "node/1811162746"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:32+11:00",
+   "last_fetched": "2027-01-01T01:45:37+11:00",
    "blocked": false,
    "sha256": "acf2024f3d7b3e34123eab2b262b84fd05299072c18465a8276b656bce2bcbc4",
    "last_changed": "2026-12-01T01:50:32+11:00"
@@ -12648,7 +12654,7 @@
     "w191185879"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:26+11:00",
+   "last_fetched": "2027-01-01T01:45:29+11:00",
    "blocked": false,
    "sha256": "5a6e640d3f185e995f7beff87f55f58a93fb05af5395d5fee2ae0273bad46082",
    "last_changed": "2026-12-01T01:50:26+11:00"
@@ -12667,10 +12673,9 @@
    "camp_ids": [
     "w271446759"
    ],
-   "http_status": 0,
-   "last_fetched": "2026-12-02T01:40:29+11:00",
-   "blocked": false,
-   "error": "SSLError: HTTPSConnectionPool(host='www.bmtp.com.au', port=443): Max retries exc"
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:45:39+11:00",
+   "blocked": true
   },
   "https://www.beaudesertshow.org.au/grounds-venue-hire/caravan-clubs/": {
    "state": "qld",
@@ -12678,7 +12683,7 @@
     "w145500622"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:31+11:00",
+   "last_fetched": "2027-01-01T01:45:36+11:00",
    "blocked": false,
    "sha256": "5ccdfe2d1b617f6c30669d0f85ec518561a767328d10224da6c62abb5e056540",
    "last_changed": "2026-12-01T01:50:31+11:00"
@@ -12718,10 +12723,11 @@
     "n8530663342"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:16+11:00",
+   "last_fetched": "2027-01-01T01:45:40+11:00",
    "blocked": false,
-   "sha256": "2d649963f3bb7e6b1dd910c0d76d319d9df6e0d1ef05cb058ea1d3e4438ddbd4",
-   "last_changed": "2026-12-01T01:50:35+11:00"
+   "sha256": "2a6d63a52ce550dcb6dc0b7d5880d4caa09128da1a2bb3f06a8ef67115a94a20",
+   "last_changed": "2027-01-01T01:45:40+11:00",
+   "prev_sha256": "2d649963f3bb7e6b1dd910c0d76d319d9df6e0d1ef05cb058ea1d3e4438ddbd4"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/ghost-gully-campground": {
    "state": "nsw",
@@ -12746,10 +12752,11 @@
     "n8034802485"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:21+11:00",
+   "last_fetched": "2027-01-01T01:45:40+11:00",
    "blocked": false,
-   "sha256": "12537c2623f20c1a3d705e4be492a8f458e745f5c5a284f80059a867e9b3803e",
-   "last_changed": "2026-12-01T01:50:35+11:00"
+   "sha256": "a3dfa63bc180d43dbf7eac0b9f3ec1dbaa2d9e2a51654a478da97477b8275cd8",
+   "last_changed": "2027-01-01T01:45:40+11:00",
+   "prev_sha256": "12537c2623f20c1a3d705e4be492a8f458e745f5c5a284f80059a867e9b3803e"
   },
   "https://www.balgowan.com.au/campground.html": {
    "state": "sa",
@@ -12757,7 +12764,7 @@
     "way/266080094"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:29+11:00",
+   "last_fetched": "2027-01-01T01:45:34+11:00",
    "blocked": false,
    "sha256": "a2dce34da6ae7b2e648c113ec9552fe2b4687cdec373b7f6364bd27f5c150eca",
    "last_changed": "2026-12-01T01:50:29+11:00"
@@ -12768,7 +12775,7 @@
     "n1811163395"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:35+11:00",
+   "last_fetched": "2027-01-01T01:45:39+11:00",
    "blocked": false,
    "sha256": "a57294b80470446d5545533902858d85508bf40c5d2f3862512ddcadb734cedb",
    "last_changed": "2026-12-01T01:50:35+11:00"
@@ -12782,10 +12789,11 @@
     "w323347660"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:21+11:00",
+   "last_fetched": "2027-01-01T01:45:41+11:00",
    "blocked": false,
-   "sha256": "d09706534c7f1637281e2cba7ed84d763809a95046916e2bf2c3205c67022bd3",
-   "last_changed": "2026-12-01T01:50:36+11:00"
+   "sha256": "29930ed852b6b995da594e41eef22ed0064794a9e678b8ae1854b666efc50bb8",
+   "last_changed": "2027-01-01T01:45:41+11:00",
+   "prev_sha256": "d09706534c7f1637281e2cba7ed84d763809a95046916e2bf2c3205c67022bd3"
   },
   "https://www.burke.qld.gov.au/Our-Region/About-Burke-Shire": {
    "state": "qld",
@@ -12793,10 +12801,11 @@
     "n1811177537"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:21+11:00",
+   "last_fetched": "2027-01-01T01:45:41+11:00",
    "blocked": false,
-   "sha256": "07fb984391cf2432adf9537a8e25e2f0057e3f5113119641fe6c5b75d44b069c",
-   "last_changed": "2026-12-01T01:50:36+11:00"
+   "sha256": "374d7dd4859ddca4bd3793761aa96620a61e97f64739abcf9a9de3aa55a5b0d6",
+   "last_changed": "2027-01-01T01:45:41+11:00",
+   "prev_sha256": "07fb984391cf2432adf9537a8e25e2f0057e3f5113119641fe6c5b75d44b069c"
   },
   "https://www.campelim.org.au/": {
    "state": "nsw",
@@ -12804,7 +12813,7 @@
     "w1245228778"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:38+11:00",
+   "last_fetched": "2027-01-01T01:45:42+11:00",
    "blocked": false,
    "sha256": "ffbf05f2c7d51a32b0606fc06d3564277d502d0a96b564a3f7095661e61d76d5",
    "last_changed": "2026-12-01T01:50:38+11:00"
@@ -12817,10 +12826,11 @@
     "new:lockington-travellers-rest"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:21+11:00",
+   "last_fetched": "2027-01-01T01:45:42+11:00",
    "blocked": false,
-   "sha256": "8a734f74b4a40087af73636149bbf24cbe7eb33b2be870c7cbbfe5e3826f9220",
-   "last_changed": "2026-12-01T01:50:37+11:00"
+   "sha256": "81e5a889b938637f4f793ab7718981604a65ed8b607d8f8e07b88f0cff4c2c12",
+   "last_changed": "2027-01-01T01:45:42+11:00",
+   "prev_sha256": "8a734f74b4a40087af73636149bbf24cbe7eb33b2be870c7cbbfe5e3826f9220"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/glendora-campground": {
    "state": "nsw",
@@ -12839,7 +12849,7 @@
     "w374539053"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:25:07+11:00",
+   "last_fetched": "2027-01-01T01:45:40+11:00",
    "blocked": false,
    "final_url": "https://bungendoreshowground.com.au/",
    "sha256": "6221029bb980be24373704bee36337e8f3dce08bfb8842636c0ec4eac2596e81",
@@ -12851,10 +12861,11 @@
     "w959882367"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:21+11:00",
+   "last_fetched": "2027-01-01T01:45:43+11:00",
    "blocked": false,
-   "sha256": "4a8c4f87f0990882bf2ba42132e6d333c120fb008ee41212eda7b87e8882375a",
-   "last_changed": "2026-12-01T01:50:38+11:00"
+   "sha256": "45371a8126d0a190a78ea094ea284aff927f4426c5c2fcbdd7e15e4a36cdbc00",
+   "last_changed": "2027-01-01T01:45:43+11:00",
+   "prev_sha256": "4a8c4f87f0990882bf2ba42132e6d333c120fb008ee41212eda7b87e8882375a"
   },
   "https://parks.qld.gov.au/parks/great-walks-kgari-fraser/camping/lake-mckenzie": {
    "state": "qld",
@@ -12873,11 +12884,12 @@
     "n1811172562"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:38+11:00",
+   "last_fetched": "2027-01-01T01:45:43+11:00",
    "blocked": false,
    "final_url": "https://campingaustralia.com.au/apps/campsite-explorer/camp-sites/quaama-rest-area",
-   "sha256": "9060062613a44a8881748aaae35115fd9ed285d15bd76d34e3c452d032fb73fa",
-   "last_changed": "2026-12-01T01:50:38+11:00"
+   "sha256": "658500bb14cf3ba437e9c4b982133fc2c31533d29b3cb1d991e16518c52a8d7f",
+   "last_changed": "2027-01-01T01:45:43+11:00",
+   "prev_sha256": "9060062613a44a8881748aaae35115fd9ed285d15bd76d34e3c452d032fb73fa"
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/angling-club-bend-camping-area": {
    "state": "vic",
@@ -12897,7 +12909,7 @@
     "w255861207"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:39+11:00",
+   "last_fetched": "2027-01-01T01:45:44+11:00",
    "blocked": false,
    "sha256": "287bc846a31f780921ddf9d3dda6dfaa1e9b9aebc499edfbcb8f245d55708609",
    "last_changed": "2026-12-01T01:50:39+11:00"
@@ -12908,10 +12920,11 @@
     "new:bealiba-reservoir"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:21+11:00",
+   "last_fetched": "2027-01-01T01:45:44+11:00",
    "blocked": false,
-   "sha256": "51b5ac555a2257b9f07a2b89d9b2e990e1000428a0928c403a31cc8fc87d51b2",
-   "last_changed": "2026-12-01T01:50:39+11:00"
+   "sha256": "23bd10cc7d41c63c3211e27d2daf4ad5cf5fd6e2eac50606c41016968cb8c47d",
+   "last_changed": "2027-01-01T01:45:44+11:00",
+   "prev_sha256": "51b5ac555a2257b9f07a2b89d9b2e990e1000428a0928c403a31cc8fc87d51b2"
   },
   "https://www.cloncurry.qld.gov.au/files/assets/public/v/1/our-council/documents/cs_0022___cloncurry_recreation_vehicle__rv__strategy.pdf": {
    "state": "qld",
@@ -12920,7 +12933,7 @@
     "n14278479818"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:40+11:00",
+   "last_fetched": "2027-01-01T01:45:46+11:00",
    "blocked": false,
    "sha256": "9e279f4732c1e68cd669e532474bc3612e1d2d86f60337e6de28367ad032bbcf",
    "last_changed": "2026-12-01T01:50:40+11:00"
@@ -12942,7 +12955,7 @@
     "N0002X-V0287-CGGLO"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:40+11:00",
+   "last_fetched": "2027-01-01T01:45:31+11:00",
    "blocked": false,
    "sha256": "62c4f077b9d782fff977a9304a73b7e369bc5ddf89bde5a2d4eb232a454a3441",
    "last_changed": "2026-12-01T01:50:40+11:00"
@@ -12954,10 +12967,11 @@
     "w297831254"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:21+11:00",
+   "last_fetched": "2027-01-01T01:45:45+11:00",
    "blocked": false,
-   "sha256": "921344d4b22ee7ee49983539592439792c9bd19ed27d68530849062d0552fea9",
-   "last_changed": "2026-12-01T01:50:39+11:00"
+   "sha256": "119ff2a21ca6768f1b2e289678a726f20ac660d743f76e4328c804b0c898ff18",
+   "last_changed": "2027-01-01T01:45:45+11:00",
+   "prev_sha256": "921344d4b22ee7ee49983539592439792c9bd19ed27d68530849062d0552fea9"
   },
   "https://www.castlemainemaldon.com.au/Stay/Camping": {
    "state": "vic",
@@ -12968,11 +12982,12 @@
     "n317073951"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:21+11:00",
+   "last_fetched": "2027-01-01T01:45:44+11:00",
    "blocked": false,
    "final_url": "https://www.castlemainemaldon.com.au/Stay/Camping-and-Caravanning",
-   "sha256": "3858de28aafd4a4ff7c8bb8ed1d900188506234a0058ec51e747846d6b4f1787",
-   "last_changed": "2026-12-01T01:50:39+11:00"
+   "sha256": "e9c249243fd3b659c76341e243e322ffc635e8ee080f480265d14bb017d9c3c8",
+   "last_changed": "2027-01-01T01:45:44+11:00",
+   "prev_sha256": "3858de28aafd4a4ff7c8bb8ed1d900188506234a0058ec51e747846d6b4f1787"
   },
   "https://parks.qld.gov.au/parks/great-walks-kgari-fraser/camping/valley-of-the-giants": {
    "state": "qld",
@@ -12989,7 +13004,7 @@
     "w125450739"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:25:07+11:00",
+   "last_fetched": "2027-01-01T01:45:47+11:00",
    "blocked": false,
    "sha256": "ac7943ce36b3aacd142af03a4c8e89562081f865b40ace72a6740d2d653a710f",
    "last_changed": "2026-12-01T01:50:42+11:00"
@@ -13012,9 +13027,10 @@
     "n7915674769",
     "w257379779"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:42+11:00",
+   "http_status": 0,
+   "last_fetched": "2027-01-01T01:45:50+11:00",
    "blocked": false,
+   "error": "SSLError: HTTPSConnectionPool(host='www.coonambleshire.nsw.gov.au', port=443): Max retries exceeded with url: /visit/faqs (Caused by SSLError(SSLEOFError(8, '[S",
    "sha256": "f207db186ebc228bedbc8b974ead3057acf0de7088e753c817738f4af4d8fc6c",
    "last_changed": "2026-12-01T01:50:42+11:00"
   },
@@ -13024,10 +13040,11 @@
     "n6326563445"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:21+11:00",
+   "last_fetched": "2027-01-01T01:45:47+11:00",
    "blocked": false,
-   "sha256": "ad68b643d09f8335f396b045c0d51ce697631c21a836fa0c885582ceb1add7b6",
-   "last_changed": "2026-12-01T01:50:41+11:00"
+   "sha256": "2904393648337687d06c2c9c4d65b7b8500a3c66890be6ef187a262cae81e578",
+   "last_changed": "2027-01-01T01:45:47+11:00",
+   "prev_sha256": "ad68b643d09f8335f396b045c0d51ce697631c21a836fa0c885582ceb1add7b6"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/griffins-farm-campground": {
    "state": "nsw",
@@ -13035,10 +13052,11 @@
     "N0022A-V0713-CGGRF"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:42+11:00",
+   "last_fetched": "2027-01-01T01:45:34+11:00",
    "blocked": false,
-   "sha256": "f2278a49308a6b7b2279173e198f829048c32c8308fa11e9f91d08b36a22e95b",
-   "last_changed": "2026-12-01T01:50:42+11:00"
+   "sha256": "86c783efbed3f4f82bc3dbc829b85d2641f102e35dc020434dcf154101b2dbf1",
+   "last_changed": "2027-01-01T01:45:34+11:00",
+   "prev_sha256": "f2278a49308a6b7b2279173e198f829048c32c8308fa11e9f91d08b36a22e95b"
   },
   "https://parks.qld.gov.au/parks/great-walks-mackay-highlands/camping/moonlight-dam-walkers": {
    "state": "qld",
@@ -13055,7 +13073,7 @@
     "w1257370918"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:44+11:00",
+   "last_fetched": "2027-01-01T01:45:50+11:00",
    "blocked": false,
    "sha256": "0be869f837391c808325340ff70becee6a523356fe054c15b5212e67944f531a",
    "last_changed": "2026-12-01T01:50:44+11:00"
@@ -13066,7 +13084,7 @@
     "n1811173640"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:41+11:00",
+   "last_fetched": "2027-01-01T01:45:46+11:00",
    "blocked": false,
    "sha256": "2742858d30bb30b2e46c6e928515bbd60c290aac49b6c17e40990b825078f0b3",
    "last_changed": "2026-12-01T01:50:41+11:00"
@@ -13077,10 +13095,11 @@
     "w1130741181"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:42+11:00",
+   "last_fetched": "2027-01-01T01:45:48+11:00",
    "blocked": false,
-   "sha256": "10436aeccf22a57e02f347c6c1911233d88b844da7696ee23d408d425b18db07",
-   "last_changed": "2026-12-01T01:50:42+11:00"
+   "sha256": "efcdcea97b22115e3065ec94e5290fcb9ccf170d2dfa19bba6321f250c791d4a",
+   "last_changed": "2027-01-01T01:45:48+11:00",
+   "prev_sha256": "10436aeccf22a57e02f347c6c1911233d88b844da7696ee23d408d425b18db07"
   },
   "https://parks.qld.gov.au/parks/great-walks-sunshine-coast/camping/ubajee-walkers": {
    "state": "qld",
@@ -13099,7 +13118,7 @@
     "n1811169944"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:45+11:00",
+   "last_fetched": "2027-01-01T01:45:52+11:00",
    "blocked": false,
    "sha256": "7fd8f26567d17f64e8ca4ea52f5eb78bd44e1756a28f1fb677abc32e56414276",
    "last_changed": "2026-12-01T01:50:45+11:00"
@@ -13110,7 +13129,7 @@
     "n6326563445"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:41+11:00",
+   "last_fetched": "2027-01-01T01:45:46+11:00",
    "blocked": false,
    "sha256": "c8bad5104d0e7e24994f39c249f13fa5cd3ffad5a9336d59295d53e0be099aae",
    "last_changed": "2026-12-01T01:50:41+11:00"
@@ -13121,7 +13140,7 @@
     "N0064A-V0662-CG002"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:45+11:00",
+   "last_fetched": "2027-01-01T01:45:36+11:00",
    "blocked": false,
    "sha256": "85da62f63128309b07f42be00021cad247f938a0178cec76070150edbc769c96",
    "last_changed": "2026-12-01T01:50:45+11:00"
@@ -13144,7 +13163,7 @@
     "w111295232"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:45+11:00",
+   "last_fetched": "2027-01-01T01:45:54+11:00",
    "blocked": false,
    "sha256": "26a1662230e7dc84034ee147d850e801ce44f0741b540e80600e3f86273f95f4",
    "last_changed": "2026-12-01T01:50:45+11:00"
@@ -13166,7 +13185,7 @@
     "w395089866"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:21+11:00",
+   "last_fetched": "2027-01-01T01:45:51+11:00",
    "blocked": false,
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "last_changed": "2026-12-01T01:50:44+11:00"
@@ -13177,10 +13196,11 @@
     "w961227562"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:25+11:00",
+   "last_fetched": "2027-01-01T01:45:52+11:00",
    "blocked": false,
-   "sha256": "4ff96596d30e4e8ea1090d5a5093a7ac01428c328998de112f647038f58ed9d5",
-   "last_changed": "2026-12-01T01:50:45+11:00"
+   "sha256": "a8044fb5361588b5ea072f9283833e2859172764da8a58cfdd523a6f70ce5e8d",
+   "last_changed": "2027-01-01T01:45:52+11:00",
+   "prev_sha256": "4ff96596d30e4e8ea1090d5a5093a7ac01428c328998de112f647038f58ed9d5"
   },
   "https://www.dartmouthpub.com/accomodation": {
    "state": "vic",
@@ -13188,7 +13208,7 @@
     "new:the-dart-pub-hotel-campsite-dartmouth"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:47+11:00",
+   "last_fetched": "2027-01-01T01:45:54+11:00",
    "blocked": false,
    "sha256": "c7413d81e92d91d3bb8c85208532b12f682bf53452e91077acb23e5bf8c00347",
    "last_changed": "2026-12-01T01:50:47+11:00"
@@ -13201,7 +13221,7 @@
     "w1308084212"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:45+11:00",
+   "last_fetched": "2027-01-01T01:45:52+11:00",
    "blocked": false,
    "sha256": "61cb9428d5ba4937077b7e35ab593a3c36decf6a1aa953e665e23b7382d12ad6",
    "last_changed": "2026-12-01T01:50:45+11:00"
@@ -13221,7 +13241,7 @@
     "w40480404"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:40:30+11:00",
+   "last_fetched": "2027-01-01T01:45:56+11:00",
    "blocked": true
   },
   "https://www.data.qld.gov.au/dataset/roadside-amenities-queensland": {
@@ -13237,7 +13257,6 @@
     "n1346452418",
     "n13797647872",
     "n13994250655",
-    "n14321602902",
     "n1465243498",
     "n1671776177",
     "n1671776180",
@@ -13276,13 +13295,15 @@
     "n1811175507",
     "n1811175725",
     "n1811176896",
-    "n1811177082"
+    "n1811177082",
+    "n1811177110"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:47+11:00",
+   "last_fetched": "2027-01-01T01:45:55+11:00",
    "blocked": false,
-   "sha256": "5ecd8f6a78ad2d3891aa7cac0d5dd45582d3da8399d3d76bb19eccfb7fcc49d9",
-   "last_changed": "2026-12-01T01:50:47+11:00"
+   "sha256": "4722c6c8f60e1af7f4541c947f28f99d9b918b44e1fa6697a15e29b004caa1d9",
+   "last_changed": "2027-01-01T01:45:55+11:00",
+   "prev_sha256": "5ecd8f6a78ad2d3891aa7cac0d5dd45582d3da8399d3d76bb19eccfb7fcc49d9"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/gummi-falls-campground": {
    "state": "nsw",
@@ -13290,7 +13311,7 @@
     "N0266X-V0149-CGGUM"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:47+11:00",
+   "last_fetched": "2027-01-01T01:45:39+11:00",
    "blocked": false,
    "sha256": "7de4a347bb267bcf06e9cba33fc94872774d48ddada45a6992b9a3f9e4e5654e",
    "last_changed": "2026-12-01T01:50:47+11:00"
@@ -13313,7 +13334,7 @@
     "w1432186168"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:43+11:00",
+   "last_fetched": "2027-01-01T01:45:50+11:00",
    "blocked": false,
    "sha256": "60c5ccf1b9e6764fb925930dda3c7c7bdae053e2c9d270aaacdd57033a091c8c",
    "last_changed": "2026-12-01T01:50:43+11:00"
@@ -13324,10 +13345,11 @@
     "TAS-LIST-CA-19727"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:47+11:00",
+   "last_fetched": "2027-01-01T01:45:56+11:00",
    "blocked": false,
-   "sha256": "d41d186280cd63fd5f3b8943c38d311e99cfeaee6e99ef93bb639166f3afb39b",
-   "last_changed": "2026-12-01T01:50:47+11:00"
+   "sha256": "8817e77e133d64f934ecabded59261374b991080fcc783ed8b0847e5224b3941",
+   "last_changed": "2027-01-01T01:45:56+11:00",
+   "prev_sha256": "d41d186280cd63fd5f3b8943c38d311e99cfeaee6e99ef93bb639166f3afb39b"
   },
   "https://parks.qld.gov.au/parks/great-walks-wet-tropics-wallaman/camping/pack-trail-walkers": {
    "state": "qld",
@@ -13377,10 +13399,11 @@
     "N0018A-V0774-CGGUN"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:54+11:00",
+   "last_fetched": "2027-01-01T01:45:41+11:00",
    "blocked": false,
-   "sha256": "a3f9700c74acc6546f02d9db1a29b96b43ed4f767508d75211be9f3bf2b48280",
-   "last_changed": "2026-12-01T01:50:54+11:00"
+   "sha256": "a094009dab39808314643f057f376552d8756d98463caac704b07377075a82ec",
+   "last_changed": "2027-01-01T01:45:41+11:00",
+   "prev_sha256": "a3f9700c74acc6546f02d9db1a29b96b43ed4f767508d75211be9f3bf2b48280"
   },
   "https://www.experiencewinton.com.au/Stay/Winton-Region/Long-Waterhole": {
    "state": "qld",
@@ -13399,10 +13422,11 @@
     "w1229838653"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T02:28:25+11:00",
+   "last_fetched": "2027-01-01T01:45:56+11:00",
    "blocked": false,
-   "sha256": "cb92371ef8e6146900e0443ee8ae4c2c6a45590fc0b7e03a3241c78ddf1cd9d4",
-   "last_changed": "2026-12-01T01:50:54+11:00"
+   "sha256": "94fe4fb158f9083f97d7bbf96747087935cab992c839698f0ea18a58ee2042ba",
+   "last_changed": "2027-01-01T01:45:56+11:00",
+   "prev_sha256": "cb92371ef8e6146900e0443ee8ae4c2c6a45590fc0b7e03a3241c78ddf1cd9d4"
   },
   "https://parks.qld.gov.au/parks/great-walks-wet-tropics-wallaman/camping/stony-creek-walkers": {
    "state": "qld",
@@ -13421,7 +13445,7 @@
     "node/11025171839"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:54+11:00",
+   "last_fetched": "2027-01-01T01:45:57+11:00",
    "blocked": false,
    "sha256": "9d9154376ab5ec28509efd01ed650d03cb2d0903f847ecfedc0c5c5a712bc6a8",
    "last_changed": "2026-12-01T01:50:54+11:00"
@@ -13499,10 +13523,11 @@
     "N0035X-V0592-CG001"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:57+11:00",
+   "last_fetched": "2027-01-01T01:45:43+11:00",
    "blocked": false,
-   "sha256": "e9b1dbc1fd1208b9cf1126690c8d72c81a69560d8f9316439c9b3613f3d0d8c7",
-   "last_changed": "2026-12-01T01:50:57+11:00"
+   "sha256": "6f0cc12384bbc0dd8623d41c2ae8c05385a6c19fe7a68d364a9425e4bf07cc26",
+   "last_changed": "2027-01-01T01:45:43+11:00",
+   "prev_sha256": "e9b1dbc1fd1208b9cf1126690c8d72c81a69560d8f9316439c9b3613f3d0d8c7"
   },
   "https://www.goomerishow.com.au/camping": {
    "state": "qld",
@@ -13607,10 +13632,11 @@
     "N0018D-V0909-CGHWF"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:50:59+11:00",
+   "last_fetched": "2027-01-01T01:45:46+11:00",
    "blocked": false,
-   "sha256": "69f43c6eb1dc7edf4f2b6d768c6cdced0769a17cbc7574de905f3de69aec1b6e",
-   "last_changed": "2026-12-01T01:50:59+11:00"
+   "sha256": "abd5073a5f34ed30a381ee4dcce9c7f1878664e7ffa491131e50e3f4e541cdd7",
+   "last_changed": "2027-01-01T01:45:46+11:00",
+   "prev_sha256": "69f43c6eb1dc7edf4f2b6d768c6cdced0769a17cbc7574de905f3de69aec1b6e"
   },
   "https://www.greatoceanroadauthority.vic.gov.au/Land-We-Manage/National-Parks/Great-Otway-National-Park/Drive-in-campgrounds/Allenvale-Campground": {
    "state": "vic",
@@ -13709,7 +13735,7 @@
     "N0043X-V0690-CG001"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:51:01+11:00",
+   "last_fetched": "2027-01-01T01:45:48+11:00",
    "blocked": false,
    "sha256": "27ace412f454d90fd6d3a2ef060b467bb8f844a466615b58d2e7f1e4a3e89763",
    "last_changed": "2026-12-01T01:51:01+11:00"
@@ -13785,10 +13811,11 @@
     "N0622X-V0115-CGHRT"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:51:04+11:00",
+   "last_fetched": "2027-01-01T01:45:51+11:00",
    "blocked": false,
-   "sha256": "636285d1872c4cb53cf4f7338641ff7ebdd521a7ab0ba24011576a3c718151cb",
-   "last_changed": "2026-12-01T01:51:04+11:00"
+   "sha256": "80cd7868c949c14baf67eff9e6e802e4a239c9c6ded600df28b7f27ed8513008",
+   "last_changed": "2027-01-01T01:45:51+11:00",
+   "prev_sha256": "636285d1872c4cb53cf4f7338641ff7ebdd521a7ab0ba24011576a3c718151cb"
   },
   "https://www.lakemac.com.au/Venues/Morisset-Showground": {
    "state": "nsw",
@@ -13861,7 +13888,7 @@
     "N0082X-V0918-CGHOB"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:51:06+11:00",
+   "last_fetched": "2027-01-01T01:45:53+11:00",
    "blocked": false,
    "sha256": "eb73767fe9ebd3be1a17471bda26e20412116e29ba553ce5c5f1e935c53933de",
    "last_changed": "2026-12-01T01:51:06+11:00"
@@ -13964,7 +13991,7 @@
     "N0036X-V0866-CGHOL"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:51:09+11:00",
+   "last_fetched": "2027-01-01T01:45:55+11:00",
    "blocked": false,
    "sha256": "71365e6e5cdf07db37fdd92dbc44feedf35aa09545754c4abe8b212b4830dabf",
    "last_changed": "2026-12-01T01:51:09+11:00"
@@ -14043,7 +14070,7 @@
     "N0113X-V0271-CGHOM"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:51:11+11:00",
+   "last_fetched": "2027-01-01T01:45:58+11:00",
    "blocked": false,
    "sha256": "60234aebcb9a849b30e2ea156c92c1b083fd2cdc66bcfb4e4d6d3801ff4bc937",
    "last_changed": "2026-12-01T01:51:11+11:00"
@@ -15014,10 +15041,11 @@
     "new:banksia-bluff-campground-cape-conran-coastal-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:51:39+11:00",
+   "last_fetched": "2027-01-01T01:45:29+11:00",
    "blocked": false,
-   "sha256": "b0424f3848575e89061019fd28d66d7c17165ecdd3e696d1c1f5d9c04f0514e9",
-   "last_changed": "2026-12-01T01:51:39+11:00"
+   "sha256": "2a87cc34b02adbd029592f5d0b01b951fe8e43b97c5f6af18875c59ecb3c3864",
+   "last_changed": "2027-01-01T01:45:29+11:00",
+   "prev_sha256": "b0424f3848575e89061019fd28d66d7c17165ecdd3e696d1c1f5d9c04f0514e9"
   },
   "https://www.wangaratta.vic.gov.au/Development/Registrations-and-permits/Camping-permit": {
    "state": "vic",
@@ -15069,10 +15097,11 @@
     "new:barge-bar-camping-area-murray-sunset-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:51:42+11:00",
+   "last_fetched": "2027-01-01T01:45:34+11:00",
    "blocked": false,
-   "sha256": "55b7ac42e1b458026883e6cc17390cebee428080a4a459cfeb3dc9a2f86c9d3e",
-   "last_changed": "2026-12-01T01:51:42+11:00"
+   "sha256": "84e1c42330f283e7791449b5a274bc01062380c8ef11e36ad2bfa20f929491ee",
+   "last_changed": "2027-01-01T01:45:34+11:00",
+   "prev_sha256": "55b7ac42e1b458026883e6cc17390cebee428080a4a459cfeb3dc9a2f86c9d3e"
   },
   "https://parks.qld.gov.au/parks/keppel-bay-islands/camping/miall-island": {
    "state": "qld",
@@ -15229,10 +15258,11 @@
     "new:barmah-island-central-camping-area-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:51:45+11:00",
+   "last_fetched": "2027-01-01T01:45:36+11:00",
    "blocked": false,
-   "sha256": "b1ebdf765c2c7107108cadc09062a930a7a874aee2adb4ef04b76ed2f113b064",
-   "last_changed": "2026-12-01T01:51:45+11:00"
+   "sha256": "a3fec805516d4b0ad259631dc2f69cfe8d42a8aa837f7765115ba3aea36e68ab",
+   "last_changed": "2027-01-01T01:45:36+11:00",
+   "prev_sha256": "b1ebdf765c2c7107108cadc09062a930a7a874aee2adb4ef04b76ed2f113b064"
   },
   "https://www.whitsundayholidayparks.com.au/Our-Parks/Lake-Proserpine": {
    "state": "qld",
@@ -15337,10 +15367,11 @@
     "new:barmah-island-north-camping-area-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:51:48+11:00",
+   "last_fetched": "2027-01-01T01:45:38+11:00",
    "blocked": false,
-   "sha256": "2a6018960f6a691d7b1e9ab3f3739d0ec4e7cf2984184481333b927aadfa1a9b",
-   "last_changed": "2026-12-01T01:51:48+11:00"
+   "sha256": "e8b771f9ae9416ec72d1ceabf671fa14675000b797663dd139a0674a6be50342",
+   "last_changed": "2027-01-01T01:45:38+11:00",
+   "prev_sha256": "2a6018960f6a691d7b1e9ab3f3739d0ec4e7cf2984184481333b927aadfa1a9b"
   },
   "https://www.yassvalley.com.au/stay/caravan-camping-and-holiday-parks/yass-caravan-park/": {
    "state": "nsw",
@@ -15431,10 +15462,11 @@
     "new:barmah-island-south-camping-area-murray-river"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:51:50+11:00",
+   "last_fetched": "2027-01-01T01:45:41+11:00",
    "blocked": false,
-   "sha256": "45247ed4da8c9e2df56d3bfcbe71a47e34d60781237f8b27d666d2eab178d670",
-   "last_changed": "2026-12-01T01:51:50+11:00"
+   "sha256": "e06005b6e0918d167f70c8b816c542e60268ef463799d5b90f2eac3f47c92f1c",
+   "last_changed": "2027-01-01T01:45:41+11:00",
+   "prev_sha256": "45247ed4da8c9e2df56d3bfcbe71a47e34d60781237f8b27d666d2eab178d670"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/junction-pools-campground": {
    "state": "nsw",
@@ -15495,10 +15527,11 @@
     "n1808392605"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:52:00+11:00",
+   "last_fetched": "2027-01-01T01:45:44+11:00",
    "blocked": false,
-   "sha256": "946a8535b9600447db8c7d6de8b1c3e4ed12b28db5639ffe07998dc6ede5537d",
-   "last_changed": "2026-12-01T01:52:00+11:00"
+   "sha256": "69ad26ea5ef28bfe24f6fd7df59192ee1bf7fed86ebb332720a318a079baef4b",
+   "last_changed": "2027-01-01T01:45:44+11:00",
+   "prev_sha256": "946a8535b9600447db8c7d6de8b1c3e4ed12b28db5639ffe07998dc6ede5537d"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/kemendok-national-park-campground": {
    "state": "nsw",
@@ -15517,10 +15550,11 @@
     "new:barra-bend-camping-area-1-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:52:02+11:00",
+   "last_fetched": "2027-01-01T01:45:46+11:00",
    "blocked": false,
-   "sha256": "1dc8af55d7e920d7d4468571896f22b53041a79af4f55f4c099995ea2b9d6d2f",
-   "last_changed": "2026-12-01T01:52:02+11:00"
+   "sha256": "25d61e422f3bf1fc65291f527bcd8cc4452be11dcfa879af98cb6a1c99c5a8fd",
+   "last_changed": "2027-01-01T01:45:46+11:00",
+   "prev_sha256": "1dc8af55d7e920d7d4468571896f22b53041a79af4f55f4c099995ea2b9d6d2f"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/killalea-campground": {
    "state": "nsw",
@@ -15550,10 +15584,11 @@
     "new:barra-bend-camping-area-2-river-murray-reserve"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:52:05+11:00",
+   "last_fetched": "2027-01-01T01:45:49+11:00",
    "blocked": false,
-   "sha256": "5240365877907038125502770eb4419ce30523f7a97f5caaf03b5a740088b9a4",
-   "last_changed": "2026-12-01T01:52:05+11:00"
+   "sha256": "d7b29011f8d2d0959d9143c59c0b15b2be603bb9c4ba8645582125f1d1a56cdf",
+   "last_changed": "2027-01-01T01:45:49+11:00",
+   "prev_sha256": "5240365877907038125502770eb4419ce30523f7a97f5caaf03b5a740088b9a4"
   },
   "https://parks.qld.gov.au/parks/kgari-fraser/camping/bowarrady-creek": {
    "state": "qld",
@@ -15581,10 +15616,11 @@
     "new:barton-track-camping-area-1-gunbower-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:52:08+11:00",
+   "last_fetched": "2027-01-01T01:45:52+11:00",
    "blocked": false,
-   "sha256": "96bf3ff662c5df9fe0e51ce2a37e0426318ca73c46f289952c883464c130d5ba",
-   "last_changed": "2026-12-01T01:52:08+11:00"
+   "sha256": "1857c57701174d42891a17aecb49232fff604b22a8b443b947267d7876e45aa4",
+   "last_changed": "2027-01-01T01:45:52+11:00",
+   "prev_sha256": "96bf3ff662c5df9fe0e51ce2a37e0426318ca73c46f289952c883464c130d5ba"
   },
   "https://parks.qld.gov.au/parks/kgari-fraser/camping/central-station-tent": {
    "state": "qld",
@@ -15612,10 +15648,11 @@
     "new:barton-track-camping-area-2-gunbower-state-forest"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:52:09+11:00",
+   "last_fetched": "2027-01-01T01:45:54+11:00",
    "blocked": false,
-   "sha256": "16d13f105d80e2989548908356810d583453d52e001be3a50a6fa507cd6df509",
-   "last_changed": "2026-12-01T01:52:09+11:00"
+   "sha256": "da7b32ed285aa7177e837c30f6d7a7dc8deb7aa4a3e5193c9d009248580b84d0",
+   "last_changed": "2027-01-01T01:45:54+11:00",
+   "prev_sha256": "16d13f105d80e2989548908356810d583453d52e001be3a50a6fa507cd6df509"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/kookibitta-campground": {
    "state": "nsw",
@@ -15634,10 +15671,11 @@
     "new:batemans-track-camping-area-gunbower-national-park"
    ],
    "http_status": 200,
-   "last_fetched": "2026-12-01T01:52:12+11:00",
+   "last_fetched": "2027-01-01T01:45:57+11:00",
    "blocked": false,
-   "sha256": "b3fdea0ac21e948b66fc7089c696cb4e5297e314fb778d3d76250641f074f170",
-   "last_changed": "2026-12-01T01:52:12+11:00"
+   "sha256": "51e463bfb2dd00752ca0e7043980404d24ea8358e5551793296f70713bea251c",
+   "last_changed": "2027-01-01T01:45:57+11:00",
+   "prev_sha256": "b3fdea0ac21e948b66fc7089c696cb4e5297e314fb778d3d76250641f074f170"
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/korsmans-landing-campground-and-picnic-area": {
    "state": "nsw",
@@ -16154,7 +16192,7 @@
     "111009000001142"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:44:39+11:00",
+   "last_fetched": "2027-01-01T01:45:34+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/marrangaroo-campground": {
@@ -16239,9 +16277,9 @@
    "camp_ids": [
     "111009000001143"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:52:56+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:45:35+11:00",
+   "blocked": true,
    "sha256": "7089fb053b2c4f925a4c7d10843408dd68d6f0bbd791f5c9b76c20847ca53797",
    "last_changed": "2026-12-01T01:52:56+11:00"
   },
@@ -16306,9 +16344,9 @@
    "camp_ids": [
     "111009000001145"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:04+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:45:36+11:00",
+   "blocked": true,
    "sha256": "4d54e2968e0b3fc77fd1f10513143fe84af4931705b813fa2372b1e0f310568c",
    "last_changed": "2026-12-01T01:53:04+11:00"
   },
@@ -16329,7 +16367,7 @@
     "111009000001144"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:44:40+11:00",
+   "last_fetched": "2027-01-01T01:45:37+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/mooraback-campground": {
@@ -16360,9 +16398,9 @@
    "camp_ids": [
     "111009000001583"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:13+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:45:39+11:00",
+   "blocked": true,
    "sha256": "3f044094cc6ec26a3167a76df6b33aa85cbc9c44e5d40b140d9dbdc689528125",
    "last_changed": "2026-12-01T01:53:13+11:00"
   },
@@ -16383,7 +16421,7 @@
     "111009000001576"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:44:41+11:00",
+   "last_fetched": "2027-01-01T01:45:40+11:00",
    "blocked": true
   },
   "https://parks.qld.gov.au/parks/lamington/camping/illinbah": {
@@ -16392,7 +16430,7 @@
     "111009000001582"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:44:42+11:00",
+   "last_fetched": "2027-01-01T01:45:41+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/mountain-arm-campground": {
@@ -16433,9 +16471,9 @@
    "camp_ids": [
     "111009000001580"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:20+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:45:42+11:00",
+   "blocked": true,
    "sha256": "51934c8aafc609aa0739dbb803987d9047b99070ed847c8439f09a32790302ab",
    "last_changed": "2026-12-01T01:53:20+11:00"
   },
@@ -16455,9 +16493,9 @@
    "camp_ids": [
     "111009000001573"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-02T01:44:44+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:45:44+11:00",
+   "blocked": true,
    "sha256": "dae73c6e0fc65bc1e85d7bf5741bb257456364f825cd9518bd13a48c54498bba",
    "last_changed": "2026-12-02T01:44:44+11:00"
   },
@@ -16467,7 +16505,7 @@
     "111009000001572"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:44:45+11:00",
+   "last_fetched": "2027-01-01T01:45:45+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/mulloon-creek-campground": {
@@ -16509,9 +16547,9 @@
    "camp_ids": [
     "111009000001574"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:28+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:45:46+11:00",
+   "blocked": true,
    "sha256": "a0f8c9657327c908f67ea21c87c562df9004d807dec62c49d54911145905cc43",
    "last_changed": "2026-12-01T01:53:28+11:00"
   },
@@ -16532,7 +16570,7 @@
     "111009000001268"
    ],
    "http_status": 403,
-   "last_fetched": "2026-12-02T01:44:47+11:00",
+   "last_fetched": "2027-01-01T01:45:48+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/murphys-glen-campground": {
@@ -16573,9 +16611,9 @@
    "camp_ids": [
     "111009000001269"
    ],
-   "http_status": 200,
-   "last_fetched": "2026-12-01T01:53:39+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T01:45:49+11:00",
+   "blocked": true,
    "sha256": "ef94fc69ef216805af3a6422fa9be7aa66a1a6e1c7e502109d2e4718071c28ba",
    "last_changed": "2026-12-01T01:53:39+11:00"
   },
@@ -26574,6 +26612,161 @@
    "final_url": "https://www.visitbrewarrina.com.au/towns/goodooga",
    "sha256": "54b8e0026b07428e69cbfd50392932a8a7ee7af490da2f8a1b23c0860720bfee",
    "last_changed": "2027-01-01T01:45:23+11:00"
+  },
+  "https://visitwimmeramallee.com.au/business-listing/patchewollock-hotel/": {
+   "state": "vic",
+   "camp_ids": [
+    "n14360110855"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:45:28+11:00",
+   "blocked": false,
+   "sha256": "6301c12496abce5ae013ac187564ed4d9abfc926d2d410ea99b617c5eaacc0cd",
+   "last_changed": "2027-01-01T01:45:28+11:00"
+  },
+  "https://www.albany.wa.gov.au/facilities/recreation/camping.aspx": {
+   "state": "wa",
+   "camp_ids": [
+    "WA-OSM-WAY-1138539059",
+    "WA-OSM-WAY-1138539065",
+    "WA-OSM-WAY-1138539067",
+    "WA-OSM-WAY-1367209475",
+    "WA-OSM-WAY-1367209476",
+    "WA-OSM-WAY-1367209478"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:45:31+11:00",
+   "blocked": false,
+   "final_url": "https://www.albany.wa.gov.au/community-places/parks-outdoor-recreation/camping.aspx",
+   "sha256": "5b361b33b0ec7d4f78d2cd00adb469ff5ad163ddded827460059e3df53c8d224",
+   "last_changed": "2027-01-01T01:45:31+11:00"
+  },
+  "https://www.amrshire.wa.gov.au/recreation-leisure/tourists-and-visitors/holiday-parks-and-campgrounds": {
+   "state": "wa",
+   "camp_ids": [
+    "WA-OSM-NODE-316593473",
+    "WA-OSM-WAY-84657418",
+    "WA-OSM-WAY-84657421"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:45:34+11:00",
+   "blocked": false,
+   "sha256": "c593b7ee1ff1d9d45c4edcf7e992fe3482acd7648c39e3bfe24533547f4ca99a",
+   "last_changed": "2027-01-01T01:45:34+11:00"
+  },
+  "https://www.banana.qld.gov.au/files/assets/public/v/1/council-services/documents/planning-scheme/banana-shire-council-planning-scheme-2021/schedule_6_short_term_camping.pdf": {
+   "state": "qld",
+   "camp_ids": [
+    "n11966245891",
+    "n1811164120",
+    "n1811172647",
+    "n1811177436",
+    "n316606190",
+    "n9215131592",
+    "w119282262",
+    "w1217514889",
+    "w1297753909",
+    "w1394472259",
+    "w170863641",
+    "w171033880"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:45:34+11:00",
+   "blocked": false,
+   "sha256": "3ae1baf3214eef723989a22eb71ba090bdf6446458bdbd9a7674e511af4f6148",
+   "last_changed": "2027-01-01T01:45:34+11:00"
+  },
+  "https://www.beverley.wa.gov.au/community/your-community/what-s-in-beverley.aspx": {
+   "state": "wa",
+   "camp_ids": [
+    "WA-OSM-WAY-390008359"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:45:36+11:00",
+   "blocked": false,
+   "sha256": "dd82eb65753d4440251f23fda9bd96ddd2ffb08623fb1323d2ac356048388962",
+   "last_changed": "2027-01-01T01:45:36+11:00"
+  },
+  "https://www.brookton.wa.gov.au/visitors/visiting-brookton/places-to-stay.aspx": {
+   "state": "wa",
+   "camp_ids": [
+    "WA-OSM-WAY-246383533"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:45:40+11:00",
+   "blocked": false,
+   "sha256": "29ebe1e2d60dc04a10551d1e7cb973bc1ba587e26f2983be6a3148e742a07586",
+   "last_changed": "2027-01-01T01:45:40+11:00"
+  },
+  "https://www.cgg.wa.gov.au/documents/1317/city-of-greater-geraldton-self-contained-recreational-vehicle-(rv)-support-strategy": {
+   "state": "wa",
+   "camp_ids": [
+    "WA-OSM-NODE-4553964789"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:45:45+11:00",
+   "blocked": false,
+   "sha256": "417cdfdc66e00ce2434c639b0ecf419b39fd203981b44d8adae367d1777b5cbb",
+   "last_changed": "2027-01-01T01:45:45+11:00"
+  },
+  "https://www.chapmanvalley.wa.gov.au/community/facilities/camping-grounds.aspx": {
+   "state": "wa",
+   "camp_ids": [
+    "WA-OSM-NODE-1811174881",
+    "WA-OSM-WAY-238294490"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:45:45+11:00",
+   "blocked": false,
+   "sha256": "e4621be69c52030ab76e0cd604b78de1efd6eadd0ba9ce04fa43eb606efa07e4",
+   "last_changed": "2027-01-01T01:45:45+11:00"
+  },
+  "https://www.coolgardie.wa.gov.au/visit/plan-your-trip/camping-rvs.aspx": {
+   "state": "wa",
+   "camp_ids": [
+    "WA-OSM-NODE-10242355793",
+    "WA-OSM-NODE-5484083522"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:45:49+11:00",
+   "blocked": false,
+   "sha256": "322f373755eb2200cebf88ca4ccaba150d1448c6863aca477c78fd6ce9598fcc",
+   "last_changed": "2027-01-01T01:45:49+11:00"
+  },
+  "https://www.cue.wa.gov.au/visitors/accommodation/cue-tourist-park.aspx": {
+   "state": "wa",
+   "camp_ids": [
+    "WA-OSM-WAY-933846453"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:45:53+11:00",
+   "blocked": false,
+   "final_url": "https://www.cue.wa.gov.au/discover-cue/accommodation/cue-tourist-park.aspx",
+   "sha256": "c87b43dcff1253f341f9528bbe8597111456154ce76f7c1c88edd2af45d322f8",
+   "last_changed": "2027-01-01T01:45:53+11:00"
+  },
+  "https://www.denmark.wa.gov.au/our-community/facilities/parry-beach-campground.aspx": {
+   "state": "wa",
+   "camp_ids": [
+    "WA-OSM-NODE-316592873"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:45:55+11:00",
+   "blocked": false,
+   "sha256": "09aaab8cc27b2c1dcd9ea94c840efc2ce3db219b8b51e7598d0ed40c1765232f",
+   "last_changed": "2027-01-01T01:45:55+11:00"
+  },
+  "https://www.dowerin.wa.gov.au/tourism/stay-eat/accommodation.aspx": {
+   "state": "wa",
+   "camp_ids": [
+    "WA-OSM-WAY-1133614363",
+    "WA-OSM-WAY-1133951937"
+   ],
+   "http_status": 200,
+   "last_fetched": "2027-01-01T01:45:56+11:00",
+   "blocked": false,
+   "sha256": "626604eb4b5c3935c21ceadb309aff07943248016e749c53b8218e1cc6756812",
+   "last_changed": "2027-01-01T01:45:56+11:00"
   }
  }
 }

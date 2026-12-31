@@ -1232,7 +1232,9 @@
   "description": "City of Gold Coast tourist park at Tallebudgera Creek; book online. Fees, stays and facilities not read in this pass (check).",
   "source_url": "https://www.goldcoasttouristparks.com.au/parks/tallebudgera-creek",
   "needs_review": false,
-  "checked_date": "2026-11-03"
+  "checked_date": "2027-01-01",
+  "website": "https://www.goldcoasttouristparks.com.au/parks/tallebudgera-creek",
+  "source_note": "2027-01-01 monthly recheck: Source page moved from https://goldcoasttouristparks.com.au/park/tallebudgera-creek-tourist-park/ to https://www.goldcoasttouristparks.com.au/parks/tallebudgera-creek; link updated."
  },
  "n8886725645": {
   "category": "rest_area",
@@ -1387,13 +1389,14 @@
   "category": "free",
   "operator": "South Burnett Regional Council",
   "fee_type": "free",
-  "description": "Council caravan stop, Bell St, Kumbia. Toilets, showers, sheltered table, BBQ and playground; no dump point. No power.",
+  "description": "Council caravan stop, Bell St, Kumbia. Toilets, coin-operated showers, sheltered table, BBQ and playground; no dump point. No power.",
   "source_url": "https://www.southburnett.qld.gov.au/Places-and-spaces/Facilities/Camping-Areas",
   "toilets": "yes",
-  "showers": "yes",
+  "showers": "yes (coin operated)",
   "dump_point": "no",
   "needs_review": false,
-  "checked_date": "2026-11-04"
+  "checked_date": "2027-01-01",
+  "source_note": "2027-01-01 monthly recheck: Council now specifies that the showers are coin operated."
  },
  "n9245239871": {
   "name": "Maidenwell Sports Ground",
@@ -4387,5 +4390,32 @@
   "exclude": true,
   "exclude_reason": "OpenStreetMap duplicate of Hann River Crossing (hann-river-crossing, OSM n9936581253). Both nodes are named 'Hann River Crossing', tourism=camp_site, mapped 2 seconds apart on 7 Aug 2022, about 520 m apart in Rinyirru (Lakefield) National Park. Keep hann-river-crossing and 301 the duplicate slug so the closed camp is counted once.",
   "checked_date": "2026-12-17"
+ },
+ "w1596770044": {
+  "exclude": true,
+  "exclude_reason": "Commercial tourist park: River Gum Tourist Park, St George (rivergumtouristpark.com.au).",
+  "checked_date": "2027-01-01"
+ },
+ "n1811196369": {
+  "exclude": true,
+  "exclude_reason": "Commercial tourist park: River Gum Tourist Park, St George (rivergumtouristpark.com.au). OSM tag also changed; removal reviewed in the Jan 2027 recheck.",
+  "checked_date": "2027-01-01"
+ },
+ "n1811172616": {
+  "name": "Dulacca Hotel Camping",
+  "lat": -26.643559,
+  "lon": 149.764049,
+  "new": true,
+  "category": "pub_stay",
+  "operator": "Dulacca Hotel",
+  "website": "https://www.dulaccahotel.com/accommodation",
+  "source_url": "https://www.dulaccahotel.com/accommodation",
+  "description": "Camping and caravan stays at the Dulacca Hotel, with powered and unpowered sites and toilet and shower amenities.",
+  "toilets": "yes",
+  "showers": "yes",
+  "label": "check with operator",
+  "needs_review": true,
+  "checked_date": "2027-01-01",
+  "source_note": "2027-01-01: OSM no longer tags this as a camp, but the hotel still lists camping and caravan sites. Kept as a self-contained record (pubs are allowed)."
  }
 }

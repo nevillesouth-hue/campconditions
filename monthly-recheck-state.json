@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "note": "State for the monthly camp details recheck (VIC, NSW, QLD, SA, TAS, WA, NT). Fires on the 1st, 2nd and 3rd of each month at 1:30am AEDT. The 2nd and 3rd only finish leftovers, or end quietly once the month is complete. Work in chunks of about 100 URLs and push this branch after each chunk so a stopped run can resume. Seeded 29 Nov 2026 before the first widened run on 1 Dec 2026.",
- "updated": "2027-01-01T01:41:29+11:00",
+ "updated": "2027-01-01T01:41:53+11:00",
  "month": "2027-01",
  "status": "in_progress",
  "chunk_size": 100,
@@ -10,7 +10,7 @@
  "states": {
   "vic": {
    "urls_total": 1050,
-   "urls_done": 63,
+   "urls_done": 94,
    "status": "in_progress",
    "fetch_status": "in_progress",
    "urls_remaining": [
@@ -95,24 +95,6 @@
     "https://www.doonreserve.com.au/camping",
     "https://www.euroashow.org.au",
     "https://www.euroashow.org.au/news/continued-support-to-blazeaid",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/fergusons-campsite",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/firth-park",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/five-sleeper-campground",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/flat-spur-campground",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/frenchmans-creek-campground",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/froam",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/glendinning",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/goat-island",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/goonans-hut",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/grannys-flat",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/grays",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/hammonds-road-north-campground",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/harrops-flat",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/henrys-campsite",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/holding-paddock-campground",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/horse-shoe-lagoon",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/horseshoe-bend-campground",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/huggetts-crossing",
     "https://www.exploreoutdoors.vic.gov.au/activities/camping/ingrams-campground",
     "https://www.exploreoutdoors.vic.gov.au/activities/camping/italian-flat",
     "https://www.exploreoutdoors.vic.gov.au/activities/camping/jack-swasbrick-campground",
@@ -193,10 +175,6 @@
     "https://www.gwmwater.org.au/water-and-sewerage/our-reservoirs/rocklands-reservoir/",
     "https://www.hamiltonshowgrounds.com.au",
     "https://www.hamiltonshowgrounds.com.au/file/WK9QrhuPbuNvwNylJtvQ3YN5cZWIouLQdLl2KnyJ",
-    "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Caravan-Parks/Nhill-Holiday-Park",
-    "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Caravan-Parks/Rainbow-Holiday-Park",
-    "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Explore-our-Great-Outdoors/Camping",
-    "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Explore-our-Great-Outdoors/Lakes-and-Rivers",
     "https://www.indigoshire.vic.gov.au/Business/Tourism-Industry/Projects/Caravan-Park-Masterplans",
     "https://www.indigoshire.vic.gov.au/Community/Sport-and-recreation/Parks-and-gardens",
     "https://www.kaneirahotelculgoa.com/general-1",
@@ -221,15 +199,6 @@
     "https://www.moyne.vic.gov.au/Our-services/Tourism-and-visitor-services/Caravan-Parks",
     "https://www.murrindindi.vic.gov.au/Explore/Parks-Reserves-and-Forests/Parks-and-Reserves",
     "https://www.orbostcaravanpark.com.au/",
-    "https://www.parks.vic.gov.au/places-to-see/parks/alpine-national-park/where-to-stay/dispersed-camping-in-alpine-national-park",
-    "https://www.parks.vic.gov.au/places-to-see/parks/barmah-national-park",
-    "https://www.parks.vic.gov.au/places-to-see/parks/buchan-caves-reserve/where-to-stay/buchan-caves-camping",
-    "https://www.parks.vic.gov.au/places-to-see/parks/bunyip-state-park/where-to-stay/camping-in-bunyip-state-park",
-    "https://www.parks.vic.gov.au/places-to-see/parks/cape-conran-coastal-park/where-to-stay/banksia-bluff-campground",
-    "https://www.parks.vic.gov.au/places-to-see/parks/cape-conran-coastal-park/where-to-stay/camping-in-cape-conran-coastal-park",
-    "https://www.parks.vic.gov.au/places-to-see/parks/cobboboonee-national-park",
-    "https://www.parks.vic.gov.au/places-to-see/parks/creswick-regional-park",
-    "https://www.parks.vic.gov.au/places-to-see/parks/croajingolong-national-park/where-to-stay/mueller-inlet-campground",
     "https://www.parks.vic.gov.au/places-to-see/parks/french-island-national-park/where-to-stay/fairhaven-campground",
     "https://www.parks.vic.gov.au/places-to-see/parks/gippsland-lakes-coastal-park/where-to-stay/camping-in-gippsland-lakes-coastal-park",
     "https://www.parks.vic.gov.au/places-to-see/parks/grampians-national-park/where-to-stay/boreang-campground",
@@ -1003,12 +972,12 @@
     "https://www.yoursaywarrnambool.com.au/engagement/warrnambool-holiday-parks-strategic-plan"
    ],
    "counts": {
-    "changed": 24,
-    "new": 2,
-    "blocked": 33,
+    "changed": 35,
+    "new": 3,
+    "blocked": 51,
     "broken": 0,
     "moved": 0,
-    "unchanged": 4,
+    "unchanged": 5,
     "redirected": 0
    },
    "changed": [
@@ -1027,6 +996,9 @@
     "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Caravan-Parks",
     "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Caravan-Parks/Dimboola-Riverside-Holiday-Park",
     "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Caravan-Parks/Jeparit-Riverview-Holiday-Park",
+    "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Caravan-Parks/Nhill-Holiday-Park",
+    "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Caravan-Parks/Rainbow-Holiday-Park",
+    "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Explore-our-Great-Outdoors/Camping",
     "https://www.parks.vic.gov.au/",
     "https://www.parks.vic.gov.au/places-to-see/parks/alpine-national-park/where-to-stay/6-Mile-Flat-Camping-Area",
     "https://www.parks.vic.gov.au/places-to-see/parks/alpine-national-park/where-to-stay/7-Mile-Flat-Camping-Area",
@@ -1035,11 +1007,20 @@
     "https://www.parks.vic.gov.au/places-to-see/parks/alpine-national-park/where-to-stay/Pikes-Flat-Camping-Area",
     "https://www.parks.vic.gov.au/places-to-see/parks/alpine-national-park/where-to-stay/Pineapple-Flat-Camping-Area",
     "https://www.parks.vic.gov.au/places-to-see/parks/alpine-national-park/where-to-stay/Upper-Howqua-Camping-Area",
-    "https://www.parks.vic.gov.au/places-to-see/parks/alpine-national-park/where-to-stay/camping-with-your-horse-in-the-bogong-high-plains"
+    "https://www.parks.vic.gov.au/places-to-see/parks/alpine-national-park/where-to-stay/camping-with-your-horse-in-the-bogong-high-plains",
+    "https://www.parks.vic.gov.au/places-to-see/parks/alpine-national-park/where-to-stay/dispersed-camping-in-alpine-national-park",
+    "https://www.parks.vic.gov.au/places-to-see/parks/barmah-national-park",
+    "https://www.parks.vic.gov.au/places-to-see/parks/buchan-caves-reserve/where-to-stay/buchan-caves-camping",
+    "https://www.parks.vic.gov.au/places-to-see/parks/bunyip-state-park/where-to-stay/camping-in-bunyip-state-park",
+    "https://www.parks.vic.gov.au/places-to-see/parks/cape-conran-coastal-park/where-to-stay/banksia-bluff-campground",
+    "https://www.parks.vic.gov.au/places-to-see/parks/cape-conran-coastal-park/where-to-stay/camping-in-cape-conran-coastal-park",
+    "https://www.parks.vic.gov.au/places-to-see/parks/cobboboonee-national-park",
+    "https://www.parks.vic.gov.au/places-to-see/parks/croajingolong-national-park/where-to-stay/mueller-inlet-campground"
    ],
    "new": [
     "https://www.eastgippsland.vic.gov.au/facilities/cann-river-rainforest-caravan-park",
-    "https://www.eastgippsland.vic.gov.au/facilities/genoa-caravan-park"
+    "https://www.eastgippsland.vic.gov.au/facilities/genoa-caravan-park",
+    "https://www.hindmarsh.vic.gov.au/Visit-Hindmarsh/Explore-our-Great-Outdoors/Lakes-and-Rivers"
    ],
    "blocked": [
     "https://www.exploreoutdoors.vic.gov.au/activities/camping/ah-youngs-campground",
@@ -1074,7 +1055,25 @@
     "https://www.exploreoutdoors.vic.gov.au/activities/camping/dermodys-campground",
     "https://www.exploreoutdoors.vic.gov.au/activities/camping/ditchfield-camp",
     "https://www.exploreoutdoors.vic.gov.au/activities/camping/doctors-creek-reserve-campground",
-    "https://www.exploreoutdoors.vic.gov.au/activities/camping/federal-mill"
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/federal-mill",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/fergusons-campsite",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/firth-park",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/five-sleeper-campground",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/flat-spur-campground",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/frenchmans-creek-campground",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/froam",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/glendinning",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/goat-island",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/goonans-hut",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/grannys-flat",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/grays",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/hammonds-road-north-campground",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/harrops-flat",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/henrys-campsite",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/holding-paddock-campground",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/horse-shoe-lagoon",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/horseshoe-bend-campground",
+    "https://www.exploreoutdoors.vic.gov.au/activities/camping/huggetts-crossing"
    ],
    "broken": [],
    "moved": [],
@@ -1082,7 +1081,7 @@
   },
   "nsw": {
    "urls_total": 543,
-   "urls_done": 56,
+   "urls_done": 74,
    "status": "in_progress",
    "fetch_status": "in_progress",
    "urls_remaining": [
@@ -1222,11 +1221,6 @@
     "https://www.mullumbimbyshowground.org.au/camping",
     "https://www.murrumbidgee.nsw.gov.au/Services-facilities/Parks-playgrounds-recreation-areas/Jerilderie/Brew-Park-Jerilderie",
     "https://www.muswellbrook.nsw.gov.au/venue/muswellbrook-showground/",
-    "https://www.myclarencevalley.com/operators/copmanhurst-recreation-reserve/",
-    "https://www.myclarencevalley.com/operators/diggers-camp-camping/",
-    "https://www.myclarencevalley.com/operators/glenreagh-camping-reserve/",
-    "https://www.myclarencevalley.com/operators/maclean-showground/",
-    "https://www.myclarencevalley.com/operators/ulmarra-showground-camping/",
     "https://www.myclarencevalley.com/wp-content/uploads/2026/01/MCV-Happy-Camping-downloadable.pdf",
     "https://www.nambucca.nsw.gov.au/Community/Nambucca-Facilities-Local-Maps/Camping-Gumma-Reserve",
     "https://www.nambucca.nsw.gov.au/Community/Nambucca-Facilities-Local-Maps/Overnight-stays-in-Macksville",
@@ -1236,15 +1230,6 @@
     "https://www.narrandera.com.au/caravan-camping/grong-grong-park",
     "https://www.narrandera.com.au/nature-play-wildlife/rocky-waterholes",
     "https://www.narrandera.com.au/see-and-do/free-camping-in-narrandera-best-spots-for-caravans-and-campers",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/ben-halls-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/bents-basin-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/berlang-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/big-river-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/bittangabee-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/black-swamp-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/blatherarm-campground-and-picnic-area",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/blue-gum-flat-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/blue-gums-campground",
     "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/blue-waterholes-campground",
     "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/bonnie-vale-campground",
     "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/boomeri-campground",
@@ -1530,10 +1515,6 @@
     "https://www.uralla.nsw.gov.au/Community/Recreation/Queen-Street-Uralla-Caravan-Park",
     "https://www.uralla.nsw.gov.au/Your-Community/Things-to-do-and-places-to-go/Parks-and-Reserves/Wooldridge-Recreation-and-Fossicking-Reserve",
     "https://www.uralla.nsw.gov.au/Your-Community/Things-to-do-places-to-go/Queen-Street-Uralla-Caravan-Park",
-    "https://www.visitbourke.com.au/products/kidmans-camp",
-    "https://www.visitbourke.com.au/products/mays-bend",
-    "https://www.visitbourke.com.au/products/mitchell-caravan-park",
-    "https://www.visitbourke.com.au/products/nelia-gaari-station",
     "https://www.visitbourke.com.au/products/trilby-station",
     "https://www.visitbourke.com.au/products/wanaaring-store-caravan-park",
     "https://www.visitbrewarrina.com.au/see-and-do/four-mile-reserve",
@@ -1575,12 +1556,12 @@
     "https://www.yassvalley.nsw.gov.au/our-community/experience-yass-valley/yass-caravan-park/"
    ],
    "counts": {
-    "changed": 15,
+    "changed": 16,
     "new": 1,
     "blocked": 30,
     "broken": 0,
     "moved": 2,
-    "unchanged": 10,
+    "unchanged": 27,
     "redirected": 3
    },
    "changed": [
@@ -1598,7 +1579,8 @@
     "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/acacia-flat-campground",
     "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/balor-hut-campground",
     "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/belah-campground",
-    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/bellbird-campground"
+    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/bellbird-campground",
+    "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/bents-basin-campground"
    ],
    "new": [
     "https://www.forestrycorporation.com.au/visit/forests/koondrook-state-forest"
@@ -1648,7 +1630,7 @@
   },
   "qld": {
    "urls_total": 453,
-   "urls_done": 41,
+   "urls_done": 59,
    "status": "in_progress",
    "fetch_status": "in_progress",
    "urls_remaining": [
@@ -1681,24 +1663,6 @@
     "https://parks.des.qld.gov.au/parks/culgoa-floodplain/camping/nebine-creek",
     "https://parks.des.qld.gov.au/parks/deepwater/camping/middle-rock",
     "https://parks.des.qld.gov.au/parks/deepwater/camping/wreck-rock",
-    "https://parks.qld.gov.au/parks/byfield/camping/nine-mile-melaleuca",
-    "https://parks.qld.gov.au/parks/byfield/camping/nine-mile-myrtella",
-    "https://parks.qld.gov.au/parks/byfield/camping/red-rock-tent",
-    "https://parks.qld.gov.au/parks/byfield/camping/water-park-point-headland-scouts",
-    "https://parks.qld.gov.au/parks/cape-hillsborough/camping/smalleys-beach",
-    "https://parks.qld.gov.au/parks/cape-palmerston/camping/cape-palmerston",
-    "https://parks.qld.gov.au/parks/cape-palmerston/camping/windmill-bay",
-    "https://parks.qld.gov.au/parks/capricornia-cays/camping/lady-musgrave-island",
-    "https://parks.qld.gov.au/parks/carnarvon-gorge/camping/carnarvon-gorge",
-    "https://parks.qld.gov.au/parks/carnarvon-great-walk/camping/big-bend-walkers",
-    "https://parks.qld.gov.au/parks/carnarvon-great-walk/camping/consuelo",
-    "https://parks.qld.gov.au/parks/carnarvon-great-walk/camping/west-branch-walkers",
-    "https://parks.qld.gov.au/parks/carnarvon-ka-ka-mundi/camping/bunbuncundoo-springs-ka-ka-mundi",
-    "https://parks.qld.gov.au/parks/carnarvon-mount-moffatt/camping/dargonelly-rock-hole-mount-moffatt",
-    "https://parks.qld.gov.au/parks/carnarvon-mount-moffatt/camping/top-moffatt-mount-moffatt",
-    "https://parks.qld.gov.au/parks/cathu/camping/jaxut",
-    "https://parks.qld.gov.au/parks/charon-point-cp/camping/boat-ramp",
-    "https://parks.qld.gov.au/parks/conondale/camping/booloumba-creek-1",
     "https://parks.qld.gov.au/parks/conondale/camping/booloumba-creek-4",
     "https://parks.qld.gov.au/parks/conway/camping/bloodwood",
     "https://parks.qld.gov.au/parks/conway/camping/repulse-creek",
@@ -2068,7 +2032,7 @@
    "counts": {
     "changed": 7,
     "new": 0,
-    "blocked": 33,
+    "blocked": 51,
     "broken": 1,
     "moved": 1,
     "unchanged": 0,
@@ -2117,7 +2081,25 @@
     "https://parks.qld.gov.au/parks/bunya-mountains/camping/westcott",
     "https://parks.qld.gov.au/parks/burrum-coast/camping/burrum-point",
     "https://parks.qld.gov.au/parks/burrum-coast/camping/kinkuna-section",
-    "https://parks.qld.gov.au/parks/byfield/camping/five-rocks"
+    "https://parks.qld.gov.au/parks/byfield/camping/five-rocks",
+    "https://parks.qld.gov.au/parks/byfield/camping/nine-mile-melaleuca",
+    "https://parks.qld.gov.au/parks/byfield/camping/nine-mile-myrtella",
+    "https://parks.qld.gov.au/parks/byfield/camping/red-rock-tent",
+    "https://parks.qld.gov.au/parks/byfield/camping/water-park-point-headland-scouts",
+    "https://parks.qld.gov.au/parks/cape-hillsborough/camping/smalleys-beach",
+    "https://parks.qld.gov.au/parks/cape-palmerston/camping/cape-palmerston",
+    "https://parks.qld.gov.au/parks/cape-palmerston/camping/windmill-bay",
+    "https://parks.qld.gov.au/parks/capricornia-cays/camping/lady-musgrave-island",
+    "https://parks.qld.gov.au/parks/carnarvon-gorge/camping/carnarvon-gorge",
+    "https://parks.qld.gov.au/parks/carnarvon-great-walk/camping/big-bend-walkers",
+    "https://parks.qld.gov.au/parks/carnarvon-great-walk/camping/consuelo",
+    "https://parks.qld.gov.au/parks/carnarvon-great-walk/camping/west-branch-walkers",
+    "https://parks.qld.gov.au/parks/carnarvon-ka-ka-mundi/camping/bunbuncundoo-springs-ka-ka-mundi",
+    "https://parks.qld.gov.au/parks/carnarvon-mount-moffatt/camping/dargonelly-rock-hole-mount-moffatt",
+    "https://parks.qld.gov.au/parks/carnarvon-mount-moffatt/camping/top-moffatt-mount-moffatt",
+    "https://parks.qld.gov.au/parks/cathu/camping/jaxut",
+    "https://parks.qld.gov.au/parks/charon-point-cp/camping/boat-ramp",
+    "https://parks.qld.gov.au/parks/conondale/camping/booloumba-creek-1"
    ],
    "broken": [
     "https://www.isaac.qld.gov.au/greenhill-ilbilbie/greenhill-ilbilbie-1"
@@ -2131,7 +2113,7 @@
   },
   "sa": {
    "urls_total": 162,
-   "urls_done": 18,
+   "urls_done": 35,
    "status": "in_progress",
    "fetch_status": "in_progress",
    "urls_remaining": [
@@ -2141,12 +2123,6 @@
     "https://blackpointcp.com.au/",
     "https://book.bookeasy.com/agent/eyre-peninsula/10733449/accom/farm-beach-campground/142882",
     "https://book.bookeasy.com/agent/eyre-peninsula/10733449/accom/point-drummond-campground/142878",
-    "https://book.kangarooisland.sa.gov.au/american-river-campground",
-    "https://book.kangarooisland.sa.gov.au/brown-beach-campground",
-    "https://book.kangarooisland.sa.gov.au/duck-lagoon-campground",
-    "https://book.kangarooisland.sa.gov.au/stokes-bay-campground",
-    "https://book.kangarooisland.sa.gov.au/vivonne-bay-campground",
-    "https://book.kangarooisland.sa.gov.au/western-river-campground",
     "https://book.roommanager.com.au/eight-mile-creek-campground/accommodation/147432",
     "https://coobowiecaravanpark.com",
     "https://cowardsprings.com.au/",
@@ -2201,17 +2177,6 @@
     "https://www.naturefoundation.org.au/get-involved/visit-stay/visit-hiltaba/faqs-visit-hiltaba-nature-reserve",
     "https://www.nuttbush.com.au/",
     "https://www.parhamcampingground.com/",
-    "https://www.parks.sa.gov.au/parks/coorong-national-park/booking/71648",
-    "https://www.parks.sa.gov.au/parks/coorong-national-park/booking/71649",
-    "https://www.parks.sa.gov.au/parks/coorong-national-park/booking/71650",
-    "https://www.parks.sa.gov.au/parks/coorong-national-park/booking/71720",
-    "https://www.parks.sa.gov.au/parks/deep-creek-national-park/booking/65694",
-    "https://www.parks.sa.gov.au/parks/deep-creek-national-park/booking/73170",
-    "https://www.parks.sa.gov.au/parks/deep-creek-national-park/booking/73176",
-    "https://www.parks.sa.gov.au/parks/dhilba-guuranda-innes-national-park/booking/67985",
-    "https://www.parks.sa.gov.au/parks/dhilba-guuranda-innes-national-park/booking/69783",
-    "https://www.parks.sa.gov.au/parks/dhilba-guuranda-innes-national-park/booking/69784",
-    "https://www.parks.sa.gov.au/parks/dhilba-guuranda-innes-national-park/booking/69839",
     "https://www.parks.sa.gov.au/parks/flinders-chase-national-park/booking/63689",
     "https://www.parks.sa.gov.au/parks/flinders-chase-national-park/booking/84237",
     "https://www.parks.sa.gov.au/parks/fowlers-bay-conservation-park/booking/85976",
@@ -2286,7 +2251,7 @@
     "blocked": 0,
     "broken": 2,
     "moved": 0,
-    "unchanged": 15,
+    "unchanged": 32,
     "redirected": 0
    },
    "changed": [
@@ -2303,20 +2268,13 @@
   },
   "tas": {
    "urls_total": 33,
-   "urls_done": 10,
+   "urls_done": 20,
    "status": "in_progress",
    "fetch_status": "in_progress",
    "urls_remaining": [
     "https://centralhighlands.tas.gov.au/caravan-camping-sites",
     "https://data.thelist.tas.gov.au/datagn/srv/eng/metadata.show?uuid=a17beb43-99c8-43b3-b389-822882c92522",
     "https://northernmidlands.tas.gov.au/community/facilities/rv-friendly-towns",
-    "https://parks.tas.gov.au/explore-our-parks/douglas-apsley-national-park",
-    "https://parks.tas.gov.au/explore-our-parks/franklin-gordon-wild-rivers-national-park",
-    "https://parks.tas.gov.au/explore-our-parks/freycinet-national-park",
-    "https://parks.tas.gov.au/explore-our-parks/liffey-falls-state-reserve",
-    "https://parks.tas.gov.au/explore-our-parks/lime-bay-state-reserve",
-    "https://parks.tas.gov.au/explore-our-parks/maria-island-national-park",
-    "https://parks.tas.gov.au/explore-our-parks/mount-william-national-park",
     "https://parks.tas.gov.au/explore-our-parks/narawntapu-national-park",
     "https://parks.tas.gov.au/explore-our-parks/south-bruny-national-park",
     "https://parks.tas.gov.au/explore-our-parks/southwest-national-park",
@@ -2324,20 +2282,17 @@
     "https://parks.tas.gov.au/explore-our-parks/tasman-national-park",
     "https://parks.tas.gov.au/explore-our-parks/walls-of-jerusalem-national-park",
     "https://parks.tas.gov.au/explore-our-parks/waterhouse-conservation-area",
-    "https://services.thelist.tas.gov.au/arcgis/rest/services/Public/OpenDataWFS/MapServer/34",
-    "https://services.thelist.tas.gov.au/arcgis/rest/services/Public/TopographyAndRelief/MapServer/46",
-    "https://services.thelist.tas.gov.au/arcgis/rest/services/Public/TopographyAndRelief/MapServer/79",
     "https://www.dorset.tas.gov.au/caravan-parks",
     "https://www.hydro.com.au/things-to-do/visitor-information-and-safety",
     "https://www.launceston.tas.gov.au/Parks-Gardens-Active-Recreation/Parks-and-Gardens/Myrtle-Park-Recreation-Ground"
    ],
    "counts": {
-    "changed": 10,
+    "changed": 17,
     "new": 0,
     "blocked": 0,
     "broken": 0,
     "moved": 7,
-    "unchanged": 0,
+    "unchanged": 3,
     "redirected": 7
    },
    "changed": [
@@ -2350,7 +2305,14 @@
     "https://parks.tas.gov.au/Pages/Waterhouse-Conservation-Area---campgrounds.aspx",
     "https://parks.tas.gov.au/explore-our-parks/arthur-pieman-conservation-area",
     "https://parks.tas.gov.au/explore-our-parks/ben-lomond-national-park",
-    "https://parks.tas.gov.au/explore-our-parks/dial-range-reserves"
+    "https://parks.tas.gov.au/explore-our-parks/dial-range-reserves",
+    "https://parks.tas.gov.au/explore-our-parks/douglas-apsley-national-park",
+    "https://parks.tas.gov.au/explore-our-parks/franklin-gordon-wild-rivers-national-park",
+    "https://parks.tas.gov.au/explore-our-parks/freycinet-national-park",
+    "https://parks.tas.gov.au/explore-our-parks/liffey-falls-state-reserve",
+    "https://parks.tas.gov.au/explore-our-parks/lime-bay-state-reserve",
+    "https://parks.tas.gov.au/explore-our-parks/maria-island-national-park",
+    "https://parks.tas.gov.au/explore-our-parks/mount-william-national-park"
    ],
    "new": [],
    "blocked": [],
@@ -2465,13 +2427,10 @@
   },
   "nt": {
    "urls_total": 25,
-   "urls_done": 12,
+   "urls_done": 15,
    "status": "in_progress",
    "fetch_status": "in_progress",
    "urls_remaining": [
-    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/mary-river-national-park",
-    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/ndhala-gorge-nature-park",
-    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/nitmiluk-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/oolloo-crossing-conservation-area",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/owen-springs-reserve",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/rainbow-valley-conservation-reserve",
@@ -2485,12 +2444,12 @@
    ],
    "counts": {
     "changed": 0,
-    "new": 11,
+    "new": 14,
     "blocked": 1,
     "broken": 0,
-    "moved": 11,
+    "moved": 14,
     "unchanged": 0,
-    "redirected": 11
+    "redirected": 14
    },
    "changed": [],
    "new": [
@@ -2504,7 +2463,10 @@
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/judbarra-gregory-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/karlu-karlu-devils-marbles-conservation-reserve",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/keep-river-national-park",
-    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/litchfield-national-park"
+    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/litchfield-national-park",
+    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/mary-river-national-park",
+    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/ndhala-gorge-nature-park",
+    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/nitmiluk-national-park"
    ],
    "blocked": [
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/limmen-national-park"
@@ -2521,7 +2483,10 @@
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/judbarra-gregory-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/karlu-karlu-devils-marbles-conservation-reserve",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/keep-river-national-park",
-    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/litchfield-national-park"
+    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/litchfield-national-park",
+    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/mary-river-national-park",
+    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/ndhala-gorge-nature-park",
+    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/nitmiluk-national-park"
    ],
    "redirected": [
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/chambers-pillar-historical-reserve",
@@ -2534,7 +2499,10 @@
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/judbarra-gregory-national-park",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/karlu-karlu-devils-marbles-conservation-reserve",
     "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/keep-river-national-park",
-    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/litchfield-national-park"
+    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/litchfield-national-park",
+    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/mary-river-national-park",
+    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/ndhala-gorge-nature-park",
+    "https://nt.gov.au/leisure/parks-reserves/find-a-park/find-a-park-to-visit/nitmiluk-national-park"
    ]
   }
  },
@@ -2834,8 +2802,8 @@
    "pr": "https://github.com/nevillesouth-hue/campconditions/pull/122 merged as 7e66d5a5af0529fe943fb1159624de67b28e3cd2; local tests 5,416 pages, 0 broken, 22 warnings; Actions run 46724282252 (Build and deploy #544) success"
   }
  },
- "done": 200,
- "remaining": 2136,
+ "done": 300,
+ "remaining": 2036,
  "leftovers": [],
  "retired_urls_2027_01": [
   "https://www.visithay.com.au/stay/venue/maude-hotel-and-caravan-park/",

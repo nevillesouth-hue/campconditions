@@ -564,7 +564,7 @@ def _weekday_span(sentence, now):
 
 
 def _from_until(sentence, now):
-    match = re.search(r"\bfrom\b(.+?)\buntil\b(.+?)(?:\.|$)", sentence or "", re.I | re.S)
+    match = re.search(r"\bfrom\b(.+?)\b(?:until|through(?:\s+to)?)\b(.+?)(?:\.|$)", sentence or "", re.I | re.S)
     if not match:
         return None
     start = _side(match.group(1), now, is_end=False)
@@ -658,7 +658,7 @@ def _named_camps(sentence, park, camps):
             continue
         if not _park_overlap(park, camp.get("park") or ""):
             continue
-        if _name_in(sentence, camp.get("name") or ""):
+        if _name_in(sentence, camp.get("name") or "", camp.get("park") or park):
             found.append(camp["booking_id"])
     unique = []
     for booking_id in found:
@@ -673,14 +673,29 @@ def _park_overlap(heading, park):
     return bool(left and right and (left & right))
 
 
-def _name_in(text, name):
-    """Match 'The Pines' inside 'The Pines and the Gums campground'."""
+def _name_in(text, name, park=""):
+    """Match 'The Pines' inside 'The Pines and the Gums campground'.
+
+    Official titles often add the park name, as in 'Scrubby Peak Campground
+    Gawler Ranges National Park'. A notice that only says 'Scrubby Peak' still
+    names that camp.
+    """
     cleaned = re.sub(r"\s*\([^)]*\)", "", name or "")
     cleaned = re.sub(r"\b(campgrounds?|camping areas?|campsites?)\b", " ", cleaned, flags=re.I)
     core = _norm(cleaned)
-    if len(core) < 6 or core in _GENERIC_PARK:
-        return False
-    return re.search(r"\b" + re.escape(core) + r"\b", _norm(text)) is not None
+    candidates = [core]
+    park_core = _norm(park)
+    if park_core and core.endswith(" " + park_core):
+        short = core[: -(len(park_core) + 1)].strip()
+        if short:
+            candidates.append(short)
+    haystack = _norm(text)
+    for candidate in candidates:
+        if len(candidate) < 6 or candidate in _GENERIC_PARK:
+            continue
+        if re.search(r"\b" + re.escape(candidate) + r"\b", haystack):
+            return True
+    return False
 
 
 def _trap(booking_id, park):

@@ -815,12 +815,20 @@
    "source_index": 21,
    "source_url": "https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/gawler-ranges-national-park-21",
    "title": "Part closure of Gawler Ranges National Park",
+   "reason": "Closed campgrounds from the 21 December 2026 through to the 28 February 2027: Chillunie, Kolay Hut, Mattera, Scrubby Peak.",
    "parks": [
     "Gawler Ranges National Park"
    ],
-   "scope_level": "tracks_and_one_camp",
+   "scope_level": "named_campgrounds",
    "primary_type": "partial_closure",
-   "windows": [],
+   "windows": [
+    {
+     "start_local": "2026-12-21T00:00:00+10:30",
+     "end_local": "2027-03-01T00:00:00+10:30",
+     "precision": "date_only",
+     "note": "Official page published 29 December 2026: closed campgrounds from the 21 December 2026 through to the 28 February 2027. End is the start of 1 March so 28 February stays inside the window."
+    }
+   ],
    "recurrence": null,
    "affected_camp_facilities": [
     {
@@ -829,30 +837,31 @@
      "effect": "closed"
     },
     {
-     "booking_id": "73108",
-     "title": "Yandinga Campground Gawler Ranges National Park",
-     "effect": "conditional_if_DIT_Yardea_Road_closed"
-    },
-    {
-     "booking_id": "73105",
-     "title": "Scrubby Peak Campground Gawler Ranges National Park",
-     "effect": "conditional_if_DIT_Yardea_Road_closed"
+     "booking_id": "73112",
+     "title": "Kolay Campground Gawler Ranges National Park",
+     "effect": "closed"
     },
     {
      "booking_id": "73109",
      "title": "Mattera Campground Gawler Ranges National Park",
-     "effect": "not_closed_track_only"
+     "effect": "closed"
+    },
+    {
+     "booking_id": "73105",
+     "title": "Scrubby Peak Campground Gawler Ranges National Park",
+     "effect": "closed"
     }
    ],
    "unmapped_camp_scope": null,
    "unknowns": [
-    "DIT road state not checked; conditional camps must be unknown",
-    "Mattera Track closure does not state Mattera campground closed"
+    "Yandinga Campground is listed as open, except on days of Catastrophic Fire Weather. That is not a campground closure.",
+    "Waganny Campground is listed as open, except on days of Catastrophic Fire Weather.",
+    "Chillunie and Kolay Hut are named closed, but both booking ids are held without coordinates and have no published page."
    ],
    "related_notices": [
     8
    ],
-   "implementation_cannot": "Resolve DIT condition."
+   "implementation_cannot": "Close Yandinga or Waganny from this notice. Do not publish Chillunie or Kolay Hut while they have no coordinates."
   },
   {
    "source_index": 22,

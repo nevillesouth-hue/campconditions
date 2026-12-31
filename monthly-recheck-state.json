@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "note": "State for the monthly camp details recheck (VIC, NSW, QLD, SA, TAS, WA, NT). Fires on the 1st, 2nd and 3rd of each month at 1:30am AEDT. The 2nd and 3rd only finish leftovers, or end quietly once the month is complete. Work in chunks of about 100 URLs and push this branch after each chunk so a stopped run can resume. Seeded 29 Nov 2026 before the first widened run on 1 Dec 2026.",
- "updated": "2027-01-01T02:17:11+11:00",
+ "updated": "2027-01-01T02:17:53+11:00",
  "month": "2027-01",
  "status": "in_progress",
  "chunk_size": 100,
@@ -18,9 +18,9 @@
     "changed": 777,
     "new": 13,
     "blocked": 125,
-    "broken": 9,
+    "broken": 8,
     "moved": 9,
-    "unchanged": 126,
+    "unchanged": 127,
     "redirected": 9
    },
    "changed": [
@@ -946,7 +946,6 @@
    ],
    "broken": [
     "https://greatershepparton.com.au/assets/files/documents/tourism/venues/tatura_park/Tatura_Park_-_Hire_Charges_2025-2026.pdf",
-    "https://lakecharlegrark.com.au",
     "https://mansfieldshow.com.au/",
     "https://parkweb.vic.gov.au/explore/parks/french-island-national-park/things-to-do/fairhaven",
     "https://parkweb.vic.gov.au/explore/parks/mount-granya-state-park/things-to-do/cottontree-creek",
@@ -1304,9 +1303,9 @@
    "fetch_status": "fetched",
    "urls_remaining": [],
    "counts": {
-    "changed": 60,
+    "changed": 61,
     "new": 11,
-    "blocked": 321,
+    "blocked": 320,
     "broken": 28,
     "moved": 12,
     "unchanged": 32,
@@ -1316,6 +1315,7 @@
     "https://experiencesomerset.com.au/stay/caravan-and-camping/",
     "https://maryboroughpark.ourfrasercoast.com.au/",
     "https://myhealth.net.au/brisbane-showgrounds/",
+    "https://parks.qld.gov.au/parks/broad-sound-islands/camping/aquila-island",
     "https://parks.qld.gov.au/parks/lizard-island/camping/watsons-bay",
     "https://parks.qld.gov.au/parks/whitsunday-islands/camping/cairn-beach-whitsunday-island",
     "https://www.balonne.qld.gov.au/Facilities-and-Recreation/Facilities/Showgrounds",
@@ -1416,7 +1416,6 @@
     "https://parks.qld.gov.au/parks/bribie-island/camping/ocean-beach",
     "https://parks.qld.gov.au/parks/bribie-island/camping/poverty-creek",
     "https://parks.qld.gov.au/parks/bribie-island/camping/poverty-creek-trailer-group",
-    "https://parks.qld.gov.au/parks/broad-sound-islands/camping/aquila-island",
     "https://parks.qld.gov.au/parks/broad-sound-islands/camping/flock-pigeon",
     "https://parks.qld.gov.au/parks/broad-sound-islands/camping/hexham-island",
     "https://parks.qld.gov.au/parks/broad-sound-islands/camping/high-peak-island",
@@ -1784,9 +1783,9 @@
     "changed": 14,
     "new": 1,
     "blocked": 0,
-    "broken": 7,
+    "broken": 6,
     "moved": 1,
-    "unchanged": 139,
+    "unchanged": 140,
     "redirected": 2
    },
    "changed": [
@@ -1814,7 +1813,6 @@
     "https://gulfhavencaravanpark.com.au",
     "https://southaustralia.com/products/murray-river-lakes-and-coorong/accommodation/narrung-ferry-camp-ground",
     "https://stansburycaravanpark.com",
-    "https://www.karoonda.com/stay/caravan-tourist-parks",
     "https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/mount-remarkable-national-park-15",
     "https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/ngarkat-conservation-park-15"
    ],

@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "note": "State for the monthly camp details recheck (VIC, NSW, QLD, SA, TAS, WA, NT). Fires on the 1st, 2nd and 3rd of each month at 1:30am AEDT. The 2nd and 3rd only finish leftovers, or end quietly once the month is complete. Work in chunks of about 100 URLs and push this branch after each chunk so a stopped run can resume. Seeded 29 Nov 2026 before the first widened run on 1 Dec 2026.",
- "updated": "2027-01-01T02:23:10+11:00",
+ "updated": "2027-01-01T02:24:10+11:00",
  "month": "2027-01",
  "status": "in_progress",
  "chunk_size": 100,
@@ -1304,8 +1304,8 @@
    "counts": {
     "changed": 62,
     "new": 13,
-    "blocked": 317,
-    "broken": 28,
+    "blocked": 318,
+    "broken": 27,
     "moved": 12,
     "unchanged": 32,
     "redirected": 17
@@ -1679,6 +1679,7 @@
     "https://parks.qld.gov.au/parks/thrushton/camping/thrushton-woolshed",
     "https://parks.qld.gov.au/parks/tolderodden/camping/tolderodden",
     "https://parks.qld.gov.au/parks/tuan/camping/log-dump",
+    "https://parks.qld.gov.au/parks/tully/camping/cochable-creek",
     "https://parks.qld.gov.au/parks/tully/camping/tully-gorge",
     "https://parks.qld.gov.au/parks/turtle-group/camping/nymph-island",
     "https://parks.qld.gov.au/parks/turtle-group/camping/turtle-group-a",
@@ -1715,7 +1716,6 @@
     "https://boonahshowsociety.org.au/caravan-park/",
     "https://centralqueenslandhighlands.com.au/wp-content/uploads/2025/10/202526-Central-Queensland-Highlands-Visitor-Guide-SP.pdf",
     "https://malenyshowsociety.org.au/camping/",
-    "https://parks.qld.gov.au/parks/tully/camping/cochable-creek",
     "https://prostongolfclub.org.au/camping/",
     "https://quilpie.qld.gov.au/wp-content/uploads/2019/06/C.03-Caravan-and-camping-policy.pdf",
     "https://sandstonewonders.com/discover/camp-goovigen-recreation-grounds/",

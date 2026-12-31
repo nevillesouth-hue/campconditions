@@ -12,7 +12,7 @@
    "blocked": false
   }
  },
- "updated": "2027-01-01T02:23:10+11:00",
+ "updated": "2027-01-01T02:24:10+11:00",
  "urls": {
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/firth-park": {
    "state": "vic",
@@ -17942,7 +17942,7 @@
     "111009000001339"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:46:56+11:00",
+   "last_fetched": "2027-01-01T02:23:13+11:00",
    "blocked": true,
    "sha256": "3dbc41d8e37d633b8b81f4848d80b7a00ba1fd9e04df71c046d77e790dbbe5b6",
    "last_changed": "2026-12-02T01:45:32+11:00"
@@ -17965,7 +17965,7 @@
     "111009000001216"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:46:58+11:00",
+   "last_fetched": "2027-01-01T02:23:15+11:00",
    "blocked": true,
    "sha256": "c81499d1ab67fb4bfcedbd198566dbf75212017c496badce781ac94882bc1189",
    "last_changed": "2026-12-02T01:45:34+11:00"
@@ -17976,7 +17976,7 @@
     "111009000001218"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:46:59+11:00",
+   "last_fetched": "2027-01-01T02:23:16+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/sheepskin-hut-campground": {
@@ -17996,7 +17996,7 @@
     "111009000001222"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:00+11:00",
+   "last_fetched": "2027-01-01T02:23:17+11:00",
    "blocked": true
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/bourkes-beach-camping-area-no,-d-,-1": {
@@ -18017,7 +18017,7 @@
     "111009000001226"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:01+11:00",
+   "last_fetched": "2027-01-01T02:23:19+11:00",
    "blocked": true,
    "sha256": "baef541b7d81af21296af9f47604986e7a9f7d3ed20cb348ce055ac643400f93",
    "last_changed": "2026-12-02T01:45:42+11:00"
@@ -18039,7 +18039,7 @@
     "111009000001170"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:03+11:00",
+   "last_fetched": "2027-01-01T02:23:20+11:00",
    "blocked": true
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/bourkes-bend-beach-no,-d-,-2-camping-area": {
@@ -18060,7 +18060,7 @@
     "111009000001527"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:04+11:00",
+   "last_fetched": "2027-01-01T02:23:21+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/shelly-beach-campground": {
@@ -18080,7 +18080,7 @@
     "111009000001271"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:05+11:00",
+   "last_fetched": "2027-01-01T02:23:22+11:00",
    "blocked": true,
    "sha256": "5d87600ef662dc03c20cee7c59cd56f3a6fc28cc1566a088ae53bfdd00c56bb5",
    "last_changed": "2026-12-02T01:45:46+11:00"
@@ -18091,7 +18091,7 @@
     "111009000001272"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:06+11:00",
+   "last_fetched": "2027-01-01T02:23:24+11:00",
    "blocked": true
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/bourkes-bend-no,-d-,-3-beach-camping-area": {
@@ -18124,7 +18124,7 @@
     "111009000001273"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:08+11:00",
+   "last_fetched": "2027-01-01T02:23:25+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/six-mile-creek-campground": {
@@ -18179,7 +18179,7 @@
     "111009000001274"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:09+11:00",
+   "last_fetched": "2027-01-01T02:23:26+11:00",
    "blocked": true,
    "sha256": "c2d77f7ed9a8d08cd4140341381b07925044d0f904f3628c18f9f969e8b7bfda",
    "last_changed": "2026-12-01T01:55:37+11:00"
@@ -18201,7 +18201,7 @@
     "111009000001277"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:10+11:00",
+   "last_fetched": "2027-01-01T02:23:27+11:00",
    "blocked": true,
    "sha256": "8ef9f6e40b3a8bd73f583414992dd6bf6bf7cfc6f8ce35c7b7a77c3ea92986d2",
    "last_changed": "2026-12-01T01:55:42+11:00"
@@ -18224,7 +18224,7 @@
     "111009000001585"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:12+11:00",
+   "last_fetched": "2027-01-01T02:23:29+11:00",
    "blocked": true,
    "sha256": "86d9ebd8cad89a086df8463aac8d8edaead502207116885527b73afef0675a38",
    "last_changed": "2026-12-02T01:45:50+11:00"
@@ -18246,7 +18246,7 @@
     "111009000001600"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:13+11:00",
+   "last_fetched": "2027-01-01T02:23:30+11:00",
    "blocked": true
   },
   "https://parks.qld.gov.au/parks/sundown/camping/nundubbermere-falls": {
@@ -18255,7 +18255,7 @@
     "111009000001598"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:14+11:00",
+   "last_fetched": "2027-01-01T02:23:31+11:00",
    "blocked": true,
    "sha256": "fd5d9b4cde312ac8d298f455381f79999956b3912ce430cbb03e1fabf7f4ee60",
    "last_changed": "2026-12-02T01:45:53+11:00"
@@ -18277,7 +18277,7 @@
     "111009000001599"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:15+11:00",
+   "last_fetched": "2027-01-01T02:23:33+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/sunburnt-beach-campground": {
@@ -18343,7 +18343,7 @@
     "111009000001603"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:17+11:00",
+   "last_fetched": "2027-01-01T02:23:34+11:00",
    "blocked": true,
    "sha256": "0ab82bd1d1763ef29bf81b4d35497b5173ddacff518b0616980dc696329c26fb",
    "last_changed": "2026-12-01T01:55:49+11:00"
@@ -18366,7 +18366,7 @@
     "111009000001508"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:18+11:00",
+   "last_fetched": "2027-01-01T02:23:35+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/tallow-beach-campground": {
@@ -18455,7 +18455,7 @@
     "111009000001327"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:19+11:00",
+   "last_fetched": "2027-01-01T02:23:36+11:00",
    "blocked": true,
    "sha256": "9a928a798aa6d9d2183ba7de12f995a426551f184621d7bb7b89eb175764ec74",
    "last_changed": "2026-12-01T01:55:58+11:00"
@@ -18478,7 +18478,7 @@
     "111009000001328"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:20+11:00",
+   "last_fetched": "2027-01-01T02:23:38+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/the-basin-campground": {
@@ -18498,7 +18498,7 @@
     "111009000001344"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:22+11:00",
+   "last_fetched": "2027-01-01T02:23:39+11:00",
    "blocked": true,
    "sha256": "cf51acc79454f03ce3a9ee7c57d0cef48d6fa7d8319ef9cfb13993d522946eb2",
    "last_changed": "2026-12-02T01:45:58+11:00"
@@ -18521,7 +18521,7 @@
     "111009000001441"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:23+11:00",
+   "last_fetched": "2027-01-01T02:23:40+11:00",
    "blocked": true,
    "sha256": "f8569a3978afe09b7bb457b562d8c5b62e80e7ed00f456605894f60d526b9337",
    "last_changed": "2026-12-02T01:45:59+11:00"
@@ -18543,9 +18543,9 @@
    "camp_ids": [
     "111009000001181"
    ],
-   "http_status": 404,
-   "last_fetched": "2027-01-01T01:47:24+11:00",
-   "blocked": false,
+   "http_status": 403,
+   "last_fetched": "2027-01-01T02:23:41+11:00",
+   "blocked": true,
    "sha256": "51ada0afa491c62d05ef189f73690e350ccb356bf8e20fa1a43ab6035877ca9c",
    "last_changed": "2026-12-01T01:56:12+11:00"
   },
@@ -18580,7 +18580,7 @@
     "111009000001183"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:28+11:00",
+   "last_fetched": "2027-01-01T02:23:43+11:00",
    "blocked": true
   },
   "https://parks.qld.gov.au/parks/turtle-group/camping/nymph-island": {
@@ -18589,7 +18589,7 @@
     "111009000001150"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:30+11:00",
+   "last_fetched": "2027-01-01T02:23:44+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/the-junction-campground": {
@@ -18648,7 +18648,7 @@
     "111009000001147"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:31+11:00",
+   "last_fetched": "2027-01-01T02:23:45+11:00",
    "blocked": true,
    "sha256": "68bc84c8b12a1ce2db9453337e51e3d4d134d032f5ef77bfca95c81ae0d4fd19",
    "last_changed": "2026-12-01T01:56:16+11:00"
@@ -18671,7 +18671,7 @@
     "111009000001148"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:32+11:00",
+   "last_fetched": "2027-01-01T02:23:47+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/the-sink-campground": {
@@ -18727,7 +18727,7 @@
     "111009000001149"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:33+11:00",
+   "last_fetched": "2027-01-01T02:23:48+11:00",
    "blocked": true,
    "sha256": "cfb78e7f0a548826eda08e41ee2fa603b4198caa0c7563d4357fb4049a631bb5",
    "last_changed": "2026-12-01T01:56:24+11:00"
@@ -18750,7 +18750,7 @@
     "111009000001314"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:35+11:00",
+   "last_fetched": "2027-01-01T02:23:49+11:00",
    "blocked": true
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/bruces-beach-no,-d-,-2-camping-area": {
@@ -18818,7 +18818,7 @@
     "111009000001264"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:42+11:00",
+   "last_fetched": "2027-01-01T02:23:50+11:00",
    "blocked": true
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/bruces-hidaway-camping-area": {
@@ -18839,7 +18839,7 @@
     "111009000001609"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:44+11:00",
+   "last_fetched": "2027-01-01T02:23:52+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/tin-mines-campground": {
@@ -18859,7 +18859,7 @@
     "111009000001612"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:45+11:00",
+   "last_fetched": "2027-01-01T02:23:53+11:00",
    "blocked": true,
    "sha256": "c8b4237db3395c20e225e5cfcb7d5104872534a10ea1fbf3aa2ce78d59dfb8c4",
    "last_changed": "2026-12-01T01:56:38+11:00"
@@ -18882,7 +18882,7 @@
     "111009000001261"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:46+11:00",
+   "last_fetched": "2027-01-01T02:23:54+11:00",
    "blocked": true,
    "sha256": "57d161885034eed79970357ab06e73f6cf8a71739670213af9c33f9e9021b264",
    "last_changed": "2026-12-02T01:46:09+11:00"
@@ -18905,7 +18905,7 @@
     "111009000001260"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:48+11:00",
+   "last_fetched": "2027-01-01T02:23:55+11:00",
    "blocked": true
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/buchanans-bend-1-camping-area": {
@@ -18926,7 +18926,7 @@
     "111009000001259"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:51+11:00",
+   "last_fetched": "2027-01-01T02:23:57+11:00",
    "blocked": true,
    "sha256": "d67fbce28d9cb84f971b77ae30777dc0efb97e4f9305889bedb64d90947c16ef",
    "last_changed": "2026-12-02T01:46:11+11:00"
@@ -18949,7 +18949,7 @@
     "111009000001257"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:52+11:00",
+   "last_fetched": "2027-01-01T02:23:58+11:00",
    "blocked": true
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/buchanans-bend-2-camping-area": {
@@ -18970,7 +18970,7 @@
     "111009000001611"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:54+11:00",
+   "last_fetched": "2027-01-01T02:23:59+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/tumut-ponds-campground": {
@@ -18991,7 +18991,7 @@
     "111009000001263"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:55+11:00",
+   "last_fetched": "2027-01-01T02:24:01+11:00",
    "blocked": true
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/buchanans-camping-area": {
@@ -19023,7 +19023,7 @@
     "111009000001372"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:56+11:00",
+   "last_fetched": "2027-01-01T02:24:02+11:00",
    "blocked": true,
    "sha256": "b8936d848b54e6485864fb80ce2b123d6801c0a66ebd33f951344529dbbbeafd",
    "last_changed": "2026-12-01T01:56:53+11:00"
@@ -19045,7 +19045,7 @@
     "111009000001390"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:57+11:00",
+   "last_fetched": "2027-01-01T02:24:03+11:00",
    "blocked": true
   },
   "https://www.parks.vic.gov.au/places-to-see/sites/budgee-creek-camping-area-2": {
@@ -19066,7 +19066,7 @@
     "111009000001166"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:47:59+11:00",
+   "last_fetched": "2027-01-01T02:24:04+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/two-mile-sands-campground": {
@@ -19086,7 +19086,7 @@
     "111009000001167"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:48:00+11:00",
+   "last_fetched": "2027-01-01T02:24:06+11:00",
    "blocked": true
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/uloola-falls-campground": {
@@ -19107,7 +19107,7 @@
     "111009000000884"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:48:01+11:00",
+   "last_fetched": "2027-01-01T02:24:07+11:00",
    "blocked": true,
    "sha256": "6f0a2888a90564f5ffb4e90cfcf0cb4a217301398725afda7f68e2755bdb7d28",
    "last_changed": "2026-12-01T01:57:00+11:00"
@@ -19154,7 +19154,7 @@
     "111009000001141"
    ],
    "http_status": 403,
-   "last_fetched": "2027-01-01T01:48:02+11:00",
+   "last_fetched": "2027-01-01T02:24:08+11:00",
    "blocked": true,
    "sha256": "0e8e2b0935e5b9dfa5bc1abab376e6368cbab0d07df57a5737d52a09e4a5aa4c",
    "last_changed": "2026-12-01T01:57:02+11:00"

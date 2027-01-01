@@ -44,9 +44,9 @@ def _inventory():
     kept_ids = {row.get("osm_id") for row in kept}
     unpublished = sa_inventory.published_parks_without_keep(camps, kept_ids)
     ok = (
-        before.get("published") == 265
-        and counted["published"] == 163
-        and counted["official_confident"] == 73
+        before.get("published") == 267
+        and counted["published"] == 165
+        and counted["official_confident"] == 75
         and counted["official_approximate"] == 7
         and counted["eligible_osm"] == 13
         and counted["council"] == 40

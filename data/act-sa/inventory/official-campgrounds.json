@@ -26,9 +26,9 @@
     "roofed_accommodation": 15,
     "group_or_school_booking_product": 2
    },
-   "coordinates_attached": 73,
+   "coordinates_attached": 75,
    "coordinate_hold_by_reason": {
-    "no_OSM_match": 65,
+    "no_OSM_match": 63,
     "geometry_disputed (prior official-map QA conflict, e.g. Gym Beach ~663 m)": 1,
     "multiple_OSM_candidates": 8,
     "park_polygon_not_found_in_OSM_context": 2
@@ -1830,18 +1830,18 @@
    ],
    "park_polygon_found_in_OSM": true,
    "osm_candidates": [],
-   "coordinate_status": "hold",
-   "coordinate_reason": "no_OSM_match",
+   "coordinate_status": "coordinates_attached",
+   "coordinate_reason": "parks_sa_campground_map_geopdf",
    "osm_id": null,
    "osm_url": null,
    "osm_name": null,
-   "lat": null,
-   "lon": null,
-   "match_basis": null,
+   "lat": -32.57814,
+   "lon": 135.57426,
+   "match_basis": "centre of the campground-scale viewport on the official Parks SA Chillunie Campground map (GDA94). OSM has the Chillunie Campground Track beside this point and no separate campground node.",
    "parks_listings_park_point_distance_km": null,
    "in_parks_listings_2017": true,
-   "ready_to_publish": false,
-   "coordinate_source": null
+   "ready_to_publish": true,
+   "coordinate_source": "Parks SA Chillunie Campground map GeoPDF, https://cdn.environment.sa.gov.au/parks/docs/gawler-ranges-national-park/gawler-ranges-chillunie-campground-map.pdf"
   },
   {
    "booking_id": "73108",
@@ -1942,18 +1942,18 @@
    ],
    "park_polygon_found_in_OSM": true,
    "osm_candidates": [],
-   "coordinate_status": "hold",
-   "coordinate_reason": "no_OSM_match",
+   "coordinate_status": "coordinates_attached",
+   "coordinate_reason": "parks_sa_campground_map_geopdf",
    "osm_id": null,
    "osm_url": null,
    "osm_name": null,
-   "lat": null,
-   "lon": null,
-   "match_basis": null,
+   "lat": -32.55694,
+   "lon": 135.58822,
+   "match_basis": "centre of the campground enlargement on the official Parks SA Kolay Hut Campground map (GDA94). OpenStreetMap way/1165288863, named Kolah Hut Camping Area, sits on the same point.",
    "parks_listings_park_point_distance_km": null,
    "in_parks_listings_2017": true,
-   "ready_to_publish": false,
-   "coordinate_source": null
+   "ready_to_publish": true,
+   "coordinate_source": "Parks SA Kolay Hut Campground map GeoPDF, https://cdn.environment.sa.gov.au/parks/docs/gawler-ranges-national-park/gawler-ranges-kolay-hut-campground.pdf"
   },
   {
    "booking_id": "73119",

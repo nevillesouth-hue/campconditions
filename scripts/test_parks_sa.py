@@ -180,6 +180,7 @@ def main():
     expect(gawler_live, "the saved closures page still lists the Gawler notice")
     summer, _rows = bookings_at(parsed, at(2027, 1, 1, 10, 0))
     expect(summer.get("73105") == "closed" and summer.get("73109") == "closed", "scrubby peak and mattera are closed in the summer window")
+    expect(summer.get("73107") == "closed" and summer.get("73112") == "closed", "chillunie and kolay hut are closed in the summer window")
     expect(summer.get("73108") != "closed" and summer.get("73108") != "unknown", "yandinga is not closed by the summer notice")
     before_summer, _rows = bookings_at(parsed, at(2026, 12, 20, 10, 0))
     expect(before_summer.get("73105") == "upcoming", "scrubby peak is upcoming before 21 December")

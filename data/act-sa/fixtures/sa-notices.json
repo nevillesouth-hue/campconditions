@@ -856,12 +856,12 @@
    "unknowns": [
     "Yandinga Campground is listed as open, except on days of Catastrophic Fire Weather. That is not a campground closure.",
     "Waganny Campground is listed as open, except on days of Catastrophic Fire Weather.",
-    "Chillunie and Kolay Hut are named closed, but both booking ids are held without coordinates and have no published page."
+    "Chillunie and Kolay Hut are named closed. Their coordinates are the centres of the official Parks SA campground map viewports."
    ],
    "related_notices": [
     8
    ],
-   "implementation_cannot": "Close Yandinga or Waganny from this notice. Do not publish Chillunie or Kolay Hut while they have no coordinates."
+   "implementation_cannot": "Close Yandinga or Waganny from this notice."
   },
   {
    "source_index": 22,

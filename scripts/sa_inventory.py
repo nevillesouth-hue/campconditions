@@ -805,8 +805,8 @@ def load_camps(seen=None, moment=None, live_notices=None):
     seen = seen if seen is not None else set()
 
     confident = [row for row in official if row.get("coordinate_status") == "coordinates_attached"]
-    if len(confident) != 73:
-        raise SystemExit("expected 73 Parks SA campgrounds with coordinates, found %s" % len(confident))
+    if len(confident) != 75:
+        raise SystemExit("expected 75 Parks SA campgrounds with coordinates, found %s" % len(confident))
     eligible = [row for row in eligibility if row.get("decision") == "eligible"]
     if len(eligible) != 35:
         raise SystemExit("expected 35 eligible non-park camps, found %s" % len(eligible))
@@ -837,7 +837,10 @@ def load_camps(seen=None, moment=None, live_notices=None):
         camp["managed_by"] = row.get("park_name") or ""
         camp["osm_id"] = row.get("osm_id") or ""
         camp["data_date"] = str(row.get("booking_page_checked_at_melbourne") or "")[:10]
-        camp["attribution"] = ATTRIBUTION + ". " + OSM_ATTRIBUTION
+        if row.get("osm_id") or str(row.get("coordinate_source") or "").startswith("OSM"):
+            camp["attribution"] = ATTRIBUTION + ". " + OSM_ATTRIBUTION
+        else:
+            camp["attribution"] = ATTRIBUTION + ". Coordinates from the Parks SA campground map."
         camp["inventory_group"] = "official_confident"
         camps.append(camp)
 

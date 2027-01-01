@@ -70,3 +70,60 @@ PR #174: https://github.com/nevillesouth-hue/campconditions/pull/174 (open, not 
 ### Status
 
 2027-Q1 is not complete. Reference data: 10 of 10 checked (tourism regions remain on the existing data pending a decision). Councils: 0 of 382 done; 382 remain.
+
+## 2 January 2027 — councils
+
+Scope: VIC, NSW, QLD, SA and TAS. Hidden WA and NT were not included. Times are Melbourne time (AEDT, UTC+11). Baseline: origin/main d9535d9. All 10 requested reference datasets were completed on 1 January 2027 and were not repeated.
+
+Today's batch was the first eight councils in the VIC queue. Seven of those were read; Benalla Rural City could not be read, so Boroondara City was checked instead. Benalla remains pending. Discovery used official council sitemaps, links, permitted site searches and web searches for official pages.
+
+### VIC councils
+
+- **Alpine Shire** (38 live camps in the saved council list): Council says camping is not allowed on Council land, except that there are designated camping areas within the Shire; the page does not name those areas. Myrtleford Recreation Reserve is still listed as a dump point at $5.00 for public use; Council still does not confirm camping there. No removal, closure or conflicting detail found. ([source 1](https://www.alpineshire.vic.gov.au/community-services/local-law/amenity-public-health-safety), [source 2](https://www.alpineshire.vic.gov.au/residents-ratepayers/waste-recycling/dump-points))
+- **Ararat Rural City** (13 live camps in the saved council list): Willaura Recreation Reserve is still described as having room to camp. Green Hill Lake Development Board still describes free camping with donations welcome; Council's 2025 statement confirms it manages Green Hill Lake. No removal, closure or conflicting detail found. ([source 1](https://www.ararat.vic.gov.au/community/townships/willaura), [source 2](https://www.ararat.vic.gov.au/lake-bolac), [source 3](https://www.ararat.vic.gov.au/community/townships/pomonal), [source 4](https://greenhilllake.com.au/))
+  - Possible addition for review, not currently in our VIC data: **Lake Bolac Caravan Park**. Listed by Council at 115 Frontage Road, Lake Bolac. [Council page](https://www.ararat.vic.gov.au/lake-bolac)
+  - Possible addition for review, not currently in our VIC data: **Lake Fyans Holiday Park**. Listed by Council at 650 Mokepilly Road, Pomonal. [Council page](https://www.ararat.vic.gov.au/community/townships/pomonal)
+  - Possible addition for review, not currently in our VIC data: **Grampians Paradise Camping & Caravan Parkland**. Listed by Council at 443 Long Gully Road, Pomonal. [Council page](https://www.ararat.vic.gov.au/community/townships/pomonal)
+- **Ballarat City** (3 live camps in the saved council list): Council still describes a free campsite at Lake Burrumbeet, consistent with our existing Lake Burrumbeet listings. Its local law requires a permit to camp on Council land or roads outside registered caravan parks or camping areas. No removal, closure or conflicting detail found. ([source 1](https://www.ballarat.vic.gov.au/community/recreation/parks-and-sportsgrounds/lake-burrumbeet), [source 2](https://www.ballarat.vic.gov.au/sites/default/files/2019-03/community_local_law_2017_1.pdf))
+- **Banyule City** (0 live camps in the saved council list): Community Local Law 2025 requires a permit to camp on a road or Council land. No Council-listed free camp or RV stopover was found; we have no live camps here. No removal, closure or conflicting detail found. ([source 1](https://www.banyule.vic.gov.au/files/assets/public/v/2/_operating-images-amp-docs/documents/community-local-law-2025.pdf))
+- **Bass Coast Shire** (1 live camp in the saved council list): Camping is allowed in a licensed caravan park or camping grounds; camping elsewhere may require a permit. Council states there are no approved waste dump points in Bass Coast Shire. No removal, closure or conflicting detail found. ([source 1](https://www.basscoast.vic.gov.au/Living-in-Bass-Coast/Permits/Camping-Permits))
+- **Baw Baw Shire** (30 live camps in the saved council list): Erica Caravan Park is still listed with powered and unpowered camping sites. Council also lists Glen Cromie Caravan Park and the Rawson RV parking area. The Rawson page describes a place for RV tourists to stop but does not say overnight camping is allowed. No removal, closure or conflicting detail found. ([source 1](https://www.bawbawshire.vic.gov.au/Local-Directory/Erica-Caravan-Park), [source 2](https://www.bawbawshire.vic.gov.au/Parks-and-Playgrounds/Glen-Cromie-Caravan-Park), [source 3](https://www.bawbawshire.vic.gov.au/About-Council/Major-Projects/Completed-Projects/Rawson-Skate-Park-and-RV-Parking-Area))
+  - Possible addition for review, not currently in our VIC data: **Glen Cromie Caravan Park**. Council page gives the address 850 Main Neerim Road, Drouin West, and coordinates -38.0746082, 145.8934624; the page itself mainly lists park facilities. [Council page](https://www.bawbawshire.vic.gov.au/Parks-and-Playgrounds/Glen-Cromie-Caravan-Park)
+- **Bayside City** (0 live camps in the saved council list): A permit is required to camp on Council land or a road. Bayside publishes Community Local Law 2026; no Council-listed free camp or RV stopover was found. We have no live camps here. No removal, closure or conflicting detail found. ([source 1](https://www.bayside.vic.gov.au/council/community-local-law/community-local-law-council-land-and-roads))
+- **Boroondara City** (0 live camps in the saved council list): No camping, caravan or RV listing appeared in the Council sitemap. Parks and reserves and parking pages did not identify a camping area or RV stopover; we have no live camps here. The Amenity Local Law PDF was not downloaded because robots.txt disallows it. No removal, closure or conflicting detail found. ([source 1](https://www.boroondara.vic.gov.au/explore-boroondara/parks-and-reserves), [source 2](https://www.boroondara.vic.gov.au/services/streets-roads-and-parking/parking-and-road-rules))
+- **Benalla Rural City** (17 live camps): not completed. The official site failed TLS certificate verification on the initial request and on retry. Existing data retained.
+
+The four possible additions are caravan parks or holiday parks. They were not added because Council pages do not establish whether they fit the site's inclusion rules, and most do not give coordinates.
+
+### Other states
+
+NSW, QLD, SA and TAS: no councils scanned today.
+
+### Fingerprints
+
+Saved 29 council page fingerprints (25 new, 4 existing), plus the failed Benalla attempt. The four existing council or operator pages checked again had the same hashes as the monthly recheck. Boroondara's pages are fingerprinted with the shared extractor, which captures only "Skip to main content" on that site; their actual main content was read separately.
+
+### Blocked or unavailable sources
+
+- www.benalla.vic.gov.au: TLS certificate verification failed.
+- alp-dev.symphony3.com: development-host document linked by Alpine Shire failed TLS; the same local law was read from alpineshire.vic.gov.au.
+- Two supplementary document-hosting sites linked by Bass Coast and Ballarat returned 403 for robots.txt. Bass Coast's local law was read from its own council domain.
+- Boroondara Amenity Local Law PDF: not requested because robots.txt disallows it.
+
+No block was bypassed.
+
+### Data changes
+
+No site data changes today, so no PR and no pending site-change row were created.
+
+### Status
+
+| State | Councils | Done | Remaining |
+|---|---:|---:|---:|
+| VIC | 79 | 8 | 71 |
+| NSW | 128 | 0 | 128 |
+| QLD | 78 | 0 | 78 |
+| SA | 68 | 0 | 68 |
+| TAS | 29 | 0 | 29 |
+
+2027-Q1 is not complete. Reference data: 10 of 10 checked. Councils: 8 of 382 done; 374 remain. The tourism-region decision noted on 1 January 2027 is still outstanding.

@@ -12,7 +12,7 @@
    "blocked": false
   }
  },
- "updated": "2027-01-01T02:25:06+11:00",
+ "updated": "2027-01-02T10:48:53+11:00",
  "urls": {
   "https://www.exploreoutdoors.vic.gov.au/activities/camping/firth-park": {
    "state": "vic",
@@ -10960,10 +10960,13 @@
     "n316598598"
    ],
    "http_status": 200,
-   "last_fetched": "2027-01-01T01:44:55+11:00",
+   "last_fetched": "2027-01-02T10:46:38+11:00",
    "blocked": false,
    "sha256": "72447b6a9b70be4ee2053b7ee86f6ce70f6eee63a5eb25d4d887090deba0e3fa",
-   "last_changed": "2026-12-01T01:49:45+11:00"
+   "last_changed": "2026-12-01T01:49:45+11:00",
+   "council_ids": [
+    "vic-ararat-rural-city"
+   ]
   },
   "https://gleninneshighlands.com/camping-accommodation.html": {
    "state": "nsw",
@@ -12418,10 +12421,13 @@
     "w333522073"
    ],
    "http_status": 200,
-   "last_fetched": "2027-01-01T01:45:31+11:00",
+   "last_fetched": "2027-01-02T10:44:28+11:00",
    "blocked": false,
    "sha256": "a98900063f112fd77b86ab314e1a4a7d931b2ac2257f7114d86f5279504fe51a",
-   "last_changed": "2026-12-01T01:50:27+11:00"
+   "last_changed": "2026-12-01T01:50:27+11:00",
+   "council_ids": [
+    "vic-alpine-shire"
+   ]
   },
   "https://www.amazingforbesnsw.com/stay/": {
    "state": "nsw",
@@ -12462,10 +12468,13 @@
     "n1808392205"
    ],
    "http_status": 200,
-   "last_fetched": "2027-01-01T01:45:34+11:00",
+   "last_fetched": "2027-01-02T10:44:15+11:00",
    "blocked": false,
    "sha256": "7c6b0ed331f77470548a129c2df89c06ba0c36eacfba03ff0a42bdfa4085c688",
-   "last_changed": "2026-12-01T01:50:28+11:00"
+   "last_changed": "2026-12-01T01:50:28+11:00",
+   "council_ids": [
+    "vic-ararat-rural-city"
+   ]
   },
   "https://www.armidale.nsw.gov.au/Our-region/Parks-and-recreation/Lakes-and-dams": {
    "state": "nsw",
@@ -12543,11 +12552,14 @@
     "w167307383"
    ],
    "http_status": 200,
-   "last_fetched": "2027-01-01T01:45:36+11:00",
+   "last_fetched": "2027-01-02T10:44:26+11:00",
    "blocked": false,
    "sha256": "82db1238537e6fe9cc7c097019a1e8978c9e0d79fc74452e6ead3db4343df8a0",
    "last_changed": "2027-01-01T01:45:36+11:00",
-   "prev_sha256": "85af2647d32245ff5ae3bec77c5faa7780425bcb0e4b47a97807fa8e912dff99"
+   "prev_sha256": "85af2647d32245ff5ae3bec77c5faa7780425bcb0e4b47a97807fa8e912dff99",
+   "council_ids": [
+    "vic-baw-baw-shire"
+   ]
   },
   "https://www.nationalparks.nsw.gov.au/camping-and-accommodation/campgrounds/geehi-horse-camp": {
    "state": "nsw",
@@ -28226,6 +28238,319 @@
    "blocked": false,
    "sha256": "2c413ef13a56fcba83e438358c932861c991416d51fb7bd3c3eb6a9b92fb066f",
    "last_changed": "2027-01-01T01:46:28+11:00"
+  },
+  "https://www.alpineshire.vic.gov.au/community-services/local-law/amenity-public-health-safety": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:45:11+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:45:11+11:00",
+   "sha256": "ef530997af5ce3e695cc8dae82d7171ba9cfcdbe5421d505f848be5c0a4e11d1",
+   "council_ids": [
+    "vic-alpine-shire"
+   ]
+  },
+  "https://www.alpineshire.vic.gov.au/sites/default/files/Community_Local_Law_0.pdf": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:45:51+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:45:51+11:00",
+   "sha256": "d8ea31be13c8852c1db0a8c0840ef3daec34758d46da5dca50bbc609fb3772c1",
+   "council_ids": [
+    "vic-alpine-shire"
+   ]
+  },
+  "https://www.alpineshire.vic.gov.au/building-business/planning-services/hosting-campers-your-property": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:45:16+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:45:16+11:00",
+   "sha256": "da8dd0dd09e7c89ca02c5331a22c9a85445a0b21ecf3ac01df32dc13297920c9",
+   "council_ids": [
+    "vic-alpine-shire"
+   ]
+  },
+  "https://www.alpineshire.vic.gov.au/news/existing-dump-points-sufficient-rv-users-across-alpine-shire": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:45:53+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:45:53+11:00",
+   "sha256": "4db577f21224b92786f39b8b8f1ddaf763c770164712ee241d4ba9b600e4d309",
+   "council_ids": [
+    "vic-alpine-shire"
+   ]
+  },
+  "https://www.ararat.vic.gov.au/community/townships/buangor": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:45:39+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:45:39+11:00",
+   "sha256": "a29492a92173360e24bf0536be4a5f1549319a40e985e496f7653147e1e97585",
+   "council_ids": [
+    "vic-ararat-rural-city"
+   ]
+  },
+  "https://www.ararat.vic.gov.au/lake-bolac": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:45:43+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:45:43+11:00",
+   "sha256": "7dfb68ba98ae2f6a63f593de9dd29ede54a4e4c19965b3438f49b9f66239ade9",
+   "council_ids": [
+    "vic-ararat-rural-city"
+   ]
+  },
+  "https://www.ararat.vic.gov.au/community/townships/pomonal": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:45:48+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:45:48+11:00",
+   "sha256": "9e739d0d7557d5bc4f1210f6b82e9ee1df5d3ef050eceb7ed723c9cf7ad7da1a",
+   "council_ids": [
+    "vic-ararat-rural-city"
+   ]
+  },
+  "https://www.ararat.vic.gov.au/community/townships/moyston": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:45:46+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:45:46+11:00",
+   "sha256": "72ef6d11f707a1ecc7f7a15d19f042ecff444de0fc19703b0ac8db428ffb21bb",
+   "council_ids": [
+    "vic-ararat-rural-city"
+   ]
+  },
+  "https://www.ararat.vic.gov.au/news/council-addresses-community-concerns-around-green-hill-lake-reserve": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:46:38+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:46:38+11:00",
+   "sha256": "d76878b297440496e4f88a01d306b11f33bdb8238d143a6cc5aa40faffa65420",
+   "council_ids": [
+    "vic-ararat-rural-city"
+   ]
+  },
+  "https://www.ararat.vic.gov.au/sites/default/files/2022-12/Neighbourhood%20Amenity%20Local%20Law%202022.pdf": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:46:42+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:46:42+11:00",
+   "sha256": "f4767cbf2def95c2d00e074f4b6f8ad4730b85ce603d134943e60bf87dc39380",
+   "council_ids": [
+    "vic-ararat-rural-city"
+   ]
+  },
+  "https://www.ballarat.vic.gov.au/community/recreation/parks-and-sportsgrounds/lake-burrumbeet": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:44:21+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:44:21+11:00",
+   "sha256": "92a7eda588e3ea408adb4c170e6af54873feb95eee52638c938a72822936ee15",
+   "council_ids": [
+    "vic-ballarat-city"
+   ]
+  },
+  "https://www.ballarat.vic.gov.au/sites/default/files/2019-03/community_local_law_2017_1.pdf": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:45:18+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:45:18+11:00",
+   "sha256": "be5bd231f027aabd61615273d7b0b8155ff6620945df89097577ecebf2c0c04b",
+   "council_ids": [
+    "vic-ballarat-city"
+   ]
+  },
+  "https://www.banyule.vic.gov.au/About-us/Local-laws/Community-Local-Law-2025": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:44:30+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:44:30+11:00",
+   "sha256": "d0a54f7a39cfaf0a62b78b12507fdc5eef7b68b9af7fe68ab973b29c0ddea578",
+   "council_ids": [
+    "vic-banyule-city"
+   ]
+  },
+  "https://www.banyule.vic.gov.au/files/assets/public/v/2/_operating-images-amp-docs/documents/community-local-law-2025.pdf": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:45:18+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:45:18+11:00",
+   "sha256": "16f7c9afb415a812f9788281db9b7723e306fd939e9b09051ebdfd6cb069f82f",
+   "council_ids": [
+    "vic-banyule-city"
+   ]
+  },
+  "https://www.basscoast.vic.gov.au/Living-in-Bass-Coast/Permits/Camping-Permits": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:44:21+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:44:21+11:00",
+   "sha256": "4f94fa7ecd38079ab4c66d52ab771d6b35c523111c1f0948416f4db82145236a",
+   "council_ids": [
+    "vic-bass-coast-shire"
+   ]
+  },
+  "https://www.basscoast.vic.gov.au/Living-in-Bass-Coast/Community-Safety/Local-Laws-You-Should-Know/Camping-on-Private-and-Public-Land": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:44:23+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:44:23+11:00",
+   "sha256": "38210d1ae61a4e3d1a1290da9f22f843c3a7536ec535dc11b51cfd0823ad601b",
+   "council_ids": [
+    "vic-bass-coast-shire"
+   ]
+  },
+  "https://www.basscoast.vic.gov.au/files/assets/public/v/1/living-in-bass-coast/documents/2022-07-20-bcsc-local-law-no-1-neighbourhood-amenity-july-2022-final-signed.pdf": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:45:20+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:45:20+11:00",
+   "sha256": "78938e688c8d5ba6a8193b10330db690fd79a3081f042dc1d75043409ad43a66",
+   "council_ids": [
+    "vic-bass-coast-shire"
+   ]
+  },
+  "https://www.bawbawshire.vic.gov.au/Parks-and-Playgrounds/Glen-Cromie-Caravan-Park": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:44:24+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:44:24+11:00",
+   "sha256": "c0fc9b2c4d394313a6a58cf07de8e2eddf746109e2959190931cb6669d6d95ce",
+   "council_ids": [
+    "vic-baw-baw-shire"
+   ]
+  },
+  "https://www.bawbawshire.vic.gov.au/About-Council/Major-Projects/Completed-Projects/Rawson-Skate-Park-and-RV-Parking-Area": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:44:28+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:44:28+11:00",
+   "sha256": "a21828d4014f8de486c88fd7e5354e377ac2dda306fbb1deaca30a99ecd2322b",
+   "council_ids": [
+    "vic-baw-baw-shire"
+   ]
+  },
+  "https://www.bawbawshire.vic.gov.au/files/sharedassets/public/v/2/compliance/documents/community-local-law-2024.pdf": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:46:38+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:46:38+11:00",
+   "sha256": "950654e8dd149b430ca466bd4c03b94d3fcec23fd1672a79833f82d5fa4acea6",
+   "council_ids": [
+    "vic-baw-baw-shire"
+   ]
+  },
+  "https://www.bayside.vic.gov.au/council/community-local-law/community-local-law-council-land-and-roads": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:45:15+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:45:15+11:00",
+   "sha256": "c308eacefa23cceb1c570bd44b78d20a93fcd472c6a33153d93ba7e8437215d4",
+   "council_ids": [
+    "vic-bayside-city"
+   ]
+  },
+  "https://www.bayside.vic.gov.au/council/community-local-law/community-local-law-permits": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:45:19+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:45:19+11:00",
+   "sha256": "6b8cbc3100ad2297a3e0da58a29ee03cb986eb8da95a62515dfa60c7b17adda1",
+   "council_ids": [
+    "vic-bayside-city"
+   ]
+  },
+  "https://www.bayside.vic.gov.au/sites/default/files/2026-12/Bayside_City_Council_Community_Local_Law_2026.pdf": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:45:21+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:45:21+11:00",
+   "sha256": "e9ee64e154e7cd37683b54a973bf1705c0a226a54021b29a8877c968c7f47e42",
+   "council_ids": [
+    "vic-bayside-city"
+   ]
+  },
+  "https://www.boroondara.vic.gov.au/explore-boroondara/parks-and-reserves": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:47:33+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:47:33+11:00",
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "council_ids": [
+    "vic-boroondara-city"
+   ],
+   "note": "Shared extractor captures only \"Skip to main content\" on this site."
+  },
+  "https://www.boroondara.vic.gov.au/services/streets-roads-and-parking/parking-and-road-rules": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 200,
+   "last_fetched": "2027-01-02T10:47:52+11:00",
+   "blocked": false,
+   "last_changed": "2027-01-02T10:47:52+11:00",
+   "sha256": "c887f134c26ea8310e1fb4bd6fbab7b640393bd1b556e62691c7a442be92ec2a",
+   "council_ids": [
+    "vic-boroondara-city"
+   ],
+   "note": "Shared extractor captures only \"Skip to main content\" on this site."
+  },
+  "https://www.benalla.vic.gov.au/": {
+   "state": "vic",
+   "camp_ids": [],
+   "http_status": 0,
+   "last_fetched": "2027-01-02T10:48:53+11:00",
+   "blocked": false,
+   "error": "SSLError: certificate verify failed: unable to get local issuer certificate",
+   "council_ids": [
+    "vic-benalla-rural-city"
+   ]
   }
  }
 }

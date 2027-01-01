@@ -638,3 +638,19 @@ The summary table above is from the January monthly recheck. No block below was 
 
 - https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/TR/FeatureServer/0?f=json (503) - NSW and QLD tourism regions
 - https://geo.abs.gov.au/arcgis/rest/services?f=json (503) - NSW and QLD tourism regions
+
+## Quarterly rescan 2027-Q1 — 2 January 2027
+
+The summary table above is from the January monthly recheck. No block below was bypassed.
+
+### Blocked
+
+- https://bcs-prod-assets.s3.ap-southeast-2.amazonaws.com/robots.txt (403) - Bass Coast supplementary local-law document; read from the council's own domain instead.
+- https://hdp-au-prod-app-blrt-mysay-files.s3.ap-southeast-2.amazonaws.com/robots.txt (403) - Ballarat supplementary local-law review report.
+- https://www.boroondara.vic.gov.au/media/file/amenity-local-law-2019-2029.pdf - not requested; disallowed by robots.txt.
+
+### Unavailable
+
+- https://www.benalla.vic.gov.au/ (TLS certificate verification failed: unable to get local issuer certificate) - Benalla Rural City; council remains pending.
+- https://www.benalla.vic.gov.au/robots.txt (TLS certificate verification failed) - Benalla Rural City.
+- https://alp-dev.symphony3.com/sites/default/files/Community_Local_Law_0.pdf (TLS error) - Alpine Shire development-host link; local law read from the official council domain.

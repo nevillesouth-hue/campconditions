@@ -4,12 +4,156 @@
  "quarter": "2027-Q1",
  "status": "in_progress",
  "first_run": "2027-01-01",
- "updated": "2027-01-01T10:48:40+11:00",
+ "updated": "2027-01-02T10:48:53+11:00",
  "states": {
   "vic": {
    "councils_total": 79,
-   "councils_done": [],
-   "findings": [],
+   "councils_done": [
+    "vic-alpine-shire",
+    "vic-ararat-rural-city",
+    "vic-ballarat-city",
+    "vic-banyule-city",
+    "vic-bass-coast-shire",
+    "vic-baw-baw-shire",
+    "vic-bayside-city",
+    "vic-boroondara-city"
+   ],
+   "findings": [
+    {
+     "date": "2027-01-02",
+     "council_id": "vic-alpine-shire",
+     "council": "Alpine Shire",
+     "new_spots": [],
+     "removed_or_closed": [],
+     "changed_details": [],
+     "candidates_for_review": [],
+     "summary": "Council says camping is not allowed on Council land, except that there are designated camping areas within the Shire; the page does not name those areas. Myrtleford Recreation Reserve is still listed as a dump point at $5.00 for public use; Council still does not confirm camping there.",
+     "sources": [
+      "https://www.alpineshire.vic.gov.au/community-services/local-law/amenity-public-health-safety",
+      "https://www.alpineshire.vic.gov.au/residents-ratepayers/waste-recycling/dump-points"
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "council_id": "vic-ararat-rural-city",
+     "council": "Ararat Rural City",
+     "new_spots": [],
+     "removed_or_closed": [],
+     "changed_details": [],
+     "candidates_for_review": [
+      {
+       "name": "Lake Bolac Caravan Park",
+       "detail": "Listed by Council at 115 Frontage Road, Lake Bolac.",
+       "source": "https://www.ararat.vic.gov.au/lake-bolac"
+      },
+      {
+       "name": "Lake Fyans Holiday Park",
+       "detail": "Listed by Council at 650 Mokepilly Road, Pomonal.",
+       "source": "https://www.ararat.vic.gov.au/community/townships/pomonal"
+      },
+      {
+       "name": "Grampians Paradise Camping & Caravan Parkland",
+       "detail": "Listed by Council at 443 Long Gully Road, Pomonal.",
+       "source": "https://www.ararat.vic.gov.au/community/townships/pomonal"
+      }
+     ],
+     "summary": "Willaura Recreation Reserve is still described as having room to camp. Green Hill Lake Development Board still describes free camping with donations welcome; Council's 2025 statement confirms it manages Green Hill Lake. No closure was found.",
+     "sources": [
+      "https://www.ararat.vic.gov.au/community/townships/willaura",
+      "https://www.ararat.vic.gov.au/lake-bolac",
+      "https://www.ararat.vic.gov.au/community/townships/pomonal",
+      "https://greenhilllake.com.au/"
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "council_id": "vic-ballarat-city",
+     "council": "Ballarat City",
+     "new_spots": [],
+     "removed_or_closed": [],
+     "changed_details": [],
+     "candidates_for_review": [],
+     "summary": "Council still describes a free campsite at Lake Burrumbeet, consistent with our existing Lake Burrumbeet listings. Its local law requires a permit to camp on Council land or roads outside registered caravan parks or camping areas.",
+     "sources": [
+      "https://www.ballarat.vic.gov.au/community/recreation/parks-and-sportsgrounds/lake-burrumbeet",
+      "https://www.ballarat.vic.gov.au/sites/default/files/2019-03/community_local_law_2017_1.pdf"
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "council_id": "vic-banyule-city",
+     "council": "Banyule City",
+     "new_spots": [],
+     "removed_or_closed": [],
+     "changed_details": [],
+     "candidates_for_review": [],
+     "summary": "Community Local Law 2025 requires a permit to camp on a road or Council land. No Council-listed free camp or RV stopover was found; we have no live camps here.",
+     "sources": [
+      "https://www.banyule.vic.gov.au/files/assets/public/v/2/_operating-images-amp-docs/documents/community-local-law-2025.pdf"
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "council_id": "vic-bass-coast-shire",
+     "council": "Bass Coast Shire",
+     "new_spots": [],
+     "removed_or_closed": [],
+     "changed_details": [],
+     "candidates_for_review": [],
+     "summary": "Camping is allowed in a licensed caravan park or camping grounds; camping elsewhere may require a permit. Council states there are no approved waste dump points in Bass Coast Shire. No named new camping area or closure was found.",
+     "sources": [
+      "https://www.basscoast.vic.gov.au/Living-in-Bass-Coast/Permits/Camping-Permits"
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "council_id": "vic-baw-baw-shire",
+     "council": "Baw Baw Shire",
+     "new_spots": [],
+     "removed_or_closed": [],
+     "changed_details": [],
+     "candidates_for_review": [
+      {
+       "name": "Glen Cromie Caravan Park",
+       "detail": "Council page gives the address 850 Main Neerim Road, Drouin West, and coordinates -38.0746082, 145.8934624; the page itself mainly lists park facilities.",
+       "source": "https://www.bawbawshire.vic.gov.au/Parks-and-Playgrounds/Glen-Cromie-Caravan-Park"
+      }
+     ],
+     "summary": "Erica Caravan Park is still listed with powered and unpowered camping sites. Council also lists Glen Cromie Caravan Park and the Rawson RV parking area. The Rawson page describes a place for RV tourists to stop but does not say overnight camping is allowed.",
+     "sources": [
+      "https://www.bawbawshire.vic.gov.au/Local-Directory/Erica-Caravan-Park",
+      "https://www.bawbawshire.vic.gov.au/Parks-and-Playgrounds/Glen-Cromie-Caravan-Park",
+      "https://www.bawbawshire.vic.gov.au/About-Council/Major-Projects/Completed-Projects/Rawson-Skate-Park-and-RV-Parking-Area"
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "council_id": "vic-bayside-city",
+     "council": "Bayside City",
+     "new_spots": [],
+     "removed_or_closed": [],
+     "changed_details": [],
+     "candidates_for_review": [],
+     "summary": "A permit is required to camp on Council land or a road. Bayside's current Community Local Law 2026 page links to the law; no Council-listed free camp or RV stopover was found. We have no live camps here.",
+     "sources": [
+      "https://www.bayside.vic.gov.au/council/community-local-law/community-local-law-council-land-and-roads"
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "council_id": "vic-boroondara-city",
+     "council": "Boroondara City",
+     "new_spots": [],
+     "removed_or_closed": [],
+     "changed_details": [],
+     "candidates_for_review": [],
+     "summary": "No camping, caravan or RV listing appeared in the Council sitemap. Parks and reserves and parking pages did not identify a camping area or RV stopover; we have no live camps here. The Amenity Local Law PDF was not downloaded because robots.txt disallows it.",
+     "sources": [
+      "https://www.boroondara.vic.gov.au/explore-boroondara/parks-and-reserves",
+      "https://www.boroondara.vic.gov.au/services/streets-roads-and-parking/parking-and-road-rules"
+     ]
+    }
+   ],
    "councils": [
     {
      "id": "vic-alpine-shire",
@@ -56,7 +200,9 @@
       "wandiligong-caravan-and-camping-reserve",
       "yurluk"
      ],
-     "done": false
+     "done": true,
+     "checked": "2027-01-02",
+     "check_status": "checked"
     },
     {
      "id": "vic-ararat-rural-city",
@@ -78,7 +224,9 @@
       "wickliffe-rest-area",
       "willaura-recreation-grounds"
      ],
-     "done": false
+     "done": true,
+     "checked": "2027-01-02",
+     "check_status": "checked"
     },
     {
      "id": "vic-ballarat-city",
@@ -90,7 +238,9 @@
       "chapel-flat",
       "lake-burrumbeet-west"
      ],
-     "done": false
+     "done": true,
+     "checked": "2027-01-02",
+     "check_status": "checked"
     },
     {
      "id": "vic-banyule-city",
@@ -98,7 +248,9 @@
      "official_boundary_name": "BANYULE CITY",
      "live_camps": 0,
      "camp_slugs": [],
-     "done": false
+     "done": true,
+     "checked": "2027-01-02",
+     "check_status": "checked"
     },
     {
      "id": "vic-bass-coast-shire",
@@ -108,7 +260,9 @@
      "camp_slugs": [
       "corinella-foreshore-caravan-park"
      ],
-     "done": false
+     "done": true,
+     "checked": "2027-01-02",
+     "check_status": "checked"
     },
     {
      "id": "vic-baw-baw-shire",
@@ -147,7 +301,9 @@
       "toorongo-falls-campground-one",
       "toorongo-falls-campground-two"
      ],
-     "done": false
+     "done": true,
+     "checked": "2027-01-02",
+     "check_status": "checked"
     },
     {
      "id": "vic-bayside-city",
@@ -155,7 +311,9 @@
      "official_boundary_name": "BAYSIDE CITY",
      "live_camps": 0,
      "camp_slugs": [],
-     "done": false
+     "done": true,
+     "checked": "2027-01-02",
+     "check_status": "checked"
     },
     {
      "id": "vic-benalla-rural-city",
@@ -181,7 +339,10 @@
       "tolmie-rest-area",
       "wood-duck-camping-ground"
      ],
-     "done": false
+     "done": false,
+     "last_attempt": "2027-01-02",
+     "check_status": "unavailable",
+     "check_error": "TLS certificate verification failed: unable to get local issuer certificate"
     },
     {
      "id": "vic-boroondara-city",
@@ -189,7 +350,9 @@
      "official_boundary_name": "BOROONDARA CITY",
      "live_camps": 0,
      "camp_slugs": [],
-     "done": false
+     "done": true,
+     "checked": "2027-01-02",
+     "check_status": "checked"
     },
     {
      "id": "vic-brimbank-city",
@@ -8601,6 +8764,25 @@
    "councils": [],
    "report": "council-rescan-2027-Q1.md",
    "pr": "https://github.com/nevillesouth-hue/campconditions/pull/174"
+  },
+  {
+   "date": "2027-01-02",
+   "reference_datasets": [],
+   "councils": [
+    "vic-alpine-shire",
+    "vic-ararat-rural-city",
+    "vic-ballarat-city",
+    "vic-banyule-city",
+    "vic-bass-coast-shire",
+    "vic-baw-baw-shire",
+    "vic-bayside-city",
+    "vic-boroondara-city"
+   ],
+   "unavailable_councils": [
+    "vic-benalla-rural-city"
+   ],
+   "report": "council-rescan-2027-Q1.md",
+   "pr": null
   }
  ]
 }

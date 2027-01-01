@@ -1742,7 +1742,7 @@ FRESH_JS = r"""<script>
       if (r.reopen) out += ", until " + spokenDay(r.reopen, r.reopen_time);
       return esc(out);
     }
-    if (r.reopen) return " · Reopens " + esc(spokenDay(r.reopen, r.reopen_time));
+    if (r.reopen) return " · " + (r.reopen_expected ? "Expected to reopen " : "Reopens ") + esc(spokenDay(r.reopen, r.reopen_time));
     if (r.estimated_end) return " · NPWS estimated end date " + esc(spokenDay(r.estimated_end));
     return "";
   }
@@ -1778,14 +1778,14 @@ FRESH_JS = r"""<script>
       parts.push('<div class="warn"><strong>Closed until ' + esc(cl.until_label) + "</strong> (source: " + src + ", checked " + esc(cl.checked) + ")</div>");
     } else if (cl) {
       var label = cl.desc || cl.reason || "Full closure";
-      var reopen = cl.reopen ? " · Reopens " + esc(spokenDay(cl.reopen, cl.reopen_time)) : " ";
+      var reopen = cl.reopen ? " · " + (cl.reopen_expected ? "Expected to reopen " : "Reopens ") + esc(spokenDay(cl.reopen, cl.reopen_time)) : " ";
       parts.push('<div class="warn"><strong>Closed:</strong> ' + esc(withWeekdayNote(label, c, cl)) + reopen + "</div>");
       if (cl.outdated) parts.push('<div class="warn"><strong>This closure record may be outdated.</strong> The listed reopening date (' + esc(spokenDay(cl.reopen || "", cl.reopen_time)) + ') has passed. Check <a href="__COC__">__CONDITIONS_NAME__</a> or call __PHONE__ before you go.</div>');
     } else if (up) {
       var upLabel = up.desc || up.reason || "Closure";
       var when = "";
       if (up.start) when += " · Starts " + esc(spokenDay(up.start, up.start_time));
-      if (up.reopen) when += " · Reopens " + esc(spokenDay(up.reopen, up.reopen_time));
+      if (up.reopen) when += " · " + (up.reopen_expected ? "Expected to reopen " : "Reopens ") + esc(spokenDay(up.reopen, up.reopen_time));
       parts.push('<div class="warn"><strong>Upcoming closure:</strong> ' + esc(withWeekdayNote(upLabel, c, up)) + when + "</div>");
     }
     var nearby = c.nearby || [];
@@ -3655,6 +3655,15 @@ def spoken_day(day, clock=None):
         hour, minute = int(match.group(1)), int(match.group(2))
         out = f"{(hour % 12) or 12}{':%02d' % minute if minute else ''}{'am' if hour < 12 else 'pm'} " + out
     return out
+def reopen_label(record):
+    """'Reopens Thursday 1 April 2027', or 'Expected to reopen …' when the notice is not firm."""
+    record = record or {}
+    if not record.get("reopen"):
+        return ""
+    spoken = spoken_day(record["reopen"], record.get("reopen_time"))
+    if record.get("reopen_expected"):
+        return "Expected to reopen " + spoken
+    return "Reopens " + spoken
 WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 def weekly_span(days):
     """'Friday to Sunday' for a run of weekdays, else a plain list."""
@@ -3693,7 +3702,11 @@ def official_npws_closure(desc, url, published, start=None, reopen=None, upcomin
     if weekly:
         extra += " · " + e(weekly)
     elif reopen:
-        extra += " · Reopens " + e(spoken_day(reopen, reopen_time))
+        extra += " · " + e(reopen_label({
+            "reopen": reopen,
+            "reopen_time": reopen_time,
+            "reopen_expected": record.get("reopen_expected"),
+        }))
     elif record.get("estimated_end"):
         extra += " · NPWS estimated end date " + e(spoken_day(record["estimated_end"]))
     if agency == "QPWS":
@@ -4044,6 +4057,8 @@ def apply_closed_meta(camp, title, region_name):
     end_spoken, end_label = "", "Reopens"
     if record.get("reopen"):
         end_spoken = spoken_day(record["reopen"], record.get("reopen_time"))
+        if record.get("reopen_expected"):
+            end_label = "Expected to reopen"
     elif record.get("end"):
         end_spoken = spoken_day(record["end"], record.get("end_time"))
         end_label = "Until"
@@ -4199,7 +4214,7 @@ def emit_state(state, camps, include_home):
         cl = c.get("closure"); parts = []
         osm = c.get("source") == "osm"
         if cl:
-            parts.append(f'<div class="warn"><strong>Closed:</strong> {quoted_html(cl["desc"] or cl["reason"] or "Full closure", c, cl)} {("· Reopens "+e(spoken_day(cl["reopen"], cl.get("reopen_time")))) if cl.get("reopen") else ""}</div>')
+            parts.append(f'<div class="warn"><strong>Closed:</strong> {quoted_html(cl["desc"] or cl["reason"] or "Full closure", c, cl)} {("· "+e(reopen_label(cl))) if cl.get("reopen") else ""}</div>')
             if cl.get("outdated"): parts.append(COPY["outdated_html"].format(date=e(spoken_day(cl.get("reopen"), cl.get("reopen_time")))))
         else:
             upcoming = c.get("upcoming_closure") or None
@@ -4209,7 +4224,7 @@ def emit_state(state, camps, include_home):
                 if upcoming.get("start"):
                     when += " · Starts " + e(spoken_day(upcoming["start"], upcoming.get("start_time")))
                 if upcoming.get("reopen"):
-                    when += " · Reopens " + e(spoken_day(upcoming["reopen"], upcoming.get("reopen_time")))
+                    when += " · " + e(reopen_label(upcoming))
                 parts.append(f'<div class="warn"><strong>Upcoming closure:</strong> {quoted_html(label, c, upcoming)}{when}</div>')
         if c["nearby_closures"]: parts.append("<h2>Road and track closures within 5 km</h2><ul>" + "".join(f'<li>{e(x["type"])}{": "+e(x["name"]) if x["name"] else ""}{" — "+e(x["reason"]) if x["reason"] else ""}{" · reopens "+e(x["reopens"]) if x.get("reopens") else ""}</li>' for x in c["nearby_closures"]) + "</ul>")
         info_bits = []
@@ -4228,7 +4243,7 @@ def emit_state(state, camps, include_home):
                     block = official_npws_closure(wording, source_url, (cl or {}).get("source_published"), cl.get("start"), cl.get("reopen"), start_time=cl.get("start_time"), reopen_time=cl.get("reopen_time"), record=cl, agency=_agency(c))
                 else:
                     reopen = str((cl or {}).get("reopen") or "")[:10]
-                    when = f" · Reopens {e(reopen)}" if reopen else ""
+                    when = f" · {e(reopen_label(cl))}" if reopen else ""
                     block = f'<div class="warn"><strong>Closed:</strong> {quoted_html(wording, c, cl)}{when} <a href="{e(source_url)}">{e(source_url)}</a></div>'
                 condition = closure_div(c, block) + condition
             elif upcoming and ((c.get("state_slug") == "nsw" and str(upcoming.get("source_url") or "").startswith("https://www.nationalparks.nsw.gov.au/"))
@@ -5025,7 +5040,7 @@ def weekend_page():
                 if weekly_when(rec):
                     dates.append(weekly_when(rec))
                 elif rec.get("reopen"):
-                    dates.append("Reopens " + spoken_day(rec["reopen"], rec.get("reopen_time")))
+                    dates.append(reopen_label(rec))
                 elif rec.get("estimated_end"):
                     dates.append("NPWS estimated end date " + spoken_day(rec["estimated_end"]))
                 elif not up:

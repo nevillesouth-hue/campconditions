@@ -1007,20 +1007,72 @@ _REOPEN_AT = re.compile(
     r"\b(?:will\s+|is\s+anticipated\s+to\s+|anticipated\s+to\s+)?re-?opens?\s+(?:at\s+)?"
     r"(?P<time>\d{1,2}(?::\d{2})?\s*[ap]m)\s+(?:on\s+)?",
     re.I)
+# 'anticipated to reopen on Thursday 1 April 2027', 'expected to reopen Friday
+# 26 March 2027, subject to weather', and 'anticipated reopening 1 April 2027'.
+_SOFT_REOPEN = re.compile(
+    r"\b(?:(?:is|are|was|were|will be)\s+)?"
+    r"(?:anticipated|expected)\s+"
+    r"(?:to\s+re-?open(?:s|ed)?|re-?opening)\s+"
+    r"(?:on\s+)?",
+    re.I)
+_DATE_AFTER = re.compile(
+    r"^(?:(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\s+)?"
+    r"\d{1,2}\s+[A-Za-z]+(?:\s+\d{4})?",
+    re.I)
+
+
+def soft_reopen(text):
+    """True when QPWS says the reopening is anticipated or expected."""
+    return bool(_SOFT_REOPEN.search(text or ""))
+
+
+def _camp_phrase_in(text, camp_name):
+    """True when the camp's own name appears in this text."""
+    hay = " " + nc.norm(text or "") + " "
+    core = re.sub(r" (?:camping area|camping areas|campground|camp ground|camp|campsite)$", "", nc.norm(camp_name or ""))
+    return bool(core) and f" {core} " in hay
+
+
+def reopen_sentence_covers(sentence, camp_name, blob=""):
+    """A listed anticipated reopen applies only to the camps it names.
+
+    'It is anticipated to reopen Friday 26 March 2027' has no camp list, so it
+    stays with the closure already matched. 'The following camping areas ...
+    are anticipated to reopen Tuesday 1 June 2027: Kalpowar Crossing ...'
+    applies only to those named camps.
+    """
+    sentence = sentence or ""
+    listed = bool(re.search(r"\bfollowing camping areas\b", sentence, re.I)) or (
+        ":" in sentence and soft_reopen(sentence))
+    if not listed:
+        return True
+    scope = sentence.split(":", 1)[1] if ":" in sentence else ""
+    if not scope.strip() and blob and sentence in blob:
+        scope = blob.split(sentence, 1)[1]
+    # A later paragraph can name other camps with a different date.
+    scope = re.split(r"\b(?:due to|the following sites|please monitor)\b", scope or "", flags=re.I)[0]
+    return _camp_phrase_in(scope or sentence, camp_name) or names_camp(scope or sentence, camp_name)
 
 
 def timing(text, now=None):
     """nsw_conditions.closure_timing on QPWS wording, in Queensland time.
 
     'up to and including 29 October' ends after 29 October. 'will close on
-    20 November' starts then.
+    20 November' starts then. An anticipated or expected reopening fills the
+    reopen day and is marked reopen_expected, so the page does not treat it
+    as a firm date.
     """
     text = re.sub(r"\b(\d{1,2})(?:st|nd|rd|th)(?: of)?\s+(?=[A-Z][a-z]+)", r"\1 ", text or "")
     inclusive = bool(_UP_TO.search(text))
+    expected = soft_reopen(text)
     fixed = _UP_TO.sub("until", text)
     # 'will reopen at 11am on Thursday 17 December 2026' ends the closure then.
     # Done before _CLOSE_ON, which would otherwise turn that 'on' into 'from'.
     fixed = _REOPEN_AT.sub(lambda m: f"until {m.group('time')} ", fixed)
+    # Date-only anticipated reopen, after the timed form has already been rewritten.
+    fixed = _SOFT_REOPEN.sub(
+        lambda m: "until " if _DATE_AFTER.search(fixed[m.end():]) else m.group(0),
+        fixed)
     fixed = _CLOSE_ON.sub(lambda m: f"{m.group(1)}{m.group(2)}from", fixed)
     result = nc.closure_timing(fixed, qld_now(now))
     if inclusive and result.get("reopen") and not result.get("reopen_time"):
@@ -1028,6 +1080,8 @@ def timing(text, now=None):
         result["reopen"] = reopen.isoformat()
         if result["kind"] == "expired" and dt.datetime.combine(reopen, dt.time(), facts.MELBOURNE) > qld_now(now):
             result["kind"] = "current"
+    if expected and result.get("reopen"):
+        result["reopen_expected"] = True
     return result
 
 
@@ -1057,7 +1111,7 @@ def _applies_phrase(applies):
     return text if text.lower().startswith("from ") else "from " + text
 
 
-def _apply_window(item, timed, now=None):
+def _apply_window(item, timed, now=None, camp_name=""):
     """Respect the alert page's Applies dates and a reopen time on the page.
 
     An Applies range that has not started makes the closure upcoming; one that
@@ -1068,19 +1122,29 @@ def _apply_window(item, timed, now=None):
     if applies and not timed.get("start") and not timed.get("reopen"):
         window = timing(_applies_phrase(applies), now)
         if window.get("start") or window.get("reopen"):
-            if window["kind"] in ("upcoming", "expired"):
+            page_text = _page_date_text(item) or item.get("desc") or ""
+            # An Applies end is not the reopening date when the notice itself
+            # gives an anticipated or expected reopen, possibly for only some camps.
+            if soft_reopen(page_text):
+                window = {**window, "reopen": None, "reopen_time": None}
+            if window["kind"] in ("upcoming", "expired") and window.get("reopen"):
                 timed = {**timed, **window}
             else:
-                timed = {**timed, "start": window.get("start"), "reopen": window.get("reopen")}
+                timed = {**timed, "start": window.get("start") or timed.get("start"),
+                         "reopen": window.get("reopen") or timed.get("reopen")}
     if timed["kind"] == "current" and not timed.get("reopen"):
         page = _page_date_text(item)
-        if page and _REOPEN_AT.search(page):
+        if page and (_REOPEN_AT.search(page) or _SOFT_REOPEN.search(page)):
             for sentence in _sentences(page):
-                if _REOPEN_AT.search(sentence):
+                if _REOPEN_AT.search(sentence) or _SOFT_REOPEN.search(sentence):
+                    if camp_name and not reopen_sentence_covers(sentence, camp_name, page):
+                        continue
                     other = timing(sentence, now)
                     if other.get("reopen"):
                         timed = {**timed, "kind": other["kind"] if other["kind"] == "expired" else timed["kind"],
                                  "reopen": other.get("reopen"), "reopen_time": other.get("reopen_time")}
+                        if other.get("reopen_expected"):
+                            timed["reopen_expected"] = True
                         break
     return timed
 
@@ -1176,6 +1240,31 @@ def closure_candidates(camp, items, estates_for_camp, now=None):
         if not text:
             continue
         timed = timing(text, now)
+        if timed["kind"] in ("current", "upcoming") and not timed.get("reopen"):
+            # The close sentence often leaves the reopen date in the next sentence:
+            # 'will close ... on Tuesday 1 December 2026. It is anticipated to reopen ...'
+            # Read only a reopen sentence. An Applies range on the same page is not a reopening date.
+            filled = False
+            for blob in (scan.get("desc") or "", item.get("desc") or "", _page_date_text(item)):
+                if not blob:
+                    continue
+                for sentence in _sentences(blob):
+                    if not (_SOFT_REOPEN.search(sentence) or _REOPEN_AT.search(sentence)):
+                        continue
+                    if not reopen_sentence_covers(sentence, camp_name, blob):
+                        continue
+                    other = timing(sentence, now)
+                    if other.get("reopen"):
+                        timed = {**timed,
+                                 "kind": other["kind"] if other["kind"] == "expired" else timed["kind"],
+                                 "reopen": other.get("reopen"),
+                                 "reopen_time": other.get("reopen_time") or timed.get("reopen_time")}
+                        if other.get("reopen_expected"):
+                            timed["reopen_expected"] = True
+                        filled = True
+                        break
+                if filled:
+                    break
         if listed and timed["kind"] == "current" and not timed.get("start") and not timed.get("reopen"):
             page = timing(_page_date_text(item), now)
             if page.get("start") or page.get("reopen"):
@@ -1188,14 +1277,31 @@ def closure_candidates(camp, items, estates_for_camp, now=None):
             # Dates elsewhere in the alert (a separate sentence) still count.
             whole = timing(scan["desc"], now)
             if whole["kind"] in ("upcoming", "expired") or whole.get("reopen"):
+                if whole.get("reopen") and not timed.get("reopen"):
+                    covered = any(
+                        reopen_sentence_covers(sentence, camp_name, scan.get("desc") or "")
+                        for sentence in _sentences(scan.get("desc") or "")
+                        if _SOFT_REOPEN.search(sentence) or _REOPEN_AT.search(sentence)
+                    )
+                    if not covered and (whole.get("reopen_expected") or soft_reopen(scan.get("desc") or "")):
+                        whole = {**whole, "reopen": None, "reopen_time": None, "reopen_expected": False}
                 timed = whole
         if timed["kind"] == "current" and not timed.get("start") and not timed.get("reopen") and \
                 item.get("page_body") and item.get("page_body") != scan.get("desc"):
             # The RSS text can omit the dates that the official alert page gives.
-            page = timing(_page_date_text(item), now)
+            page_text = _page_date_text(item)
+            page = timing(page_text, now)
+            if page.get("reopen") and (page.get("reopen_expected") or soft_reopen(page_text)):
+                covered = any(
+                    reopen_sentence_covers(sentence, camp_name, page_text)
+                    for sentence in _sentences(page_text)
+                    if _SOFT_REOPEN.search(sentence) or _REOPEN_AT.search(sentence)
+                )
+                if not covered:
+                    page = {**page, "reopen": None, "reopen_time": None, "reopen_expected": False}
             if page["kind"] in ("upcoming", "expired") or page.get("reopen") or page.get("start"):
                 timed = page
-        timed = _apply_window(item, timed, now)
+        timed = _apply_window(item, timed, now, camp_name)
         found.append({"item": item, "text": text, **{k: v for k, v in timed.items() if k != "item"}})
     return found
 
@@ -1246,6 +1352,8 @@ def apply_alert_items(camps, estates, items, now=None):
             for key in ("start_time", "reopen_time"):
                 if chosen.get(key):
                     record[key] = chosen[key]
+            if chosen.get("reopen_expected") and record.get("reopen"):
+                record["reopen_expected"] = True
             if chosen["kind"] == "upcoming":
                 camp["closure"] = None
                 camp["upcoming_closure"] = record

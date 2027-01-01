@@ -876,6 +876,8 @@ act_sa = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_act
 if act_sa.returncode != 0: bad.append(("act-sa foundations", "test_act_sa.py failed"))
 weekday_note_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_weekday_note.py")], cwd=root)
 if weekday_note_check.returncode != 0: bad.append(("weekday note", "test_weekday_note.py failed"))
+qld_reopen_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_qld_reopen.py")], cwd=root)
+if qld_reopen_check.returncode != 0: bad.append(("qld reopen", "test_qld_reopen.py failed"))
 tas_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_tas.py")], cwd=root)
 digest_kit_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_digest_kit.py")], cwd=root)
 if digest_kit_check.returncode != 0: bad.append(("digest kit", "test_digest_kit.py failed"))
@@ -3487,6 +3489,22 @@ if _q_sum["closed"] != 1 or _q_sum["upcoming"] != 1: bad.append(("qld", "summary
 # 'up to and including' is inclusive, and ordinals are read.
 _q_t = qldc.timing("The camping area is closed from 1 November up to and including 29th of November 2026.", _q_now)
 if _q_t.get("reopen") != "2026-11-30": bad.append(("qld", "inclusive end", _q_t))
+_q_soft = qldc.timing(
+    "Halifax Bay Wetlands National Park will close for the wet season on Tuesday 1 December 2026. "
+    "It is anticipated to reopen on Thursday 1 April 2027.",
+    _qdt.datetime(2027, 1, 2, 9, 0, tzinfo=qldc.BRISBANE))
+if _q_soft.get("reopen") != "2027-04-01" or not _q_soft.get("reopen_expected"):
+    bad.append(("qld", "anticipated reopen date", _q_soft))
+_q_noah_t = qldc.timing(
+    "Noah Beach camping area will close for the wet season on Friday 18 December 2026. "
+    "It is anticipated to reopen Friday 26 March 2027, subject to weather and road conditions.",
+    _qdt.datetime(2027, 1, 2, 9, 0, tzinfo=qldc.BRISBANE))
+if _q_noah_t.get("reopen") != "2027-03-26" or not _q_noah_t.get("reopen_expected"):
+    bad.append(("qld", "anticipated reopen without on", _q_noah_t))
+_q_firm = qldc.timing("The camping area will reopen at 11am on Thursday 17 December 2026.",
+                      _qdt.datetime(2026, 12, 16, 9, 0, tzinfo=qldc.BRISBANE))
+if _q_firm.get("reopen") != "2026-12-17" or _q_firm.get("reopen_expected"):
+    bad.append(("qld", "firm reopen stays firm", _q_firm))
 # Listed camping areas, including OSM name variants, and camps kept open.
 _q_riny_estates = qldc.estate_records({"estates": [
     {"name": "Rinyirru (Lakefield) National Park (CYPAL)", "type": "National Park", "rings": _sq(144.0, -14.8)},
@@ -3775,8 +3793,9 @@ _q_dain_estates = qldc.estate_records({"estates": [
 ]})
 _q_noah = [{"name": "Noah Beach Camping Area", "lat": -16.15, "lon": 145.45, "status": "check", "source": "qpws"}]
 qldc.apply_alert_items(_q_noah, _q_dain_estates, _q_noah_items, _q_dec17)
-if _q_noah[0]["status"] != "check" or (_q_noah[0].get("upcoming_closure") or {}).get("start") != "2026-12-18":
-    bad.append(("qld", "noah beach upcoming", _q_noah[0]["status"], _q_noah[0].get("upcoming_closure")))
+_q_noah_up = _q_noah[0].get("upcoming_closure") or {}
+if _q_noah[0]["status"] != "check" or _q_noah_up.get("start") != "2026-12-18" or _q_noah_up.get("reopen") != "2027-03-26" or not _q_noah_up.get("reopen_expected"):
+    bad.append(("qld", "noah beach upcoming", _q_noah[0]["status"], _q_noah_up))
 
 # Applies dates on the alert page bound the closure.
 _q_applies = {"applies": "14—18 December 2026"}
@@ -3874,6 +3893,24 @@ if (_q_fb[0].get("fire") or {}).get("today") != "High" or (_q_fb[0].get("fire") 
   bad.append(("qld", "shore fallback", _q_fb[0]))
 if _q_fb[1].get("fire") or (_q_fb[1].get("fire_unmapped") or {}).get("label") != "No fire district mapped" or (_q_fb[1]["fire_unmapped"].get("page_url") or "") != "https://www.bom.gov.au/qld/forecasts/fire-danger-ratings.shtml":
   bad.append(("qld", "island unmapped", _q_fb[1]))
+# Live QLD camps whose QPWS notice gives an anticipated reopening date.
+for _slug, _reopen, _spoken in (
+    ("halifax-bay-wetland-national-park-camping-area-1", "2027-04-01", "Expected to reopen Thursday 1 April 2027"),
+    ("halifax-bay-wetland-national-park-camping-area-2", "2027-04-01", "Expected to reopen Thursday 1 April 2027"),
+    ("noah-beach-camping-area", "2027-03-26", "Expected to reopen Friday 26 March 2027"),
+):
+    _row = next((c for c in feed["camps"] if c.get("slug") == _slug), None)
+    if not _row:
+        continue
+    _rec = _row.get("closure") or _row.get("upcoming_closure") or {}
+    if _rec.get("reopen") != _reopen or not _rec.get("reopen_expected"):
+        bad.append((_slug, "anticipated reopen", _rec.get("reopen"), _rec.get("reopen_expected")))
+    _page = os.path.join(D, urllib.parse.urlparse(_row.get("url") or "").path.strip("/"), "index.html")
+    _html = open(_page, encoding="utf-8").read() if os.path.isfile(_page) else ""
+    if _spoken not in _html:
+        bad.append((_slug, "camp page missing expected reopen line"))
+    if _row.get("status") == "closed" and _spoken not in _wk:
+        bad.append((_slug, "weekend page missing expected reopen line"))
 # QLDTraffic: skipped without the key; with a key the key never reaches the source log.
 _q_log = {}
 if qldc.apply_traffic(_q_fc, {"url": "https://api.qldtraffic.qld.gov.au/v2/events", "key_env": "QLDTRAFFIC_API_KEY"}, lambda *a, **k: b"", _q_log, env={}) is not None: bad.append(("qld", "traffic without key"))

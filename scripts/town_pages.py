@@ -331,7 +331,8 @@ def closure_text(camp, limit=220):
             text = (text + " " + note).strip()
         reopen = str(record.get("reopen") or "")[:10]
         if reopen:
-            text = (text + " · Reopens " + reopen).strip(" ·")
+            label = "Expected to reopen " if record.get("reopen_expected") else "Reopens "
+            text = (text + " · " + label + reopen).strip(" ·")
         return _clip(text, limit)
     upcoming = camp.get("upcoming_closure") or {}
     if upcoming.get("desc") or upcoming.get("start"):
@@ -347,6 +348,7 @@ def closure_text(camp, limit=220):
         if upcoming.get("start"):
             bits.append("Starts " + str(upcoming["start"])[:10])
         if upcoming.get("reopen"):
-            bits.append("Reopens " + str(upcoming["reopen"])[:10])
+            label = "Expected to reopen " if upcoming.get("reopen_expected") else "Reopens "
+            bits.append(label + str(upcoming["reopen"])[:10])
         return _clip(" · ".join(bits), limit)
     return ""

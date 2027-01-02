@@ -4,6 +4,8 @@
 // Preview URLs stay reachable. The response body is left alone, including the
 // Cloudflare Web Analytics beacon.
 
+import { CAMP_REDIRECTS } from "./_lib/camp-redirects.js";
+
 const NOINDEX = "noindex, nofollow";
 
 export function pagesDevHost(hostname) {
@@ -38,6 +40,16 @@ export function headersToAdd(hostname, existing) {
 
 export async function onRequest(context) {
   const response = await context.next();
+  if (response.status === 404 && (context.request.method === "GET" || context.request.method === "HEAD")) {
+    const url = new URL(context.request.url);
+    const target = campRedirectFor(url.pathname);
+    if (target) {
+      const headers = new Headers({ Location: url.origin + target + url.search });
+      const add = headersToAdd(url.hostname, headers);
+      for (const [name, value] of Object.entries(add)) headers.set(name, value);
+      return new Response(null, { status: 301, headers });
+    }
+  }
   const add = headersToAdd(new URL(context.request.url).hostname, response.headers);
   if (!Object.keys(add).length) return response;
   try {
@@ -52,4 +64,13 @@ export async function onRequest(context) {
       headers,
     });
   }
+}
+
+// Old camp URLs whose 301 is recorded in _redirects but sits past the first 100
+// rules, which is all Cloudflare Pages applies. When the static site answers 404
+// for such a URL, send the recorded 301 to the equivalent camp page instead.
+export function campRedirectFor(pathname, map = CAMP_REDIRECTS) {
+  if (!map || typeof pathname !== "string") return "";
+  if (Object.prototype.hasOwnProperty.call(map, pathname)) return map[pathname];
+  return "";
 }

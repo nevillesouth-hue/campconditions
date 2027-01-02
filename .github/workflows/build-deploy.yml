@@ -90,6 +90,7 @@ jobs:
         # Push is already limited to main. workflow_dispatch can select another ref
         # (including newsletter) and would otherwise publish that checkout with --branch=main.
         # The Cloudflare token is only given to this step, not to the build or tests.
+        id: deploy
         if: ${{ github.ref == 'refs/heads/main' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -102,6 +103,7 @@ jobs:
           fi
           if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
             echo "No Cloudflare token set; skipping deploy."
+            echo "deployed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           # Pinned: an unpinned wrangler@3 would run whatever 3.x is published next.
@@ -109,6 +111,7 @@ jobs:
           # (3 and 5 Dec 2026) cleared on the next run without any change.
           for attempt in 1 2; do
             if npx --yes wrangler@3.114.17 pages deploy dist --project-name=campconditions --branch=main; then
+              echo "deployed=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             if [ "$attempt" = 1 ]; then
@@ -118,3 +121,25 @@ jobs:
           done
           echo "Deploy failed twice."
           exit 1
+      - name: Restore IndexNow ledger
+        if: ${{ github.ref == 'refs/heads/main' && steps.deploy.outputs.deployed == 'true' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow
+          key: indexnow-ledger-${{ github.run_id }}
+          restore-keys: |
+            indexnow-ledger-
+      - name: IndexNow changed URLs
+        if: ${{ github.ref == 'refs/heads/main' && steps.deploy.outputs.deployed == 'true' }}
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          INDEXNOW_DEPLOYED: ${{ steps.deploy.outputs.deployed }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: python3 scripts/indexnow_submit.py --dist dist --ledger .indexnow/ledger.json
+      - name: Save IndexNow ledger
+        if: ${{ github.ref == 'refs/heads/main' && steps.deploy.outputs.deployed == 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow
+          key: indexnow-ledger-${{ github.run_id }}

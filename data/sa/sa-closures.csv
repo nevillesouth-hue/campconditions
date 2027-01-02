@@ -1,2 +1,4 @@
 camp_id,camp_name,closed_until,source_name,source_url,checked_on
 node/7768632385,Nuttbush Retreat,2027-04,Nuttbush Retreat website,https://www.nuttbush.com.au/,2026-12-06
+way/252226944,"Chalk's Campground (Mount Crawford Forest)",2027-04-01,ForestrySA,https://www.forestrysa.com.au/camping/chalks-campground/,2027-01-02
+node/1811164756,Chookarloo Campground (Kuitpo Forest),2027-04-01,ForestrySA,https://www.forestrysa.com.au/camping/chookarloo-campground/,2027-01-02

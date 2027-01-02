@@ -1083,7 +1083,12 @@
   "description": "Compact shady ground near the Dunwich ferry terminal: powered and unpowered tent/van sites incl. 5 waterfront powered. Potable water, toilets, hot showers. No fires, generators or dogs.",
   "source_url": "https://minjerribahcamping.com.au/camp-grounds/adams-beach/",
   "needs_review": false,
-  "checked_date": "2026-11-03"
+  "checked_date": "2027-01-02",
+  "closed_override": {
+   "source_url": "https://minjerribahcamping.com.au/camp-grounds/adams-beach/",
+   "wording": "ADAMS BEACH CAMPGROUND IS CURRENTLY CLOSED",
+   "checked_date": "2027-01-02"
+  }
  },
  "n9063933645": {
   "name": "Main Beach camping",
@@ -3100,7 +3105,13 @@
   "showers": "yes (coin-operated)",
   "website": "https://parks.cmca.au/park/gordonvale",
   "source_url2": "https://www.cairns.qld.gov.au/experience-cairns/parks-beaches-community-venues/camping-and-caravan",
-  "description": "Council-owned riverside campground on the Mulgrave River at Gordonvale, now managed by CMCA and no longer free. 42 unpowered grass sites with an on-site custodian, public dump point and coin showers next door. Book and pay before each night; stay up to 7 nights in any 21. Dogs on leads; no campfires. Gates close 6pm."
+  "description": "Council-owned riverside campground on the Mulgrave River at Gordonvale, now managed by CMCA and no longer free. 42 unpowered grass sites with an on-site custodian, public dump point and coin showers next door. Book and pay before each night; stay up to 7 nights in any 21. Dogs on leads; no campfires. Gates close 6pm. Closed for the wet season from 29 November to 30 April.",
+  "closed_override": {
+   "source_url": "https://parks.cmca.au/park/gordonvale",
+   "wording": "Closed for Wet Season - 29 November to 30 April",
+   "reopen": "2027-05-01",
+   "checked_date": "2027-01-02"
+  }
  },
  "w429801790": {
   "exclude": true,
@@ -3765,10 +3776,17 @@
   "category": "showground",
   "operator": "Barcaldine Regional Council",
   "fee_type": "paid",
-  "description": "Council-listed camping ground, Wilga St, Barcaldine. Council: not free camping.",
+  "description": "Council-listed camping ground, Wilga St, Barcaldine. Council: not free camping. Council: \"Camping is open from 1 February to 30 November each year.\"",
   "source_url": "https://www.barcaldinerc.qld.gov.au/Services/Camping-grounds",
   "needs_review": false,
-  "checked_date": "2026-11-04"
+  "checked_date": "2026-11-04",
+  "closed_override": {
+   "source_url": "https://www.barcaldinerc.qld.gov.au/Services/Camping-grounds/Barcaldine-showground",
+   "wording": "Seasonally closed until 1 February 2027. Council: \"Camping is open from 1 February to 30 November each year.\"",
+   "reopen": "2027-02-01",
+   "checked_date": "2027-01-02"
+  },
+  "source_url2": "https://www.barcaldinerc.qld.gov.au/Services/Camping-grounds/Barcaldine-showground"
  },
  "n1811183588": {
   "exclude": true,

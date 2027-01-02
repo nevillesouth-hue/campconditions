@@ -1232,9 +1232,10 @@
   "suits": "caravan|motorhome",
   "self_contained_only": "yes",
   "category": "rest_area",
-  "description": "Free 72-hour self-contained RV parking at the Murrabit market / Lions park reserve on Gonn Ave; free dump point in town.",
+  "description": "Free 72-hour self-contained RV parking at the Murrabit market / Lions park reserve on Gonn Ave; free dump point in town. Council visitor guide: \"Campervans, caravans and motorhomes permitted every day except the first Saturday of the month (market day).\"",
   "needs_review": false,
-  "checked_date": "2026-10-16"
+  "checked_date": "2027-01-02",
+  "source_url2": "https://www.gannawarra.vic.gov.au/files/assets/public/v/1/document-resources/tourism/2025-gannawarra-visitor-guide-web.pdf"
  },
  "w1490157991": {
   "phone": "03 5450 9333",
@@ -1758,11 +1759,12 @@
   "website": "https://www.eastgippsland.vic.gov.au/facilities/cann-river-rainforest-caravan-park",
   "dogs": "yes (leashed/contained)",
   "suits": "tent|caravan|motorhome",
-  "description": "Council-owned stopover park at 7536 Princes Hwy, Cann River; first come, first served, cold water only, no power. Short-stay limit to confirm.",
+  "description": "Council-owned stopover park at 7536 Princes Hwy, Cann River; first come, first served, cold water only, no power. Council: \"Campgrounds are for temporary stopover camping, up to 48 hours only\".",
   "source_url": "https://www.eastgippsland.vic.gov.au/facilities/cann-river-rainforest-caravan-park",
   "needs_review": true,
-  "checked_date": "2026-10-16",
-  "new": true
+  "checked_date": "2027-01-02",
+  "new": true,
+  "max_nights": "2 (48 hours)"
  },
  "w659480663": {
   "toilets": "yes",
@@ -1950,10 +1952,12 @@
   "fee_type": "paid",
   "phone": "03 5576 5220",
   "website": "https://www.sthgrampians.vic.gov.au/Caravan-Parks/Penshurst-Caravan-Park",
-  "description": "Small park in Cox Street, Penshurst, beside the Botanic Wetland Gardens and pool, with eight powered sites. Bookings are essential, through the Penshurst Post Office.",
-  "source_url": "https://www.visitsoutherngrampians.com.au/accommodation/penshurst-caravan-park/",
+  "description": "Small park in Cox Street, Penshurst, beside the Botanic Wetland Gardens and pool, with eight powered sites. Council describes the park as pet-friendly, with powered sites and laundry facilities. Bookings can be made online through the council booking portal.",
+  "source_url": "https://www.sthgrampians.vic.gov.au/Caravan-Parks/Penshurst-Caravan-Park",
   "needs_review": true,
-  "checked_date": "2026-10-17"
+  "checked_date": "2027-01-02",
+  "dogs": "yes (pet-friendly)",
+  "booking": "online through the council booking portal"
  },
  "n9160300599": {
   "fee_type": "free",

@@ -17,3 +17,4 @@ out/
 # Local wrangler Pages dev secrets. Never commit.
 .dev.vars
 node_modules/
+.indexnow/

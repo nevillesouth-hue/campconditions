@@ -18,9 +18,15 @@ def expect(cond, msg):
         bad.append(msg)
 
 
-# Flag defaults off.
+# Flag defaults on; an explicit off value restores the previous layout.
 os.environ.pop("TOWN_PAGES_V2", None)
-expect(not v2.enabled(), "flag should default off")
+expect(v2.enabled(), "flag should default on")
+for _value in ("0", "false", "no", "off"):
+    os.environ["TOWN_PAGES_V2"] = _value
+    expect(not v2.enabled(), "explicit off: " + _value)
+os.environ["TOWN_PAGES_V2"] = "1"
+expect(v2.enabled(), "explicit on")
+os.environ.pop("TOWN_PAGES_V2", None)
 
 # Threshold is one constant; 6 is indexable, 5, 1 and 0 are not.
 expect(v2.TOWN_INDEX_MIN_VERIFIED == 6, "threshold constant")
@@ -67,6 +73,9 @@ expect((nsw.get("closure:doon-goonge-camp") or {}).get("closure_reopen") == "", 
 D = os.path.join(ROOT, "dist")
 pages = sorted(glob.glob(os.path.join(D, "*", "near", "*", "index.html")))
 v2_pages = [p for p in pages if "town-v2-summary" in open(p, encoding="utf-8").read()]
+if os.path.isdir(D) and pages and v2.enabled() and "--legacy-output" not in sys.argv:
+    expect(len(v2_pages) == len(pages), f"all town pages use v2 by default, found {len(v2_pages)} of {len(pages)}")
+
 if v2_pages:
     sitemap = "".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(os.path.join(D, "sitemap*.xml"))))
     llms = open(os.path.join(D, "llms.txt"), encoding="utf-8").read() if os.path.exists(os.path.join(D, "llms.txt")) else ""

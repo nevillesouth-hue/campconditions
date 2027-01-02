@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """B3 town pages v2: richer "Camping near {Town}" pages, behind TOWN_PAGES_V2.
 
-The flag defaults to off. While it is off nothing in this module runs and the
-build output is unchanged. With TOWN_PAGES_V2=1 the town pages use Rank's
+The flag defaults to on. With TOWN_PAGES_V2=0 nothing in this module runs and the
+build output is the previous layout. By default the town pages use Rank's
 layout (Search/2027-01-02-town-page-spec.md), limited to the fields George
 marked reliable (george-fields.md, george-camps.md, 2 Jan 2027).
 
@@ -91,7 +91,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def enabled():
-    return str(os.environ.get(FLAG, "")).strip().lower() in ("1", "true", "yes", "on")
+    """On by default. TOWN_PAGES_V2=0 (or false, no, off) restores the previous town pages."""
+    value = str(os.environ.get(FLAG, "")).strip().lower()
+    if not value:
+        return True
+    return value in ("1", "true", "yes", "on")
 
 
 def e(text):

@@ -905,6 +905,8 @@ sa_closures_check = subprocess.run([sys.executable, os.path.join(root, "scripts"
 if sa_closures_check.returncode != 0: bad.append(("sa manual closures", "test_sa_closures.py failed"))
 parks_sa_warning_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_parks_sa_warning.py")], cwd=root)
 if parks_sa_warning_check.returncode != 0: bad.append(("parks sa warning", "test_parks_sa_warning.py failed"))
+qld_thin_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_qld_thin_noindex.py")], cwd=root)
+if qld_thin_check.returncode != 0: bad.append(("qld thin noindex", "test_qld_thin_noindex.py failed"))
 sitemap_lastmod_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_sitemap_lastmod.py")], cwd=root)
 if sitemap_lastmod_check.returncode != 0: bad.append(("sitemap lastmod", "test_sitemap_lastmod.py failed"))
 nt_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_nt.py")], cwd=root)

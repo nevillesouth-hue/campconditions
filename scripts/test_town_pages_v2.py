@@ -68,7 +68,7 @@ D = os.path.join(ROOT, "dist")
 pages = sorted(glob.glob(os.path.join(D, "*", "near", "*", "index.html")))
 v2_pages = [p for p in pages if "town-v2-summary" in open(p, encoding="utf-8").read()]
 if v2_pages:
-    sitemap = open(os.path.join(D, "sitemap.xml"), encoding="utf-8").read() if os.path.exists(os.path.join(D, "sitemap.xml")) else ""
+    sitemap = "".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(os.path.join(D, "sitemap*.xml"))))
     llms = open(os.path.join(D, "llms.txt"), encoding="utf-8").read() if os.path.exists(os.path.join(D, "llms.txt")) else ""
     expect(len(pages) == 76, f"76 town pages, found {len(pages)}")
     for p in v2_pages:

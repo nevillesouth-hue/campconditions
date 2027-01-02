@@ -14,7 +14,6 @@ import notice_phase
 import seo
 import states as statecfg
 import town_pages
-import town_pages_v2
 import weekday_note
 SITE = "https://campconditions.au"
 # Trip Check waitlist switch (config/trip-check.json, shared with functions/_lib/trip-check.js).
@@ -945,52 +944,7 @@ def assign_title_towns(camps):
             continue
         camp["title_town"] = name
 
-RECORD_CORRECTION_FILES = {
-    "nsw": "manual-corrections-nsw.json",
-    "qld": "manual-corrections-qld.json",
-    "tas": "manual-corrections-tas.json",
-}
-
-def apply_record_corrections(state, camps):
-    """George's dated corrections for agency camps, stored in the manual corrections files.
-
-    Keys "closure:<slug>" replace the stored closure wording (and optionally the
-    reopen date) of a camp that is already closed; the status is never changed.
-    Keys "page_name:<slug>" set the page name used for the H1 and title.
-    """
-    name = RECORD_CORRECTION_FILES.get(state["slug"])
-    if not name:
-        return
-    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", name)
-    try:
-        with open(path, encoding="utf-8") as handle:
-            data = json.load(handle)
-    except (OSError, ValueError):
-        return
-    if not isinstance(data, dict):
-        return
-    by_slug = {c.get("slug"): c for c in camps}
-    for key, row in data.items():
-        if not isinstance(row, dict):
-            continue
-        if key.startswith("closure:"):
-            camp = by_slug.get(key.split(":", 1)[1])
-            closure = (camp or {}).get("closure")
-            if not camp or camp.get("status") != "closed" or not isinstance(closure, dict):
-                continue
-            desc = str(row.get("closure_desc") or "").strip()
-            if desc:
-                closure["desc"] = desc
-            if "closure_reopen" in row:
-                closure["reopen"] = str(row.get("closure_reopen") or "")
-        elif key.startswith("page_name:"):
-            camp = by_slug.get(key.split(":", 1)[1])
-            page_name = str(row.get("page_name") or "").strip()
-            if camp and page_name:
-                camp["page_name"] = page_name
-
 def assign_page_names(camps):
-
     """Duplicate names get a nearest-place subtitle so the title and h1 differ."""
     import towns as town_mod
     towns = town_mod.load(STATE["slug"])
@@ -1123,7 +1077,6 @@ for state, official, osm_rows, state_closures in loaded:
         assign_page_names(state_camps)
     else:
         disambiguate_names(state_camps)
-    apply_record_corrections(state, state_camps)
     assign_title_towns(state_camps)
     camps.extend(state_camps)
     closures.extend(state_closures)
@@ -3933,8 +3886,6 @@ def near_line(c):
     for town_url, town_label in c.get("listed_towns") or ():
         if town_url != c.get("town_page"):
             bits.append(f'<a href="{town_url}">Camping near {e(town_label)}</a>')
-    if town_pages_v2.enabled() and c.get("town_page_2") and c["town_page_2"] not in {u for u, _ in c.get("listed_towns") or ()} and c["town_page_2"] != c.get("town_page"):
-        bits.append(f'<a href="{c["town_page_2"]}">Camping near {e(c["town_page_2_name"])}</a>')
     if not bits:
         return ""
     return f'<p class="muted">{" · ".join(bits)}</p>'
@@ -3993,35 +3944,11 @@ def town_section(chosen):
     return "".join(parts)
 def town_links_for_region(key, chosen):
     rows = [t for t in chosen if t.get("region") == key]
-    if town_pages_v2.enabled():
-        rows = rows + [t for t in town_pages_v2.region_extra_towns(key, chosen) if t not in rows]
     if not rows:
         return ""
     return f'<h2>Camping near a town</h2><ul class="town-links">{_town_items(rows)}</ul>'
-def _town_map_only(items, label, key):
-    """Map, legend and external points without the filter controls (they sit above the town table)."""
-    href = e(map_points_href(key, items))
-    return (f'<div id="camp-map" class="map" role="region" aria-label="{e(label)}"></div>{LEGEND}'
-            f'<script type="application/json" id="camp-map-data" data-url="{href}"></script>')
-def write_town_page_v2(town):
-    state = dict(STATE)
-    state["slug"] = SLUG
-    roads = LINKS.get("roads") or ""
-    roads_name = LINKS.get("roads_name") or ""
-    road_label = "Check Live Traffic NSW" if roads_name == "Live Traffic NSW" else ("Check QLDTraffic" if roads_name == "QLDTraffic" else "Check road closures")
-    roads_link = f'<p><a class="btn" href="{e(roads)}" target="_blank" rel="noopener noreferrer">{road_label}</a></p>' if str(roads).startswith("https://") else ""
-    label = town.get("label") or town["name"]
-    ctx = {"state": state, "regions": REGIONS, "badge": badge, "camp_url": camp_url, "crumb_nav": crumb_nav,
-           "crumbs": crumbs, "site": SITE, "alerts": alerts_line(SLUG), "safety": SAFETY, "roads_link": roads_link,
-           "map_only": _town_map_only, "type_filter": LABELS.get("type_filter") or "",
-           "signup": inline_signup("town", label), "news": news_section(),
-           "windows": notice_phase.windows_tag([x["camp"] for x in town["v2"]["entries"]])}
-    title, desc, body, lds, head = town_pages_v2.render(town, ctx)
-    page(town["url"], title, desc, body, lds, head=leaflet_head(True) + head, foot=leaflet_foot(True))
 def write_town_page(town, index):
     """One town page. Counts, distances, status and closures come from this build's camps."""
-    if town_pages_v2.enabled() and town.get("v2"):
-        return write_town_page_v2(town)
     pairs = [(dist, index.camps[i]) for dist, i in town["nearby"]]
     lst = [camp for _dist, camp in pairs]
     region_key = town.get("region") or ""
@@ -4260,9 +4187,6 @@ def emit_state(state, camps, include_home):
     for town in chosen:
         town["siblings"] = [other for other in by_region_towns.get(town.get("region") or "", []) if other is not town]
     town_pages.attach(camps, chosen)
-    if town_pages_v2.enabled():
-        town_pages_v2.prepare_state(state, camps, chosen, {"camp_url": camp_url, "scrub": facts.scrub_money})
-        town_pages_v2.second_town_links(camps, chosen)
     TOWN_PAGES.extend(chosen)
     by_reg = {k: [c for c in camps if c["region"] == k] for k in REGIONS}
     n_closed = sum(c["status"] == "closed" for c in camps)
@@ -5639,7 +5563,7 @@ if len(statecfg.enabled()) > 1:
         urls += [f"/{SLUG}/{k}/" for k in REGIONS]
         urls += [camp_url(c) for c in by_state[state["slug"]]]
     bind(primary)
-urls += [town["url"] for town in TOWN_PAGES if not (town_pages_v2.enabled() and town.get("v2_noindex"))]
+urls += [town["url"] for town in TOWN_PAGES]
 # lastmod is the build date for pages built from live data. Pages whose text only
 # changes with a code edit carry the date of that edit, so crawlers are not told
 # they changed every three hours.
@@ -5687,7 +5611,7 @@ for state in statecfg.enabled():
     regions = "".join(f"- [{name}]({SITE}/{SLUG}/{key}/): {blurb}\n" for key, (name, blurb) in REGIONS.items())
     town_lines = "".join(
         f"- [Camping near {town['label']}]({SITE}{town['url']}): {town['count']} camps within {town_pages.RADIUS_KM:g} km in a straight line\n"
-        for town in sorted((town for town in TOWN_PAGES if town["state"] == state["slug"] and not (town_pages_v2.enabled() and town.get("v2_noindex"))), key=lambda town: town["name"].casefold())
+        for town in sorted((town for town in TOWN_PAGES if town["state"] == state["slug"]), key=lambda town: town["name"].casefold())
     )
     towns_section = f"\n### {state['name']} towns\n{town_lines}" if town_lines else ""
     n_osm = sum(c.get("source") == "osm" for c in rows_state)

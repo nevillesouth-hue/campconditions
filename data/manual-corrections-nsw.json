@@ -1398,7 +1398,7 @@
   "name": "Manilla Freedom Camp",
   "category": "donation",
   "operator": "Tamworth Regional Council",
-  "fee_type": "donation",
+  "fee_type": "free",
   "toilets": "no",
   "potable_water": "yes",
   "dump_point": "yes",
@@ -1408,7 +1408,7 @@
   "description": "Freedom camp near the Namoi River close to Manilla town. No toilets on site. Drinking water, bins, dump point and fire pits. Donation box at the entrance supports the local Men's Shed.",
   "source_url": "https://www.tamworthregion.com.au/visit/stay/manilla-freedom-camping",
   "needs_review": false,
-  "checked_date": "2027-01-02"
+  "checked_date": "2026-10-30"
  },
  "n8444982326": {
   "name": "Split Rock Dam",
@@ -5455,27 +5455,5 @@
   "showers": "yes",
   "fee_type": "paid",
   "source_note": "Council rescan 2027-Q1 new camp, rated likely. Coordinates are the official council map pin, matching OSM node/1811161539 Belmadar Campground."
- },
- "closure:gillard-s-campground": {
-  "slug": "gillard-s-campground",
-  "closure_desc": "Closure due to construction works. From 14 October 2026 – Mid-2027 Gillards campground and day use area is expected to be closed pending planning approvals and subject to weather. Gillards Road is closed from the Tathra-Bermagui intersection.",
-  "source_url": "https://www.nationalparks.nsw.gov.au/alerts/alerts-list",
-  "checked_date": "2027-01-02",
-  "source_note": "George corrections 2027-01-02: NPWS alert wording for Gillards campground. Status stays Closed."
- },
- "closure:lobs-hole-ravine-campground": {
-  "slug": "lobs-hole-ravine-campground",
-  "closure_desc": "Closure due to public utilities works. The following areas are closed from Monday 25 February 2019 until early 2030 due to the Snowy 2.0 works: Lobs Hole Ravine Road 4WD trail; Wallace Creek lookout; Lobs Hole Ravine campground.",
-  "source_url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kosciuszko-national-park/local-alerts",
-  "checked_date": "2027-01-02",
-  "source_note": "George corrections 2027-01-02: NPWS alert wording. Status stays Closed."
- },
- "closure:doon-goonge-camp": {
-  "slug": "doon-goonge-camp",
-  "closure_desc": "Closure due to safety risk. Doon Goonge campground is closed for public safety. A reopening date is not yet known.",
-  "closure_reopen": "",
-  "source_url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/jilandi-national-park/local-alerts",
-  "checked_date": "2027-01-02",
-  "source_note": "George corrections 2027-01-02: NPWS safety alert naming Doon Goonge campground. Status stays Closed. The stored 9 March 2027 reopen date belongs to the pest-control alert and is dropped."
  }
 }

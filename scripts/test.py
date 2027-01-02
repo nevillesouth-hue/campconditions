@@ -1,4 +1,9 @@
 import gzip,os,re,json,sys,html,math,subprocess,tempfile,urllib.parse,hashlib,zlib
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+os.environ["CC_TEST_INLINE_SHARED"] = "1"
+os.environ["PYTHONPATH"] = os.path.join(os.path.dirname(os.path.abspath(__file__))) + (os.pathsep + os.environ["PYTHONPATH"] if os.environ.get("PYTHONPATH") else "")
+import inline_shared_for_tests
+inline_shared_for_tests.install()
 def tip_presentation(label, html_blob, txt_blob, bad):
   """Approved digest tip presentation (HTML + plain text). Chip in appears once, in the tip block."""
   if '<strong>Been somewhere lately?</strong>' not in html_blob: bad.append((label, "bold report"))
@@ -1122,7 +1127,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(D), "scripts"))
 import seo as _seo_mod
 seo_drop_brand = _seo_mod.drop_brand_when_long
 _codes = "VIC, NSW, NT, QLD, SA, TAS and WA" if os.path.isdir(os.path.join(D, "wa")) else "VIC, NSW, NT, QLD, SA and TAS" if os.path.isdir(os.path.join(D, "nt")) else "VIC, NSW, QLD, SA and TAS" if os.path.isdir(os.path.join(D, "tas")) else ("VIC, NSW, QLD and SA" if os.path.isdir(os.path.join(D, "sa")) else ("VIC, NSW and QLD" if os.path.isdir(os.path.join(D, "qld")) else "VIC and NSW"))
-for icon in ("/assets/brand/favicon.ico", "/assets/brand/favicon-32.png", "/assets/brand/apple-touch-icon.png", "/site.webmanifest", 'content="https://campconditions.au/assets/brand/og-image-vic-nsw-nt-qld-sa-tas-wa.png?v=20261203"', 'content="1200"', 'content="630"', 'content="summary_large_image"',
+for icon in ("/assets/brand/favicon.ico", "/assets/brand/favicon-32.png", "/assets/brand/apple-touch-icon.png", "/site.webmanifest", 'content="https://campconditions.au/assets/brand/og-image-vic-nsw-nt-qld-sa-tas-wa.png?v=20270102"', 'content="1200"', 'content="630"', 'content="summary_large_image"',
              'property="og:image:alt" content="CampConditions.au: 5,300+ campgrounds across VIC, NSW, NT, QLD, SA, TAS and WA"', 'name="twitter:image:alt" content="CampConditions.au: 5,300+ campgrounds across VIC, NSW, NT, QLD, SA, TAS and WA"',
              f'property="og:title" content="{seo_drop_brand(f"Camp conditions and closures for {_codes} | CampConditions.au")}"', f'name="twitter:title" content="{seo_drop_brand(f"Camp conditions and closures for {_codes} | CampConditions.au")}"'):
   if icon not in home: bad.append(("/", "icon " + icon))
@@ -1135,7 +1140,7 @@ elif not (len(feed["camps"]) - 100 < int(_og_n.group(1).replace(",", "")) <= len
 if "VIC and NSW" in home.split("</head>", 1)[0] and os.path.isdir(os.path.join(D, "qld")): bad.append(("/", "VIC and NSW share text"))
 if "Victorian camp conditions and closures" in home: bad.append(("/", "old share text"))
 not_found = open(os.path.join(D, "404.html"), encoding="utf-8").read()
-if "/site.webmanifest" not in not_found or "og-image-vic-nsw-nt-qld-sa-tas-wa.png?v=20261203" not in not_found: bad.append(("404", "icons"))
+if "/site.webmanifest" not in not_found or "og-image-vic-nsw-nt-qld-sa-tas-wa.png?v=20270102" not in not_found: bad.append(("404", "icons"))
 if 'class="digest-cta" href="/#newsletter"' not in not_found: bad.append(("404", "newsletter button"))
 if "© 2026 Camp Conditions · ABN 35 589 319 392 · CampConditions.au" not in home: bad.append(("/", "business-name footer"))
 if "© 2026 Camp Conditions · ABN 35 589 319 392 · CampConditions.au" not in not_found: bad.append(("404", "business-name footer"))
@@ -1174,7 +1179,7 @@ for icon_name in ("favicon.ico", "favicon-32.png", "apple-touch-icon.png", "icon
   if not os.path.isfile(os.path.join(D, "assets", "brand", icon_name)): bad.append((icon_name, "missing"))
 # Site-wide social preview names all seven live states. Pin the alt on the NT hub too.
 _og_alt = "CampConditions.au: 5,300+ campgrounds across VIC, NSW, NT, QLD, SA, TAS and WA"
-_og_img = "og-image-vic-nsw-nt-qld-sa-tas-wa.png?v=20261203"
+_og_img = "og-image-vic-nsw-nt-qld-sa-tas-wa.png?v=20270102"
 _nt_hub = os.path.join(D, "nt", "index.html")
 if os.path.isfile(_nt_hub):
   _nt_html = open(_nt_hub, encoding="utf-8").read()

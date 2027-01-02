@@ -1521,8 +1521,8 @@ ICONS = """<link rel="icon" href="/assets/brand/favicon.ico" sizes="any"><link r
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CampConditions.au">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta property="og:image" content="https://campconditions.au/assets/brand/og-image-vic-nsw-nt-qld-sa-tas-wa.png?v=20261203"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="CampConditions.au: 5,300+ campgrounds across VIC, NSW, NT, QLD, SA, TAS and WA">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://campconditions.au/assets/brand/og-image-vic-nsw-nt-qld-sa-tas-wa.png?v=20261203"><meta name="twitter:image:alt" content="CampConditions.au: 5,300+ campgrounds across VIC, NSW, NT, QLD, SA, TAS and WA">"""
+<meta property="og:image" content="https://campconditions.au/assets/brand/og-image-vic-nsw-nt-qld-sa-tas-wa.png?v=20270102"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="CampConditions.au: 5,300+ campgrounds across VIC, NSW, NT, QLD, SA, TAS and WA">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://campconditions.au/assets/brand/og-image-vic-nsw-nt-qld-sa-tas-wa.png?v=20270102"><meta name="twitter:image:alt" content="CampConditions.au: 5,300+ campgrounds across VIC, NSW, NT, QLD, SA, TAS and WA">"""
 
 def ld(obj): return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c")}</script>'
 A2HS = """<div id="a2hs" class="a2hs" hidden><p id="a2hs-text"></p><button type="button" id="a2hs-dismiss" aria-label="Dismiss add to home screen tip">×</button></div>
@@ -5312,6 +5312,72 @@ def write_back_link():
             camp_count += 1
     print(f"Back link: {camp_count} camp pages, names v={names_v}, script v={version}")
 write_back_link()
+def extract_shared_assets():
+    """Move repeated inline CSS and JavaScript into shared, cache-busted files.
+
+    A <style> or classic <script> block whose exact text appears on two or more
+    pages is written once to /shared-<hash>.css or /shared-<hash>.js and each
+    copy is replaced by a link or a synchronous script tag in the same place.
+    Page data (application/json, ld+json) and blocks used once stay inline.
+    The cascade and execution order are unchanged because each replacement sits
+    where the inline block was.
+    """
+    pages = []
+    for dirpath, _dirnames, filenames in os.walk(OUT):
+        for name in filenames:
+            if name.endswith(".html"):
+                pages.append(os.path.join(dirpath, name))
+    style_re = re.compile(r"<style>(.*?)</style>", re.S)
+    script_re = re.compile(r"<script>(.*?)</script>", re.S)
+    counts = {}
+    texts = {}
+    for fp in pages:
+        text = open(fp, encoding="utf-8").read()
+        texts[fp] = text
+        seen = set()
+        for kind, rx in (("css", style_re), ("js", script_re)):
+            for body in rx.findall(text):
+                if body.strip():
+                    seen.add((kind, body))
+        for key in seen:
+            counts[key] = counts.get(key, 0) + 1
+    shared = {}
+    for (kind, body), n in counts.items():
+        if n < 2:
+            continue
+        digest = hashlib.sha256(body.encode("utf-8")).hexdigest()[:10]
+        filename = f"shared-{digest}.{kind}"
+        with open(os.path.join(OUT, filename), "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(body.strip("\n") + "\n")
+        shared[(kind, body)] = "/" + filename
+    replaced = 0
+    for fp in pages:
+        text = texts[fp]
+
+        def style_sub(match):
+            nonlocal replaced
+            href = shared.get(("css", match.group(1)))
+            if not href:
+                return match.group(0)
+            replaced += 1
+            return f'<link rel="stylesheet" href="{href}">'
+
+        def script_sub(match):
+            nonlocal replaced
+            src = shared.get(("js", match.group(1)))
+            if not src:
+                return match.group(0)
+            replaced += 1
+            return f'<script src="{src}"></script>'
+
+        updated = script_re.sub(script_sub, style_re.sub(style_sub, text))
+        if updated != text:
+            updated = stamp_local_assets(updated)
+            open(fp, "w", encoding="utf-8", newline="\n").write(updated)
+    print(f"Shared assets: {len(shared)} files, {replaced} inline blocks replaced")
+    return shared
+
+
 open(os.path.join(OUT, "_headers"), "w", encoding="utf-8").write(headers_text())
 def slug_redirect_lines():
     """301s for camp slugs that changed in correction batches."""
@@ -5456,6 +5522,8 @@ open(os.path.join(OUT, "404.html"), "w").write(stamp_local_assets(external_blank
 <title>Not found</title>{ICONS}<style>{CSS}</style></head><body>
 {banner()}
 <main><p>Page not found. <a href="/">Back to CampConditions.au</a></p></main><footer>{footer_credits(len(statecfg.enabled()) > 1)}<p>© 2026 Camp Conditions · ABN {ABN} · CampConditions.au · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p></footer></body></html>""")))
+extract_shared_assets()
+open(os.path.join(OUT, "_headers"), "w", encoding="utf-8").write(headers_text())
 json.dump(SRC, open(os.path.join(OUT, "build-report.json"), "w"), indent=1)
 from collections import Counter
 n_osm = sum(c.get("source") == "osm" for c in camps)

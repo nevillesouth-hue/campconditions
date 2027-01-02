@@ -4,6 +4,14 @@ os.environ["CC_TEST_INLINE_SHARED"] = "1"
 os.environ["PYTHONPATH"] = os.path.join(os.path.dirname(os.path.abspath(__file__))) + (os.pathsep + os.environ["PYTHONPATH"] if os.environ.get("PYTHONPATH") else "")
 import inline_shared_for_tests
 inline_shared_for_tests.install()
+
+def _sitemap_all_text(dist):
+    """sitemap.xml is an index of per-state sitemaps; return the index plus every child sitemap."""
+    text = open(os.path.join(dist, "sitemap.xml"), encoding="utf-8").read()
+    if "<sitemapindex" in text:
+        for child in re.findall(r"<loc>https://campconditions.au/(sitemap-[a-z]+\.xml)</loc>", text):
+            text += open(os.path.join(dist, child), encoding="utf-8").read()
+    return text
 def tip_presentation(label, html_blob, txt_blob, bad):
   """Approved digest tip presentation (HTML + plain text). Chip in appears once, in the tip block."""
   if '<strong>Been somewhere lately?</strong>' not in html_blob: bad.append((label, "bold report"))
@@ -95,7 +103,8 @@ for r,_,fs in os.walk(D):
 if spoken_dates < 1: bad.append(("footer", "campground date not spoken"))
 for f in ["sitemap.xml","robots.txt","llms.txt","status.json"]: assert os.path.isfile(os.path.join(D,f)),f
 json.load(open(os.path.join(D,"status.json")))
-sm=re.findall(r"<loc>https://campconditions.au(.*?)</loc>",open(os.path.join(D,"sitemap.xml")).read())
+sm=re.findall(r"<loc>https://campconditions.au(.*?)</loc>",_sitemap_all_text(D))
+sm=[u for u in sm if not re.fullmatch(r"/sitemap-[a-z]+\.xml", u)]
 for u in sm:
   rel = u.lstrip("/")
   if not (os.path.isfile(os.path.join(D, rel, "index.html")) or os.path.isfile(os.path.join(D, rel))): bad.append(("sitemap",u))
@@ -412,7 +421,7 @@ if TRIP_CHECK_ON:
         if "/trip-check" in open(p, encoding="utf-8").read():
           bad.append((p[len(D):] or "/", "links to trip-check"))
           break
-    if "<loc>https://campconditions.au/trip-check/</loc>" not in open(os.path.join(D, "sitemap.xml"), encoding="utf-8").read():
+    if "<loc>https://campconditions.au/trip-check/</loc>" not in _sitemap_all_text(D):
       bad.append(("sitemap.xml", "missing trip-check"))
     if "/trip-check" in open(os.path.join(D, "llms.txt"), encoding="utf-8").read():
       bad.append(("llms.txt", "trip-check"))
@@ -2691,7 +2700,7 @@ if os.path.isfile(nsw_index):
   tips = {"Chip in A$5": "https://buy.stripe.com/4gM00cfJ40nh3YHeHKfQI04", "Chip in A$10": "https://buy.stripe.com/dRmaEQ8gCgmfbr98jmfQI05", "Chip in A$20": "https://buy.stripe.com/eVqfZadAW8TN0MvfLOfQI06"}
   for label, url in tips.items():
     if not re.search(r'class="tip-btn" href="' + re.escape(url) + r'"[^>]*>' + re.escape(label) + '</a>', support): bad.append(("support", label))
-  sitemap_xml = open(os.path.join(D, "sitemap.xml"), encoding="utf-8").read()
+  sitemap_xml = _sitemap_all_text(D)
   if "<loc>https://campconditions.au/support/</loc>" not in sitemap_xml: bad.append(("sitemap", "/support/ missing"))
   if "<loc>https://campconditions.au/summer/</loc>" not in sitemap_xml: bad.append(("sitemap", "/summer/ missing"))
   summer_path = os.path.join(D, "summer", "index.html")
@@ -3362,7 +3371,7 @@ _home_html = open(os.path.join(D, "index.html"), encoding="utf-8").read()
 for _path in _info:
     if f'href="{_path}"' not in _home_html: bad.append(("/", "footer link", _path))
 if _home_html.split("<main", 1)[0].count('href="/faq/"') != 1: bad.append(("/", "faq link in header nav"))
-_sm_text = open(os.path.join(D, "sitemap.xml"), encoding="utf-8").read()
+_sm_text = _sitemap_all_text(D)
 _sm_rows = re.findall(r"<url><loc>https://campconditions.au(.*?)</loc><lastmod>(.*?)</lastmod></url>", _sm_text)
 if len(_sm_rows) != len(sm) or len(set(sm)) != len(sm): bad.append(("sitemap", "duplicate or malformed rows"))
 for _u, _lm in _sm_rows:
@@ -5061,6 +5070,32 @@ elif _camp_bad:
 for _q in _quarantine:
   warnings.append(("quarantine", _q.get("state"), _q.get("id"), _q.get("name"), _q.get("status"), _q.get("reason")))
 _qmod.write_summary(_qmod.summary_markdown(_quarantine, _camp_bad, _blocked))
+# A5/A7/A10: sitemap index, state hub A to Z lists, duplicate region canonicals, repeated camp word.
+_idx = open(os.path.join(D, "sitemap.xml"), encoding="utf-8").read()
+if "<sitemapindex" not in _idx: bad.append(("sitemap.xml", "not a sitemap index"))
+_children = re.findall(r"<loc>https://campconditions.au/(sitemap-[a-z]+\.xml)</loc>", _idx)
+_child_urls = []
+for _child in _children:
+    if not os.path.isfile(os.path.join(D, _child)): bad.append((_child, "missing")); continue
+    _child_urls += re.findall(r"<loc>https://campconditions.au(.*?)</loc>", open(os.path.join(D, _child), encoding="utf-8").read())
+if sorted(_child_urls) != sorted(sm) or len(_child_urls) != len(set(_child_urls)): bad.append(("sitemap index", "child sitemaps do not match the full URL list"))
+if "Sitemap: https://campconditions.au/sitemap.xml" not in open(os.path.join(D, "robots.txt"), encoding="utf-8").read(): bad.append(("robots.txt", "sitemap"))
+for _st, _region in (("nt", "northern-territory"), ("sa", "south-australia"), ("tas", "tasmania"), ("wa", "western-australia")):
+    _hub = os.path.join(D, _st, "index.html")
+    if not os.path.isfile(_hub): continue
+    _hub_links = set(re.findall(r'href="(/' + _st + r'/camp/[^"]+)"', open(_hub, encoding="utf-8").read()))
+    _camps = {"/" + os.path.relpath(os.path.join(D, _st, "camp", _c), D) + "/" for _c in os.listdir(os.path.join(D, _st, "camp"))}
+    if not _camps <= _hub_links: bad.append(("/" + _st + "/", "state hub does not link every camp", len(_camps - _hub_links)))
+    _rp = os.path.join(D, _st, _region, "index.html")
+    if os.path.isfile(_rp) and f'<link rel="canonical" href="https://campconditions.au/{_st}/">' not in open(_rp, encoding="utf-8").read():
+        bad.append((f"/{_st}/{_region}/", "duplicate region hub canonical should be the state page"))
+_mr = os.path.join(D, "wa", "main-roads-rest-areas", "index.html")
+if os.path.isfile(_mr) and '<link rel="canonical" href="https://campconditions.au/wa/main-roads-rest-areas/">' not in open(_mr, encoding="utf-8").read():
+    bad.append(("/wa/main-roads-rest-areas/", "canonical changed"))
+for _r, _, _fs in os.walk(D):
+    for _f in _fs:
+        if _f.endswith(".html") and re.search(r"\bcampground campground\b", open(os.path.join(_r, _f), encoding="utf-8").read(), re.I):
+            bad.append((os.path.join(_r, _f)[len(D):], "campground campground"))
 print(f"{n} pages, {ldn} JSON-LD blocks valid, {len(sm)} sitemap URLs, {len(home_pts)} map points, {len(bad)} broken, {len(warnings)} warnings")
 for item in warnings: print("WARN", item)
 for item in bad[:20]: print(item)

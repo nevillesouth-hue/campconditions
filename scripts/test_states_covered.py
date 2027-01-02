@@ -89,7 +89,14 @@ def _read_text(place, notes):
     if not os.path.isfile(path):
         return ""
     with open(path, encoding="utf-8", errors="replace") as handle:
-        return handle.read()
+        text = handle.read()
+    # sitemap.xml is an index of per-state sitemaps; search those too.
+    if kind == "dist" and rel == "sitemap.xml" and "<sitemapindex" in text:
+        for child in re.findall(r"<loc>https://campconditions.au/(sitemap-[a-z]+\.xml)</loc>", text):
+            child_path = os.path.join(DIST, child)
+            if os.path.isfile(child_path):
+                text += open(child_path, encoding="utf-8").read()
+    return text
 
 
 def _per_state(place, wanted, notes):

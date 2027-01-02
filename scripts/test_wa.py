@@ -222,6 +222,8 @@ def main():
         hub = open(os.path.join(dist, "wa", "index.html"), encoding="utf-8").read()
         expect('<input type="checkbox" name="states" value="wa" checked' in hub or 'name="states" value="wa"' in hub, "wa hub offers wa signup")
         sitemap = open(os.path.join(dist, "sitemap.xml"), encoding="utf-8").read()
+        if "<sitemapindex" in sitemap and os.path.isfile(os.path.join(dist, "sitemap-wa.xml")):
+            sitemap += open(os.path.join(dist, "sitemap-wa.xml"), encoding="utf-8").read()
         expect("https://campconditions.au/wa/" in sitemap, "sitemap lists /wa/")
         about = open(os.path.join(dist, "about", "index.html"), encoding="utf-8").read()
         expect('id="wa-sources"' in about and "Commissioner of Main Roads" in about, "About has WA credits")

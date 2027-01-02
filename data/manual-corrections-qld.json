@@ -4486,7 +4486,8 @@
   "booking": "yes",
   "fee_type": "paid",
   "phone": "1300 763 903",
-  "source_note": "Council rescan 2027-Q1 new camp, rated likely. Coordinates are the centroid of the OSM way/162154138 Garden Island; the campground is on the island."
+  "source_note": "Council rescan 2027-Q1 new camp, rated likely. Coordinates are the centroid of the OSM way/162154138 Garden Island; the campground is on the island.",
+  "approximate_location": true
  },
  "new:hervey-bay-information-centre-rv-stop": {
   "name": "Hervey Bay Information Centre RV Stop",
@@ -4505,7 +4506,8 @@
   "self_contained_only": "yes",
   "booking": "permit required",
   "dogs": "yes (on leash)",
-  "source_note": "Council rescan 2027-Q1 new camp, rated likely. Coordinates are the OSM node/8285680454 Hervey Bay Visitor Information Centre, where the council RV stop is."
+  "source_note": "Council rescan 2027-Q1 new camp, rated likely. Coordinates are the OSM node/8285680454 Hervey Bay Visitor Information Centre, where the council RV stop is.",
+  "approximate_location": true
  },
  "new:rossendale-park-bauple": {
   "name": "Rossendale Park, Bauple",
@@ -4619,21 +4621,6 @@
   "toilets": "yes",
   "source_note": "Council rescan 2027-Q1 new camp, rated likely. Coordinates are the OSM way/1294649850 Narda Lagoon Reserve."
  },
- "new:bigriggen-park-rathdowney": {
-  "name": "Bigriggen Park, Rathdowney",
-  "lat": -28.1978647,
-  "lon": 152.7801394,
-  "category": "council_park",
-  "operator": "Scenic Rim Regional Council",
-  "source_url": "https://www.scenicrim.qld.gov.au/Our-Community/Facilities-and-Recreation/Campgrounds",
-  "website": "https://www.scenicrim.qld.gov.au/Our-Community/Facilities-and-Recreation/Campgrounds",
-  "description": "Campground listed by Scenic Rim Regional Council among its council campgrounds, at 196 Bigriggan Road near Rathdowney, on the Logan River and Burnett Creek, with camping and powered sites.",
-  "label": "check with operator",
-  "needs_review": true,
-  "checked_date": "2027-01-02",
-  "new": true,
-  "source_note": "Council rescan 2027-Q1 new camp, rated likely. Coordinates are the OSM way/430293246 Bigriggen Camping & Caravan Park."
- },
  "new:sharp-park-witheren": {
   "name": "Sharp Park, Witheren",
   "lat": -28.0497407,
@@ -4683,7 +4670,8 @@
   "dump_point": "yes",
   "max_nights": "7",
   "booking": "no (self-registration)",
-  "source_note": "Council rescan 2027-Q1 new camp, rated likely. Coordinates are the OSM toilet block beside Connolly Dam, at the camping ground."
+  "source_note": "Council rescan 2027-Q1 new camp, rated likely. Coordinates are the OSM toilet block beside Connolly Dam, at the camping ground.",
+  "approximate_location": true
  },
  "new:boodua-reserve": {
   "name": "Boodua Reserve",

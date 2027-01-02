@@ -277,6 +277,8 @@ def _listing_camps(seen, used_osm, base):
         camp = _blank_camp(name, slug, lat, lon, source, source_url)
         camp["website"] = website
         camp["id"] = osm_id
+        if detail.get("approximate_location") is True:
+            camp["approximate_location"] = True
         camp["osm_id"] = osm_id
         camp["category"] = "Caravan park" if detail.get("category") == "caravan_park" else "Campground"
         camp["inventory_group"] = "council_check"

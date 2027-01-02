@@ -36,7 +36,8 @@
   "record_id": "node/1811166515",
   "lga": "Lower Eyre Council",
   "ready_to_publish": false,
-  "checked_date": "2027-01-02"
+  "checked_date": "2027-01-02",
+  "approximate_location": true
  },
  "n1811174487": {
   "decision": "eligible",
@@ -49,7 +50,8 @@
   "record_id": "node/1811174487",
   "lga": "The Regional Council Of Goyder",
   "ready_to_publish": false,
-  "checked_date": "2027-01-02"
+  "checked_date": "2027-01-02",
+  "approximate_location": true
  },
  "council-robertstown-oval": {
   "decision": "eligible",

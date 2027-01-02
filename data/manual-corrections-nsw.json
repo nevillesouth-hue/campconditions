@@ -5377,7 +5377,8 @@
   "new": true,
   "fee_type": "free",
   "toilets": "yes",
-  "source_note": "Council rescan 2027-Q1 new camp, rated likely. Coordinates are the OSM way/453638288 Brewster Weir, the named feature the council campground is at; not a surveyed camp pin."
+  "source_note": "Council rescan 2027-Q1 new camp, rated likely. Coordinates are the OSM way/453638288 Brewster Weir, the named feature the council campground is at; not a surveyed camp pin.",
+  "approximate_location": true
  },
  "new:paterson-sportsground-reserve": {
   "name": "Paterson Sportsground Reserve",

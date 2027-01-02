@@ -47,7 +47,7 @@ def _inventory():
         and not counted["commercial"]
         and counted["council"] == 30
     )
-    reason = "691 records, 189 eligible, 178 published. Nine theLIST points collapsed into four camps. Two commercial parks are left out. 11 camps outside a reserve."
+    reason = "696 records, 208 eligible, 197 published. Nine theLIST points collapsed into four camps. Two commercial parks are left out. 30 camps outside a reserve."
     if not ok:
         reason = "inventory counts were %s" % json.dumps(counted, sort_keys=True)
     return _check("inventory", ok, reason)

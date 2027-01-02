@@ -63,14 +63,14 @@ def _inventory():
         and len(needs) == 0
     )
     reason = (
-        "163 camps, down from 265. 73 Parks SA with confident coordinates, 7 Parks SA approximate "
+        "172 camps, down from 274. 75 Parks SA with confident coordinates, 7 Parks SA approximate "
         "(parks_sa_streetview_link), 13 from the earlier operator pass, 40 council, "
-        "7 tourism, 23 operator. 96 commercial caravan, holiday and tourist parks are excluded "
+        "9 tourism, 28 operator. 96 commercial caravan, holiday and tourist parks are excluded "
         "and 6 are held. 24 council, community and showground parks stay. "
         "1 duplicate dropped (Mount Gambier Central, east side). Pondalowie and Ippinitchie stay out. Needs a check: 0."
     )
     if not ok:
-        reason = "expected 163 camps and no needs-check camps, found %s and %s (%s)" % (counted["published"], len(needs), "; ".join(needs + unpublished))
+        reason = "expected 172 camps and no needs-check camps, found %s and %s (%s)" % (counted["published"], len(needs), "; ".join(needs + unpublished))
     return _check("inventory", ok, reason), camps
 
 

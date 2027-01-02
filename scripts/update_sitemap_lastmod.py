@@ -22,6 +22,8 @@ import sitemap_lastmod  # noqa: E402
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "dist")
 date = sys.argv[2] if len(sys.argv) > 2 else dt.datetime.now(ZoneInfo("Australia/Melbourne")).date().isoformat()
 sm = open(os.path.join(out, "sitemap.xml"), encoding="utf-8").read()
+if "<sitemapindex" in sm:
+    sm = "".join(open(os.path.join(out, child), encoding="utf-8").read() for child in __import__("re").findall(r"<loc>https://campconditions.au/(sitemap-[a-z]+\.xml)</loc>", sm))
 urls = list(dict.fromkeys(re.findall(r"<loc>https://campconditions\.au(.*?)</loc>", sm)))
 old = sitemap_lastmod.load_ledger(ROOT)
 pages = {}

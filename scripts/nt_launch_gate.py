@@ -255,7 +255,11 @@ def _public(dist):
     linked = 'href="/nt/"' in page
     nt_on = 'value="nt"' in page
     sitemap = os.path.join(dist, "sitemap.xml")
-    in_sitemap = os.path.isfile(sitemap) and "/nt/" in open(sitemap, encoding="utf-8").read()
+    sitemap_text = open(sitemap, encoding="utf-8").read() if os.path.isfile(sitemap) else ""
+    nt_sitemap = os.path.join(dist, "sitemap-nt.xml")
+    if "<sitemapindex" in sitemap_text and os.path.isfile(nt_sitemap):
+        sitemap_text += open(nt_sitemap, encoding="utf-8").read()
+    in_sitemap = "<loc>https://campconditions.au/nt/</loc>" in sitemap_text or ("<sitemapindex" not in sitemap_text and "/nt/" in sitemap_text)
     ok = hub and camp_pages == 97 and linked and nt_on and in_sitemap and states.by_slug("nt").get("enabled") is True
     reason = "The public build lists the Northern Territory: hub, 97 camp pages, nav link, sitemap and an NT signup option on the home page."
     if not ok:

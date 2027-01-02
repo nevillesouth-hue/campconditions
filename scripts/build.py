@@ -2885,8 +2885,11 @@ NATIONAL_TOTAL = 0
 def rounded_count(n):
     """4,806 as '4,800+'. Rounded down to the hundred."""
     return f"{(int(n) // 100) * 100:,}+"
+CANONICAL_OVERRIDES = {}
+
+
 def page(path, title, desc, body, extra_ld=(), head="", foot="", on_home=None):
-    canon = SITE + path
+    canon = SITE + CANONICAL_OVERRIDES.get(path, path)
     built = NOW.isoformat()
     # SEO quick win: titles over 60 characters drop only the brand suffix.
     title = seo.drop_brand_when_long(title)
@@ -3876,6 +3879,9 @@ def near_line(c):
         bits.append(f'Near {e(c["near_place"])}')
     if c.get("town_page"):
         bits.append(f'<a href="{c["town_page"]}">Camping near {e(c["town_page_name"])}</a>')
+    for town_url, town_label in c.get("listed_towns") or ():
+        if town_url != c.get("town_page"):
+            bits.append(f'<a href="{town_url}">Camping near {e(town_label)}</a>')
     if not bits:
         return ""
     return f'<p class="muted">{" · ".join(bits)}</p>'
@@ -4225,6 +4231,10 @@ def emit_state(state, camps, include_home):
             # below the map so the map is where it is on the other state pages.
             wa_roads_note = wa_inventory.road_events_html(_wa_events, WA_ROADS, built=STAMP)
         state_body = f"<div class=\"page-head\"><h1>{COPY['state_h1']}</h1><p class=\"head-counts\"><span class=\"badge closed\" id=\"count-closed\">{n_closed} closed</span> <span class=\"badge check\" id=\"count-check\">{n_check} to check</span></p></div><p>{COPY['state_intro'].format(count=len(camps))}</p>{sa_note}{weekend_line(SLUG)}{map_block(camps, COPY['home_map'], external=SLUG)}{wa_roads_note}{"" if SLUG == "wa" else SAFETY}<div class='grid'>{reg_cards}</div>{static_camp_section(camps)}{town_section(chosen)}{notice_phase.windows_tag(camps)}"
+        if SLUG in ("nt", "sa", "tas", "wa"):
+            _az = sorted(camps, key=lambda c: (c.get("page_name") or c["name"]).casefold())
+            _az_rows = "".join(f'<li><a href="{camp_url(c)}">{e(c.get("page_name") or c["name"])}</a></li>' for c in _az)
+            state_body += f'<section class="state-camp-az" aria-labelledby="state-camp-az-{SLUG}"><h2 id="state-camp-az-{SLUG}">Campgrounds</h2><ul class="static-camp-links">{_az_rows}</ul></section>'
         # WA keeps its road-events note and still shows the digest form once signup is allowed.
         # A coming-soon note (SA/TAS/NT while held) leaves news_section empty because the slug is not offered.
         if multi:
@@ -4235,6 +4245,8 @@ def emit_state(state, camps, include_home):
              state_body, state_ld, head=leaflet_head(True), foot=leaflet_foot(True))
     for town in chosen:
         write_town_page(town, camp_index)
+        for _dist, _i in town["nearby"]:
+            camp_index.camps[_i].setdefault("listed_towns", []).append((town["url"], town["label"]))
     for k, (n, d) in REGIONS.items():
         lst = by_reg[k]
         rows = "".join(f'<tr {row_attrs(c)}><td><a href="{camp_url(c)}">{e(c["name"])}</a></td><td>{e(c.get("category") or "")}</td><td class="camp-badge">{badge(c)}</td><td class="camp-note">{e(list_note(c))}</td></tr>' for c in sorted(lst, key=lambda c: ({"closed":0,"check":1,"open":2}[c["status"]], c["name"])))
@@ -4245,6 +4257,8 @@ def emit_state(state, camps, include_home):
             region_items = [("Home", "/"), (STATE["name"], f"/{SLUG}/"), (n, f"/{SLUG}/{k}/")]
         region_crumb = crumb_nav(region_items)
         region_ld = crumbs(region_items)
+        if SLUG in ("nt", "sa", "tas", "wa") and n.strip().casefold() == (STATE.get("name") or "").strip().casefold():
+            CANONICAL_OVERRIDES[f"/{SLUG}/{k}/"] = f"/{SLUG}/"
         page(f"/{SLUG}/{k}/", COPY["region_title"].format(name=n, count=len(lst)), COPY["region_description"].format(count=len(lst), name=n, blurb=d),
              f'{region_crumb}<h1>{e((reg_cfg.get(k) or {}).get("h1") or (n + " campgrounds"))}</h1><p>{e(d)} <strong>{len(lst)}</strong> sites.</p>{town_links_for_region(k, chosen)}{inline_signup("region", n)}{map_block(lst, f"Map of {n} campgrounds", external=SLUG + "-" + k)}{SAFETY}<table id="camp-list"><thead><tr><th>{e((reg_cfg.get(k) or {}).get("col") or "Campground")}</th><th>Type</th><th>Status</th><th>Notes</th></tr></thead><tbody>{rows or "<tr><td colspan=4>No campgrounds listed.</td></tr>"}</tbody></table>{news_section()}',
              [region_ld, il], head=leaflet_head(True), foot=leaflet_foot(True))
@@ -4408,6 +4422,9 @@ def emit_state(state, camps, include_home):
             condition = closure_div(c, closure) + datavic_facts(c)
             title = f"{page_name} campground — is it open? Conditions today | CampConditions.au"
             desc = COPY["official_place"].format(name=c["name"], region=rn)
+            if seo.has_camp_word(c["name"]):
+                # A7: "Is Beeripmo Campground campground open?" -> "Is Beeripmo Campground open?"
+                desc = desc.replace(f"Is {c['name']} campground open?", f"Is {c['name']} open?", 1)
             dated = f"Campground data dated {e(long_date(c.get('data_date') or ''))}"
         # Titles use town or region and the state abbreviation. Keep the park
         # and closed helpers for the meta description only; do not put the park
@@ -5312,6 +5329,91 @@ def write_back_link():
             camp_count += 1
     print(f"Back link: {camp_count} camp pages, names v={names_v}, script v={version}")
 write_back_link()
+def add_nearby_backlinks():
+    """Link discovered-but-not-indexed camp pages from neighbouring camps' Nearby camps.
+
+    Reads data/discovered-keep-camps.json (camp pages Google lists as discovered,
+    currently not indexed, and worth keeping). When such a camp is within the
+    30 km nearby radius of another camp but no camp page lists it under Nearby
+    camps, it is added to the Nearby camps list of the closest camp within 30 km,
+    using the same label and distance text as the other entries. Pages the QLD
+    noindex test hides are not in the list.
+    """
+    import math
+    path = os.path.join(ROOT, "data", "discovered-keep-camps.json")
+    if not os.path.isfile(path):
+        return
+    with open(path, encoding="utf-8") as handle:
+        targets = json.load(handle)
+    radius = town_pages.RADIUS_KM
+    by_state = {}
+    for camp in camps:
+        by_state.setdefault(camp.get("state_slug") or "", []).append(camp)
+    url_of = {camp_url(c): c for c in camps}
+
+    def dist_km(a, b):
+        r = 6371.0088
+        p1, p2 = math.radians(a["lat"]), math.radians(b["lat"])
+        dp = p2 - p1
+        dl = math.radians(b["lon"] - a["lon"])
+        h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+        return 2 * r * math.asin(math.sqrt(h))
+
+    listed_by = {}
+    pages = {}
+    for camp in camps:
+        fp = os.path.join(OUT, camp_url(camp).strip("/"), "index.html")
+        if not os.path.isfile(fp):
+            continue
+        text = open(fp, encoding="utf-8").read()
+        pages[camp_url(camp)] = (fp, text)
+        for m in re.finditer(r'<ul class="near-camps">(.*?)</ul>', text, re.S):
+            for href in re.findall(r'href="(/[a-z]+/camp/[^"#?]+/)"', m.group(1)):
+                listed_by.setdefault(href, set()).add(camp_url(camp))
+    added = 0
+    for target in targets:
+        target_camp = url_of.get(target)
+        if target_camp is None or listed_by.get(target):
+            continue
+        state = target.split("/")[1]
+        options = []
+        for other in by_state.get(state, []):
+            if other is target_camp or camp_url(other) not in pages:
+                continue
+            d = dist_km(target_camp, other)
+            if d <= radius:
+                options.append((d, camp_url(other)))
+        if not options:
+            continue
+        d, host = min(options, key=lambda item: (item[0], item[1]))
+        fp, text = pages[host]
+        label = target_camp.get("page_name") or target_camp["name"]
+        item = (f'<li><a href="{target}">{e(label)}</a> {badge(target_camp)} '
+                f'<span class="muted">{e(town_pages.km_text(d))}</span></li>')
+        m = re.search(r'<ul class="near-camps">.*?</ul>', text, re.S)
+        if m:
+            text = text[: m.end() - len("</ul>")] + item + text[m.end() - len("</ul>"):]
+        else:
+            block = (f'<h2>Nearby camps</h2><p class="muted">Other camps in {e(by_state_name(state))} within '
+                     f'{radius:g} kilometres in a straight line, closest first. Distances are not by road.</p>'
+                     f'<ul class="near-camps">{item}</ul>')
+            marker = '<div class="box" id="visitor-report">'
+            if marker not in text:
+                continue
+            text = text.replace(marker, block + marker, 1)
+        open(fp, "w", encoding="utf-8", newline="\n").write(text)
+        pages[host] = (fp, text)
+        added += 1
+    print(f"Nearby back-links added: {added}")
+
+
+def by_state_name(slug):
+    for state in statecfg.enabled():
+        if state["slug"] == slug:
+            return state.get("name") or slug
+    return slug
+
+
 def extract_shared_assets():
     """Move repeated inline CSS and JavaScript into shared, cache-busted files.
 
@@ -5468,7 +5570,26 @@ def lastmod(u):
     if fixed and fixed <= NOW.date().isoformat():
         return fixed
     return _CONTENT_LASTMOD.get(u) or NOW.date().isoformat()
-open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lastmod(u)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+def _urlset(items):
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lastmod(u)}</lastmod></url>\n" for u in items) + "</urlset>\n")
+
+# Per-state sitemaps under an index at /sitemap.xml, so coverage per state can be tracked.
+_state_slugs = [state["slug"] for state in statecfg.enabled()]
+_groups = {slug: [] for slug in _state_slugs}
+_groups["pages"] = []
+for u in urls:
+    first = u.strip("/").split("/")[0]
+    _groups[first if first in _state_slugs and u != "/" else "pages"].append(u)
+_index = []
+for name in ["pages"] + _state_slugs:
+    items = _groups[name]
+    if not items:
+        continue
+    open(os.path.join(OUT, f"sitemap-{name}.xml"), "w").write(_urlset(items))
+    newest = max(lastmod(u) for u in items)
+    _index.append(f"<sitemap><loc>{SITE}/sitemap-{name}.xml</loc><lastmod>{newest}</lastmod></sitemap>\n")
+open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(_index) + "</sitemapindex>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 llms_sections = []
 llms_intros = []
@@ -5522,6 +5643,7 @@ open(os.path.join(OUT, "404.html"), "w").write(stamp_local_assets(external_blank
 <title>Not found</title>{ICONS}<style>{CSS}</style></head><body>
 {banner()}
 <main><p>Page not found. <a href="/">Back to CampConditions.au</a></p></main><footer>{footer_credits(len(statecfg.enabled()) > 1)}<p>© 2026 Camp Conditions · ABN {ABN} · CampConditions.au · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p></footer></body></html>""")))
+add_nearby_backlinks()
 extract_shared_assets()
 open(os.path.join(OUT, "_headers"), "w", encoding="utf-8").write(headers_text())
 json.dump(SRC, open(os.path.join(OUT, "build-report.json"), "w"), indent=1)

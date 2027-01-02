@@ -24811,8 +24811,8 @@
    "lon": 145.151625,
    "osm_id": "n7650872822",
    "source_url": "https://www.parks.vic.gov.au/places-to-see/parks/barmah-national-park",
-   "source_note": "The old the-gulf-camping-area page is 404. Parks Vic now has separate pages for The Gulf Camping Areas 1 to 4, and their numbering does not match the OSM points, so this one links to the park page until it is matched.",
-   "checked_date": "2026-11-02",
+   "source_note": "The old the-gulf-camping-area page is 404, and the numbered The Gulf Camping Area 1 to 4 site pages now return 404 as well. This camp links to the Barmah National Park page.",
+   "checked_date": "2027-01-02",
    "description": "Bush camping area in Barmah National Park, managed by Parks Victoria."
   },
   {
@@ -24856,8 +24856,9 @@
    "lat": -35.840677,
    "lon": 145.153465,
    "osm_id": "n7650872823",
-   "source_url": "https://www.parks.vic.gov.au/places-to-see/sites/the-gulf-camping-area-2",
-   "checked_date": "2026-10-17",
+   "source_url": "https://www.parks.vic.gov.au/places-to-see/parks/barmah-national-park",
+   "source_note": "The Parks Victoria page the-gulf-camping-area-2 now returns 404. This camp links to the Barmah National Park page. Camp name and numbering are unchanged.",
+   "checked_date": "2027-01-02",
    "description": "Bush camping area in Barmah National Park, managed by Parks Victoria."
   },
   {
@@ -24879,8 +24880,9 @@
    "lat": -35.84099,
    "lon": 145.152376,
    "osm_id": "n7650872824",
-   "source_url": "https://www.parks.vic.gov.au/places-to-see/sites/the-gulf-camping-area-4",
-   "checked_date": "2026-10-17",
+   "source_url": "https://www.parks.vic.gov.au/places-to-see/parks/barmah-national-park",
+   "source_note": "The Parks Victoria page the-gulf-camping-area-4 now returns 404. This camp links to the Barmah National Park page. Camp name and numbering are unchanged.",
+   "checked_date": "2027-01-02",
    "description": "Bush camping area in Barmah National Park, managed by Parks Victoria."
   },
   {

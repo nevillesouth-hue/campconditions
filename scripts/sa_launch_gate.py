@@ -44,14 +44,14 @@ def _inventory():
     kept_ids = {row.get("osm_id") for row in kept}
     unpublished = sa_inventory.published_parks_without_keep(camps, kept_ids)
     ok = (
-        before.get("published") == 267
-        and counted["published"] == 165
+        before.get("published") == 274
+        and counted["published"] == 172
         and counted["official_confident"] == 75
         and counted["official_approximate"] == 7
         and counted["eligible_osm"] == 13
         and counted["council"] == 40
-        and counted["tourism"] == 7
-        and counted["operator"] == 23
+        and counted["tourism"] == 9
+        and counted["operator"] == 28
         and counted["duplicates_dropped"] == 1
         and len(counted.get("commercial_excluded") or []) == 3
         and len(excluded) == 96

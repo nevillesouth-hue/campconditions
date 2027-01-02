@@ -29,15 +29,15 @@ def _inventory():
     counted = tas_inventory.summary()
     excluded_ids = {row["id"] for row in counted["park_excluded"]}
     ok = (
-        counted["source_rows"] == 691
-        and counted["eligible"] == 189
-        and counted["published"] == 178
+        counted["source_rows"] == 696
+        and counted["eligible"] == 208
+        and counted["published"] == 197
         and counted["collapsed"] == [
             "TAS-LIST-CS-29405", "TAS-LIST-CS-62066", "TAS-LIST-CS-62067", "TAS-LIST-CS-62068",
             "TAS-LIST-CS-62186", "TAS-LIST-CS-62187", "TAS-LIST-CS-62188", "TAS-LIST-CS-62190",
             "TAS-LIST-CS-62192",
         ]
-        and counted["map_rows"] == 189
+        and counted["map_rows"] == 208
         and not counted["held_published"]
         and not counted["excluded_published"]
         and set(counted["withheld_eligible"]) == {"TAS-LIST-CA-19087", "TAS-LIST-CA-15682"}
@@ -45,7 +45,7 @@ def _inventory():
         and not counted["park_held"]
         and not counted["park_kept"]
         and not counted["commercial"]
-        and counted["council"] == 11
+        and counted["council"] == 30
     )
     reason = "691 records, 189 eligible, 178 published. Nine theLIST points collapsed into four camps. Two commercial parks are left out. 11 camps outside a reserve."
     if not ok:
@@ -131,8 +131,8 @@ def _alerts():
         "closed": expected_closed,
         "upcoming": expected_upcoming,
         "campfire": 102,
-        "council": 11,
-        "published": 178,
+        "council": 30,
+        "published": 197,
     }
     reason = "amber %s, closed %s, campfire note %s" % (tally["amber"], tally["closed"], tally["campfire"])
     if not ok:
@@ -262,7 +262,7 @@ def evaluate(dist, preview=None):
         checks.append(_pages(preview))
     return {
         "pass": all(item["pass"] for item in checks),
-        "published": 178,
+        "published": 197,
         "alerts": tally,
         "checks": checks,
     }

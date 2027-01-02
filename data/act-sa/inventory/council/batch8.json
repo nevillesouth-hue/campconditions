@@ -1,0 +1,93 @@
+{
+ "n5484083421": {
+  "decision": "eligible",
+  "needs_review": true,
+  "name": "Axel Stenross Boat Ramp self-contained RV overnight area",
+  "operator": "City Of Port Lincoln",
+  "website": "https://portlincoln.com.au/self-contained-vehicle-camping/",
+  "source_url": "https://portlincoln.com.au/self-contained-vehicle-camping/",
+  "evidence_quote": "City of Port Lincoln visitor centre: self-contained RV overnight stays at Axel Stenross boat ramp, 97 Lincoln Highway; permit required. Council rescan 2027-Q1. Coordinates are the held unnamed OSM camp node at the boat ramp, whose OSM name is Axel Stenross Boat Ramp Campsite.",
+  "record_id": "node/5484083421",
+  "lga": "City Of Port Lincoln",
+  "ready_to_publish": false,
+  "checked_date": "2027-01-02"
+ },
+ "n4804753801": {
+  "decision": "eligible",
+  "needs_review": true,
+  "name": "Billy Lights Point Boat Ramp self-contained RV overnight area",
+  "operator": "City Of Port Lincoln",
+  "website": "https://portlincoln.com.au/self-contained-vehicle-camping/",
+  "source_url": "https://portlincoln.com.au/self-contained-vehicle-camping/",
+  "evidence_quote": "City of Port Lincoln visitor centre: self-contained RV overnight stays at Billy Lights Point boat ramp, Saint Andrews Drive; permit required. The page noted SA Water desalination construction nearby from May 2025 to the end of 2026. Council rescan 2027-Q1. Coordinates are the held unnamed OSM camp node at the boat ramp.",
+  "record_id": "node/4804753801",
+  "lga": "City Of Port Lincoln",
+  "ready_to_publish": false,
+  "checked_date": "2027-01-02"
+ },
+ "n1811166515": {
+  "decision": "eligible",
+  "needs_review": true,
+  "name": "Tom Bott Campground",
+  "operator": "Lower Eyre Council",
+  "website": "https://book.bookeasy.com/agent/eyre-peninsula/8432557/accom/tom-bott-campground/142884",
+  "source_url": "https://book.bookeasy.com/agent/eyre-peninsula/8432557/accom/tom-bott-campground/142884",
+  "evidence_quote": "Lower Eyre Council booking page: bush campground off Coles Point Road with 28 allocated sites, no toilets or bins, for self-contained vehicles, maximum stay 14 days. Council rescan 2027-Q1. Coordinates are the held OSM Coles Point Campground, the only mapped campground off Coles Point Road.",
+  "record_id": "node/1811166515",
+  "lga": "Lower Eyre Council",
+  "ready_to_publish": false,
+  "checked_date": "2027-01-02"
+ },
+ "n1811174487": {
+  "decision": "eligible",
+  "needs_review": true,
+  "name": "Duncan Park, Farrell Flat",
+  "operator": "The Regional Council Of Goyder",
+  "website": "https://visitburra.com.au/duncan-park-farrell-flat/",
+  "source_url": "https://visitburra.com.au/duncan-park-farrell-flat/",
+  "evidence_quote": "Goyder council tourism site: free RV camping (donations appreciated), toilets, water and an RV dump point, Cameron Terrace, Farrell Flat. Council rescan 2027-Q1. Coordinates are the held OSM Farrell Flat Rest Area, about 250 m from the council map pin for Duncan Park.",
+  "record_id": "node/1811174487",
+  "lga": "The Regional Council Of Goyder",
+  "ready_to_publish": false,
+  "checked_date": "2027-01-02"
+ },
+ "council-robertstown-oval": {
+  "decision": "eligible",
+  "needs_review": true,
+  "name": "Robertstown Oval",
+  "operator": "The Regional Council Of Goyder",
+  "website": "https://visitburra.com.au/robertstown-oval/",
+  "source_url": "https://visitburra.com.au/robertstown-oval/",
+  "evidence_quote": "Goyder council tourism site: ample space to set up a caravan or tent, toilets and an RV dump point, free, 10 Main Road, Robertstown. Council rescan 2027-Q1. Coordinates are the OSM way/190856542 William Farley Memorial Oval.",
+  "record_id": "council/robertstown-oval",
+  "lga": "The Regional Council Of Goyder",
+  "ready_to_publish": false,
+  "checked_date": "2027-01-02"
+ },
+ "n1811197616": {
+  "decision": "eligible",
+  "needs_review": true,
+  "name": "Terowie Railway Yard",
+  "operator": "The Regional Council Of Goyder",
+  "website": "https://visitburra.com.au/terowie-railway-yard/",
+  "source_url": "https://visitburra.com.au/terowie-railway-yard/",
+  "evidence_quote": "Goyder council tourism site: free camping for caravans and campers, no water or power, toilets a short walk away, corner of Besanko Street and Railway Terrace West. Council rescan 2027-Q1. Coordinates are the held OSM Terowie Railway Yard.",
+  "record_id": "node/1811197616",
+  "lga": "The Regional Council Of Goyder",
+  "ready_to_publish": false,
+  "checked_date": "2027-01-02"
+ },
+ "n9504368563": {
+  "decision": "eligible",
+  "needs_review": true,
+  "name": "Parara Bush Campground",
+  "operator": "Yorke Peninsula Council",
+  "website": "https://www.visityorkepeninsula.com.au/camping/campground-locations",
+  "source_url": "https://www.visityorkepeninsula.com.au/camping/campground-locations",
+  "evidence_quote": "Yorke Peninsula visitor information site (council visitor centre) lists Parara as a large Yorke Peninsula Council bush campground on Parara Road, Ardrossan, with toilets. Council rescan 2027-Q1. Coordinates are the OSM node/9504368563 Parara Bush Campground, which OSM tags group_only=yes.",
+  "record_id": "node/9504368563",
+  "lga": "Yorke Peninsula Council",
+  "ready_to_publish": false,
+  "checked_date": "2027-01-02"
+ }
+}

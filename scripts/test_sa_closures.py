@@ -110,6 +110,21 @@ expect(c["upcoming_closure"] is None and c["closure"]["manual"] is True and c["o
 expect("reopen" not in c["closure"], "no invented reopen day for a month-only date")
 expect(camps[1]["status"] == "check" and camps[1]["notice_status"] == "no_current_notice", "other camp untouched")
 
+# Exact dated closures carry their reopening date into every surface.
+for until, expected in (("2027-04-01", "2027-04-01"), ("2027-04", None), ("until further notice", None)):
+    p = write([["node/1", "Test Camp", until, "Op site", "https://example.com/closed", "2026-12-06"]])
+    camps = [camp(state_slug="sa")]
+    sc.apply(camps, at(2027, 1, 2), p)
+    record = camps[0]["closure"]
+    expect(record.get("reopen") == expected, "reopening date for " + until)
+    if expected:
+        import notice_phase
+        expect(record.get("reopen_instant") == "2027-04-01T00:00:00+10:30", "Adelaide reopening instant")
+        window = notice_phase.notice_window(camps[0])
+        expect(window is not None and window[1] == dt.datetime.fromisoformat(record["reopen_instant"]), "notice ends on reopening date")
+    else:
+        expect("reopen" not in record and "reopen_instant" not in record, "no invented reopening for " + until)
+
 # Expired row changes nothing and never says open.
 camps = [camp()]
 applied, skipped, unmatched = sc.apply(camps, at(2027, 5, 1), path)

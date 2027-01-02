@@ -886,6 +886,8 @@ parks_sa_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "
 if parks_sa_check.returncode != 0: bad.append(("parks sa closures", "test_parks_sa.py failed"))
 sa_closures_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_sa_closures.py")], cwd=root)
 if sa_closures_check.returncode != 0: bad.append(("sa manual closures", "test_sa_closures.py failed"))
+parks_sa_warning_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_parks_sa_warning.py")], cwd=root)
+if parks_sa_warning_check.returncode != 0: bad.append(("parks sa warning", "test_parks_sa_warning.py failed"))
 nt_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_nt.py")], cwd=root)
 if nt_check.returncode != 0: bad.append(("nt foundations", "test_nt.py failed"))
 wa_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_wa.py")], cwd=root)
@@ -4927,6 +4929,15 @@ for _row in _sac.active_rows(_sac.load_rows()):
     bad.append(("sa manual closure", _row["camp_id"], "camp page title"))
   if html.escape(_row["camp_name"]) not in _m.group(0):
     bad.append(("sa manual closure", _row["camp_id"], "list name"))
+  if re.fullmatch(r"\d{4}-\d{2}-\d{2}", _row["closed_until"]):
+    _end = _row["ends"]
+    _reopen = "Reopens %s %d %s" % (_end.strftime("%A"), _end.day, _end.strftime("%B %Y"))
+    if _cl.get("reopen") != _end.isoformat():
+      bad.append(("sa manual closure", _row["camp_id"], "feed reopening date"))
+    _weekend = open(os.path.join(D, "closures-this-weekend", "index.html"), encoding="utf-8").read()
+    _items = [li for li in re.findall(r"<li>.*?</li>", _weekend, re.S) if '<a href="/sa/camp/%s/"' % _c["slug"] in li]
+    if len(_items) != 1 or _reopen not in _items[0] or "No reopening date recorded" in _items[0]:
+      bad.append(("sa manual closure", _row["camp_id"], "weekend reopening date"))
 # Quarantine threshold (scripts/quarantine.py), applied to the camps the build quarantined
 # and, separately, to the camps with a per-camp test problem (about 20 standing warnings are
 # normal, so the two are not added together). More than 25 camps, or more than 5% of one

@@ -148,5 +148,11 @@ def apply(camps, moment=None, path=None):
             "source_name": row["source_name"],
             "checked": shown_day(row["checked"]),
         }
+        # Only an exact day names a reopening date. A month is approximate, and
+        # "until further notice" expires for review after 90 days without reopening.
+        _, reopen = parse_until(row["closed_until"])
+        if reopen is not None and re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["closed_until"]):
+            camp["closure"]["reopen"] = reopen.isoformat()
+            camp["closure"]["reopen_instant"] = dt.datetime.combine(reopen, dt.time(0, 0), tzinfo=ADELAIDE).isoformat()
         applied.append(row["camp_id"])
     return applied, skipped, unmatched

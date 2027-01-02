@@ -607,6 +607,8 @@ def apply_row_facts(camp, row):
     for key in ("phone", "email"):
         val = str(row.get(key) or "").strip()
         if val: camp[key] = val
+    if row.get("approximate_location") is True:
+        camp["approximate_location"] = True
     operator = str(row.get("operator") or "").strip()
     if operator:
         camp["managed_by"] = operator
@@ -2329,7 +2331,10 @@ def directions(c):
     road_link = ""
     if str(roads).startswith("https://"):
         road_link = f' <a class="btn" href="{roads}" target="_blank" rel="noopener noreferrer">{road_label}</a>'
-    return (f'<p><a class="btn" href="{e(url)}">Directions in Google Maps</a> '
+    approx = bool(c.get("approximate_location"))
+    notice = '<p class="warn approximate-location">Approximate location — check with the council for the exact spot</p>' if approx else ""
+    direction_label = "Directions in Google Maps (approximate location)" if approx else "Directions in Google Maps"
+    return (notice + f'<p><a class="btn" href="{e(url)}">{direction_label}</a> '
             f'<a class="btn" href="{toilets}" target="_blank" rel="noopener noreferrer">Find nearby toilets</a>'
             f'{road_link}</p>'
             f'<p class="muted">{COPY.get("directions_note") or ""}</p>')
@@ -4403,10 +4408,10 @@ def emit_state(state, camps, include_home):
          f"""{camp_back_html()}{camp_crumb}<h1>{e(page_name)}</h1>{near_line(c)}<p class="status-line" data-camp="{e(c['slug'])}">{badge(c)} <span class="muted" id="checked-line">Checked {STAMP}</span></p>{fire_line(c)}
 {inline_signup("closed" if c["status"] == "closed" else "camp", rn, c)}
 {vicemergency_button(c)}
-{map_block([c], f"Map of {c['name']}", small=True)}{directions(c)}
+{map_block([c], f"Approximate map of {c['name']}" if c.get("approximate_location") else f"Map of {c['name']}", small=True)}{directions(c)}
 {condition}{SAFETY}{info}
 {nearby_camps_html(c, camp_index)}
-<p class="muted">Location: {c['lat']}, {c['lon']} · <a href="https://www.google.com/maps?q={c['lat']},{c['lon']}">Open in maps</a>{(' · <a href="%s">BOM forecast</a>' % LINKS['bom_forecast']) if str(LINKS.get('bom_forecast') or '').startswith('https://') else ''} · {dated}</p>
+<p class="muted">{'Approximate location' if c.get("approximate_location") else 'Location'}: {c['lat']}, {c['lon']} · <a href="https://www.google.com/maps?q={c['lat']},{c['lon']}">{'Open in maps (approximate location)' if c.get("approximate_location") else 'Open in maps'}</a>{(' · <a href="%s">BOM forecast</a>' % LINKS['bom_forecast']) if str(LINKS.get('bom_forecast') or '').startswith('https://') else ''} · {dated}</p>
 {camper_reports(c)}{visitor_report_box(c)}{news_section()}""", lds, head=leaflet_head(False) + CAMP_BACK_CSS, foot=leaflet_foot(False) + BACK_SCRIPT)
 multi_state = len(statecfg.enabled()) > 1
 emit_state(primary, by_state[primary["slug"]], not multi_state)

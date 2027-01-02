@@ -396,7 +396,7 @@ def main():
         return 1
     print("TAS checks passed: %s" % CHECKS)
     alerts = gate["alerts"]
-    print("Published camps: 178. Alerts: %s amber, %s closed, %s upcoming, %s campfire notes." % (alerts["amber"], alerts["closed"], alerts["upcoming"], alerts["campfire"]))
+    print("Published camps: 197. Alerts: %s amber, %s closed, %s upcoming, %s campfire notes." % (alerts["amber"], alerts["closed"], alerts["upcoming"], alerts["campfire"]))
     return 0
 
 

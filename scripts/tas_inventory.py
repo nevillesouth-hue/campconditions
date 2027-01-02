@@ -19,7 +19,7 @@ CHAIN_RE = re.compile(r"\bbig\s*4\b")
 HOTEL_RE = re.compile(r"\b(?:hotel|pub|motel)\b")
 CAMP_RE = re.compile(r"\bcamp|\bcaravan")
 ELIGIBLE = "eligible"
-PUBLISHED = 178
+PUBLISHED = 197
 NEAR_DUPLICATES = os.path.join(ROOT, "data", "tas", "thelist-near-duplicates.csv")
 
 
@@ -357,6 +357,8 @@ def load_camps(seen=None):
             "tas_campfire": False,
         }
         assign_website(camp, links)
+        if (mapped.get("approximate_location") or "").strip().lower() == "true":
+            camp["approximate_location"] = True
         if camp["id"] in COUNCIL_NOTES:
             camp["source_note"], camp["source_note_url"] = COUNCIL_NOTES[camp["id"]]
         if not council:

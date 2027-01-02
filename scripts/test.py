@@ -4938,6 +4938,59 @@ for _row in _sac.active_rows(_sac.load_rows()):
     _items = [li for li in re.findall(r"<li>.*?</li>", _weekend, re.S) if '<a href="/sa/camp/%s/"' % _c["slug"] in li]
     if len(_items) != 1 or _reopen not in _items[0] or "No reopening date recorded" in _items[0]:
       bad.append(("sa manual closure", _row["camp_id"], "weekend reopening date"))
+# Council rescan 2027-Q1: new camps with an approximate location must say so.
+_approx_note = "Approximate location — check with the council for the exact spot"
+_approx_expected = {
+    "qld/garden-island-campground",
+    "qld/hervey-bay-information-centre-rv-stop",
+    "nsw/lake-brewster-weir-campground",
+    "qld/connolly-dam-camping-ground",
+    "sa/tom-bott-campground",
+    "sa/duncan-park-farrell-flat",
+    "tas/deloraine-rv-park",
+    "tas/queenstown-recreation-ground",
+}
+_approx_seen = set()
+for _ac in feed["camps"]:
+    _am = re.search(r"campconditions\.au/([a-z]+)/camp/([^/]+)/", _ac.get("url") or "")
+    if not _am:
+        continue
+    _akey = _am.group(1) + "/" + _am.group(2)
+    _apath = os.path.join(D, _am.group(1), "camp", _am.group(2), "index.html")
+    if not os.path.isfile(_apath):
+        continue
+    with open(_apath, encoding="utf-8") as _ah:
+        _ahtml = html.unescape(_ah.read())
+    if _akey in _approx_expected:
+        _approx_seen.add(_akey)
+        if _approx_note not in _ahtml:
+            bad.append((_akey, "approximate location note missing"))
+        if (">Directions in Google Maps (approximate location)</a>" not in _ahtml
+                or 'aria-label="Approximate map of ' not in _ahtml
+                or "Approximate location: " not in _ahtml):
+            bad.append((_akey, "approximate map or directions not marked"))
+    elif _approx_note in _ahtml or "(approximate location)</a>" in _ahtml:
+        bad.append((_akey, "approximate location note on an unflagged camp"))
+    if _akey == "qld/bigriggen-park-rathdowney":
+        bad.append((_akey, "commercial park should not be published"))
+for _akey in sorted(_approx_expected - _approx_seen):
+    bad.append((_akey, "approximate location camp missing"))
+
+_rescan_added = {"vic": 0, "nsw": 0, "qld": 0, "sa": 0, "tas": 0}
+for _rst, _rfile in (("vic", "manual-corrections.json"), ("nsw", "manual-corrections-nsw.json"), ("qld", "manual-corrections-qld.json")):
+    with open(os.path.join(root, "data", _rfile), encoding="utf-8") as _rh:
+        for _rk, _rv in json.load(_rh).items():
+            if isinstance(_rv, dict) and str(_rv.get("source_note") or "").startswith("Council rescan 2027-Q1 new camp"):
+                _rescan_added[_rst] += 1
+import csv as _rcsv
+with open(os.path.join(root, "data", "act-sa", "inventory", "council", "batch8.csv"), encoding="utf-8", newline="") as _rh:
+    _rescan_added["sa"] = sum(1 for _r in _rcsv.DictReader(_rh) if _r.get("decision") == "eligible")
+with open(os.path.join(root, "data", "tas", "tas-inventory.v6.csv"), encoding="utf-8", newline="") as _rh:
+    _rescan_added["tas"] = sum(1 for _r in _rcsv.DictReader(_rh)
+                               if _r.get("decision") == "eligible" and _r.get("reason", "").startswith("Council rescan 2027-Q1: confirmed"))
+if _rescan_added != {"vic": 3, "nsw": 6, "qld": 18, "sa": 7, "tas": 19}:
+    bad.append(("council rescan 2027-Q1", "added camps", _rescan_added))
+
 # Quarantine threshold (scripts/quarantine.py), applied to the camps the build quarantined
 # and, separately, to the camps with a per-camp test problem (about 20 standing warnings are
 # normal, so the two are not added together). More than 25 camps, or more than 5% of one

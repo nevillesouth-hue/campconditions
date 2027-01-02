@@ -44,14 +44,14 @@ def _inventory():
     kept_ids = {row.get("osm_id") for row in kept}
     unpublished = sa_inventory.published_parks_without_keep(camps, kept_ids)
     ok = (
-        before.get("published") == 267
-        and counted["published"] == 165
+        before.get("published") == 274
+        and counted["published"] == 172
         and counted["official_confident"] == 75
         and counted["official_approximate"] == 7
         and counted["eligible_osm"] == 13
         and counted["council"] == 40
-        and counted["tourism"] == 7
-        and counted["operator"] == 23
+        and counted["tourism"] == 9
+        and counted["operator"] == 28
         and counted["duplicates_dropped"] == 1
         and len(counted.get("commercial_excluded") or []) == 3
         and len(excluded) == 96
@@ -63,14 +63,14 @@ def _inventory():
         and len(needs) == 0
     )
     reason = (
-        "163 camps, down from 265. 73 Parks SA with confident coordinates, 7 Parks SA approximate "
+        "172 camps, down from 274. 75 Parks SA with confident coordinates, 7 Parks SA approximate "
         "(parks_sa_streetview_link), 13 from the earlier operator pass, 40 council, "
-        "7 tourism, 23 operator. 96 commercial caravan, holiday and tourist parks are excluded "
+        "9 tourism, 28 operator. 96 commercial caravan, holiday and tourist parks are excluded "
         "and 6 are held. 24 council, community and showground parks stay. "
         "1 duplicate dropped (Mount Gambier Central, east side). Pondalowie and Ippinitchie stay out. Needs a check: 0."
     )
     if not ok:
-        reason = "expected 163 camps and no needs-check camps, found %s and %s (%s)" % (counted["published"], len(needs), "; ".join(needs + unpublished))
+        reason = "expected 172 camps and no needs-check camps, found %s and %s (%s)" % (counted["published"], len(needs), "; ".join(needs + unpublished))
     return _check("inventory", ok, reason), camps
 
 

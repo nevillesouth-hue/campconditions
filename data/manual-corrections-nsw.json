@@ -96,15 +96,12 @@
   "toilets": "yes (basic)",
   "suits": "tent|caravan",
   "phone": "(02) 7955 7777",
-  "description": "Free council campsite on the Manning River with shallow swimming holes, wood BBQ pits and a basic toilet; gravel and river-pebble surface with shade. No bookings; maximum stay 14 nights. Campgrounds closed after the May 2025 floods.",
+  "description": "Free council campsite on the Manning River with shallow swimming holes, wood BBQ pits and a basic toilet; gravel and river-pebble surface with shade. No bookings; maximum stay 14 nights.",
   "source_url": "https://www.midcoast.nsw.gov.au/Services/Facilities-and-venues/Find-a-Facility/Outdoor-Facilities/Gloryvale-Reserve-Campgrounds",
   "needs_review": false,
-  "closed_override": {
-   "source_url": "https://www.midcoast.nsw.gov.au/Services/Facilities-and-venues/Find-a-Facility/Outdoor-Facilities/Gloryvale-Reserve-Campgrounds",
-   "wording": "The Gloryvale campgrounds are closed until further noticed due to the impact of the floods on the area.",
-   "checked_date": "2026-10-29"
-  },
-  "checked_date": "2026-10-29"
+  "checked_date": "2027-01-02",
+  "label": "check with operator",
+  "source_note": "MidCoast Council no longer lists the flood closure for these campgrounds. Check with the operator before you go."
  },
  "w674855005": {
   "operator": "Forestry Corporation of NSW",

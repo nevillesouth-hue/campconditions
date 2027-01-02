@@ -3510,10 +3510,10 @@
   "showers": "yes",
   "potable_water": "yes",
   "phone": "02 6378 2850",
-  "description": "Council showground camping at 11 Nicholson St, Mudgee: 58 unallocated sites (25 powered $35/day, 33 unpowered $30/day). No pre-booking; register on arrival by QR code at the entrance.",
-  "source_url": "https://www.midwestern.nsw.gov.au/Community/Recreation/Showgrounds/Mudgee-Showground",
+  "description": "Council showground camping at 11 Nicholson St, Mudgee: 58 unallocated sites (25 powered and 33 unpowered). No pre-booking; register on arrival by QR code at the entrance. Council lists the camping fees on its Camping at Mudgee Showground page.",
+  "source_url": "https://www.midwestern.nsw.gov.au/Community/Recreation/Showgrounds/Mudgee-Showground/Camping-at-Mudgee-Showground",
   "needs_review": false,
-  "checked_date": "2026-11-01"
+  "checked_date": "2027-01-02"
  },
  "n1811169944": {
   "name": "Cudgegong Waters Park",
@@ -5297,5 +5297,54 @@
   "exclude": true,
   "exclude_reason": "Not a separate camp: OSM shower facility at Tullamore Showgrounds; camping there is already published as n1811200272 Tullamore Showgrounds.",
   "checked_date": "2027-01-01"
+ },
+ "w694833283": {
+  "name": "Paddock Campground",
+  "description": "Mount Panorama campground listed by Bathurst Regional Council. Council: \"Camping is only available on Mount Panorama during approved events and functions. Campsites are not bookable by the public outside of these events and functions.\"",
+  "source_url": "https://www.bathurst.nsw.gov.au/Services/Facilities/Mount-Panorama/Camping",
+  "needs_review": false,
+  "checked_date": "2027-01-02"
+ },
+ "w1100779997": {
+  "name": "McPhillamy Campground",
+  "description": "Mount Panorama campground listed by Bathurst Regional Council. Council: \"Camping is only available on Mount Panorama during approved events and functions. Campsites are not bookable by the public outside of these events and functions.\"",
+  "source_url": "https://www.bathurst.nsw.gov.au/Services/Facilities/Mount-Panorama/Camping",
+  "needs_review": false,
+  "checked_date": "2027-01-02"
+ },
+ "w1100779996": {
+  "name": "Reid Sulman Campground",
+  "description": "Mount Panorama campground listed by Bathurst Regional Council. Council: \"Camping is only available on Mount Panorama during approved events and functions. Campsites are not bookable by the public outside of these events and functions.\"",
+  "source_url": "https://www.bathurst.nsw.gov.au/Services/Facilities/Mount-Panorama/Camping",
+  "needs_review": false,
+  "checked_date": "2027-01-02"
+ },
+ "w762432935": {
+  "name": "Max Cameron Campground",
+  "description": "Mount Panorama campground listed by Bathurst Regional Council. Council: \"Camping is only available on Mount Panorama during approved events and functions. Campsites are not bookable by the public outside of these events and functions.\"",
+  "source_url": "https://www.bathurst.nsw.gov.au/Services/Facilities/Mount-Panorama/Camping",
+  "needs_review": false,
+  "checked_date": "2027-01-02"
+ },
+ "w694837389": {
+  "name": "Chase Campground",
+  "description": "Mount Panorama campground listed by Bathurst Regional Council. Council: \"Camping is only available on Mount Panorama during approved events and functions. Campsites are not bookable by the public outside of these events and functions.\"",
+  "source_url": "https://www.bathurst.nsw.gov.au/Services/Facilities/Mount-Panorama/Camping",
+  "needs_review": false,
+  "checked_date": "2027-01-02"
+ },
+ "w1100755091": {
+  "name": "Orchard Campground",
+  "description": "Mount Panorama campground listed by Bathurst Regional Council. Council: \"Camping is only available on Mount Panorama during approved events and functions. Campsites are not bookable by the public outside of these events and functions.\"",
+  "source_url": "https://www.bathurst.nsw.gov.au/Services/Facilities/Mount-Panorama/Camping",
+  "needs_review": false,
+  "checked_date": "2027-01-02"
+ },
+ "w1100756203": {
+  "name": "Enduro Campground",
+  "description": "Mount Panorama campground listed by Bathurst Regional Council. Council: \"Camping is only available on Mount Panorama during approved events and functions. Campsites are not bookable by the public outside of these events and functions.\"",
+  "source_url": "https://www.bathurst.nsw.gov.au/Services/Facilities/Mount-Panorama/Camping",
+  "needs_review": false,
+  "checked_date": "2027-01-02"
  }
 }

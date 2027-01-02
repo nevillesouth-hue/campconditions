@@ -85,6 +85,25 @@ PARK_RE = re.compile(r"\b(?:caravan|holiday|tourist)(?:\s+and\s+[a-z]+){0,4}\s+p
 UNLISTED_HOLD_REASON = "not in the reviewed caravan park decisions; held until ownership is confirmed"
 BURRA_WEST = "node/1811163605"
 BURRA_NOTE = "Burra Creek Gorge is one camp, at the West point. The Mid point is the same reserve, not a separate camp."
+# Council rescan 2027-Q1 (2 Jan 2027): official notes shown on council-check camp pages.
+LISTING_NOTES = {
+    "way/252226944": (
+        'ForestrySA: "Camping is permitted from 1 April to 30 November annually." '
+        "The campground closes for the season from 1 December to 31 March.",
+        "https://www.forestrysa.com.au/camping/chalks-campground/",
+    ),
+    "node/1811164756": (
+        'ForestrySA: "Camping is permitted from 1 April to 30 November annually." '
+        "The campground closes for the season from 1 December to 31 March.",
+        "https://www.forestrysa.com.au/camping/chookarloo-campground/",
+    ),
+    "node/1811163602": (
+        "Partial closure: Yorke Peninsula Council said in September 2025 that the main Burners Beach "
+        'campground west had reopened after storm damage, but "the smaller eastern section remains closed '
+        'due to more substantial storm damage." No later council notice says the eastern section has reopened.',
+        "https://yorke.sa.gov.au/news/media-releases/burners-beach-campground-reopened/",
+    ),
+}
 DEDUPE_METRES = 500
 STREETVIEW_SOURCE = "parks_sa_streetview_link"
 STREETVIEW_PRECISION = "approximate"
@@ -270,6 +289,8 @@ def _listing_camps(seen, used_osm, base):
         camp["attribution"] = "Listing: %s page. %s" % (source, OSM_ATTRIBUTION)
         if osm_id == BURRA_WEST:
             camp["source_note"] = BURRA_NOTE
+        if osm_id in LISTING_NOTES:
+            camp["source_note"], camp["source_note_url"] = LISTING_NOTES[osm_id]
         if any(_same_camp(camp, existing) for existing in base):
             dropped.append({"name": name, "osm_id": osm_id, "reason": "same name within 500 m of a published camp"})
             seen.discard(slug)

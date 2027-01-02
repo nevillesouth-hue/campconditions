@@ -3989,7 +3989,10 @@ if os.path.isfile(os.path.join(D, "qld", "index.html")):
   if len(_q_feed) < 500: bad.append(("qld", "feed camps", len(_q_feed)))
   _q_closed = [c for c in _q_feed if c.get("status") == "closed"]
   for _c in _q_closed:
-    if not str(((_c.get("closure") or {}).get("source_url")) or "").startswith("https://parks.qld.gov.au/"): bad.append(("qld", "closure without QPWS link", _c.get("slug")))
+    _cl_url = str(((_c.get("closure") or {}).get("source_url")) or "")
+    # QPWS camps must link the QPWS notice. Council and operator camps (OSM source) may link their own official or operator page.
+    if not _cl_url.startswith("https://parks.qld.gov.au/") and not (_c.get("source") == "osm" and _cl_url.startswith("https://")):
+      bad.append(("qld", "closure without QPWS link", _c.get("slug")))
   for _c in _q_feed[:2000]:
     if _c.get("source") == "qpws":
       _p = os.path.join(D, "qld", "camp", _c["slug"], "index.html")
@@ -4907,7 +4910,9 @@ for _row in _sac.active_rows(_sac.load_rows()):
   _want = '<strong>Closed until %s</strong> (source: <a href="%s"' % (_row["until_label"], html.escape(_row["source_url"], quote=True))
   if _want not in _page or "checked %s)" % _sac.shown_day(_row["checked"]) not in _page:
     bad.append(("sa manual closure", _row["camp_id"], "camp page notice"))
-  if ">No current notice<" in _page or "No current closure notice applies" in _page:
+  # Nearby-camp badges can say "No current notice" for other camps, so only this camp's own notice counts.
+  _own = _page.split('<h2>Nearby camps</h2>')[0]
+  if ">No current notice<" in _own or "No current closure notice applies" in _own:
     bad.append(("sa manual closure", _row["camp_id"], "page still says no current notice"))
   _list = open(os.path.join(D, "sa", _c["region"], "index.html"), encoding="utf-8").read()
   _m = re.search(r'<tr data-slug="%s"[^>]*data-status="closed".*?</tr>' % re.escape(_c["slug"]), _list, re.S)

@@ -630,6 +630,10 @@ def html_block(camp):
             )
         else:
             bits.append(f'<p class="tas-council"><strong>{sentence}</strong></p>')
+    if camp.get("source_note"):
+        note_url = str(camp.get("source_note_url") or "")
+        note_link = f' <a href="{html.escape(note_url)}">Council source</a>' if note_url.startswith("https://") else ""
+        bits.append(f'<p class="council-note">{html.escape(str(camp["source_note"]))}{note_link}</p>')
     elif camp.get("tas_display") == "upcoming":
         items = "".join(f"<li>{_quoted_headline(row.get('headline') or '', camp)}</li>" for row in camp.get("tas_upcoming") or [])
         when = date_sentence(camp.get("upcoming_closure") or {})

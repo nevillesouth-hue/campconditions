@@ -4347,7 +4347,9 @@ def emit_state(state, camps, include_home):
             if c.get("phone_alt") and tel_href(c["phone_alt"]):
                 bits.append(f'<p><a class="btn" href="{e(tel_href(c["phone_alt"]))}">Call {e(c["phone_alt"])}</a></p>')
             if c.get("source_note"):
-                bits.append(f'<p>{e(c["source_note"])}</p>')
+                note_url = str(c.get("source_note_url") or "")
+                note_link = f' <a href="{e(note_url)}">Source</a>' if note_url.startswith("https://") else ""
+                bits.append(f'<p>{e(c["source_note"])}{note_link}</p>')
             source_url = str(c.get("source_url") or "")
             if source_url.startswith("https://"):
                 bits.append(f'<p>Camp record: <a href="{e(source_url)}">{e(source_url)}</a></p>')

@@ -23,6 +23,18 @@ PUBLISHED = 178
 NEAR_DUPLICATES = os.path.join(ROOT, "data", "tas", "thelist-near-duplicates.csv")
 
 
+# Council rescan 2027-Q1 (2 Jan 2027): official council notes shown on council camp pages.
+COUNCIL_NOTES = {
+    "TAS-OSM-node11738067366": (
+        'Northern Midlands Council: the 48-hour free area for self-contained caravans and mobile homes at '
+        'Falls Park Reserve, Logan Road (site of the Evandale Market). "You must obtain a permit to stay overnight." '
+        'The dedicated free area is "only available from Monday to Friday". All vehicles "must leave before 10 am Saturday." '
+        "No day parking on Saturday; entry for overnight parking on Sunday only after 6pm. "
+        "During wet conditions, Council asks campers to park on the road, not on the grassed area.",
+        "https://northernmidlands.tas.gov.au/community/facilities/rv-friendly-towns",
+    ),
+}
+
 def _paths():
     import states
     files = states.by_slug("tas").get("files") or {}
@@ -345,6 +357,8 @@ def load_camps(seen=None):
             "tas_campfire": False,
         }
         assign_website(camp, links)
+        if camp["id"] in COUNCIL_NOTES:
+            camp["source_note"], camp["source_note_url"] = COUNCIL_NOTES[camp["id"]]
         if not council:
             camp["info_line"] = {"phone": contacts.PWS_PHONE, "label": contacts.PWS_LABEL}
         camps.append(camp)

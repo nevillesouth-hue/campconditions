@@ -4738,5 +4738,12 @@
   "fee_type": "free",
   "self_contained_only": "yes",
   "source_note": "Council rescan 2027-Q1 new camp, rated likely. Coordinates are the OSM way/1595128721 Proserpine Rv Park at 126 Main Street."
+ },
+ "closure:sandy-bay-south-molle-island": {
+  "slug": "sandy-bay-south-molle-island",
+  "closure_desc": "Visitors are advised that Sandy Bay Campground and the public toilet at Sandy Bay, South Molle Island, are partially closed until 31 January 2027 due to maintenance and upgrade works. During this period: Sandy Bay Campground is closed to visitors. The public toilet facility at Sandy Bay is unavailable. Sandy Bay day use area remains open with the closest toilet facilities at Paddle Bay.",
+  "source_url": "https://parks.qld.gov.au/park-alerts/27330",
+  "checked_date": "2027-01-02",
+  "source_note": "George corrections 2027-01-02: QPWS alert wording. Status stays Closed."
  }
 }

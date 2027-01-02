@@ -1,0 +1,3659 @@
+{
+ "_note": "B3 town pages v2 park labels. NSW: NPWS reserve boundaries (Spatial Services), matched by location; 'near' means an NPWS camp within 100 m outside the reserve. VIC: Parks Victoria park URL, a bracketed name that exactly matches a Parks Victoria or DataVic park name, or the DataVic enrichment area. Generated 2027-01-02.",
+ "nsw": {
+  "1818-bend-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "1904-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "258-tree-campground": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "abercrombie-access-campground": [
+   "Abercrombie Karst Conservation Reserve",
+   "in"
+  ],
+  "abercrombie-east-campground": [
+   "Abercrombie Karst Conservation Reserve",
+   "in"
+  ],
+  "acacia-flat-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "acacia-flat-campground": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "airly-camping": [
+   "Mugii Murum-Ban State Conservation Area",
+   "in"
+  ],
+  "alexander-s-hut-campground": [
+   "South East Forest National Park",
+   "in"
+  ],
+  "alfies-beach-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "near"
+  ],
+  "algeboia-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "anglers-bend-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "apple-tree-campground": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "apsley-falls-campground": [
+   "Oxley Wild Rivers National Park",
+   "in"
+  ],
+  "aragunnu-campground": [
+   "Mimosa Rocks National Park",
+   "in"
+  ],
+  "aratula-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "archery-camp": [
+   "Jilliby State Conservation Area",
+   "in"
+  ],
+  "ash-tree-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "austinmer-campground": [
+   "Illawarra Escarpment State Conservation Area",
+   "in"
+  ],
+  "back-beach-cultural-campground": [
+   "Limeburners Creek National Park",
+   "in"
+  ],
+  "backhouses-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "bakers-flat-camp": [
+   "Deua National Park",
+   "in"
+  ],
+  "bald-rock-campground": [
+   "Bald Rock National Park",
+   "in"
+  ],
+  "balor-hut-camp": [
+   "Warrumbungle National Park",
+   "in"
+  ],
+  "bandahngan-tooloom-falls-campground": [
+   "Bandahngan Aboriginal Area",
+   "in"
+  ],
+  "bangalow-campground": [
+   "Watagans National Park",
+   "in"
+  ],
+  "banksia-green-campground": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "barbers-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "bark-hut-campground": [
+   "Mount Kaputar National Park",
+   "in"
+  ],
+  "barokee-campground": [
+   "Cathedral Rock National Park",
+   "in"
+  ],
+  "barooga-wattletree-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "base-camp-ngambaa-rewilding": [
+   "Ngambaa Nature Reserve",
+   "in"
+  ],
+  "batsh-camp": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "bayadherra-broadshell-turtle-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "beach-camp-rd-camp": [
+   "Clyde River National Park",
+   "in"
+  ],
+  "beach-camp-rd-north-camp": [
+   "Clyde River National Park",
+   "in"
+  ],
+  "beach-camp-rd-south-camp": [
+   "Clyde River National Park",
+   "in"
+  ],
+  "beaumont-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "beehive-point-upper-campground": [
+   "Morton National Park",
+   "in"
+  ],
+  "belah-campground": [
+   "Mungo National Park",
+   "in"
+  ],
+  "bellbird-campground": [
+   "Washpool National Park",
+   "in"
+  ],
+  "ben-hall-campground": [
+   "Weddin Mountains National Park",
+   "in"
+  ],
+  "bendethera-campground": [
+   "Deua National Park",
+   "in"
+  ],
+  "bennett-ridge-campground": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "bents-basin-campground": [
+   "Bents Basin State Conservation Area",
+   "in"
+  ],
+  "berlang-campground": [
+   "Deua National Park",
+   "in"
+  ],
+  "bibbenluke-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "bidgee-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "big-hole-camping-area": [
+   "Barrington Tops National Park",
+   "in"
+  ],
+  "big-river-campground": [
+   "Goulburn River National Park",
+   "in"
+  ],
+  "bikini-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "billabong-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "bimberamala-river-campground": [
+   "Bimberamala National Park",
+   "in"
+  ],
+  "bittangabee-campground": [
+   "Beowa National Park",
+   "in"
+  ],
+  "bittangabee-culture-campground": [
+   "Beowa National Park",
+   "in"
+  ],
+  "black-perry-rest-area": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "black-rocks-black-rocks-camp": [
+   "Bundjalung National Park",
+   "in"
+  ],
+  "black-rocks-booroora-campground": [
+   "Bundjalung National Park",
+   "in"
+  ],
+  "black-rocks-jerusalem-creek-camp": [
+   "Bundjalung National Park",
+   "in"
+  ],
+  "black-rocks-yabra-campground": [
+   "Bundjalung National Park",
+   "in"
+  ],
+  "black-swamp-camp": [
+   "Barrington Tops National Park",
+   "in"
+  ],
+  "blackman-no-1-campground": [
+   "Warrumbungle National Park",
+   "in"
+  ],
+  "blackman-no-2-campground": [
+   "Warrumbungle National Park",
+   "in"
+  ],
+  "blackman-no-3-campground": [
+   "Warrumbungle National Park",
+   "in"
+  ],
+  "blatherarm-campground": [
+   "Torrington State Conservation Area",
+   "near"
+  ],
+  "blue-gum-flat-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "blue-gums-campground": [
+   "Yengo National Park",
+   "in"
+  ],
+  "blue-hole-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "blue-water-holes-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "bonnie-vale-campground": [
+   "Royal National Park",
+   "in"
+  ],
+  "boomerang-beach-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "near"
+  ],
+  "boomeri-campground": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "boorkoom-campground": [
+   "Yuraygir National Park",
+   "in"
+  ],
+  "boundary-falls-campground": [
+   "Gibraltar Range National Park",
+   "in"
+  ],
+  "bowls-kiln-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "boyd-river-campground": [
+   "Kanangra-Boyd National Park",
+   "in"
+  ],
+  "brackens-hut-campground": [
+   "Coolah Tops National Park",
+   "in"
+  ],
+  "bradneys-gap": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "bradshaws-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "brambles-green-camp": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "bream-bank-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "bridge-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "brindingabba-campground": [
+   "Brindingabba National Park",
+   "in"
+  ],
+  "broad-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "broken-cart-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "brooklyn-dam-no-1-camp": [
+   "Ku-Ring-Gai Chase National Park",
+   "in"
+  ],
+  "brooklyn-dam-no-2-camp": [
+   "Ku-Ring-Gai Chase National Park",
+   "in"
+  ],
+  "brou-lake-camp": [
+   "Eurobodalla National Park",
+   "in"
+  ],
+  "broughton-island-campground": [
+   "Myall Lakes National Park",
+   "near"
+  ],
+  "brown-bottle-bend-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "brushy-mountain-campground": [
+   "Werrikimbe National Park",
+   "in"
+  ],
+  "buddong-falls-campground": [
+   "Kosciuszko National Park",
+   "near"
+  ],
+  "budds-mare-campground": [
+   "Oxley Wild Rivers National Park",
+   "in"
+  ],
+  "bullangalong-camp": [
+   "Morton National Park",
+   "near"
+  ],
+  "bullocks-hill-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "bummaroo-campground": [
+   "Abercrombie River National Park",
+   "in"
+  ],
+  "bumpy-tree-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "bungarie-bay-campground": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "bungonia-campground": [
+   "Bungonia National Park",
+   "in"
+  ],
+  "bunyip-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "bunyip-hole-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "near"
+  ],
+  "burbie-camp": [
+   "Warrumbungle National Park",
+   "in"
+  ],
+  "burnt-shell-point-camp": [
+   "Morton National Park",
+   "near"
+  ],
+  "burra-korain-campground": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "burralow-creek-camping": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "burrumbeet-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "butterleaf-campground": [
+   "Butterleaf National Park",
+   "in"
+  ],
+  "camp-panorama": [
+   "Kanangra-Boyd National Park",
+   "in"
+  ],
+  "camp-rock": [
+   "Morton National Park",
+   "in"
+  ],
+  "camping-area-ganguddy-dilbul-galang": [
+   "Wollemi National Park",
+   "in"
+  ],
+  "camping-area-ganguddy-kookaburra-bch": [
+   "Wollemi National Park",
+   "in"
+  ],
+  "camping-area-ganguddy-ngurang": [
+   "Wollemi National Park",
+   "in"
+  ],
+  "camping-area-ganguddy-the-point": [
+   "Wollemi National Park",
+   "in"
+  ],
+  "camping-area-ganguddy-wilay-galang": [
+   "Wollemi National Park",
+   "in"
+  ],
+  "camping-area-ganguddy-yilawura": [
+   "Wollemi National Park",
+   "in"
+  ],
+  "canal-bend-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "canoe-point-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "in"
+  ],
+  "canowie-brook-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "capertee-camping": [
+   "Capertee National Park",
+   "in"
+  ],
+  "caringal-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "carrington-falls-camp": [
+   "Budderoo National Park",
+   "in"
+  ],
+  "caryapundy-lookout-campground": [
+   "Narriearra Caryapundy Swamp National Park",
+   "in"
+  ],
+  "cascades-campground": [
+   "Barrington Tops State Conservation Area",
+   "in"
+  ],
+  "cascades-campground-n0048b-v0159-pacsd-cgcsd": [
+   "Wadbilliga National Park",
+   "in"
+  ],
+  "catfish-corner-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "cattai-campground": [
+   "Cattai National Park",
+   "in"
+  ],
+  "central-area-campground": [
+   "Lane Cove National Park",
+   "in"
+  ],
+  "chaelundi-lower-campground": [
+   "Guy Fawkes River National Park",
+   "in"
+  ],
+  "chaelundi-main-campground": [
+   "Guy Fawkes River National Park",
+   "in"
+  ],
+  "cherry-tree-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "chickowee-campground": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "chilvers-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "chimney-creek-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "chinamans-bend-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "chinamans-gully-camping": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "christies-hut-camp": [
+   "Nowendoc National Park",
+   "in"
+  ],
+  "circular-landing-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "clay-island-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "clives-corner-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "in"
+  ],
+  "clover-flat-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "coach-horses-campground": [
+   "Paroo-Darling National Park",
+   "in"
+  ],
+  "cocky-corner-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "cod-campground": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "cod-hole-campground": [
+   "Nymboi-Binderay National Park",
+   "in"
+  ],
+  "colo-meroo-campground": [
+   "Wollemi National Park",
+   "in"
+  ],
+  "colvins-court-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "comeroo-campground": [
+   "Cuttaburra National Park",
+   "in"
+  ],
+  "congo-campground": [
+   "Eurobodalla National Park",
+   "in"
+  ],
+  "cooba-bend-campground": [
+   "Yanga National Park",
+   "in"
+  ],
+  "cooinbil-hut-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "coolamon-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "cooleman-mountain-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "coombadjha-camp": [
+   "Washpool National Park",
+   "in"
+  ],
+  "coonara-point-camp": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "coora-swamp-camp": [
+   "Brisbane Water National Park",
+   "in"
+  ],
+  "coorongooba-camping-area": [
+   "Wollemi National Park",
+   "in"
+  ],
+  "cooyoyo-creek-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "coree-campground": [
+   "Brindabella National Park",
+   "in"
+  ],
+  "cox-s-creek-campground": [
+   "Coolah Tops National Park",
+   "in"
+  ],
+  "crayfish-corner-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "crosslands-north-camp": [
+   "Berowra Valley National Park",
+   "in"
+  ],
+  "crowdy-gap-campground": [
+   "Crowdy Bay National Park",
+   "in"
+  ],
+  "cuba-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "culgoa-river-campground": [
+   "Culgoa National Park",
+   "in"
+  ],
+  "culgoa-river-campground-n1811170098": [
+   "Culgoa National Park",
+   "in"
+  ],
+  "cumalong-no-1-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "cumalong-no-2-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "cumalong-no-3-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "cumalong-no-4-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "cumalong-no-5-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "curious-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "cutters-camp-campground": [
+   "Mebbin National Park",
+   "in"
+  ],
+  "cypress-pine-campground": [
+   "Boonoo Boonoo National Park",
+   "in"
+  ],
+  "dairy-lagoon-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "daisy-plains-hut-campground": [
+   "Carrai National Park",
+   "in"
+  ],
+  "dalmorton-campground": [
+   "Guy Fawkes River State Conservation Area",
+   "in"
+  ],
+  "dam-campground": [
+   "Livingstone National Park",
+   "in"
+  ],
+  "dandry-gorge-campground": [
+   "Pilliga Nature Reserve",
+   "in"
+  ],
+  "dangars-gorge-campground": [
+   "Oxley Wild Rivers National Park",
+   "in"
+  ],
+  "danu-camp": [
+   "Warrumbungle National Park",
+   "in"
+  ],
+  "darling-river-campground": [
+   "Toorale National Park",
+   "in"
+  ],
+  "darryls-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "daruk-campground": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "dawsons-spring-campground": [
+   "Mount Kaputar National Park",
+   "in"
+  ],
+  "dead-horse-gully-campground": [
+   "Sturt National Park",
+   "in"
+  ],
+  "dears-bend-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "deep-pass-campground": [
+   "Wollemi National Park",
+   "in"
+  ],
+  "dees-corner-campground": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "delicate-campground": [
+   "Goolawah Regional Park",
+   "in"
+  ],
+  "demamiel-bend-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "denison-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "dentons-campground": [
+   "Livingstone National Park",
+   "in"
+  ],
+  "depot-beach-campground": [
+   "Murramarang National Park",
+   "in"
+  ],
+  "derschkos": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "deua-river-campground": [
+   "Deua National Park",
+   "in"
+  ],
+  "devils-hole-campground": [
+   "Barrington Tops State Conservation Area",
+   "in"
+  ],
+  "dex-creek-bush-camping-area": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "diamond-head-campground": [
+   "Crowdy Bay National Park",
+   "in"
+  ],
+  "diamond-head-walk-in-camp": [
+   "Crowdy Bay National Park",
+   "in"
+  ],
+  "diggers-beach-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "in"
+  ],
+  "diggings-campground": [
+   "Turon National Park",
+   "in"
+  ],
+  "dingo-dell-campground": [
+   "Kanangra-Boyd National Park",
+   "near"
+  ],
+  "dingo-tops-campground": [
+   "Tapin Tops National Park",
+   "in"
+  ],
+  "djarring-white-cockatoo-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "dolans-beach-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "near"
+  ],
+  "doodledoo-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "doon-goonge-camp": [
+   "Chaelundi National Park",
+   "in"
+  ],
+  "double-wharf-campground": [
+   "Karuah National Park",
+   "in"
+  ],
+  "douglas-campsite": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "dows-camp": [
+   "Warrumbungle National Park",
+   "in"
+  ],
+  "dry-creek-campground": [
+   "Deua National Park",
+   "in"
+  ],
+  "dry-tank-campground": [
+   "Gundabooka National Park",
+   "in"
+  ],
+  "dubbo-flats-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "dunns-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "eagleview-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "easy-landing-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "edward-river-bridge-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "edward-river-bridge-no-1-campground": [
+   "Murray Valley Regional Park",
+   "near"
+  ],
+  "edward-river-bridge-no-2-campground": [
+   "Murray Valley Regional Park",
+   "near"
+  ],
+  "edward-river-bridge-no-3-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "edward-river-bridge-no-4-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "edward-river-bridge-no-5-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "edward-river-bridge-no-6-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "eels-bend-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "emu-bend-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "emu-lake-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "eucumbene-river-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "euroley-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "euston-regional-park-campground": [
+   "Euston Regional Park",
+   "in"
+  ],
+  "far-bend-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "farm-road-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "federal-falls-campground": [
+   "Mount Canobolas State Conservation Area",
+   "in"
+  ],
+  "federation-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "ferny-creek-campground": [
+   "Wallingat National Park",
+   "in"
+  ],
+  "ferry-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "finchley-campground": [
+   "Yengo National Park",
+   "in"
+  ],
+  "finley-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "firewood-bend-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "first-bay-camp": [
+   "Gaagal Wanggaan (south Beach) National Park",
+   "in"
+  ],
+  "fishermans-bend-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "fishermans-bend-campground-n1137b-v0948-cgfis": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "flea-creek-campground": [
+   "Brindabella National Park",
+   "in"
+  ],
+  "foords-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "forest-tops-campground": [
+   "Border Ranges National Park",
+   "in"
+  ],
+  "fort-grey-campground": [
+   "Sturt National Park",
+   "in"
+  ],
+  "four-mile-trail-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "frazer-beach-campground": [
+   "Munmorah State Conservation Area",
+   "in"
+  ],
+  "freemans-campground": [
+   "Munmorah State Conservation Area",
+   "in"
+  ],
+  "freshwater-camp": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "frogmouth-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "in"
+  ],
+  "front-tableland-hut-camp": [
+   "Oxley Wild Rivers National Park",
+   "in"
+  ],
+  "fryers-lane-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "gales-flat-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "gambells-rest-campground": [
+   "Morton National Park",
+   "in"
+  ],
+  "gap-creek-campground": [
+   "Watagans National Park",
+   "in"
+  ],
+  "gee-gee-bend-campground": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "geehi-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "geehi-horse-camp": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "gentle-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "gentleman-s-halt-camp": [
+   "Marramarra National Park",
+   "in"
+  ],
+  "ghost-gully-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "gibraltar-rock": [
+   "Kanangra-Boyd National Park",
+   "in"
+  ],
+  "gillard-s-campground": [
+   "Mimosa Rocks National Park",
+   "in"
+  ],
+  "gillards-beach-campground": [
+   "Mimosa Rocks National Park",
+   "in"
+  ],
+  "glendora-campground": [
+   "Hill End Historic Site",
+   "in"
+  ],
+  "gloucester-river-campground": [
+   "Barrington Tops National Park",
+   "in"
+  ],
+  "gnw-lyrebird-gully-no-1-camp": [
+   "Berowra Valley National Park",
+   "in"
+  ],
+  "gnw-lyrebird-gully-no-2-camp": [
+   "Berowra Valley National Park",
+   "in"
+  ],
+  "gnw-lyrebird-gully-no-3-camp": [
+   "Berowra Valley National Park",
+   "in"
+  ],
+  "gnw-mt-wondabyne-campsite": [
+   "Brisbane Water National Park",
+   "in"
+  ],
+  "gnw-no-1-camp": [
+   "Berowra Valley National Park",
+   "in"
+  ],
+  "gnw-no-2-camp": [
+   "Berowra Valley National Park",
+   "in"
+  ],
+  "gnw-no-3-camp": [
+   "Berowra Valley National Park",
+   "near"
+  ],
+  "gnw-no-4-camp": [
+   "Berowra Valley National Park",
+   "in"
+  ],
+  "gnw-no-5-camp": [
+   "Berowra Valley National Park",
+   "in"
+  ],
+  "gnw-no-6-camp": [
+   "Berowra Valley National Park",
+   "in"
+  ],
+  "gnw-tommos-campsite": [
+   "Brisbane Water National Park",
+   "in"
+  ],
+  "grassy-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "grassy-creek-camp": [
+   "Gibraltar Range National Park",
+   "in"
+  ],
+  "green-gully-campground": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "greenbah-creek-campground": [
+   "Goobang National Park",
+   "in"
+  ],
+  "greenfield-beach": [
+   "Jervis Bay National Park",
+   "in"
+  ],
+  "greensborough-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "grey-cliff-campground": [
+   "Yuraygir National Park",
+   "in"
+  ],
+  "griffins-farm-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "groutches-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "gum-hole-campground": [
+   "Warrabah National Park",
+   "in"
+  ],
+  "gummi-falls-campground": [
+   "Barrington Tops State Conservation Area",
+   "in"
+  ],
+  "gungarlin-river-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "gunneemooroo-camp": [
+   "Warrumbungle National Park",
+   "in"
+  ],
+  "gurranyin-eagle-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "halfway-flat-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "halls-peak-campground": [
+   "Oxley Wild Rivers National Park",
+   "in"
+  ],
+  "hare-point-camp": [
+   "Jervis Bay National Park",
+   "in"
+  ],
+  "haycock-culture-campground": [
+   "Beowa National Park",
+   "in"
+  ],
+  "heartbreak-hill-campground": [
+   "Parr State Conservation Area",
+   "in"
+  ],
+  "henessy-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "hidden-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "hidden-valley-camp": [
+   "Mimosa Rocks National Park",
+   "in"
+  ],
+  "hideaway-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "high-bank-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "in"
+  ],
+  "high-ridge-camp": [
+   "Bournda National Park",
+   "in"
+  ],
+  "hinches-beach-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "hobart-beach-campground": [
+   "Bournda National Park",
+   "in"
+  ],
+  "holiday-inn-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "holy-campground": [
+   "Weddin Mountains National Park",
+   "in"
+  ],
+  "homestead-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "homestead-creek-campground": [
+   "Mutawintji National Park",
+   "in"
+  ],
+  "honeyeater-flat-camping-e": [
+   "Munghorn Gap Nature Reserve",
+   "in"
+  ],
+  "honeyeater-flat-camping-nw": [
+   "Munghorn Gap Nature Reserve",
+   "in"
+  ],
+  "honeyeater-flat-camping-w": [
+   "Munghorn Gap Nature Reserve",
+   "in"
+  ],
+  "honeymoon-bend-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "honeysuckle-campground": [
+   "Eurobodalla National Park",
+   "in"
+  ],
+  "horn-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "horries-beach-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "near"
+  ],
+  "horse-bend-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "horse-swamp-campground": [
+   "Barrington Tops State Conservation Area",
+   "in"
+  ],
+  "horseshoe-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "horton-falls-campground": [
+   "Horton Falls National Park",
+   "in"
+  ],
+  "house-creek-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "humes-crossing-campground": [
+   "Kosciuszko National Park",
+   "near"
+  ],
+  "hungry-gate-campground": [
+   "Hat Head National Park",
+   "in"
+  ],
+  "hunthawang-east-camping": [
+   "Lachlan Valley National Park",
+   "in"
+  ],
+  "hunthawang-west-camping": [
+   "Lachlan Valley National Park",
+   "in"
+  ],
+  "hurleys-camp": [
+   "Warrumbungle National Park",
+   "in"
+  ],
+  "huts-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "illaroo-north-campground": [
+   "Yuraygir National Park",
+   "in"
+  ],
+  "illaroo-north-group-campground": [
+   "Yuraygir National Park",
+   "in"
+  ],
+  "illaroo-south-campground": [
+   "Yuraygir National Park",
+   "in"
+  ],
+  "inaccessible-gated": [
+   "Gardens Of Stone State Conservation Area",
+   "in"
+  ],
+  "indian-head-campground": [
+   "Crowdy Bay National Park",
+   "in"
+  ],
+  "ingar-campground": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "iron-pot-creek-campground": [
+   "Toonumbar National Park",
+   "in"
+  ],
+  "ironbark-campground": [
+   "Kings Plains National Park",
+   "in"
+  ],
+  "island-bend-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "island-bend-lower-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "island-bend-township-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "jackos-beach-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "in"
+  ],
+  "jacks-corner-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "jacky-barker-campground": [
+   "Nowendoc National Park",
+   "in"
+  ],
+  "jacobs-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "jacobs-river-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "joes-cove-camp": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "johnsons-beach-camp": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "jounama-creek-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "jounama-creek-overflow-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "junction-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "junction-pools-campground": [
+   "Barrington Tops National Park",
+   "in"
+  ],
+  "jurambula-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "kangaroo-bend-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "kedumba-camping": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "keenes-campground": [
+   "Yanga National Park",
+   "in"
+  ],
+  "kemendok-national-park-campground": [
+   "Kemendok National Park",
+   "in"
+  ],
+  "kerrs-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "killalea-campground": [
+   "Killalea Regional Park",
+   "in"
+  ],
+  "kimberley-park-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "kinchega-no-10-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-11-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-12-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-13-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-14-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-15-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-16-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-17-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-18-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-19-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-20-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-21-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-22-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-23-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-24-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-25-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-26-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-27-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-28-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-29-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-3-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-30-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-31-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-32-campground": [
+   "Kinchega National Park",
+   "near"
+  ],
+  "kinchega-no-33-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-34-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-4-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-5-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-6-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-7-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-8-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kinchega-no-9-campground": [
+   "Kinchega National Park",
+   "in"
+  ],
+  "kingfisher-bend-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "kingfisher-pool-camp": [
+   "Heathcote National Park",
+   "in"
+  ],
+  "kings-landing-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "kings-plains-creek-camp": [
+   "Kings Plains National Park",
+   "in"
+  ],
+  "kira-leaves-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "kismet-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "koalas-hut-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "near"
+  ],
+  "kookibitta-campground": [
+   "Kwiambal National Park",
+   "in"
+  ],
+  "kooroongal-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "koreelah-trough-creek-campground": [
+   "Koreelah National Park",
+   "in"
+  ],
+  "korsmans-landing-campground": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "kylies-beach-campground": [
+   "Crowdy Bay National Park",
+   "in"
+  ],
+  "lady-jane-beach-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "near"
+  ],
+  "lagoon-campground": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "lake-arragan-campground": [
+   "Yuraygir National Park",
+   "in"
+  ],
+  "lake-creek-camp": [
+   "Wadbilliga National Park",
+   "in"
+  ],
+  "lake-eckerboon-campground": [
+   "Langidoon-Metford State Conservation Area",
+   "in"
+  ],
+  "lake-eckersley-camp": [
+   "Heathcote National Park",
+   "in"
+  ],
+  "lakes-campground": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "lamonts-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "langmans-campground": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "leatherbarrel-creek-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "left-hand-hut-camp": [
+   "Oxley Wild Rivers National Park",
+   "in"
+  ],
+  "lemon-tree-flat-campground": [
+   "Kwiambal National Park",
+   "in"
+  ],
+  "limeburners-flat-blue-mtns-np": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "link-road-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "little-beach-camp": [
+   "Bouddi National Park",
+   "in"
+  ],
+  "little-mountain-campground": [
+   "Karuah National Park",
+   "in"
+  ],
+  "little-murray-campground": [
+   "Barrington Tops National Park",
+   "in"
+  ],
+  "little-pebble-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "little-platypus-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "lobs-hole-ravine-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "log-bridge-creek-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "long-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "long-gully-no-1-campground": [
+   "Budawang National Park",
+   "in"
+  ],
+  "long-gully-no-2-campground": [
+   "Budawang National Park",
+   "in"
+  ],
+  "long-plain-hut-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "long-point-campground": [
+   "Oxley Wild Rivers National Park",
+   "in"
+  ],
+  "loop-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "lowells-flat-campground": [
+   "Brindabella National Park",
+   "in"
+  ],
+  "lower-sandy-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "lowes-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "mackaway-bay-camp": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "mad-dog-bend-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "in"
+  ],
+  "magpie-flat-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "main-beach-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "mamanga-campground": [
+   "Yanga National Park",
+   "in"
+  ],
+  "mamanga-caravan-campground": [
+   "Yanga National Park",
+   "in"
+  ],
+  "mann-river-campground": [
+   "Mann River Nature Reserve",
+   "in"
+  ],
+  "markeys-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "marramarra-creek-camp": [
+   "Marramarra National Park",
+   "in"
+  ],
+  "marramarra-orchard-camp": [
+   "Marramarra National Park",
+   "near"
+  ],
+  "marrangaroo-campground": [
+   "Marrangaroo National Park",
+   "in"
+  ],
+  "maxwells-flat-campground": [
+   "Cottan-Bimbang National Park",
+   "in"
+  ],
+  "mccartneys-campground": [
+   "Murray Valley Regional Park",
+   "near"
+  ],
+  "mcintyres-hut-campground": [
+   "Brindabella National Park",
+   "in"
+  ],
+  "mclaurens-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "melaleuca-campground": [
+   "Limeburners Creek National Park",
+   "in"
+  ],
+  "meroo-head-campground": [
+   "Meroo National Park",
+   "in"
+  ],
+  "micks-beach-campground": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "middle-beach-camp": [
+   "Mimosa Rocks National Park",
+   "in"
+  ],
+  "middle-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "middle-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "middle-yards-hut-camp": [
+   "Oxley Wild Rivers National Park",
+   "in"
+  ],
+  "mill-creek-1-8-campground": [
+   "Dharug National Park",
+   "in"
+  ],
+  "mill-creek-10-19-camping": [
+   "Dharug National Park",
+   "in"
+  ],
+  "mill-creek-21-30-camping": [
+   "Dharug National Park",
+   "in"
+  ],
+  "mill-creek-group-campground": [
+   "Dharug National Park",
+   "in"
+  ],
+  "minto-bush-camp": [
+   "Warranmadhaa National Park",
+   "in"
+  ],
+  "mirang-pool-camp": [
+   "Heathcote National Park",
+   "in"
+  ],
+  "mogo-campground": [
+   "Yengo National Park",
+   "in"
+  ],
+  "molka-shield-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "monarch-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "mooney-creek-no-1-camp": [
+   "Brisbane Water National Park",
+   "in"
+  ],
+  "mooney-somersby-track-camp": [
+   "Brisbane Water National Park",
+   "near"
+  ],
+  "mooney-somersby-track-nth-camp": [
+   "Brisbane Water National Park",
+   "in"
+  ],
+  "mooraback-campground": [
+   "Werrikimbe National Park",
+   "in"
+  ],
+  "mount-werong-campground": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "mount-wood-campground": [
+   "Sturt National Park",
+   "in"
+  ],
+  "mountain-arm-campground": [
+   "Yengo National Park",
+   "in"
+  ],
+  "mowarry-campground": [
+   "Beowa National Park",
+   "in"
+  ],
+  "mulligans-campground": [
+   "Gibraltar Range National Park",
+   "in"
+  ],
+  "mulloon-creek-campground": [
+   "Tallaganda State Conservation Area",
+   "in"
+  ],
+  "mungo-brush-campground": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "mungo-main-camp-campground": [
+   "Mungo National Park",
+   "in"
+  ],
+  "munyaa-beach-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "near"
+  ],
+  "muogamarra-fsc": [
+   "Muogamarra Nature Reserve",
+   "in"
+  ],
+  "murphys-glen-campground": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "murray-park-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "myall-creek-campground": [
+   "Nowendoc National Park",
+   "near"
+  ],
+  "myall-shores-campground": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "nandirong-bend-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "nangar-campground": [
+   "Nangar National Park",
+   "in"
+  ],
+  "narrandera-beach-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "near"
+  ],
+  "narrows-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "native-dog-campground": [
+   "Cathedral Rock National Park",
+   "in"
+  ],
+  "neranie-campground": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "nestons-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "new-country-swamp-campground": [
+   "Mummel Gulf National Park",
+   "near"
+  ],
+  "newnes-cricket-pitch-campground": [
+   "Wollemi National Park",
+   "in"
+  ],
+  "newnes-little-capertee-campground": [
+   "Wollemi National Park",
+   "in"
+  ],
+  "newnes-ruins-road-north-campground": [
+   "Wollemi National Park",
+   "near"
+  ],
+  "newtons-beach-camp": [
+   "Nadgee Nature Reserve",
+   "in"
+  ],
+  "ngarigo-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "ngawe-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "nine-mile-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "nine-panel-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "nioka-campground": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "nobles-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "norms-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "north-era-camp": [
+   "Royal National Park",
+   "in"
+  ],
+  "north-head-campground": [
+   "Murramarang National Park",
+   "in"
+  ],
+  "north-of-depot-office-campground": [
+   "Lane Cove National Park",
+   "in"
+  ],
+  "north-washpool-campground": [
+   "Washpool National Park",
+   "in"
+  ],
+  "nth-east-east-of-office-campground": [
+   "Lane Cove National Park",
+   "in"
+  ],
+  "nunnock-campground": [
+   "South East Forest National Park",
+   "in"
+  ],
+  "nymboida-river-campground": [
+   "Nymboida National Park",
+   "in"
+  ],
+  "o-hares-rest-area-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "o-keefes": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "o-shannassys-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "oaky-beach-campground": [
+   "Murramarang National Park",
+   "in"
+  ],
+  "ogma-saddle-camp": [
+   "Warrumbungle National Park",
+   "in"
+  ],
+  "old-man-creek-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "old-sand-mine-beach-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "near"
+  ],
+  "old-snowy-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "olive-downs-campground": [
+   "Sturt National Park",
+   "in"
+  ],
+  "one-tree-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "outward-bound-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "palm-grove-camp": [
+   "Palm Grove Nature Reserve",
+   "near"
+  ],
+  "pana-ringtail-possum-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "pandelang-whistling-kite-campground": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "paperbarks-campground": [
+   "Yuraygir National Park",
+   "in"
+  ],
+  "paradise-beach-campground-n1129x-v0959-cgpar": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "paradise-beach-campground-n1130b-v0968-cgpar": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "paradise-beach-campground-n1133x-v0940-cgpar": [
+   "Murrumbidgee Valley Regional Park",
+   "near"
+  ],
+  "pastors-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "peacock-creek-campground": [
+   "Richmond Range National Park",
+   "in"
+  ],
+  "pebbly-beach-campground": [
+   "Yuraygir National Park",
+   "in"
+  ],
+  "pebbly-beach-campground-n0025x-v0760-cbpeb": [
+   "Murramarang National Park",
+   "in"
+  ],
+  "pembengguk-children-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "perch-ponds": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "perkins-flat-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "picnic-point-campground": [
+   "Mimosa Rocks National Park",
+   "in"
+  ],
+  "pinch-gut-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "pinch-river-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "pincham-camp": [
+   "Warrumbungle National Park",
+   "in"
+  ],
+  "plain-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "plateau-beech-camp": [
+   "Werrikimbe National Park",
+   "in"
+  ],
+  "platt-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "platypus-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "platypus-flat-campground": [
+   "Nymboi-Binderay National Park",
+   "in"
+  ],
+  "point-beach-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "in"
+  ],
+  "point-plomer-campground": [
+   "Limeburners Creek National Park",
+   "in"
+  ],
+  "polblue-campground": [
+   "Barrington Tops National Park",
+   "in"
+  ],
+  "polblue-overflow-camping": [
+   "Barrington Tops National Park",
+   "in"
+  ],
+  "policemans-point-camping-area": [
+   "Capertee National Park",
+   "in"
+  ],
+  "porters-creek-road-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "possum-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "postmans-campground": [
+   "South East Forest National Park",
+   "near"
+  ],
+  "potts-creek-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "poverty-point-campground": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "pretty-beach-campground": [
+   "Murramarang National Park",
+   "in"
+  ],
+  "principals-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "private-town-no-1-campground": [
+   "Yerranderie Regional Park",
+   "in"
+  ],
+  "proposed-camping-area-02": [
+   "Cuttaburra National Park",
+   "in"
+  ],
+  "proposed-camping-area-03": [
+   "Cuttaburra National Park",
+   "in"
+  ],
+  "providential-head-camp": [
+   "Royal National Park",
+   "in"
+  ],
+  "pump-campground": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "pump-campground-n1130b-v0970-cgpum": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "putty-beach-campground": [
+   "Bouddi National Park",
+   "in"
+  ],
+  "qqe-1-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "qqe-2-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "qqe-beach-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "quicks-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "racecourse-campground": [
+   "Goolawah National Park",
+   "in"
+  ],
+  "red-cliff-campground": [
+   "Yuraygir National Park",
+   "in"
+  ],
+  "red-gum-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "in"
+  ],
+  "red-gum-north-campground": [
+   "Clyde River National Park",
+   "in"
+  ],
+  "red-gum-south-campground": [
+   "Clyde River National Park",
+   "in"
+  ],
+  "redfin-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "redgum-campground": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "regulator-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "river-campground": [
+   "Murray Valley Regional Park",
+   "near"
+  ],
+  "river-mouth-campground": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "riverside-campground": [
+   "Oxley Wild Rivers National Park",
+   "in"
+  ],
+  "rock-flat-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "rocky-plain-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "rocky-point-camp": [
+   "Yuraygir National Park",
+   "in"
+  ],
+  "rooks-bend-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "ruined-castle-ridge-campground": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "rummery-park-campground": [
+   "Whian Whian State Conservation Area",
+   "in"
+  ],
+  "running-waters-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "salt-caves-campground": [
+   "Timmallallie National Park",
+   "in"
+  ],
+  "saltbush-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "in"
+  ],
+  "saltwater-campground": [
+   "Saltwater National Park",
+   "in"
+  ],
+  "saltwater-creek-campground": [
+   "Beowa National Park",
+   "in"
+  ],
+  "samual-bollard-campground": [
+   "Woomargama National Park",
+   "in"
+  ],
+  "samurai-campground": [
+   "Tomaree National Park",
+   "in"
+  ],
+  "sand-ridge-camp": [
+   "Mount Jerusalem National Park",
+   "in"
+  ],
+  "sandhills-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "sandon-river-campground": [
+   "Yuraygir National Park",
+   "in"
+  ],
+  "sandy-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "sandy-beach-campground-n1119x-v0887-cgsbe": [
+   "Yanga National Park",
+   "in"
+  ],
+  "sandy-beach-campground-n1129x-v0954-cgsan": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "sassafras-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "schmetzers-bend-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "scotchies-yard-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "scotts-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "scout-hall-campground": [
+   "Livingstone State Conservation Area",
+   "in"
+  ],
+  "second-bay-camp": [
+   "Gaagal Wanggaan (south Beach) National Park",
+   "in"
+  ],
+  "sheepskin-hut-campground": [
+   "Wollemi National Park",
+   "in"
+  ],
+  "sheepstation-creek-campground": [
+   "Border Ranges National Park",
+   "in"
+  ],
+  "shelley-headland-camp": [
+   "Yuraygir National Park",
+   "in"
+  ],
+  "shelly-beach-camp": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "silent-creek-campground": [
+   "Abercrombie River National Park",
+   "in"
+  ],
+  "silver-wattle-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "singajingawell-camping": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "six-mile-creek-campground": [
+   "South East Forest National Park",
+   "near"
+  ],
+  "smithers-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "smoky-rest-campground": [
+   "Hat Head National Park",
+   "in"
+  ],
+  "snake-and-nip-camping-ground": [
+   "Kanangra-Boyd National Park",
+   "in"
+  ],
+  "south-area-of-amen-a4-campground": [
+   "Lane Cove National Park",
+   "in"
+  ],
+  "south-bank-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "in"
+  ],
+  "spring-gully-campground": [
+   "Goulburn River National Park",
+   "in"
+  ],
+  "spur-point-campground": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "station-creek-campground": [
+   "Yuraygir National Park",
+   "in"
+  ],
+  "stewart-and-lloyds-campground": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "sting-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "stockmans-bend-campground": [
+   "Murrumbidgee Valley National Park",
+   "near"
+  ],
+  "stockyard-creek-rest-area": [
+   "The Cells State Conservation Area",
+   "in"
+  ],
+  "stringy-bark-ridge-camp": [
+   "Berowra Valley National Park",
+   "in"
+  ],
+  "styles-plain-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "sunburnt-beach-campground": [
+   "Meroo National Park",
+   "in"
+  ],
+  "sunnyside-camp": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "swaggys-beach-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "near"
+  ],
+  "swifts-creek-campground": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "tallow-beach-campground": [
+   "Bouddi National Park",
+   "in"
+  ],
+  "tantangara-creek-camping-ground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "tattersalls-campground": [
+   "Karuah National Park",
+   "in"
+  ],
+  "taylors-bridge-campground": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "tea-tree-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "telkaya-peaceful-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "ten-mile-hollow-campground": [
+   "Dharug National Park",
+   "in"
+  ],
+  "termeil-point-campground": [
+   "Meroo National Park",
+   "in"
+  ],
+  "the-barracks-campground": [
+   "Coolah Tops National Park",
+   "in"
+  ],
+  "the-basin-camp": [
+   "Ku-Ring-Gai Chase National Park",
+   "in"
+  ],
+  "the-beach-campground": [
+   "Abercrombie River National Park",
+   "in"
+  ],
+  "the-glen-campground": [
+   "Abercrombie River State Conservation Area",
+   "in"
+  ],
+  "the-hill-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "the-junction-campground": [
+   "Nymboi-Binderay National Park",
+   "in"
+  ],
+  "the-pines-campground": [
+   "Coolah Tops National Park",
+   "in"
+  ],
+  "the-pines-campground-n0018c-v0903-cgpin": [
+   "Kosciuszko National Park",
+   "near"
+  ],
+  "the-pines-campground-n1129x-v0955-cgthe": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "the-point-campground": [
+   "Clyde River National Park",
+   "in"
+  ],
+  "the-punt-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "the-ruins-campground": [
+   "Booti Booti National Park",
+   "in"
+  ],
+  "the-shambles-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "the-sink-camping": [
+   "Abercrombie River National Park",
+   "in"
+  ],
+  "the-wells-campground": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "thistle-bend-campground": [
+   "Murray Valley Regional Park",
+   "near"
+  ],
+  "thornley-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "thredbo-diggings-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "three-mile-dam-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "three-whistlers-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "throne-flat-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "thungutti-campground": [
+   "New England National Park",
+   "in"
+  ],
+  "tia-falls-campground": [
+   "Oxley Wild Rivers National Park",
+   "in"
+  ],
+  "tiger-snake-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "tims-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "tin-mines-campground": [
+   "Woomargama National Park",
+   "in"
+  ],
+  "tom-groggin-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "tom-groggin-horse-camp": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "toms-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "toms-gully-camp": [
+   "Morton National Park",
+   "in"
+  ],
+  "top-crossing-campground": [
+   "Brindabella National Park",
+   "in"
+  ],
+  "top-end-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "top-end-campground": [
+   "Murray Valley National Park",
+   "near"
+  ],
+  "town-beach-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "trappers-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "treecreeper-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "in"
+  ],
+  "trial-bay-campground": [
+   "Arakoon National Park",
+   "in"
+  ],
+  "tulu-tree-stump-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "tumut-ponds-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "tumut-river": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "tunks-ridge-camp": [
+   "Berowra Valley National Park",
+   "in"
+  ],
+  "tunnel-track": [
+   "Goulburn River National Park",
+   "in"
+  ],
+  "turon-river-campground": [
+   "Turon National Park",
+   "in"
+  ],
+  "tuross-river-campground": [
+   "Wadbilliga National Park",
+   "in"
+  ],
+  "turtle-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "twin-beaches-north-camp": [
+   "Marramarra National Park",
+   "in"
+  ],
+  "twin-beaches-south-camp": [
+   "Marramarra National Park",
+   "in"
+  ],
+  "two-mile-sands-camp": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "uloola-falls-camp": [
+   "Royal National Park",
+   "in"
+  ],
+  "uri-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "van-dahls-camp": [
+   "Brisbane Water National Park",
+   "in"
+  ],
+  "victoria-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "village-campground": [
+   "Hill End Historic Site",
+   "in"
+  ],
+  "violet-hill-campground": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "waalimma-wilderness-trackhead-camp": [
+   "South East Forest National Park",
+   "in"
+  ],
+  "walaay-campground": [
+   "Warrumbungle National Park",
+   "in"
+  ],
+  "wallingat-river-campground": [
+   "Wallingat National Park",
+   "in"
+  ],
+  "walthours-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "wambelong-campground": [
+   "Warrumbungle National Park",
+   "in"
+  ],
+  "wanda-wandong-campground": [
+   "Goobang National Park",
+   "in"
+  ],
+  "wangi-point-holiday-caravan-park": [
+   "Lake Macquarie State Conservation Area",
+   "in"
+  ],
+  "wanya-boomerang-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "waradgery-beach-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "in"
+  ],
+  "waratah-gully-campground": [
+   "South East Forest National Park",
+   "in"
+  ],
+  "wards-glen-camping-ground": [
+   "The Glen Nature Reserve",
+   "in"
+  ],
+  "wares-yards-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "warrabah-campground": [
+   "Warrabah National Park",
+   "in"
+  ],
+  "washpools-campground": [
+   "Towarri National Park",
+   "in"
+  ],
+  "watts-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "weeun-weeun-camp": [
+   "Nightcap National Park",
+   "in"
+  ],
+  "werrpanakata-fishing-place-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "wheeny-campground": [
+   "Wollemi National Park",
+   "near"
+  ],
+  "whispering-oaks-camping": [
+   "Koonaburra National Park",
+   "in"
+  ],
+  "white-tree-bay-campground": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "whites-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "whittakers-bend-campground": [
+   "Murrumbidgee Valley Regional Park",
+   "near"
+  ],
+  "whitton-beach-campground": [
+   "Murrumbidgee Valley National Park",
+   "in"
+  ],
+  "widjabul-wia-bal-cultural-campground": [
+   "Whian Whian State Conservation Area",
+   "in"
+  ],
+  "wild-canary-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "wild-cattle-creek-campground": [
+   "Dorrigo National Park",
+   "in"
+  ],
+  "wilek-wilek-galah-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "wilkinson-s-creek-campsite": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "willandra-campground": [
+   "Willandra National Park",
+   "in"
+  ],
+  "willandra-group-campground": [
+   "Willandra National Park",
+   "in"
+  ],
+  "williams-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "willis-campground-n0018d-v0909-cgwil": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "willoughbys-beach-campground": [
+   "Murray Valley Regional Park",
+   "in"
+  ],
+  "willows-campground": [
+   "Yanga State Conservation Area",
+   "in"
+  ],
+  "willows-campground-n1129x-v0960-cghol": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "wire-fence-landing-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "wirritin-camp": [
+   "Morton National Park",
+   "near"
+  ],
+  "wog-wog-campground": [
+   "Morton National Park",
+   "in"
+  ],
+  "woko-campground": [
+   "Woko National Park",
+   "in"
+  ],
+  "wollomombi-campground": [
+   "Oxley Wild Rivers National Park",
+   "in"
+  ],
+  "wombat-creek-camp": [
+   "Barrington Tops National Park",
+   "in"
+  ],
+  "wombeyan-caravan-park-camping": [
+   "Wombeyan Karst Conservation Reserve",
+   "in"
+  ],
+  "wombeyan-caves-north-camping-area": [
+   "Wombeyan Karst Conservation Reserve",
+   "in"
+  ],
+  "wombeyan-caves-south-camping-area": [
+   "Wombeyan Karst Conservation Reserve",
+   "in"
+  ],
+  "wombeyan-caves-west-camping-area": [
+   "Wombeyan Karst Conservation Reserve",
+   "in"
+  ],
+  "woody-head-campground": [
+   "Bundjalung National Park",
+   "in"
+  ],
+  "woolshed-flat-campground": [
+   "Turon National Park",
+   "in"
+  ],
+  "woolshed-flat-campground-n0008x-v0872-cgwfl": [
+   "Cocoparra National Park",
+   "in"
+  ],
+  "worimi-beach-camp": [
+   "Worimi Regional Park",
+   "in"
+  ],
+  "worimi-traditional-owners-camp-c": [
+   "Worimi National Park",
+   "in"
+  ],
+  "wulma-old-campground": [
+   "Murray Valley National Park",
+   "in"
+  ],
+  "wyanbene-campground": [
+   "Deua National Park",
+   "in"
+  ],
+  "yachting-point-campground": [
+   "Kosciuszko National Park",
+   "near"
+  ],
+  "yagon-campground": [
+   "Myall Lakes National Park",
+   "in"
+  ],
+  "yalwal-toorooroo-campground": [
+   "Morton National Park",
+   "in"
+  ],
+  "yanda-campground": [
+   "Gundabooka State Conservation Area",
+   "in"
+  ],
+  "yarrangobilly-village-campground": [
+   "Kosciuszko National Park",
+   "in"
+  ],
+  "yarrowitch-river-hut-camp": [
+   "Oxley Wild Rivers National Park",
+   "in"
+  ],
+  "yelgun-kyoomgun-camp": [
+   "Nightcap National Park",
+   "in"
+  ],
+  "yerranderie-govt-town-campground": [
+   "Blue Mountains National Park",
+   "in"
+  ],
+  "youdales-campground": [
+   "Oxley Wild Rivers National Park",
+   "in"
+  ],
+  "youngville-camping-area": [
+   "Mount Royal National Park",
+   "in"
+  ]
+ },
+ "vic": {
+  "2nd-camping-area-down-stream-from-wasers-beach-barmah-national-park": "Barmah National Park",
+  "3rd-camping-area-downstream-of-wasers-barmah-national-park": "Barmah National Park",
+  "4th-camping-area-down-stream-from-wasers-beach-barmah-national-park": "Barmah National Park",
+  "5th-camping-area-downstream-of-wasers-beach-barmah-national-park": "Barmah National Park",
+  "6-mile-flat": "Alpine National Park",
+  "6th-camping-area-downstream-of-wasers-beach-barmah-national-park": "Barmah National Park",
+  "7-mile-flat": "Alpine National Park",
+  "7th-camping-area-downstream-of-wasers-beach-barmah-national-park": "Barmah National Park",
+  "8-mile-flat": "Alpine National Park",
+  "8th-camping-area-downstream-of-wasers-beach-barmah-national-park": "Barmah National Park",
+  "abbotsford-bend-camping-area-murray-river": "Murray River",
+  "acacia": "Delatite Arm Reserve, Lake Eildon",
+  "access-11-sandbar-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "angusvale-camping-area-mitchell-river-national-park-mitchell-and-wonnangatta-rivers-heritage-river": "Mitchell River National Park",
+  "apex-beach": "Murray River",
+  "army-bridge-camping-area-1-murray-sunset-national-park": "Murray-Sunset National Park",
+  "army-bridge-camping-area-2-murray-sunset-national-park": "Murray-Sunset National Park",
+  "arnalds-camping-area-barmah-national-park": "Barmah National Park",
+  "arnold-bend-camping-area-river-murray-reserve": "Murray River",
+  "bailes-camping-area-mount-buangor-national-park": "Mount Buangor National Park",
+  "baillieu-bend-camping-area-1-river-murray-reserve-baillieu-lagoon-wildlife-reserve-hunting": "Murray River",
+  "baillieu-bend-camping-area-2-river-murray-reserve-baillieu-lagoon-wildlife-reserve-hunting": "Murray River",
+  "baillieu-bend-camping-area-3-river-murray-reserve": "Murray River",
+  "baillieu-bend-camping-area-4-river-murray-reserve": "Murray River",
+  "banksia-bluff-campground-cape-conran-coastal-park": "Cape Conran Coastal Park",
+  "barge-bar-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "barmah-island-central-camping-area-murray-river": "Murray River",
+  "barmah-island-north-camping-area-murray-river": "Murray River",
+  "barmah-island-south-camping-area-murray-river": "Murray River",
+  "barmah-lakes-camping-area-barmah-national-park": "Barmah National Park",
+  "barra-bend-camping-area-1-river-murray-reserve": "Murray River",
+  "barra-bend-camping-area-2-river-murray-reserve": "Murray River",
+  "beggs-bend": "Murray River",
+  "beggs-bend-camping-area-river-murray-reserve": "Murray River",
+  "bennies": "Alpine National Park",
+  "berribee-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "betha-bend-camping-area-site-1-river-murray-reserve": "Murray River",
+  "betha-bend-camping-area-site-2-river-murray-reserve": "Murray River",
+  "betha-bend-camping-area-site-3-river-murray-reserve": "Murray River",
+  "betts-bend-camping-area-1": "Murray River",
+  "betts-bend-camping-area-2": "Murray River",
+  "betts-bend-camping-area-4": "Murray River",
+  "beveridge-station-camping-area": "Alpine National Park",
+  "big-bend": "Wail State Forest (Wimmera River)",
+  "big-bend-creek": "Big River State Forest",
+  "big-woodcutter-lagoon-camping-area-1-barmah-national-park": "Barmah National Park",
+  "big-woodcutter-lagoon-camping-area-2-barmah-national-park": "Barmah National Park",
+  "big-woodcutter-lagoon-camping-area-3-barmah-national-park": "Barmah National Park",
+  "billy-goat-bend-camping-area-mitchell-river-national-park-mitchell-and-wonnangatta-rivers-heritage-river": "Mitchell River National Park",
+  "billy-goat-camping-area-murray-river": "Murray River",
+  "binn-beach-campground": "Cape Conran Coastal Park",
+  "binn-beach-campground-cape-conran-coastal-park": "Cape Conran Coastal Park",
+  "black-box-track-camping-area-1-murray-sunset-national-park": "Murray-Sunset National Park",
+  "black-box-track-camping-area-2-murray-sunset-national-park": "Murray-Sunset National Park",
+  "black-engine-lagoon-camping-area-1-barmah-national-park": "Barmah National Park",
+  "black-engine-lagoon-camping-area-2-barmah-national-park": "Barmah National Park",
+  "black-engine-lagoon-camping-area-3-barmah-national-park": "Barmah National Park",
+  "black-springs": "Warby-Ovens National Park",
+  "blackbird-flat": "Howqua Hills Historic Area",
+  "blue-gum-flat-2": "Delatite Arm Reserve, Lake Eildon",
+  "blue-gum-flat-3": "Delatite Arm Reserve, Lake Eildon",
+  "blue-hole-reserve": "Upper Goulburn State Forest (Goulburn River)",
+  "bluff-hut-alpine-np": "Alpine National Park",
+  "boals-creek-camping-area-2-barmah-national-park": "Barmah National Park",
+  "bonnie-doon-bend-camping-area-river-murray-reserve": "Murray River",
+  "border-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "boreang-campground-grampians-gariwerd-national-park": "Grampians National Park",
+  "boss-beach-camping-area-barmah-national-park": "Barmah National Park",
+  "boundary-bend-camping-area-river-murray-reserve": "Murray River",
+  "boundary-bend-straight-camping-area-river-murray-reserve": "Murray River",
+  "bourkes-beach-camping-area-no-1-murray-river": "Murray River",
+  "bourkes-bend-beach-no-2-camping-area-murray-river": "Murray River",
+  "bourkes-bend-no-3-beach-camping-area-murray-river": "Murray River",
+  "bourkes-lagoon-camping-area-murray-river": "Murray River",
+  "braund-bend-camping-area-site-1-river-murray-reserve": "Murray River",
+  "braund-bend-camping-area-site-2-river-murray-reserve": "Murray River",
+  "braund-bend-camping-area-site-3-river-murray-reserve": "Murray River",
+  "breens-beach-camping-area-murray-river": "Murray River",
+  "broughtons-waterhole-camping-area-little-desert-national-park": "Little Desert National Park",
+  "brownings-bend-camping-area-yarrawonga-regional-park": "Yarrawonga Regional Park",
+  "browns-camping-area-1-barmah-national-park": "Barmah National Park",
+  "browns-camping-area-2-barmah-national-park": "Barmah National Park",
+  "bruces-beach-no-1-camping-area-murray-river": "Murray River",
+  "bruces-beach-no-2-camping-area-murray-river": "Murray River",
+  "bruces-hidaway-camping-area-river-murray-reserve": "Murray River",
+  "buchan-caves-camping-reserve": "Buchan Caves Reserve",
+  "buchanans-bend-1-camping-area-river-murray-reserve": "Murray River",
+  "buchanans-bend-2-camping-area-river-murray-reserve": "Murray River",
+  "buchanans-camping-area-river-murray-reserve": "Murray River",
+  "budgee-creek-camping-area-2-barmah-national-park": "Barmah National Park",
+  "buenba-flat-1": "Alpine National Park",
+  "buenba-flat-2": "Alpine National Park",
+  "buenba-flat-3": "Alpine National Park",
+  "bull-paddock-camping-area-1-barmah-national-park": "Barmah National Park",
+  "bull-paddock-camping-area-2-barmah-national-park": "Barmah National Park",
+  "bulldog-flat": "Big River State Forest",
+  "bullock-flat-camping-area": "Alpine National Park",
+  "bunyip-hole-camping-area-1-barmah-national-park": "Barmah National Park",
+  "bunyip-hole-camping-area-2-barmah-national-park": "Barmah National Park",
+  "bunyip-hole-camping-area-3-barmah-national-park": "Barmah National Park",
+  "bunyip-weir-freemans-mill-camping-area": "Bunyip State Park",
+  "burnanga-bend-camping-area-site-1-river-murray-reserve": "Murray River",
+  "burnanga-bend-camping-area-site-2-river-murray-reserve": "Murray River",
+  "burnanga-bend-camping-area-site-3-river-murray-reserve": "Murray River",
+  "burnanga-bend-camping-area-site-4-river-murray-reserve": "Murray River",
+  "burnt-bridge": "Big River State Forest",
+  "burnt-landing-camping-area-1-barmah-national-park": "Barmah National Park",
+  "burnt-landing-camping-area-2-barmah-national-park": "Barmah National Park",
+  "burnt-landing-camping-area-3-barmah-national-park": "Barmah National Park",
+  "burra-camping-area-river-murray-reserve": "Murray River",
+  "buxtons-bend-camping-area-murray-river": "Murray River",
+  "caelli-lane-loddon-floodway-camping-area-murray-river": "Murray River",
+  "camerons-arm-no-1-camp": "Lake Tyers State Park",
+  "camerons-bend-camping-area-warby-ovens-national-park": "Warby-Ovens National Park",
+  "camerons-bend-sth-warby-ovens-national-park": "Warby-Ovens National Park",
+  "camp-flat": "Buckland Valley State Forest",
+  "campbells-landing-camping-area-barmah-national-park": "Barmah National Park",
+  "campground-c01-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c02-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c04-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c05-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c06-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c07-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c08-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c09-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c10": "Gippsland Lakes Coastal Park",
+  "campground-c10-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c11-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c12-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c14-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c15-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c16-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c17-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c18-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-c19-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "campground-no-2": "Murray River",
+  "campground-no-3": "Murray River",
+  "campground-no-4": "Murray River",
+  "campground-no-5": "Murray River",
+  "campground-no-6": "Murray River",
+  "campground-no1": "Murray River",
+  "canalla-landing-camping-area-barmah-national-park": "Barmah National Park",
+  "carrs-creek-sandbar-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "casuarina-camping-area-wimmera-river-heritage-river-wyperfeld-national-park": "Wyperfeld National Park",
+  "catford": "Big River State Forest",
+  "centre-track-camping-area-murray-river": "Murray River",
+  "chalmers-pump-camping-area-river-murray-reserve": "Murray River",
+  "channel-track-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "chinamans-bend-camping-area-yarrawonga-regional-park": "Murray River",
+  "christies-beach-camping-area-4": "Murray River",
+  "circuit-track-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "clarkes-camping-area-barmah-national-park": "Barmah National Park",
+  "cobrawonga-beach-camping-area-no-1-murray-river": "Murray River",
+  "cobrawonga-creek-camping-area-river-murray-reserve": "Murray River",
+  "cod-hole-camping-area-river-murray-reserve": "Murray River",
+  "cod-point-warby-ovens-national-park": "Warby-Ovens National Park",
+  "colclough-bend-camping-area-river-murray-reserve": "Murray River",
+  "conglomerate-creek-camping-area": "Alpine National Park",
+  "corner-bend-beach-camp": "Murray River",
+  "corringle-slips-campground": "Marlo Coastal Reserve",
+  "crankhandle-bend-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "crawfords-boat-ramp-camping-area-1-barmah-national-park": "Barmah National Park",
+  "cray-point-camping-area-river-murray-reserve": "Murray River",
+  "crockett-bay": "Delatite Arm Reserve, Lake Eildon",
+  "crooked-river-howittville-camping-area-1-clwf": "Grant Historic Area",
+  "crooked-river-howittville-camping-area-2-clwf": "Grant Historic Area",
+  "crossman-bend-camping-area-2-river-murray-reserve": "Murray River",
+  "crozier-rock-track-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "cullitons": "Delatite Arm Reserve, Lake Eildon",
+  "dairy-flat": "Big River State Forest",
+  "davies-beach-murray-river": "Murray River",
+  "davons-flat-day-visitor-area-howqua-river-heritage-river-howqua-hills-historic-area": "Howqua Hills Historic Area",
+  "dead-dog-lagoon-camping-area-1-barmah-national-park": "Barmah National Park",
+  "dead-dog-lagoon-camping-area-2-barmah-national-park": "Barmah National Park",
+  "dead-mans-hole-camping-area-river-murray-reserve": "Murray River",
+  "dead-river-bend-camping-area-murray-river": "Murray River",
+  "dead-river-bend-camping-area-river-murray-reserve-proposed-murray-river-park-part": "Murray River",
+  "desert-discovery-walk-kiata-to-mallee-camp-little-desert-national-park": "Little Desert National Park",
+  "devils-elbow": "Murray-Sunset National Park",
+  "diamantina-horse-yards": "Alpine National Park",
+  "dicks-bend-camping-area-murray-river": "Murray River",
+  "dicks-bend-camping-area-proposed-murray-river-park-part-river-murray-reserve": "Murray River",
+  "doctors-bend-camping-area-murray-river": "Murray River",
+  "dry-creek-camping-area-murray-river": "Murray River",
+  "dry-creek-camping-area-west-murray-river": "Murray River",
+  "dry-river-camping-area": "Alpine National Park",
+  "dumbells": "Delatite Arm Reserve, Lake Eildon",
+  "dumbells-2": "Delatite Arm Reserve, Lake Eildon",
+  "dunns": "Delatite Arm Reserve, Lake Eildon",
+  "eaglevale-camping-area-alpine-np": "Alpine National Park",
+  "echo-point-camping-area-river-murray-reserve": "Murray River",
+  "emmerts-bend": "Murray River",
+  "emu-bend-camping-area-site-1-river-murray-reserve": "Murray River",
+  "ewarts-flat": "Delatite Arm Reserve, Lake Eildon",
+  "fairhaven-campsite": "French Island National Park",
+  "farley-bend-camping-area-site-1-river-murray-reserve": "Murray River",
+  "farley-bend-camping-area-site-2-river-murray-reserve": "Murray River",
+  "farley-bend-camping-area-site-3-river-murray-reserve": "Murray River",
+  "farley-bend-camping-area-site-4-river-murray-reserve": "Murray River",
+  "farley-bend-camping-area-site-5-river-murray-reserve": "Murray River",
+  "farley-bend-camping-area-site-6-river-murray-reserve": "Murray River",
+  "farley-bend-camping-area-site-7-river-murray-reserve": "Murray River",
+  "farley-bend-camping-area-site-8-river-murray-reserve": "Murray River",
+  "farley-bend-camping-area-site-9-river-murray-reserve": "Murray River",
+  "ferntree-camping-area-mount-buangor-national-park": "Mount Buangor National Park",
+  "fig-tree-camping-site-river-murray-reserve": "Murray River",
+  "firemans-bend-camping-area-hattah-kulkyne-national-park": "Hattah-Kulkyne National Park",
+  "fish-basket-camping-area-barmah-national-park": "Barmah National Park",
+  "fishbone-flat": "Big River State Forest",
+  "flemings-bend": "Murray River",
+  "flour-bag-reserve": "Upper Goulburn State Forest (Goulburn River)",
+  "forest-beach-camping-area-murray-river": "Murray River",
+  "forest-bend-track-camping-area-1-river-murray-reserve": "Murray River",
+  "forest-bend-track-camping-area-2-river-murray-reserve": "Murray River",
+  "forest-camp": "Lower Glenelg National Park",
+  "forest-road-trail-bike-unloading-and-camping-area-bunyip-state-park": "Bunyip State Park",
+  "forges-bend-camping-area-yarrawonga-regional-park": "Yarrawonga Regional Park",
+  "frenchmans-camping-area-1-barmah-national-park": "Barmah National Park",
+  "frenchmans-camping-area-2-barmah-national-park": "Barmah National Park",
+  "frenchmans-camping-area-3-barmah-national-park": "Barmah National Park",
+  "frys-flat-campground": "Howqua Hills Historic Area",
+  "gaffneys-creek-reserve": "Upper Goulburn State Forest (Goulburn River)",
+  "gang-gang-gully": "Big River State Forest",
+  "gear-box-loop-camping-area-1-river-murray-reserve": "Murray River",
+  "gear-box-loop-camping-area-2-murray-river": "Murray River",
+  "glasshouse-sandbar-camping-area-murray-river": "Murray River",
+  "glassy-meadows": "Murray-Sunset National Park",
+  "gona-bend-camping-area-1-river-murray-reserve": "Murray River",
+  "gona-bend-camping-area-2-river-murray-reserve": "Murray River",
+  "goom-gooruduron-yeran-camping-area-greater-bendigo-national-park-sandhurst-reference-area": "Greater Bendigo National Park",
+  "goose-neck-camping-area-murray-river": "Murray River",
+  "goose-neck-rocks-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "graces-bend-camping-area-river-murray-reserve": "Murray River",
+  "grant-historic-township-camping-area-grant-historic-area": "Grant Historic Area",
+  "granthams-bend-camping-area-murray-river": "Murray River",
+  "granthams-bend-camping-area-river-murray-reserve-proposed-murray-river-park-part": "Murray River",
+  "gravel-point-warby-ovens-national-park": "Warby-Ovens National Park",
+  "great-south-west-walk-simsons-camping-area-to-lake-mombeong-camping-area-nelson-streamside-reserve-glenelg-river-heritage-river-discovery-bay-coastal-park-lower-glenelg-national-park": "Lower Glenelg National Park",
+  "green-engine-camping-area-1-barmah-national-park": "Barmah National Park",
+  "green-engine-camping-area-2-barmah-national-park": "Barmah National Park",
+  "greens-beach-murray-river": "Murray River",
+  "gunnai-beach-campground-cape-conran-coastal-park": "Cape Conran Coastal Park",
+  "happy-valley-landing-camping-area-murray-river": "Murray River",
+  "happy-valley-reef-camping-area-murray-river": "Murray River",
+  "harrier-swamp-campground-holey-plains-state-park": "Holey Plains State Park",
+  "henschke-track-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "heritage-fence-camping-area-kurth-kiln-regional-park": "Kurth Kiln Regional Park",
+  "hide-hole-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "hideaway-camping-area-river-murray-reserve": "Murray River",
+  "higgins-cutting-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "high-bank-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "highett-flat": "Delatite Arm Reserve, Lake Eildon",
+  "hill-view": "Delatite Arm Reserve, Lake Eildon",
+  "hills-bend-warby-ovens-national-park": "Warby-Ovens National Park",
+  "hills-track-camp-warby-ovens-national-park": "Warby-Ovens National Park",
+  "holey-hill-camping-area-holey-plains-state-park": "Holey Plains State Park",
+  "homestead-flat-camping-area": "Alpine National Park",
+  "honeymoon-bend-camping-area-barmah-national-park": "Barmah National Park",
+  "hopcroft-camping-area-river-murray-reserve": "Murray River",
+  "horseshoe-beach": "Murray River",
+  "horseshoe-bend": "Murray River",
+  "horseshoe-bend-camping-area-1-river-murray-reserve": "Murray River",
+  "horseshoe-bend-camping-area-2-river-murray-reserve": "Murray River",
+  "horseshoe-bend-camping-area-3-river-murray-reserve": "Murray River",
+  "horseshoe-bend-camping-area-4-river-murray-reserve": "Murray River",
+  "horseshoe-bend-camping-area-iraak-river-murray-reserve": "Murray River",
+  "horseyard-flat-campground": "Alpine National Park",
+  "howdens-inlet": "Delatite Arm Reserve, Lake Eildon",
+  "howdens-inlet-2": "Delatite Arm Reserve, Lake Eildon",
+  "howitt-hut-camping-area": "Alpine National Park",
+  "invincible-bend-sandbar-camping-area-river-murray-reserve": "Murray River",
+  "jackass-fern-gully-campground": "Lower Glenelg National Park",
+  "jamieson-track-camping-area": "Great Otway National Park",
+  "jb-plain-camp": "Alpine National Park",
+  "jimmys-bend": "Delatite Arm Reserve, Lake Eildon",
+  "jinkers-bend-camping-area-hattah-kulkyne-national-park": "Hattah-Kulkyne National Park",
+  "johnsons-bend-camping-area-river-murray-reserve": "Murray River",
+  "jones-bend-camping-area-3-river-murray-reserve": "Murray River",
+  "jones-bend-camping-area-4-river-murray-reserve": "Murray River",
+  "jones-bend-camping-area-6-river-murray-reserve": "Murray River",
+  "junction-camp": "Delatite Arm Reserve, Lake Eildon",
+  "junction-park-track-camping-area-murray-river": "Murray River",
+  "junction-track-camping-area-1-murray-river": "Murray River",
+  "junction-track-camping-area-2": "Murray River",
+  "junction-track-camping-area-3": "Murray River",
+  "kangaroo-gully": "Delatite Arm Reserve, Lake Eildon",
+  "karadoc-sandbar-camping-area-river-murray-reserve": "Murray River",
+  "kellys-pump-camping-area-river-murray-reserve": "Murray River",
+  "ki-bend-camping-area-hattah-kulkyne-national-park": "Hattah-Kulkyne National Park",
+  "killawara-forest-camp-warby-ovens-national-park": "Warby-Ovens National Park",
+  "killers-beach-camping-area-river-murray-reserve": "Murray River",
+  "kiln-loop-track-camping-area-1": "Murray River",
+  "kiln-loop-track-camping-area-2-murray-river": "Murray River",
+  "king-hut-alpine-np": "Alpine National Park",
+  "kirbys": "Delatite Arm Reserve, Lake Eildon",
+  "kirbys-2": "Delatite Arm Reserve, Lake Eildon",
+  "knights-bend-camping-area-river-murray-reserve": "Murray River",
+  "kulkurna-cliffs-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "kulnine-graves-gate-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "lagoon-beach-camping-area-barmah-national-park": "Barmah National Park",
+  "lagoon-camping-site-river-murray-reserve": "Murray River",
+  "lake-becking-campground-murray-sunset-national-park": "Murray-Sunset National Park",
+  "lake-burrumbeet-south-1": "Lake Burrumbeet",
+  "lake-burrumbeet-south-2": "Lake Burrumbeet",
+  "lake-burrumbeet-south-3": "Lake Burrumbeet",
+  "lake-burrumbeet-south-5": "Lake Burrumbeet",
+  "lake-burrumbeet-west": "Lake Burrumbeet",
+  "lake-catani-campground-mt-buffalo-np": "Mount Buffalo National Park",
+  "lake-crosbie-campground-murray-sunset-national-park": "Murray-Sunset National Park",
+  "lake-victoria-station-sandbar-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "lake-walla-walla-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "langfords-west-campground": "Alpine National Park",
+  "langi-oonah-camping-area-murray-river": "Murray River",
+  "latterns-bend-camping-area-river-murray-reserve": "Murray River",
+  "leo-s": "Delatite Arm Reserve, Lake Eildon",
+  "limestone-creek-campsite": "Alpine National Park",
+  "lindsay-point-campground": "Murray-Sunset National Park",
+  "lindsay-point-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "lindsay-river-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "lindsay-river-mouth-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "lindsay-river-pump-shed-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "lindsay-river-upstream-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "little-beach-camping-area-barmah-national-park": "Barmah National Park",
+  "little-bruces-camping-area-yarrawonga-regional-park": "Yarrawonga Regional Park",
+  "little-mullaroo-creek-junction-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "local-haven-camping-area-river-murray-reserve": "Murray River",
+  "lock-7-boat-ramp-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "lock-7-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "lock-7-sandbar-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "loddon-floodway": "Murray River",
+  "loddon-floodway-eastern-bend-camping-area-murray-river": "Murray River",
+  "loddon-floodway-middle-bend-camping-area-murray-river": "Murray River",
+  "long-beach-camping-area-murray-river": "Murray River",
+  "long-gully": "Delatite Arm Reserve, Lake Eildon",
+  "long-landing-camping-area-barmah-national-park": "Barmah National Park",
+  "looker-road-camping-area-1-murray-river": "Murray River",
+  "looker-road-camping-area-2": "Murray River",
+  "looker-road-camping-area-3-murray-river": "Murray River",
+  "looker-road-camping-area-4-murray-river": "Murray River",
+  "lupmans-camping-area-barmah-national-park": "Barmah National Park",
+  "macalister-springs": "Alpine National Park",
+  "mads-pointer": "Delatite Arm Reserve, Lake Eildon",
+  "magazine-gully": "Delatite Arm Reserve, Lake Eildon",
+  "magazine-track-campground-kurth-kiln-regional-park": "Kurth Kiln Regional Park",
+  "mahogany": "Delatite Arm Reserve, Lake Eildon",
+  "matt-s-camp": "Delatite Arm Reserve, Lake Eildon",
+  "mcdonald-road-camping-area-murray-river": "Murray River",
+  "mclaughlins-bend-warby-ovens-national-park": "Warby-Ovens National Park",
+  "mcleans-camping-area-1-barmah-national-park": "Barmah National Park",
+  "mcquades-bend-warby-ovens-national-park": "Warby-Ovens National Park",
+  "meliman-loop-camping-area-murray-river": "Murray River",
+  "merbein-common-river-access-1": "Murray River",
+  "merbein-common-river-access-3": "Murray River",
+  "merbein-common-river-access-4": "Murray River",
+  "merbein-common-river-access-5": "Murray River",
+  "merbein-common-river-access-6": "Murray River",
+  "merbein-common-river-access-7": "Murray River",
+  "merbein-common-river-access-8": "Murray River",
+  "merbein-dispersed-camping-area-murray-river": "Murray River",
+  "mill-log-landing-camping-area-barmah-national-park": "Barmah National Park",
+  "millers-swing-camping-area-river-murray-reserve": "Murray River",
+  "miners-flat": "Big River State Forest",
+  "moodemere-bend-camping-area-river-murray-reserve": "Murray River",
+  "mopoke-hut-campground-murray-sunset-national-park": "Murray-Sunset National Park",
+  "morgans-beach-camping-area-barmah-national-park": "Barmah National Park",
+  "morgans-mill-camping-area-barmah-national-park": "Barmah National Park",
+  "mount-franklin-reserve-campground-hepburn-regional-park": "Hepburn Regional Park",
+  "mountain-creek-campsite": "Alpine National Park",
+  "mt-crozier-campground-murray-sunset-national-park": "Murray-Sunset National Park",
+  "mt-crozier-remote-campground-murray-sunset-national-park": "Murray-Sunset National Park",
+  "mueller-inlet-campground": "Croajingolong National Park",
+  "mullaroo-creek-access-1-2-3-4-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "mullaroo-creek-access-5-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "mullaroo-creek-boat-ramp-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "mullaroo-creek-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "mullaroo-creek-upstream-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "mullaroo-mouth-camping-area-1-murray-sunset-national-park": "Murray-Sunset National Park",
+  "murray-river-693km-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "murray-river-698km-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "murray-river-746km-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "murray-river-747km-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "murrumbidgee-camping-area-river-murray-reserve": "Murray River",
+  "murrumbidgee-junction-camping-area-river-murray-reserve": "Murray River",
+  "myrtleford-turn-off-camping-area": "Alpine National Park",
+  "narcooyia-creek-camping-area-proposed-murray-river-park-part-river-murray-reserve": "Murray River",
+  "narrung-cutting-track-camping-area-murray-river": "Murray River",
+  "nash-creek-campground": "Bunyip State Park",
+  "naughtins-road-camp-warby-ovens-national-park": "Warby-Ovens National Park",
+  "nestrons-bend-camping-area-barmah-national-park": "Barmah National Park",
+  "nevins-beach-camping-area-river-murray-reserve": "Murray River",
+  "nevins-beach-east-camping-area-murray-river": "Murray River",
+  "newtons": "Delatite Arm Reserve, Lake Eildon",
+  "newtons-2": "Delatite Arm Reserve, Lake Eildon",
+  "nine-panel-bend-camping-area-1-barmah-national-park": "Barmah National Park",
+  "nine-panel-bend-camping-area-2-barmah-national-park": "Barmah National Park",
+  "no-5-drain-camping-area-1-barmah-national-park": "Barmah National Park",
+  "no-5-drain-camping-area-2-barmah-national-park": "Barmah National Park",
+  "noonans-flat": "Howqua Hills Historic Area",
+  "norris-bend-camping-area-2-river-murray-reserve": "Murray River",
+  "north-camp": "Delatite Arm Reserve, Lake Eildon",
+  "north-maintongoon": "Delatite Arm Reserve, Lake Eildon",
+  "north-maintongoon-2": "Delatite Arm Reserve, Lake Eildon",
+  "notley-picnic-and-camping-area": "Greater Bendigo National Park",
+  "nyimba-camp": "Alpine National Park",
+  "old-coach-camping-area": "Big River State Forest",
+  "old-mullaroo-bridge-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "one-tree-bend-camping-area-river-murray-reserve": "Murray River",
+  "paddys-range-state-park": "Paddys Ranges State Park",
+  "paradise-beach-camping-area-murray-river": "Murray River",
+  "parkers-flat-2": "Delatite Arm Reserve, Lake Eildon",
+  "parkers-flat-3": "Delatite Arm Reserve, Lake Eildon",
+  "parkers-pines": "Delatite Arm Reserve, Lake Eildon",
+  "parkers-point": "Delatite Arm Reserve, Lake Eildon",
+  "parsons-point": "Delatite Arm Reserve, Lake Eildon",
+  "passage-camp-camping-area-murray-river": "Murray River",
+  "pearl-point-campground-cape-conran-coastal-park": "Cape Conran Coastal Park",
+  "pelican-point-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "peppermint-ridge": "Big River State Forest",
+  "petroffs": "Big River State Forest",
+  "pettmans-beach-camping-area": "Lake Tyers State Park",
+  "pheenys-track-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "pianta-bend-camping-area-river-murray-reserve": "Murray River",
+  "pianta-bend-camping-area-site-2-river-murray-reserve": "Murray River",
+  "pianta-bend-camping-area-site-3-river-murray-reserve": "Murray River",
+  "pianta-bend-camping-area-site-4-river-murray-reserve": "Murray River",
+  "pianta-bend-camping-area-site-5-river-murray-reserve": "Murray River",
+  "pickerings-flat": "Howqua Hills Historic Area",
+  "pikes-flat": "Alpine National Park",
+  "pile-bend-billabong-camping-area-river-murray-reserve": "Murray River",
+  "pile-bend-camping-area-river-murray-reserve": "Murray River",
+  "pinchgut-bend-camping-area-1-barmah-national-park": "Barmah National Park",
+  "pinchgut-bend-camping-area-2-barmah-national-park": "Barmah National Park",
+  "pineapple-flat-camping-area-alpine-np": "Alpine National Park",
+  "pinnucks-camping-area-1-barmah-national-park": "Barmah National Park",
+  "pinnucks-camping-area-2-barmah-national-park": "Barmah National Park",
+  "point-beach-camping-area-murray-river": "Murray River",
+  "police-bend-camping-area-1-river-murray-reserve": "Murray River",
+  "police-bend-camping-area-2-river-murray-reserve": "Murray River",
+  "police-paddocks-camping-area-murray-river": "Murray River",
+  "potts-point-camping-area-barmah-national-park": "Barmah National Park",
+  "pound-bend-camping-area-river-murray-reserve": "Murray River",
+  "pretty-valley-camping-area": "Alpine National Park",
+  "princess-margaret-rose-caves-lower-glenelg-np": "Lower Glenelg National Park",
+  "psyche-bends": "Murray River",
+  "pump-beach-camping-area-murray-river": "Murray River",
+  "pump-road-camp": "Murray River",
+  "pumphouse-beach-camping-area-murray-river": "Murray River",
+  "punt-bend-camping-area-river-murray-reserve": "Murray River",
+  "punt-paddock-creek-camping-area-1-barmah-national-park": "Barmah National Park",
+  "punt-paddock-creek-camping-area-2-barmah-national-park": "Barmah National Park",
+  "puzzle-bend-warby-ovens-national-park": "Warby-Ovens National Park",
+  "quart-pot-flat-camping-area": "Howqua Hills Historic Area",
+  "racecourse-rd-camping-site-cobram-regional-park-river-murray-reserve": "Murray River",
+  "raids-inlet": "Delatite Arm Reserve, Lake Eildon",
+  "red-bank-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "red-bluff-campground-gippsland-lakes-coastal-park": "Gippsland Lakes Coastal Park",
+  "red-box": "Delatite Arm Reserve, Lake Eildon",
+  "red-gum": "Delatite Arm Reserve, Lake Eildon",
+  "red-gum-swamp-camping-area-little-desert-national-park": "Little Desert National Park",
+  "red-stringybark": "Delatite Arm Reserve, Lake Eildon",
+  "red-tank-lagoon-camping-area-1-barmah-national-park": "Barmah National Park",
+  "red-tank-lagoon-camping-area-2-barmah-national-park": "Barmah National Park",
+  "reedy-arm-no-2-camp": "Lake Tyers State Park",
+  "river-access-1-2-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "river-access-3-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "river-access-4-5-6-7-8-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "river-access-9-10-11-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "river-track-camping-area-murray-river": "Murray River",
+  "river-track-east-camping-area-1-murray-river": "Murray River",
+  "robinsons-bend-track-camping-area-warby-ovens-national-park": "Warby-Ovens National Park",
+  "robinsons-track-camping-area-warby-ovens-national-park": "Warby-Ovens National Park",
+  "rocket-lake-campground-murray-sunset-national-park": "Murray-Sunset National Park",
+  "rocky-ned-camp-2": "Strathbogie State Forest",
+  "round-swamp-camping-area-wyperfeld-national-park": "Wyperfeld National Park",
+  "rowes-camping-area-1-barmah-national-park": "Barmah National Park",
+  "rowes-camping-area-2-barmah-national-park": "Barmah National Park",
+  "samaria-well-camping-area-mount-samaria-state-park": "Mount Samaria State Park",
+  "sandbar-loop-camping-area-1-nurrung-river-murray-reserve": "Murray River",
+  "sandpit-creek-camping-area-1-barmah-national-park": "Barmah National Park",
+  "sandpit-creek-camping-area-2-barmah-national-park": "Barmah National Park",
+  "sandpit-creek-camping-area-4-barmah-national-park": "Barmah National Park",
+  "sapling-landing-camping-area-barmah-national-park": "Barmah National Park",
+  "scotts-beach": "Murray River",
+  "scotts-high-bank-camping-area": "Murray River",
+  "scotts-homestead-camping-area": "Mitchell River National Park",
+  "scout-loop-track-campground-kurth-kiln-regional-park": "Kurth Kiln Regional Park",
+  "seppelts-beach-camping-site-murray-river": "Murray River",
+  "shanns-sandbar-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "sharpes-beach-camping-area-murray-river": "Murray River",
+  "shaws-flat-camping-area-river-murray-reserve": "Murray River",
+  "shearers-quarters-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "sheep-dip-flat": "Delatite Arm Reserve, Lake Eildon",
+  "sheep-dip-pines": "Delatite Arm Reserve, Lake Eildon",
+  "sheepyard-flat-north-day-visitor-area-howqua-river-heritage-river-howqua-hills-historic-area": "Howqua Hills Historic Area",
+  "simmie-road-camping-area-1": "Murray River",
+  "simmie-road-camping-area-2": "Murray River",
+  "sixty-mile-bend-camping-area-1-barmah-national-park": "Barmah National Park",
+  "sixty-mile-bend-camping-area-2-barmah-national-park": "Barmah National Park",
+  "slalom-rapids-campsite": "Mitchell River National Park",
+  "slaty-creek-camp-ground-no-1": "Creswick Regional Park",
+  "slaty-creek-camping-area-no-2-creswick-regional-park": "Creswick Regional Park",
+  "slaty-creek-camping-area-no-3-creswick-regional-park": "Creswick Regional Park",
+  "smiths-mill-campground-grampians-gariwerd-national-park": "Grampians National Park",
+  "snaggy-point-camping-area-river-murray-reserve": "Murray River",
+  "snake-island-neds-corner-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "snakes-reserve": "Upper Goulburn State Forest (Goulburn River)",
+  "snow-drift-camping-area-wyperfeld-national-park": "Wyperfeld National Park",
+  "sovereign-bend": "Murray River",
+  "specimen-creek": "Big River State Forest",
+  "spences-bend-camping-area-river-murray-reserve": "Murray River",
+  "spring-creek-sawmill-camping-area-mount-samaria-state-park": "Mount Samaria State Park",
+  "st-leonards-bend-camping-area-murray-river": "Murray River",
+  "stans-camp-little-desert-national-park": "Little Desert National Park",
+  "stantons-bend-camping-area-river-murray-reserve": "Murray River",
+  "stapylton-campground-grampians-gariwerd-national-park": "Grampians National Park",
+  "station-peir-piles-camping-area-river-murray-reserve": "Murray River",
+  "stockyard-campground": "Wilsons Promontory National Park",
+  "surry-ridge-campground": "Cobboboonee National Park",
+  "swifts-creek-track-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "talbotville-historic-township-camping-area-grant-historic-area": "Grant Historic Area",
+  "tammit-bend-camping-area-river-murray-reserve": "Murray River",
+  "taylors-2": "Delatite Arm Reserve, Lake Eildon",
+  "taylors-bend-camping-area-river-murray-reserve": "Murray River",
+  "teddington-camping-area-kara-kara-national-park": "Kara Kara National Park",
+  "teddington-hut-kara-kara-national-park": "Kara Kara National Park",
+  "the-caravan-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "the-cove-camping-area-murray-river": "Murray River",
+  "the-elms-camping-area": "Alpine National Park",
+  "the-flats-river-murray-reserve": "Murray River",
+  "the-glasshouse-camping-area-lake-tyers-state-park": "Lake Tyers State Park",
+  "the-gulf-camping-area-2-barmah-national-park": "Barmah National Park",
+  "the-gulf-camping-area-4-barmah-national-park": "Barmah National Park",
+  "the-gulf-camping-area-barmah-national-park": "Barmah National Park",
+  "the-junction-camping-area-1-barmah-national-park": "Barmah National Park",
+  "the-lodge-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "the-orchard": "Delatite Arm Reserve, Lake Eildon",
+  "the-ranch-camping-area-site-1-proposed-murray-river-park-part-river-murray-reserve": "Murray River",
+  "the-ranch-camping-area-site-2-river-murray-reserve-proposed-murray-river-park-part": "Murray River",
+  "the-ranch-camping-area-site-3-river-murray-reserve-proposed-murray-river-park-part": "Murray River",
+  "the-ranch-camping-area-site-5-river-murray-reserve-proposed-murray-river-park-part": "Murray River",
+  "the-ranch-camping-area-site-7-murray-river": "Murray River",
+  "the-saplings-camping-area-river-murray-reserve": "Murray River",
+  "the-steps-camping-area-barmah-national-park": "Barmah National Park",
+  "the-wattles-camping-area-1-barmah-national-park": "Barmah National Park",
+  "the-wattles-camping-area-2-barmah-national-park": "Barmah National Park",
+  "the-wattles-camping-area-wimmera-river-heritage-river-lake-hindmarsh-lake-reserve": "Lake Hindmarsh Lake Reserve",
+  "thistle-bend-camping-area-barmah-national-park": "Barmah National Park",
+  "thomastown-campsite": "Alpine National Park",
+  "tidal-river-campground-wilsons-promontory-national-park": "Wilsons Promontory National Park",
+  "tim-s-camp": "Delatite Arm Reserve, Lake Eildon",
+  "tin-mine-cove-camping-area": "Wilsons Promontory National Park",
+  "tol-tol-strait-camping-area-murray-river": "Murray River",
+  "tolhurst-bend-camping-area-1-baillieu-lagoon-wildlife-reserve-hunting-river-murray-reserve": "Murray River",
+  "tolhurst-bend-camping-area-2-river-murray-reserve-baillieu-lagoon-wildlife-reserve-hunting": "Murray River",
+  "tongalong-camping-area-barmah-national-park": "Barmah National Park",
+  "tongalong-creek-camping-area-barmah-national-park": "Barmah National Park",
+  "trident-arm-camping-area-lake-tyers-state-park": "Lake Tyers State Park",
+  "tunnel-bend": "Upper Goulburn State Forest (Goulburn River)",
+  "tunnel-bend-flat-day-visitor-area-no-1-howqua-hills-historic-area-howqua-river-heritage-river": "Howqua Hills Historic Area",
+  "turner-bend-camping-area-1-river-murray-reserve": "Murray River",
+  "turner-bend-camping-area-2-river-murray-reserve": "Murray River",
+  "turner-bend-camping-area-3-river-murray-reserve": "Murray River",
+  "turner-bend-camping-area-4-river-murray-reserve": "Murray River",
+  "turner-bend-camping-area-5-river-murray-reserve": "Murray River",
+  "turner-bend-camping-area-6-river-murray-reserve": "Murray River",
+  "twelve-mile": "Upper Goulburn State Forest (Goulburn River)",
+  "twenty-five-mile-creek": "Big River State Forest",
+  "twin-knobs-beach-camping-area-river-murray-reserve": "Murray River",
+  "ulupna-beach-camping-area-barmah-national-park": "Barmah National Park",
+  "ulupna-creek-east-camping-area": "Murray River",
+  "upper-howqua-camping-area": "Alpine National Park",
+  "upper-potta-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "upper-yarra-reservoir-park": "Upper Yarra Reservoir Park",
+  "wail-2-campsite": "Wail State Forest (Wimmera River)",
+  "wail-site-3-campsite": "Wail State Forest (Wimmera River)",
+  "wail-site-4-campsite": "Wail State Forest (Wimmera River)",
+  "wail-site-5-campsite": "Wail State Forest (Wimmera River)",
+  "wakool-junction-camping-area-river-murray-reserve": "Murray River",
+  "walla-walla-track-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "wallpolla-island": "Murray-Sunset National Park",
+  "walshs-bend-camp": "Murray River",
+  "weiss-beach-camping-area-murray-river": "Murray River",
+  "wenhams-camping-area-warby-ovens-national-park": "Warby-Ovens National Park",
+  "wentworths": "Delatite Arm Reserve, Lake Eildon",
+  "wide-beach-camping-area-murray-river": "Murray River",
+  "wild-dog-creek-falls-camping-area-mount-samaria-state-park": "Mount Samaria State Park",
+  "williams-bend-camping-area-2-river-murray-reserve": "Murray River",
+  "williams-bend-camping-area-3-river-murray-reserve": "Murray River",
+  "williamsons-beach-camping-area-lake-hindmarsh-lake-reserve-wimmera-river-heritage-river": "Lake Hindmarsh Lake Reserve",
+  "wills-2-camp-site-river-murray-reserve": "Murray River",
+  "wills-bend-camping-area-1-river-murray-reserve": "Murray River",
+  "wills-bend-camping-area-river-murray-reserve": "Murray River",
+  "wilsons-bend-camping-area-warby-ovens-national-park": "Warby-Ovens National Park",
+  "windmill-point-camping-area-murray-sunset-national-park": "Murray-Sunset National Park",
+  "windomal-loop-camping-area-murray-river": "Murray River",
+  "wright-horse-camp-cobboboonee-national-park": "Cobboboonee National Park",
+  "yackandandah-creek-1": "Yackandandah Creek, Stanley State Forest",
+  "yackandandah-creek-10": "Yackandandah Creek, Stanley State Forest",
+  "yackandandah-creek-2": "Yackandandah Creek, Stanley State Forest",
+  "yackandandah-creek-3": "Yackandandah Creek, Stanley State Forest",
+  "yackandandah-creek-5": "Yackandandah Creek, Stanley State Forest",
+  "yackandandah-creek-6": "Yackandandah Creek, Stanley State Forest",
+  "yarrawonga-common-camping-area-yarrawonga-regional-park": "Yarrawonga Regional Park",
+  "yellow-box": "Delatite Arm Reserve, Lake Eildon",
+  "yellow-gum-camp": "Little Desert National Park",
+  "young-bend-camping-area-1-river-murray-reserve": "Murray River",
+  "young-bend-camping-area-2-river-murray-reserve": "Murray River",
+  "yungera-creek-camping-area-river-murray-reserve": "Murray River",
+  "zanettis": "Murray River"
+ },
+ "vic_official_park_names": [
+  "Alpine National Park",
+  "Barmah National Park",
+  "Big River State Forest",
+  "Buchan Caves Reserve",
+  "Buckland Valley State Forest",
+  "Bunyip State Park",
+  "Cape Conran Coastal Park",
+  "Cobboboonee National Park",
+  "Creswick Regional Park",
+  "Croajingolong National Park",
+  "Delatite Arm Reserve",
+  "Delatite Arm Reserve, Lake Eildon",
+  "French Island National Park",
+  "Gippsland Lakes Coastal Park",
+  "Grampians National Park",
+  "Grant Historic Area",
+  "Great Otway National Park",
+  "Greater Bendigo National Park",
+  "Hattah-Kulkyne National Park",
+  "Hepburn Regional Park",
+  "Holey Plains State Park",
+  "Howqua Hills Historic Area",
+  "Kara Kara National Park",
+  "Kurth Kiln Regional Park",
+  "Lake Burrumbeet",
+  "Lake Eildon",
+  "Lake Hindmarsh Lake Reserve",
+  "Lake Tyers State Park",
+  "Little Desert National Park",
+  "Lower Glenelg National Park",
+  "Marlo Coastal Reserve",
+  "Mitchell River National Park",
+  "Mount Buangor National Park",
+  "Mount Buffalo National Park",
+  "Mount Samaria State Park",
+  "Murray River",
+  "Murray-Sunset National Park",
+  "Paddys Ranges State Park",
+  "Stanley State Forest",
+  "Strathbogie State Forest",
+  "Upper Goulburn State Forest (Goulburn River)",
+  "Upper Yarra Reservoir Park",
+  "Wail State Forest (Wimmera River)",
+  "Warby-Ovens National Park",
+  "Wilsons Promontory National Park",
+  "Wyperfeld National Park",
+  "Yackandandah Creek",
+  "Yackandandah Creek, Stanley State Forest",
+  "Yarrawonga Regional Park"
+ ]
+}

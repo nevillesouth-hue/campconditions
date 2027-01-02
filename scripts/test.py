@@ -927,6 +927,8 @@ sa_tas = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_sa_
 if sa_tas.returncode != 0: bad.append(("sa-tas signup", "test_sa_tas_signup.py failed"))
 trip_check = subprocess.run(["node", os.path.join(root, "scripts", "test_trip_check.mjs")], cwd=root, capture_output=True, text=True)
 if trip_check.returncode != 0: bad.append(("trip-check", (trip_check.stderr or trip_check.stdout)[-400:]))
+town_v2 = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_town_pages_v2.py")], cwd=root, capture_output=True, text=True)
+if town_v2.returncode != 0: bad.append(("town pages v2", (town_v2.stderr or town_v2.stdout)[-500:]))
 seo_unit = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_seo.py")], cwd=root, capture_output=True, text=True)
 if seo_unit.returncode != 0: bad.append(("seo unit", (seo_unit.stderr or seo_unit.stdout)[-500:]))
 pages_robots = subprocess.run(["node", os.path.join(root, "scripts", "test_pages_robots.mjs")], cwd=root, capture_output=True, text=True)

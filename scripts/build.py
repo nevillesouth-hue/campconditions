@@ -2888,6 +2888,8 @@ def rounded_count(n):
 def page(path, title, desc, body, extra_ld=(), head="", foot="", on_home=None):
     canon = SITE + path
     built = NOW.isoformat()
+    # SEO quick win: titles over 60 characters drop only the brand suffix.
+    title = seo.drop_brand_when_long(title)
     if on_home is None:
         on_home = path == "/"
     national = bool(on_home and path == "/" and len(statecfg.enabled()) > 1)
@@ -2904,6 +2906,7 @@ def page(path, title, desc, body, extra_ld=(), head="", foot="", on_home=None):
         og_desc = f"Camp conditions and closures for {codes}."
         if NATIONAL_TOTAL >= 100:
             og_desc = f"Closures, fire danger ratings and camp conditions for {rounded_count(NATIONAL_TOTAL)} campgrounds across {codes}."
+        og_title = seo.drop_brand_when_long(og_title)
     h = f"""<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="verification" content="Awin">
 <!-- Awin -->
@@ -4158,6 +4161,9 @@ def emit_state(state, camps, include_home):
     def full_home(path, on_home):
         plan_link = weekend_line(SLUG) if path != "/" else ""
         home_ld = hub_jsonld(path, COPY["website_description"].format(count=len(camps)), COPY.get("faq"))
+        if path == f"/{SLUG}/":
+            # The Victoria hub uses the site home layout; give it the same breadcrumb as the other states.
+            home_ld = list(home_ld) + [crumbs([("Home", "/"), (STATE["name"], path)])]
         page(path, COPY["home_title"].format(count=len(camps)), COPY["home_description"].format(**home_counts),
          f"""<div class="page-head"><h1>{COPY["home_h1"]}</h1><p class="head-counts"><span class="badge closed" id="count-closed">{n_closed} closed</span> <span class="badge check" id="count-check">{n_check} to check</span></p></div><p>{COPY["home_intro"].format(**home_counts)}</p>{plan_link}
 {map_block(camps, COPY["home_map"], external=SLUG)}{SAFETY}<h2>Regions</h2><div class="grid">{reg_cards}</div>
@@ -4388,7 +4394,7 @@ def emit_state(state, camps, include_home):
             if closed_desc:
                 desc = closed_desc
         camp_path = camp_url(c)
-        camp_ld = {"@context": "https://schema.org", "@type": c.get("ld_type") or "Campground", "name": c["name"], "url": f"{SITE}{camp_path}", "description": (c.get("description") or c["about"] or desc)[:300],
+        camp_ld = {"@context": "https://schema.org", "@type": c.get("ld_type") or "Campground", "name": c["name"], "url": f"{SITE}{camp_path}", "description": seo.clip_words(c.get("description") or c["about"] or desc, 300),
                    "geo": {"@type": "GeoCoordinates", "latitude": c["lat"], "longitude": c["lon"]}, "address": {"@type": "PostalAddress", "addressRegion": STATE.get("abbrev") or "", "addressCountry": "AU"},
                    "containedInPlace": {"@type": "AdministrativeArea", "name": COPY["place_admin"].format(region=rn)}, "publicAccess": c["status"] != "closed", "identifier": str(c["id"])}
         if rn.strip().casefold() == (STATE.get("name") or "").strip().casefold():
@@ -4520,7 +4526,8 @@ document.getElementById("unsub-form").addEventListener("submit", async (ev) => {
     show("err", "Something went wrong. Please try again.");
   }
 });
-</script>""")
+</script>""",
+ head='<meta name="robots" content="noindex,follow">')
 # Listed in the sitemap only. Not added to the nav, footer or llms.txt. The address and the sitemap are the ways in.
 _trip_desc = "This page is a waitlist only. Nobody is charged, and joining does not create a booking or a subscription."
 _trip_ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Trip Check waitlist",
@@ -5342,7 +5349,7 @@ open(os.path.join(OUT, "_redirects"), "w", encoding="utf-8").write("""/contact /
 /nsw/nsw /nsw/ 301
 /nsw/nsw/ /nsw/ 301
 """ + ("" if TRIP_CHECK_ENABLED else "# Trip Check is shelved: the old waitlist address goes to the home page.\n/trip-check / 302\n/trip-check/ / 302\n/trip-check/* / 302\n") + "".join(line + "\n" for line in slug_redirect_lines()))
-urls = ["/", f"/{SLUG}/", "/report/", "/about/", "/faq/", "/about-the-data/", "/closures-this-weekend/", "/privacy/", "/terms/", "/unsubscribe/", "/support/", "/summer/", "/fire-season/"] + (["/trip-check/"] if TRIP_CHECK_ENABLED else []) + ["/llms.txt"] + [f"/{SLUG}/{k}/" for k in REGIONS] + [camp_url(c) for c in home_camps]
+urls = ["/", f"/{SLUG}/", "/report/", "/about/", "/faq/", "/about-the-data/", "/closures-this-weekend/", "/privacy/", "/terms/", "/support/", "/summer/", "/fire-season/"] + (["/trip-check/"] if TRIP_CHECK_ENABLED else []) + [f"/{SLUG}/{k}/" for k in REGIONS] + [camp_url(c) for c in home_camps]
 if len(statecfg.enabled()) > 1:
     for state in statecfg.enabled():
         if state["slug"] == primary["slug"]:
@@ -5357,10 +5364,16 @@ urls += [town["url"] for town in TOWN_PAGES]
 # changes with a code edit carry the date of that edit, so crawlers are not told
 # they changed every three hours.
 STATIC_LASTMOD = {"/privacy/": "2026-11-25", "/terms/": "2026-10-27", "/faq/": "2026-11-01", "/summer/": "2026-11-16", "/fire-season/": "2026-11-19"}
+urls = list(dict.fromkeys(urls))
+# Content-based lastmod: a hash of each page's meaningful content compared with the
+# committed record in data/sitemap-lastmod.json (scripts/sitemap_lastmod.py).
+import sitemap_lastmod
+_CONTENT_LASTMOD = sitemap_lastmod.lastmod_dates(ROOT, OUT, urls, NOW.date().isoformat())
 def lastmod(u):
     fixed = STATIC_LASTMOD.get(u)
-    return fixed if fixed and fixed <= NOW.date().isoformat() else NOW.date().isoformat()
-urls = list(dict.fromkeys(urls))
+    if fixed and fixed <= NOW.date().isoformat():
+        return fixed
+    return _CONTENT_LASTMOD.get(u) or NOW.date().isoformat()
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lastmod(u)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 llms_sections = []

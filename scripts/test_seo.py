@@ -395,6 +395,22 @@ _mer = seo.fact_summary(
 )
 expect(_mer.startswith("150 Meridian Rest Area"), "meridian name " + repr(_mer))
 
+
+# SEO quick wins: long titles drop only the brand suffix; structured-data text clips on a word.
+expect(seo.drop_brand_when_long("Magazine Track Campground (Kurth Kiln Regional Park) VIC | CampConditions.au") == "Magazine Track Campground (Kurth Kiln Regional Park) VIC", "long title drops brand")
+expect(seo.drop_brand_when_long("Beeripmo Campground, near Beaufort VIC | CampConditions.au") == "Beeripmo Campground, near Beaufort VIC | CampConditions.au", "short title keeps brand")
+_sixty = "x" * (60 - len(seo.TITLE_BRAND)) + seo.TITLE_BRAND
+expect(len(_sixty) == 60 and seo.drop_brand_when_long(_sixty) == _sixty, "60 characters keeps brand")
+_sixtyone = "x" + _sixty
+expect(len(_sixtyone) == 61 and seo.drop_brand_when_long(_sixtyone) == "x" * (61 - len(seo.TITLE_BRAND)), "61 characters drops brand")
+_about = "CampConditions.au is a free digest of campground conditions in Victoria, New South Wales, Queensland, South Australia, Tasmania, the Northern Territory and Western Australia"
+expect(seo.drop_brand_when_long(_about) == _about, "no suffix unchanged")
+_long = "Predicting re-opening dates is a challenge and will depend on type of wet season, road and weather conditions"
+expect(seo.clip_words(_long, 60) == "Predicting re-opening dates is a challenge and will depend", "clip on word " + seo.clip_words(_long, 60))
+expect(seo.clip_words("short text", 300) == "short text", "short text unchanged")
+expect(seo.clip_words("a" * 20 + "  b", 300) == "a" * 20 + "  b", "spacing kept when within limit")
+expect(len(seo.clip_words(_long * 5, 300)) <= 300, "clip limit")
+
 if failures:
     print("\n".join(failures))
     raise SystemExit(1)

@@ -283,6 +283,34 @@ def about_warning(state):
 TITLE_BRAND = " | CampConditions.au"
 TITLE_TARGET = 65
 TITLE_MIN_NAME = 18
+TITLE_SHORT_LIMIT = 60
+
+
+def drop_brand_when_long(title, limit=TITLE_SHORT_LIMIT):
+    """Page <title>: drop only the " | CampConditions.au" suffix when the title is over 60 characters.
+
+    Nothing else in the title changes. A title of 60 characters or fewer, or one
+    without the brand suffix (such as /about/), is returned as it is.
+    """
+    title = str(title or "")
+    if len(title) > limit and title.endswith(TITLE_BRAND):
+        return title[: -len(TITLE_BRAND)].rstrip()
+    return title
+
+
+def clip_words(text, limit):
+    """Cut text to at most limit characters on a whole word, without rewriting it.
+
+    Unlike _clip, this does not touch spacing, disclaimers or final punctuation.
+    Text within the limit is returned unchanged.
+    """
+    text = str(text or "")
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    if text[limit] != " " and " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" ,;:")
 _CAMP_WORD = re.compile(r"\b(camps?|campgrounds?|camping|campsites?)\b", re.I)
 _NEAR_CLAUSE = re.compile(r",\s*near\s+", re.I)
 

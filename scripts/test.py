@@ -346,7 +346,9 @@ if notice not in home or '<a href="/unsubscribe/">Unsubscribe any time</a>' not 
 for bit in ('for="digest-email"', "Your email", 'id="digest-note"', 'class="notice"', "scrollIntoView", "note.focus()", "el.disabled = true", "min-height:48px", "notice.ok", "notice.err"):
   if bit not in home: bad.append(("/", "signup " + bit))
 if '<a href="/privacy/">Unsubscribe any time</a>' in home: bad.append(("/", "unsubscribe still points at privacy"))
-if "/privacy/" not in sm or "/unsubscribe/" not in sm: bad.append(("sitemap", "privacy or unsubscribe"))
+if "/privacy/" not in sm: bad.append(("sitemap", "privacy"))
+# /unsubscribe/ and /llms.txt are utility URLs and stay out of the sitemap (SEO quick win).
+if "/unsubscribe/" in sm or "/llms.txt" in sm: bad.append(("sitemap", "unsubscribe or llms.txt listed"))
 unsub_path = os.path.join(D, "unsubscribe", "index.html")
 if not os.path.isfile(unsub_path):
   bad.append(("/unsubscribe/", "missing"))
@@ -354,6 +356,7 @@ else:
   unsub = open(unsub_path, encoding="utf-8").read()
   for bit in ("one-click unsubscribe link", 'for="unsub-email"', "Your email", 'action="/api/unsubscribe-request"', "Email me an unsubscribe link", "scrollIntoView", "min-height:48px", 'href="/privacy/"'):
     if bit not in unsub: bad.append(("/unsubscribe/", bit))
+  if '<meta name="robots" content="noindex,follow">' not in unsub: bad.append(("/unsubscribe/", "noindex"))
   if "color:#0000ee" in unsub.lower() or "color:blue" in unsub.lower(): bad.append(("/unsubscribe/", "default blue"))
 # Trip Check switch (config/trip-check.json). Shelved: the page, its sitemap entry and its
 # back-link name are gone, /trip-check/ redirects to /, and no page links to it.
@@ -888,6 +891,8 @@ sa_closures_check = subprocess.run([sys.executable, os.path.join(root, "scripts"
 if sa_closures_check.returncode != 0: bad.append(("sa manual closures", "test_sa_closures.py failed"))
 parks_sa_warning_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_parks_sa_warning.py")], cwd=root)
 if parks_sa_warning_check.returncode != 0: bad.append(("parks sa warning", "test_parks_sa_warning.py failed"))
+sitemap_lastmod_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_sitemap_lastmod.py")], cwd=root)
+if sitemap_lastmod_check.returncode != 0: bad.append(("sitemap lastmod", "test_sitemap_lastmod.py failed"))
 nt_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_nt.py")], cwd=root)
 if nt_check.returncode != 0: bad.append(("nt foundations", "test_nt.py failed"))
 wa_check = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_wa.py")], cwd=root)
@@ -1113,10 +1118,13 @@ for _state, _camps in _reports.items():
 if 'alt="CampConditions.au logo"' not in home or 'src="/assets/brand/logo-160.png"' not in home or 'width="160" height="160"' not in home or ".logo{width:4.8rem;height:4.8rem" not in home or "15.9vw" not in home:
   bad.append(("/", "logo"))
 if "optimum-quest" in home or "⛺" in home.split("<main>", 1)[0]: bad.append(("/", "old tent logo"))
+sys.path.insert(0, os.path.join(os.path.dirname(D), "scripts"))
+import seo as _seo_mod
+seo_drop_brand = _seo_mod.drop_brand_when_long
 _codes = "VIC, NSW, NT, QLD, SA, TAS and WA" if os.path.isdir(os.path.join(D, "wa")) else "VIC, NSW, NT, QLD, SA and TAS" if os.path.isdir(os.path.join(D, "nt")) else "VIC, NSW, QLD, SA and TAS" if os.path.isdir(os.path.join(D, "tas")) else ("VIC, NSW, QLD and SA" if os.path.isdir(os.path.join(D, "sa")) else ("VIC, NSW and QLD" if os.path.isdir(os.path.join(D, "qld")) else "VIC and NSW"))
 for icon in ("/assets/brand/favicon.ico", "/assets/brand/favicon-32.png", "/assets/brand/apple-touch-icon.png", "/site.webmanifest", 'content="https://campconditions.au/assets/brand/og-image-vic-nsw-nt-qld-sa-tas-wa.png?v=20261203"', 'content="1200"', 'content="630"', 'content="summary_large_image"',
              'property="og:image:alt" content="CampConditions.au: 5,300+ campgrounds across VIC, NSW, NT, QLD, SA, TAS and WA"', 'name="twitter:image:alt" content="CampConditions.au: 5,300+ campgrounds across VIC, NSW, NT, QLD, SA, TAS and WA"',
-             f'property="og:title" content="Camp conditions and closures for {_codes} | CampConditions.au"', f'name="twitter:title" content="Camp conditions and closures for {_codes} | CampConditions.au"'):
+             f'property="og:title" content="{seo_drop_brand(f"Camp conditions and closures for {_codes} | CampConditions.au")}"', f'name="twitter:title" content="{seo_drop_brand(f"Camp conditions and closures for {_codes} | CampConditions.au")}"'):
   if icon not in home: bad.append(("/", "icon " + icon))
 # Link-preview description: rounded count (row 56), never above the live total, same for Twitter.
 _og_desc = re.search(r'property="og:description" content="([^"]*)"', home)
@@ -4495,7 +4503,7 @@ def _check_crumbs(path, html_text, bad):
         bad.append(("seo", path, "breadcrumb name mismatch", name, node_name))
         return
 _home_title = re.search(r"<title>(.*?)</title>", home)
-_home_want = f"Camp conditions and closures for {_codes} | CampConditions.au"
+_home_want = seo_drop_brand(f"Camp conditions and closures for {_codes} | CampConditions.au")
 if not _home_title or html.unescape(_home_title.group(1)) != _home_want:
   bad.append(("seo", "home title", _home_title.group(1) if _home_title else ""))
 _home_main_early = home.split("<main>", 1)[-1].split("</main>", 1)[0]
@@ -4531,8 +4539,8 @@ for _label, _text in (("home", home), ("about", about)):
   _sets = _dataset_blocks(_text)
   if len(_sets) != 1 or _sets[0].get("license") != "https://campconditions.au/terms/" or "about-the-data" not in str(_sets[0].get("usageInfo") or "") or "every three hours" not in _sets[0].get("description", ""):
     bad.append(("seo", "status dataset", _label))
-if "/llms.txt" not in sm:
-  bad.append(("sitemap", "llms.txt"))
+if "/llms.txt" in sm:
+  bad.append(("sitemap", "llms.txt listed"))
 _sa_hub = open(os.path.join(D, "sa", "index.html"), encoding="utf-8").read() if os.path.isfile(os.path.join(D, "sa", "index.html")) else ""
 _hub = re.search(r'<p class="muted hub-links">(.*?)</p>', _sa_hub)
 if not _hub or 'href="/closures-this-weekend/"' not in _hub.group(1) or 'href="/tas/"' not in _hub.group(1) or ">TAS</a>" not in _hub.group(1) or 'href="/sa/"' in _hub.group(1):
@@ -4742,7 +4750,7 @@ for _st, _fname, _is_places in (
             _title_towns.add(_nm)
         elif _pl:
             _title_localities.add(_nm)
-_near_re = re.compile(r", near ([^,]+)(?:, .+)? (VIC|NSW|QLD|SA|TAS) \| CampConditions\.au$")
+_near_re = re.compile(r", near ([^,]+)(?:, .+)? (VIC|NSW|QLD|SA|TAS)(?: \| CampConditions\.au)?$")
 _camp_dirs = []
 for _st in ("vic", "nsw", "qld", "sa", "tas"):
     _dir = os.path.join(D, _st, "camp")
@@ -4764,8 +4772,12 @@ for _st in ("vic", "nsw", "qld", "sa", "tas"):
         _h1 = html.unescape(_hm.group(1)) if _hm else ""
         _title_all.append(_title)
         _title_paths.append((_st, _slug, _title, _h1))
+        # Titles over 60 characters drop only the brand suffix (SEO quick win).
+        if _title.endswith(_TITLE_BRAND) and len(_title) > 60:
+            bad.append((_st + "/camp/" + _slug, "title over 60 with brand", _title))
         if not _title.endswith(_TITLE_BRAND):
-            bad.append((_st + "/camp/" + _slug, "title brand", _title))
+            if len(_title + _TITLE_BRAND) <= 60:
+                bad.append((_st + "/camp/" + _slug, "title brand", _title))
         _abbr = _TITLE_ABBREV[_st]
         if _abbr not in _title:
             bad.append((_st + "/camp/" + _slug, "title state", _title))
@@ -4788,7 +4800,7 @@ for _st in ("vic", "nsw", "qld", "sa", "tas"):
                 if _place in _title_localities and _place not in _title_towns:
                     bad.append((_st + "/camp/" + _slug, "near locality", _place, _title))
         # Don't add "camping" when the visible name already has Camp / Campground / Camping.
-        _core = _title[: -len(_TITLE_BRAND)]
+        _core = _title[: -len(_TITLE_BRAND)] if _title.endswith(_TITLE_BRAND) else _title
         if _core.endswith(" camping"):
             _head = _core[: -len(" camping")]
             # ", SA camping" / ", TAS camping" — the name is before the last comma+state.

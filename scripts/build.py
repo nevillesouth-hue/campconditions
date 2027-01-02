@@ -1313,7 +1313,7 @@ main{max-width:980px;margin:0 auto;padding:1rem}h1{font-size:1.7rem;margin:.6rem
 .inline-signup-box{background:#f3f7f1;border:1px solid #cfdcc9;border-left:4px solid #2f5d3a;border-radius:8px;padding:.7rem .9rem;margin:.8rem 0}.inline-signup-box.closed{background:#fbf1f0;border-color:#e5c6c3;border-left-color:#b71c1c}.inline-signup-box p{margin:0 0 .45rem}.inline-signup-box .inline-signup-small{margin:.35rem 0 0;font-size:.82rem}.inline-signup-box .signup-row button{min-height:44px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .badge{display:inline-block;padding:.1rem .55rem;border-radius:1rem;font-size:.8rem;font-weight:700;color:#fff}.open{background:#2e7d32}.closed{background:#b71c1c}.check{background:#e08a00}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.8rem}.card{background:#fff;border:1px solid #e3e0d6;border-radius:10px;padding:.8rem}
-.card a{color:var(--g);font-weight:600}.table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.near-table{min-width:34rem}.town-links{margin:.2rem 0 1rem;padding-left:1.2rem}.town-links li{margin:.25rem 0}.static-camps{margin:1rem 0 .4rem}.static-camps h2{font-size:1.25rem;margin:.2rem 0 .35rem}.static-camp-links{list-style:none;margin:.2rem 0 .5rem;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.15rem .9rem}.static-camp-links li{margin:0;line-height:1.35}.static-camp-links a{color:var(--g);font-weight:600}.static-camp-links .badge{margin-left:.35rem}.static-camp-more{margin:.15rem 0 .4rem}.browse-by-state{margin:1rem 0 .4rem}.browse-by-state h2{font-size:1.25rem;margin:.2rem 0 .35rem}.browse-by-state-links{list-style:none;margin:.2rem 0 .5rem;padding:0}.browse-by-state-links li{margin:0;line-height:1.5}.browse-by-state-links a{color:var(--g);font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:.15rem 0}.near-camps{list-style:none;margin:.4rem 0 1rem;padding:0}.near-camps li{background:#fff;border:1px solid #e3e0d6;border-radius:8px;padding:.55rem .7rem;margin:0 0 .45rem}.near-camps .badge{margin:0 .35rem}.near-note{display:block;color:#444;font-size:.88rem;margin-top:.25rem}.closure-list li{margin:.45rem 0}table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #e3e0d6;padding:.35rem .5rem;text-align:left;font-size:.9rem}
+.card a{color:var(--g);font-weight:600}.table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.near-table{min-width:34rem}.town-links{margin:.2rem 0 1rem;padding-left:1.2rem}.town-links li{margin:.25rem 0}.static-camps{margin:1rem 0 .4rem}.static-camps h2{font-size:1.25rem;margin:.2rem 0 .35rem}.static-camp-links{list-style:none;margin:.2rem 0 .5rem;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.15rem .9rem}.static-camp-links li{margin:0;line-height:1.35}.static-camp-links a{color:var(--g);font-weight:600}.static-camp-links .badge{margin-left:.35rem}.static-camp-more{margin:.15rem 0 .4rem}.browse-by-state{margin:1rem 0 .4rem}.browse-by-state h2{font-size:1.25rem;margin:.2rem 0 .35rem}.browse-by-state-links{list-style:none;margin:.2rem 0 .5rem;padding:0}.browse-by-state-links li{margin:0;line-height:1.5}.browse-by-state-links a{color:var(--g);font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:.15rem 0}.browse-by-state-more{list-style:none;margin:0 0 .35rem;padding:0 0 0 1rem;display:flex;flex-wrap:wrap;gap:0 .9rem}.browse-by-state-more li{margin:0}.browse-by-state-more a{font-weight:400;min-height:36px}.near-camps{list-style:none;margin:.4rem 0 1rem;padding:0}.near-camps li{background:#fff;border:1px solid #e3e0d6;border-radius:8px;padding:.55rem .7rem;margin:0 0 .45rem}.near-camps .badge{margin:0 .35rem}.near-note{display:block;color:#444;font-size:.88rem;margin-top:.25rem}.closure-list li{margin:.45rem 0}table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #e3e0d6;padding:.35rem .5rem;text-align:left;font-size:.9rem}
 .box{background:#fff;border:2px dashed var(--o);border-radius:10px;padding:1rem;margin:1rem 0}input,textarea,select,button{font:inherit;padding:.45rem;border:1px solid #bbb;border-radius:6px}button{background:var(--o);color:#fff;border:0;cursor:pointer}
 .visitor-report{display:flex;flex-direction:column;align-items:stretch;gap:.7rem;max-width:32rem;margin:.35rem 0 0}
 .vr-field{display:flex;flex-direction:column;gap:.15rem}
@@ -4040,15 +4040,43 @@ def static_camp_section(camps):
         f'<ul class="static-camp-links">{_static_camp_items(shown, place_for)}</ul>'
         f"{more_html}</section>"
     )
+HOME_TOWNS_PER_STATE = 4
+
+
+def _home_state_links(state):
+    """Region links, then a few town links, for one state on the homepage.
+
+    Labels are the ones the state page already uses: the region name, or
+    "View all {State} campgrounds" when the only region repeats the state name,
+    and "Camping near {Town}". No new wording.
+    """
+    slug = state["slug"]
+    state_name = (state.get("name") or "").strip()
+    links = []
+    regions = list(statecfg.regions(state))
+    for key, name, _blurb in regions:
+        if not os.path.isfile(os.path.join(OUT, slug, key, "index.html")):
+            continue
+        label = f"View all {name} campgrounds" if len(regions) == 1 and name.strip().casefold() == state_name.casefold() else name
+        links.append(f'<a href="/{slug}/{key}/">{e(label)}</a>')
+    towns = [t for t in TOWN_PAGES if t.get("state") == slug and os.path.isfile(os.path.join(OUT, t["url"].strip("/"), "index.html"))]
+    towns.sort(key=lambda t: (-int(t.get("count") or 0), t["name"].casefold()))
+    for town in towns[:HOME_TOWNS_PER_STATE]:
+        links.append(f'<a href="{town["url"]}">Camping near {e(town["name"])}</a>')
+    if not links:
+        return ""
+    return '<ul class="browse-by-state-more"><li>' + "</li><li>".join(links) + "</li></ul>"
+
+
 def national_static_section():
-    """Browse-by-state block on the homepage. One line per live state, no individual camps."""
+    """Browse-by-state block on the homepage. One line per live state, with its region and town links. No individual camps."""
     items = []
     for state in statecfg.enabled():
         camps = by_state.get(state["slug"]) or []
         n_closed = sum(c["status"] == "closed" for c in camps)
         name = state.get("name") or ""
         label = f"{name}: {n_closed} closed, view all ›"
-        items.append(f'<li><a href="/{state["slug"]}/">{e(label)}</a></li>')
+        items.append(f'<li><a href="/{state["slug"]}/">{e(label)}</a>{_home_state_links(state)}</li>')
     if not items:
         return ""
     return (

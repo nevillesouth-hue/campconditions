@@ -4562,7 +4562,32 @@ else:
     bad.append(("seo", "home browse heading"))
   if "/camp/" in _browse_html or 'data-static-camps="home"' in home:
     bad.append(("seo", "home browse lists camps"))
-  _lines = re.findall(r"<li>(.*?)</li>", _browse_html, re.S)
+  # Each state's own line, without the region and town links nested under it.
+  _lines = re.findall(r'<li>(.*?)</li>', re.sub(r'<ul class="browse-by-state-more">.*?</ul>', "", _browse_html, flags=re.S), re.S)
+  # Region and town links under each state: existing pages only, existing labels only.
+  _more = re.findall(r'<ul class="browse-by-state-more">(.*?)</ul>', _browse_html, re.S)
+  if len(_more) != len(list(states.enabled())):
+    bad.append(("seo", "home region links per state", len(_more)))
+  _region_links = 0
+  _town_links = 0
+  for _block in _more:
+    for _href, _label in re.findall(r'<a href="([^"]+)">([^<]*)</a>', _block):
+      _target = os.path.join(D, _href.strip("/"), "index.html")
+      if not os.path.isfile(_target):
+        bad.append(("seo", "home region link missing page", _href))
+      if "/camp/" in _href:
+        bad.append(("seo", "home browse lists camps", _href))
+      if "/near/" in _href:
+        _town_links += 1
+        if not html.unescape(_label).startswith("Camping near "):
+          bad.append(("seo", "home town link label", _href, _label))
+      else:
+        _region_links += 1
+  if _region_links < 30 or _town_links < 10:
+    bad.append(("seo", "home region/town link counts", _region_links, _town_links))
+  for _href in ("/vic/high-country/", "/nsw/blue-mountains/"):
+    if f'href="{_href}"' not in _browse_html:
+      bad.append(("seo", "home missing region/town link", _href))
   _expected = []
   for _state in states.enabled():
     _slug = _state["slug"]

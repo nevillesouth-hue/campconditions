@@ -53,6 +53,8 @@ CLOSURE_NOTICE_WARNINGS = []
 ALERTS_STALE_DAYS = 2
 # Filled while each state is emitted. Sitemap and llms.txt read it afterwards.
 TOWN_PAGES = []
+import qld_thin_noindex
+QLD_NOINDEX_PATHS = set()
 
 def alerts_line(slug):
     """Visible alert-feed line, with a warning past two days.
@@ -809,6 +811,8 @@ def load_osm(seen):
         if SLUG == "qld" and (camp.get("osm_id") or "") == "n9465649215" and camp["name"] != "Governors Waterhole":
             camp.setdefault("former_name", camp["name"])
             camp["name"] = "Governors Waterhole"
+        if SLUG == "qld":
+            camp["_osm_row"] = row
         extra.append(camp)
         if logged:
             logged["slug"] = s
@@ -4455,6 +4459,10 @@ def emit_state(state, camps, include_home):
         if cl:
             posted = feed_iso(cl.get("source_published")) or NOW.isoformat()
             lds.append({"@context": "https://schema.org", "@type": "SpecialAnnouncement", "name": f"Closure: {c['name']}", "text": cl.get("desc") or cl.get("reason") or "This campground is recorded as closed.", "datePosted": posted, "spatialCoverage": {"@type": "Place", "name": c["name"]}, "url": f"{SITE}{camp_path}"})
+        _camp_head = ""
+        if qld_thin_noindex.qld_noindex(SLUG, c, c.get("_osm_row"), NOW.date()):
+            QLD_NOINDEX_PATHS.add(camp_path)
+            _camp_head = '<meta name="robots" content="noindex,follow">'
         page(camp_path, title, desc,
          f"""{camp_back_html()}{camp_crumb}<h1>{e(page_name)}</h1>{near_line(c)}<p class="status-line" data-camp="{e(c['slug'])}">{badge(c)} <span class="muted" id="checked-line">Checked {STAMP}</span></p>{fire_line(c)}
 {inline_signup("closed" if c["status"] == "closed" else "camp", rn, c)}
@@ -4463,7 +4471,7 @@ def emit_state(state, camps, include_home):
 {condition}{SAFETY}{info}
 {nearby_camps_html(c, camp_index)}
 <p class="muted">{'Approximate location' if c.get("approximate_location") else 'Location'}: {c['lat']}, {c['lon']} · <a href="https://www.google.com/maps?q={c['lat']},{c['lon']}">{'Open in maps (approximate location)' if c.get("approximate_location") else 'Open in maps'}</a>{(' · <a href="%s">BOM forecast</a>' % LINKS['bom_forecast']) if str(LINKS.get('bom_forecast') or '').startswith('https://') else ''} · {dated}</p>
-{camper_reports(c)}{visitor_report_box(c)}{news_section()}""", lds, head=leaflet_head(False) + CAMP_BACK_CSS, foot=leaflet_foot(False) + BACK_SCRIPT)
+{camper_reports(c)}{visitor_report_box(c)}{news_section()}""", lds, head=leaflet_head(False) + CAMP_BACK_CSS + _camp_head, foot=leaflet_foot(False) + BACK_SCRIPT)
 multi_state = len(statecfg.enabled()) > 1
 emit_state(primary, by_state[primary["slug"]], not multi_state)
 for state in statecfg.page_states():
@@ -5580,6 +5588,8 @@ _groups = {slug: [] for slug in _state_slugs}
 _groups["pages"] = []
 for u in urls:
     first = u.strip("/").split("/")[0]
+    if u in QLD_NOINDEX_PATHS:
+        continue
     _groups[first if first in _state_slugs and u != "/" else "pages"].append(u)
 _index = []
 for name in ["pages"] + _state_slugs:

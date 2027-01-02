@@ -4382,7 +4382,7 @@
  },
  "w669259327": {
   "category": "council_park",
-  "operator": "Camping Somerset (Somerset Park Campground)",
+  "operator": "Seqwater",
   "source_url": "https://experiencesomerset.com.au/stay/caravan-and-camping/",
   "source_note": "Listed by Experience Somerset: powered and unpowered sites at 2210 Esk Kilcoy Rd; operator site campingsomerset.com.au not read. Replaces OSM n1811195462: tags removed 11 Nov 2026 by scrytch, changeset 191776559 \"Merge Somerset Park Campground, mapped as a point and an area, into the area\"; area w669259327 is 151 m away. Flagged new so the build shows it from this record (OSM tags on the new id are filtered out by the camp rules, e.g. fee=yes without a council operator).",
   "needs_review": true,

@@ -654,3 +654,217 @@ The summary table above is from the January monthly recheck. No block below was 
 - https://www.benalla.vic.gov.au/ (TLS certificate verification failed: unable to get local issuer certificate) - Benalla Rural City; council remains pending.
 - https://www.benalla.vic.gov.au/robots.txt (TLS certificate verification failed) - Benalla Rural City.
 - https://alp-dev.symphony3.com/sites/default/files/Community_Local_Law_0.pdf (TLS error) - Alpine Shire development-host link; local law read from the official council domain.
+
+## Quarterly rescan 2027-Q1 — 2 January 2027, remaining councils (one-shot finish)
+
+The remaining 374 councils were checked in parallel by state on 2 January 2027 (AEDT). Plain requests only; each failure was retried once. No block was bypassed, and robots.txt rules were respected. Councils below could not be checked from an official source. The summary table at the top of this file is from the January monthly recheck and is unchanged.
+
+| State | Blocked councils |
+|---|---:|
+| Victoria | 7 |
+| New South Wales | 10 |
+| Queensland | 6 |
+| South Australia | 47 |
+| Tasmania | 5 |
+| Total | 75 |
+
+### VIC and TAS (from the vic-tas part)
+
+
+2 January 2027 (AEDT). No blocks were bypassed.
+
+#### Councils that could not be checked
+
+- **VIC — Benalla Rural City**: <https://www.benalla.vic.gov.au> — TLS certificate verification failed on the single retry today.
+- **VIC — Greater Shepparton City**: <https://greatershepparton.com.au> — TLS connection failed after a retry.
+- **VIC — Latrobe City**: <https://www.latrobe.vic.gov.au> — Requests timed out, and the sitemap returned HTTP 403 after retries.
+- **VIC — Maribyrnong City**: <https://www.maribyrnong.vic.gov.au> — HTTP 403 after a retry.
+- **VIC — Warrnambool City**: <https://www.warrnambool.vic.gov.au> — HTTP 403 after a retry.
+- **VIC — Port Phillip City**: <https://www.portphillip.vic.gov.au> — HTTP 429 (too many requests) after a retry.
+- **VIC — Moonee Valley City**: <https://www.mvcc.vic.gov.au> — Homepage returned HTTP 200 with no readable content, including on retry; sitemaps returned HTTP 404.
+- **TAS — Circular Head**: <https://www.circularhead.tas.gov.au> — HTTP 403 after a retry.
+- **TAS — Derwent Valley**: <https://www.derwentvalley.tas.gov.au> — HTTP 403 after a retry.
+- **TAS — Latrobe**: <https://www.latrobe.tas.gov.au> — HTTP 403 after a retry.
+- **TAS — King Island**: <https://www.kingisland.tas.gov.au> — HTTP 202 with no readable content, including on retry.
+- **TAS — Kingborough**: <https://www.kingborough.tas.gov.au> — Pages returned HTTP 200 with no readable content, including on retry.
+
+#### Blocked requests
+
+- **VIC — Benalla Rural City**: <https://www.benalla.vic.gov.au/robots.txt> — TLS certificate verification failed; single retry today.
+- **VIC — Brimbank City**: <https://serviceapi.brimbank.vic.gov.au:7064/robots.txt> — TLS connection error; 2 attempt(s). Other pages on this council website were readable.
+- **VIC — Buloke Shire**: <https://www.buloke.vic.gov.au/contract-no-c129-2024/25> — HTTP 403; 2 attempt(s). Other pages on this council website were readable.
+- **VIC — Greater Shepparton City**: <https://greatershepparton.com.au/robots.txt> — TLS connection error; 2 attempt(s).
+- **VIC — Latrobe City**: <https://www.latrobe.vic.gov.au/> — Connection timed out; 2 attempt(s).
+- **VIC — Latrobe City**: <https://www.latrobe.vic.gov.au/robots.txt> — Connection timed out; 2 attempt(s).
+- **VIC — Latrobe City**: <https://www.latrobe.vic.gov.au/sitemap.xml> — HTTP 403; 2 attempt(s).
+- **VIC — Maribyrnong City**: <https://www.maribyrnong.vic.gov.au/> — HTTP 403; 2 attempt(s).
+- **VIC — Port Phillip City**: <https://www.portphillip.vic.gov.au/robots.txt> — HTTP 429; 2 attempt(s).
+- **VIC — South Gippsland Shire**: <https://www.southgippsland.vic.gov.au/wp-sitemap.xml> — HTTP 403; 2 attempt(s). Other pages on this council website were readable.
+- **VIC — Warrnambool City**: <https://www.warrnambool.vic.gov.au/> — HTTP 403; 2 attempt(s).
+- **TAS — Circular Head**: <https://www.circularhead.tas.gov.au/robots.txt> — HTTP 403; 2 attempt(s).
+- **TAS — Derwent Valley**: <https://www.derwentvalley.tas.gov.au/robots.txt> — HTTP 403; 2 attempt(s).
+- **TAS — Kentish**: <https://www.kentish.tas.gov.au/community/community-safety/emergency-accommodation-and-support> — HTTP 403; 2 attempt(s). Other pages on this council website were readable.
+- **TAS — Kentish**: <https://www.kentish.tas.gov.au/council/major-projects/kentish-park-camping> — HTTP 403; 2 attempt(s). Other pages on this council website were readable.
+- **TAS — Kentish**: <https://www.kentish.tas.gov.au/search?query=camping> — HTTP 403; 2 attempt(s). Other pages on this council website were readable.
+- **TAS — King Island**: <https://www.kingisland.tas.gov.au/> — HTTP 202; also returned HTTP 202.
+- **TAS — King Island**: <https://www.kingisland.tas.gov.au/robots.txt> — HTTP 202; retried.
+- **TAS — King Island**: <https://www.kingisland.tas.gov.au/sitemap.xml> — HTTP 202; also returned HTTP 202.
+- **TAS — King Island**: <https://www.kingisland.tas.gov.au/sitemap_index.xml> — HTTP 202; also returned HTTP 202.
+- **TAS — King Island**: <https://www.kingisland.tas.gov.au/wp-sitemap.xml> — HTTP 202; also returned HTTP 202.
+- **TAS — Latrobe**: <https://www.latrobe.tas.gov.au/> — HTTP 403; 2 attempt(s).
+
+#### Empty responses
+
+- **VIC — Moonee Valley**: <https://www.mvcc.vic.gov.au/> — HTTP 200 with empty extracted content; same on retry.
+- **TAS — Kingborough**: <https://www.kingborough.tas.gov.au/kingborough/about/tourism/> and other pages — HTTP 200 with no readable content; same on retry.
+
+#### Not requested because of robots.txt
+
+- **VIC — Campaspe Shire**: <https://www.campaspe.vic.gov.au/SchoolHolidays> — disallowed by robots.txt.
+- **VIC — Golden Plains Shire**: <https://www.goldenplains.vic.gov.au/search/content?csq=camping> — disallowed by robots.txt.
+- **VIC — Golden Plains Shire**: <https://www.goldenplains.vic.gov.au/sites/default/files/2026-07/Camping%20On%20Private%20Land%20with%20a%20Dwelling%20Application%20Form.pdf> — disallowed by robots.txt.
+- **VIC — Golden Plains Shire**: <https://www.goldenplains.vic.gov.au/sites/default/files/2026-07/Camping%20On%20Private%20Vacant%20Land%20Application%20Form.pdf> — disallowed by robots.txt.
+- **VIC — Greater Dandenong City**: <https://www.greaterdandenong.vic.gov.au/search/content?keys=camping> — disallowed by robots.txt.
+- **VIC — Manningham City**: <https://www.manningham.vic.gov.au/search?keys=camping> — disallowed by robots.txt.
+- **VIC — Mansfield Shire**: <https://www.mansfield.vic.gov.au/search?search_api_fulltext=camping> — disallowed by robots.txt.
+- **VIC — Whitehorse City**: <https://www.whitehorse.vic.gov.au/search/global?keys=camping> — disallowed by robots.txt.
+- **VIC — Wodonga City**: <https://www.wodonga.vic.gov.au/Portals/0/Documents/2024/Designated Overnight Rest areas.pdf?ver=5TNLQlmW2RdV7yUR7miv4w%3d%3d> — disallowed by robots.txt.
+- **VIC — Wyndham City**: <https://www.wyndham.vic.gov.au/search?query=camping> — disallowed by robots.txt.
+- **VIC — Wyndham City**: <https://www.wyndham.vic.gov.au/venues/werribee-visitor-information-centre> — disallowed by robots.txt.
+- **VIC — Wyndham City**: <https://www.wyndham.vic.gov.au/whats-on/e2-young-engineers-summer-holiday-stem-lego-robotics-camps-tarneit> — disallowed by robots.txt.
+- **VIC — Wyndham City**: <https://www.wyndham.vic.gov.au/whats-on/e2-young-engineers-summer-holiday-stem-lego-robotics-camps-truganina> — disallowed by robots.txt.
+- **VIC — Wyndham City**: <https://www.wyndham.vic.gov.au/whats-on/outdoors-all-inclusive-camping-experience> — disallowed by robots.txt.
+- **VIC — Yarra City**: <https://www.yarracity.vic.gov.au/search/content?search_api_fulltext=camping> — disallowed by robots.txt.
+
+### NSW (from the nsw part)
+
+
+Plain requests only; each failure retried once. No block was bypassed. robots.txt rules were respected.
+
+| Council | URL | Reason | Live camps in council |
+|---|---|---|---|
+| Balranald Shire | https://www.balranald.nsw.gov.au/ | Homepage and sitemap HTTP 403. A later business page also HTTP 403. robots.txt HTTP 200. | 11 |
+| Eurobodalla Shire | https://www.esc.nsw.gov.au/robots.txt | robots.txt HTTP 403. Council pages not requested. | 21 |
+| Hawkesbury City | https://www.hawkesbury.nsw.gov.au/ | Homepage and camping pages (Upper Colo Reserve, fees and charges, make a booking, FAQs, terms) HTTP 403. Sitemap readable. One camping index page returned 200 but had no camp details. | 13 |
+| Maitland City | https://www.maitland.nsw.gov.au/robots.txt | First attempt timed out; retry robots.txt HTTP 403. Pages not requested. | 1 |
+| Moree Plains Shire | https://www.mpsc.nsw.gov.au/ | Homepage HTTP 500, retried, still HTTP 500. Sitemap listed only the homepage and a markets page. | 16 |
+| Orange City | https://www.orange.nsw.gov.au/ | Homepage and showground pages HTTP 520, including retry. | 2 |
+| Port Stephens | https://www.portstephens.nsw.gov.au/community/community-venues/holiday-parks | Homepage HTTP 200, but holiday parks, caravan parks and tourism pages HTTP 403. | 4 |
+| Randwick City | https://www.randwick.nsw.gov.au/robots.txt | robots.txt HTTP 403. Pages not requested. | 0 |
+| Sutherland Shire | https://www.sutherlandshire.nsw.gov.au/robots.txt | robots.txt HTTP 403. Pages not requested. | 7 |
+| Wollongong City | https://www.wollongong.nsw.gov.au/robots.txt | robots.txt HTTP 403. Pages not requested. | 6 |
+
+#### Other source failures that did not block the council
+
+| Council | URL | Reason |
+|---|---|---|
+| Carrathool Shire | https://carrathool.nsw.gov.au/wp-content/uploads/Council-Policy/075-Caravan-Parks-Long-Term-Residents-Policy-v6.pdf | Disallowed by robots.txt; not fetched. |
+| Forbes Shire | ArticleDocuments tourism PDFs | Disallowed by robots.txt; not fetched. |
+| Liverpool City | https://www.liverpool.nsw.gov.au/venues/places-to-visit | HTTP 403. Homepage readable. |
+| Narromine Shire | https://narromine.nsw.gov.au/community/showground-hall | SSL error, retried. Other Narromine pages were read. |
+| Nambucca Valley | Gumma brochure February 2026 PDF | HTTP 404. Older Gumma brochure was read. |
+| Snowy Valleys | Batlow Showgrounds page | HTTP 404. |
+| Tenterfield Shire | https://www.tenterfield.nsw.gov.au/about-tenterfield/visit-tenterfield | Connection aborted, retried, aborted again. Parks page was readable. |
+| Walgett Shire | Walgett and Collarenebri camping ground pages | HTTP 200 but no extractable text. |
+| Yass Valley | Yass caravan park page | HTTP 404. |
+| Tamworth Regional | Manilla Showground committee page | HTTP 403. Other Tamworth pages readable. |
+
+### QLD (from the qld part)
+
+
+Plain requests only; each failure retried once. No block was bypassed.
+
+| Council | URL | Reason | Live camps in council |
+|---|---|---|---|
+| Cairns Regional | https://www.cairns.qld.gov.au/robots.txt | robots.txt HTTP 403, twice. Council camping pages not requested. CMCA operator page for Greenpatch was readable. | 13 |
+| Townsville City | https://www.townsville.qld.gov.au/robots.txt | robots.txt HTTP 403, twice. Camping pages not requested. | 26 |
+| Mareeba Shire | https://msc.qld.gov.au/robots.txt | robots.txt HTTP 403, twice. Camping page not requested. | 24 |
+| Douglas Shire | https://douglas.qld.gov.au/camping-grounds-caravan-parks/ | HTTP 403, twice. | 11 |
+| Palm Island Aboriginal Shire | https://www.palmisland.qld.gov.au/ | TLS SSLError, twice. | 0 |
+| Cherbourg Aboriginal Shire | https://www.cherbourg.qld.gov.au/ | HTTP 202, then connection aborted on retry. | 0 |
+
+#### Other source failures that did not block the council
+
+| Council | URL | Reason |
+|---|---|---|
+| Central Highlands Regional | https://www.centralhighlands.qld.gov.au/ | TLS failure. Council pages on https://chrc.qld.gov.au/ were read. |
+| Central Highlands Regional | https://centralqueenslandhighlands.com.au/ | Connection aborted, including visitor guide PDF. |
+| Moreton Bay City | https://woodfordshow.com/show/camping/ | Connection aborted. Council pages were read. |
+| Scenic Rim Regional | https://boonahshowsociety.org.au/caravan-park/ | Connection aborted. Council campgrounds page was read. |
+| Rockhampton Regional | https://www.explorerockhampton.com.au/ listing pages | Three accommodation listing pages returned 502 or connection aborted after retry. Kershaw Gardens and council showgrounds pages were read. |
+| Moreton Bay City | https://cabooltureshowgrounds.com.au/ | Bot-check HTTP 403. Not bypassed. |
+| Gympie Regional | https://www.goomerishow.com.au/camping | HTTP 404. |
+| Quilpie Shire | camping policy PDF | HTTP 404. |
+| Barcoo Shire | old mtree URLs | HTTP 404; replacement Visit Barcoo pages read. |
+| Mackay Regional | old camping URLs | HTTP 404; replacement council pages read. |
+
+robots.txt disallowed, not requested: Goondiwindi show Newbook booking pages; Mackay openforms booking form. parks.des.qld.gov.au and parks.qld.gov.au robots.txt HTTP 403; those QPWS pages were not requested.
+
+### SA (from the sa part)
+
+
+Plain requests only; each failure retried once. No block was bypassed.
+
+| Council | URL | Reason | Live camps in council |
+|---|---|---|---|
+| Adelaide Plains Council | https://www.apc.sa.gov.au/ | robots.txt HTTP 403, twice | port-parham-foreshore |
+| Alexandrina Council | https://www.alexandrina.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| Campbelltown City Council | https://www.campbelltown.sa.gov.au/ | homepage HTTP 403, twice (robots.txt readable) | 0 |
+| City of Charles Sturt | https://www.charlessturt.sa.gov.au/ | homepage HTTP 403, twice (robots.txt readable) | 0 |
+| City of Mitcham | https://www.mitchamcouncil.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| City of Port Adelaide Enfield | https://www.cityofpae.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| City of Prospect | https://www.prospect.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| City of Tea Tree Gully | https://www.cttg.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| City of Victor Harbor | https://www.victor.sa.gov.au/ | robots.txt HTTP 403, twice | natunyuru-ngawanthi-sand-dunes-campground, waitpinga-campground |
+| Clare and Gilbert Valleys Council | https://www.claregilbertvalleys.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| Coorong District Council | https://www.coorong.sa.gov.au/ | robots.txt HTTP 403, twice | bucks-camp-campground, kartoo-road-campsites, long-point-campground-71638, loop-road-hooded-plover-campground, loop-road-malleefowl-campground, mark-point-campground, narrung-ferry-campground, parnka-point-pelican-campground |
+| Copper Coast Council | https://www.coppercoast.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| District Council of Elliston | https://www.elliston.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| District Council of Robe | https://www.council.robe.sa.gov.au/ | TLS failure on robots.txt (SSL unexpected EOF), twice | old-man-lake-campground, the-gums-campground |
+| Kangaroo Island Council | https://www.kangarooisland.sa.gov.au/ | robots.txt HTTP 403, twice | american-river-campground, antechamber-bay-campground, brown-beach-campground, chapman-river-campground, discovery-lagoon-campsite, duck-lagoon-campground, d-estrees-bay-campground, harvey-s-return-campground, murray-lagoon-campground, rocky-river-campground, stokes-bay-campground, vivonne-bay-campground, western-river-campground |
+| Kingston District Council | https://www.kingstondc.sa.gov.au/ | robots.txt HTTP 403, twice | 28-mile-crossing-campground, 42-mile-crossing-campground, wreck-crossing-campground |
+| Light Regional Council | https://www.light.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| Mid Murray Council | https://www.mid-murray.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| Municipal Council of Roxby Downs | https://www.roxbydowns.sa.gov.au/ | homepage HTTP 403, twice (robots.txt readable) | 0 |
+| Naracoorte Lucindale Council | https://www.naracoortelucindale.sa.gov.au/ | robots.txt HTTP 403, twice | black-cockatoo-bush-camp, lucindale-caravan-park |
+| Northern Areas Council | https://www.nacouncil.sa.gov.au/ | robots.txt HTTP 403, twice | laura-community-caravan-park |
+| Port Augusta City Council | https://www.portaugusta.sa.gov.au/ | homepage HTTP 403, twice (robots.txt readable) | 0 |
+| Port Pirie Regional Council | https://www.pirie.sa.gov.au/ | robots.txt HTTP 403, twice | crystal-brook-community-caravan-park |
+| Renmark Paringa Council | https://www.renmarkparinga.sa.gov.au/ | robots.txt HTTP 403, twice | border-cliffs-campground |
+| Southern Mallee District Council | https://www.southernmallee.sa.gov.au/ | robots.txt HTTP 403, twice | box-flat-campground, comet-bore-campground, coxs-windmill-campground, karte-campground, lameroo-lakeside-caravan-park, pertendi-hut-campground, pine-hut-soak-campground |
+| Tatiara District Council | https://www.tatiara.sa.gov.au/ | robots.txt HTTP 403, twice | doggers-hut-campground |
+| The Berri Barmera Council | https://www.berribarmera.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| The Corporation of the City of Whyalla | https://www.whyalla.sa.gov.au/ | homepage HTTP 403, twice (robots.txt readable) | 0 |
+| The Corporation of the Town of Walkerville | https://www.walkerville.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| The District Council of Ceduna | https://www.ceduna.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| The District Council of Cleve | https://www.cleve.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| The District Council of Coober Pedy | https://www.cooberpedy.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| The District Council of Franklin Harbour | https://www.franklinharbour.sa.gov.au/ | homepage HTTP 403, twice (robots.txt readable) | 0 |
+| The District Council of Karoonda East Murray | https://www.karoonda.sa.gov.au/ | TLS failure on robots.txt (SSL unexpected EOF), twice | karoonda-tourist-park |
+| The District Council of Kimba | https://www.kimba.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| The District Council of Loxton Waikerie | https://www.loxtonwaikerie.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| The District Council of Mount Remarkable | https://www.mtr.sa.gov.au/ | robots.txt HTTP 403, twice | baroota-campground, booleroo-centre-rv-park, mambray-creek-campground |
+| The District Council of Orroroo Carrieton | https://www.orroroo.sa.gov.au/ | homepage HTTP 403, twice (robots.txt readable) | 0 |
+| The District Council of Peterborough | https://www.peterborough.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| The District Council of Streaky Bay | https://www.streakybay.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| The District Council of Tumby Bay | https://www.tumbybay.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| The Flinders Ranges Council | https://www.frc.sa.gov.au/ | homepage HTTP 403, twice (robots.txt readable) | flinders-bush-retreats-willow-waters-gorge-bush-camping |
+| The Rural City of Murray Bridge | https://www.murraybridge.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+| Town of Gawler | https://www.gawler.sa.gov.au/ | homepage HTTP 403, twice (robots.txt readable) | 0 |
+| Wakefield Regional Council | https://www.wakefieldrc.sa.gov.au/ | TLS failure on robots.txt (SSL unexpected EOF), twice | 0 |
+| Wattle Range Council | https://www.wattlerange.sa.gov.au/ | homepage HTTP 403, twice (robots.txt readable) | kotgee-campground, nalawort-campground |
+| Wudinna District Council | https://www.wudinna.sa.gov.au/ | robots.txt HTTP 403, twice | 0 |
+
+Other blocked or skipped pages:
+
+- https://www.barungawest.sa.gov.au/tourism: HTTP 403 twice (homepage readable).
+- https://www.gawler.sa.gov.au/explore/things-to-do-and-see/accommodation/caravan-parks: HTTP 403 (homepage 403 twice).
+- https://www.cityofadelaide.com.au/sitemap.xml and https://www.npsp.sa.gov.au/sitemap.xml: HTTP 403 (homepages readable).
+- https://www.barungawest.sa.gov.au/sitemap.xml: HTTP 403 (homepage readable).
+- https://book.kangarooisland.sa.gov.au/: disallowed by robots.txt (Disallow: /), not requested.
+- https://www.karoonda.com/stay/caravan-tourist-parks (Karoonda East Murray council tourism): TLS failure, twice.
+- https://exploremidmurray.com.au/ (Mid Murray): connection closed by remote end, twice.
+- https://www.visittatiara.com.au/ (Tatiara): robots.txt HTTP 403.
+- https://www.kem.sa.gov.au/robots.txt (Karoonda East Murray): TLS failure.
+- https://robe.sa.gov.au/robots.txt: HTTP 403.
+- Councils whose own site was blocked but which were checked through an official alternative: Goyder (visitburra.com.au), Yankalilla (visitfleurieucoast.com.au), Port Lincoln (portlincoln.com.au), Lower Eyre (book.bookeasy.com council booking pages), Southern Limestone Coast (book.roommanager.com.au council booking page), Barossa and Mount Barker (ForestrySA campground pages).

@@ -1,0 +1,18 @@
+{
+ "page_name:richardsons-beach-campground": {
+  "slug": "richardsons-beach-campground",
+  "list_record": "TAS-LIST-CA-11110",
+  "page_name": "Richardsons Beach Campground, near Coles Bay (Sand dune sites 19-45)",
+  "source_url": "data/tas/tas-towns.json; data/tas/tas-inventory.v6.csv; data/tas/tas-camp-park-map.v2.csv",
+  "checked_date": "2027-01-02",
+  "source_note": "George corrections 2027-01-02: nearest town point is Coles Bay (1.1 km), not Dolphin Sands (13.7 km). The bracket is the OSM site name matched to this LIST polygon, to keep the two Richardsons Beach pages apart."
+ },
+ "page_name:richardsons-beach-campground-tas-list-ca-25686": {
+  "slug": "richardsons-beach-campground-tas-list-ca-25686",
+  "list_record": "TAS-LIST-CA-25686",
+  "page_name": "Richardsons Beach Campground, near Coles Bay (TAS-LIST-CA-25686)",
+  "source_url": "data/tas/tas-inventory.v6.csv",
+  "checked_date": "2027-01-02",
+  "source_note": "George corrections 2027-01-02: this record has no OSM match, so its theLIST record id keeps it apart from TAS-LIST-CA-11110."
+ }
+}

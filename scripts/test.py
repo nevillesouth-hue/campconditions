@@ -333,6 +333,10 @@ for r, _, fs in os.walk(D):
         shared_ok = national and (os.path.dirname(rel) == D and f in ("index.html", "status.json", "llms.txt", "404.html") or any(bit in rel for bit in (f"{os.sep}about{os.sep}", f"{os.sep}privacy{os.sep}", f"{os.sep}terms{os.sep}", f"{os.sep}report{os.sep}", f"{os.sep}unsubscribe{os.sep}", f"{os.sep}summer{os.sep}", f"{os.sep}fire-season{os.sep}")))
         # CFA district ratings are an official feed. The old ban was the VicEmergency warning text.
         cfa_ok = needle == "fire danger" and ("cfa.vic.gov.au" in blob or "country fire authority" in blob)
+        # Shared cached JS files (SEO quick win) carry the attribution text of the pages that load them.
+        shared_file_ok = needle == "fire danger" and os.path.dirname(rel) == D and f.startswith("shared-") and f.endswith(".js")
+        if shared_file_ok:
+          continue
         if needle == "fire danger" and (f"{os.sep}vic{os.sep}camp{os.sep}" in rel or f"{os.sep}nsw{os.sep}" in rel or f"{os.sep}qld{os.sep}" in rel or f"{os.sep}sa{os.sep}" in rel or f"{os.sep}tas{os.sep}" in rel or f"{os.sep}nt{os.sep}" in rel or f"{os.sep}wa{os.sep}" in rel or f == "parksvic-flags.json" or shared_ok or cfa_ok):
           continue
         # Parks SA and theLIST credits use CC BY 3.0 AU. That credit also appears on shared pages.
@@ -927,6 +931,8 @@ sa_tas = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_sa_
 if sa_tas.returncode != 0: bad.append(("sa-tas signup", "test_sa_tas_signup.py failed"))
 trip_check = subprocess.run(["node", os.path.join(root, "scripts", "test_trip_check.mjs")], cwd=root, capture_output=True, text=True)
 if trip_check.returncode != 0: bad.append(("trip-check", (trip_check.stderr or trip_check.stdout)[-400:]))
+town_v2 = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_town_pages_v2.py")], cwd=root, capture_output=True, text=True)
+if town_v2.returncode != 0: bad.append(("town pages v2", (town_v2.stderr or town_v2.stdout)[-500:]))
 seo_unit = subprocess.run([sys.executable, os.path.join(root, "scripts", "test_seo.py")], cwd=root, capture_output=True, text=True)
 if seo_unit.returncode != 0: bad.append(("seo unit", (seo_unit.stderr or seo_unit.stdout)[-500:]))
 pages_robots = subprocess.run(["node", os.path.join(root, "scripts", "test_pages_robots.mjs")], cwd=root, capture_output=True, text=True)
@@ -4278,6 +4284,9 @@ for _st, _slug, _fp in _town_pages:
 for _st, _slug, _fp in _town_pages:
   _html = open(_fp, encoding="utf-8").read()
   _path = f"/{_st}/near/{_slug}/"
+  if 'class="town-v2' in _html or "town-v2-summary" in _html:
+    # B3 v2 town pages (TOWN_PAGES_V2=1) are checked by scripts/test_town_pages_v2.py.
+    continue
   if _path not in sm: bad.append((_path, "sitemap")); break
   if f"<h1>Camping near " not in _html or "in a straight line" not in _html or "not by road" not in _html:
     bad.append((_path, "wording")); break
